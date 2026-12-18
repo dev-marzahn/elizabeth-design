@@ -1,0 +1,9 @@
+{
+  "surface": {
+    "base": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [1, 1, 1] } }
+  },
+  "text": {
+    "primary": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.1, 0.1, 0.1] } },
+    "inverse": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [1, 1, 1] } }
+  }
+}

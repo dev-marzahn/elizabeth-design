@@ -1,0 +1,5 @@
+[
+  { "foreground": "text.primary", "background": "surface.base", "role": "text" },
+  { "foreground": "accent.onFill", "background": "accent.fill", "role": "text" },
+  { "foreground": "accent.fill", "background": "surface.base", "role": "control" }
+]

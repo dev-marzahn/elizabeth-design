@@ -1,0 +1,12 @@
+{
+  "space": {
+    "md": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } }
+  },
+  "font": {
+    "body": { "$type": "fontFamily", "$value": ["Inter", "sans-serif"] }
+  },
+  "motion": {
+    "quick": { "$type": "duration", "$value": { "value": 150, "unit": "ms" } },
+    "standard": { "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] }
+  }
+}
