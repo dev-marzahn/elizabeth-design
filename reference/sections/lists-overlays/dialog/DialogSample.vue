@@ -29,7 +29,18 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
         role="dialog"
         :aria-labelledby="titleId"
       >
-        <OverlayBody :title-id="titleId" :title="surface.title" :text="surface.text" />
+        <OverlayBody
+          :title-id="titleId"
+          :title="surface.title"
+          :text="surface.text"
+          :handle="surface.placement === 'bottom'"
+          :closable="surface.actions === null"
+        >
+          <template v-if="surface.actions" #actions>
+            <Button tone="text">{{ surface.actions.secondary }}</Button>
+            <Button tone="filled">{{ surface.actions.commit }}</Button>
+          </template>
+        </OverlayBody>
       </div>
     </template>
     <template v-else>
@@ -37,7 +48,7 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
       <div class="panel center lo-raised" :role="confirmation ? 'alertdialog' : 'dialog'" :aria-labelledby="titleId">
         <OverlayBody v-if="confirmation" :title-id="titleId" :title="confirmation.title" :text="confirmation.text">
           <template #actions>
-            <Button tone="outlined" :disabled="working">Cancel</Button>
+            <Button tone="text" :disabled="working">Cancel</Button>
             <Button :tone="confirmation.tone" :busy="working">{{ confirmation.commit }}</Button>
           </template>
         </OverlayBody>
@@ -79,6 +90,8 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
   inset-block: 0;
   inset-inline-end: 0;
   inline-size: 75%;
+  border-start-start-radius: var(--radius-brand-lg);
+  border-end-start-radius: var(--radius-brand-lg);
   background: var(--bg-alt);
 }
 

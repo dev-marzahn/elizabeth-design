@@ -2,9 +2,9 @@ import { comparison } from "../../../parts/states.ts";
 import type { Placement } from "./Overlay.vue";
 
 export const dialogTables = {
-  dialog: comparison("Dialog", ["Prompt"], ["Open"], "own"),
-  confirm: comparison("ConfirmDialog", ["Primary commit", "Danger commit"], ["Open", "Working"], "own"),
-  surfaces: comparison("Sheet and Drawer", ["Bottom sheet", "Scrim-only sheet", "End drawer", "Standing panel"], ["Open"], "own"),
+  dialog: comparison("Dialog", ["Prompt"], ["Open"], "fixed"),
+  confirm: comparison("ConfirmDialog", ["Primary commit", "Danger commit"], ["Open", "Working"], "fixed"),
+  surfaces: comparison("Sheet and Drawer", ["Bottom sheet", "Scrim-only sheet", "End drawer", "Standing panel"], ["Open"], "fixed"),
 };
 
 export const prompt = { title: "Rename source", text: "Give Margaret a name the team will recognise.", value: "Margaret" };
@@ -14,6 +14,11 @@ export const confirmations = {
   "Danger commit": { title: "Delete Margaret?", text: "Its drafts go too. This can't be undone.", commit: "Delete", tone: "danger" },
 } as const;
 
+export interface SheetActions {
+  readonly secondary: string;
+  readonly commit: string;
+}
+
 export interface SurfaceKind {
   readonly label: string;
   readonly placement: Placement | "standing";
@@ -21,11 +26,28 @@ export interface SurfaceKind {
   readonly raised: boolean;
   readonly title: string;
   readonly text: string;
+  readonly actions: SheetActions | null;
 }
 
 export const surfaces = {
-  "Bottom sheet": { label: "Bottom sheet", placement: "bottom", scrim: true, raised: true, title: "Sort sources", text: "Pick how the list is ordered." },
-  "Scrim-only sheet": { label: "Scrim-only sheet", placement: "bottom", scrim: true, raised: false, title: "Share Margaret", text: "Send a link to the draft." },
-  "End drawer": { label: "End drawer", placement: "end", scrim: true, raised: true, title: "Filters", text: "Narrow the list by status and time." },
-  "Standing panel": { label: "Standing panel", placement: "standing", scrim: false, raised: true, title: "Details", text: "Margaret, ready since 09:41." },
+  "Bottom sheet": {
+    label: "Bottom sheet",
+    placement: "bottom",
+    scrim: true,
+    raised: true,
+    title: "Sort sources",
+    text: "Pick how the list is ordered.",
+    actions: { secondary: "Show more", commit: "Newest first" },
+  },
+  "Scrim-only sheet": {
+    label: "Scrim-only sheet",
+    placement: "bottom",
+    scrim: true,
+    raised: false,
+    title: "Share Margaret",
+    text: "Send a link to the draft.",
+    actions: { secondary: "Cancel", commit: "Copy link" },
+  },
+  "End drawer": { label: "End drawer", placement: "end", scrim: true, raised: true, title: "Filters", text: "Narrow the list by status and time.", actions: null },
+  "Standing panel": { label: "Standing panel", placement: "standing", scrim: false, raised: true, title: "Details", text: "Margaret, ready since 09:41.", actions: null },
 } as const satisfies Record<string, SurfaceKind>;

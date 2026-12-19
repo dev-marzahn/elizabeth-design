@@ -73,7 +73,7 @@ onMounted(() => sync(props.open));
 .bottom {
   margin-block-end: 0;
   inline-size: 100%;
-  max-inline-size: 100%;
+  max-inline-size: min(100%, calc(var(--space-32) * 20));
   translate: 0 100%;
 }
 
@@ -83,8 +83,10 @@ onMounted(() => sync(props.open));
   margin-inline-end: 0;
   block-size: 100%;
   max-block-size: none;
-  inline-size: fit-content;
+  inline-size: calc(var(--space-32) * 10);
   max-inline-size: 100%;
+  border-start-start-radius: var(--radius-brand-lg);
+  border-end-start-radius: var(--radius-brand-lg);
   background: var(--bg-alt);
   translate: var(--offscreen) 0;
 }

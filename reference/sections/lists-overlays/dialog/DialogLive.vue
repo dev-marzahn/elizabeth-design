@@ -48,11 +48,7 @@ defineExpose({ replay });
       <p class="outcome type-body-medium" role="status">{{ outcome }}</p>
       <Transition name="rp-overlay">
         <aside v-if="standing" :id="ids.standing" class="standing" :aria-labelledby="`${ids.standing}-title`">
-          <OverlayBody :title-id="`${ids.standing}-title`" :title="panel.title" :text="panel.text">
-            <template #actions>
-              <Button tone="text" @press="standing = false">Close</Button>
-            </template>
-          </OverlayBody>
+          <OverlayBody :title-id="`${ids.standing}-title`" :title="panel.title" :text="panel.text" closable @close="standing = false" />
         </aside>
       </Transition>
     </div>
@@ -72,14 +68,14 @@ defineExpose({ replay });
     <Overlay :open="opened === 'confirm'" placement="center" :labelledby="ids.confirm" role="alertdialog" @dismiss="opened = null">
       <OverlayBody :title-id="ids.confirm" :title="confirmation.title" :text="confirmation.text">
         <template #actions>
-          <Button tone="outlined" autofocus @press="opened = null">Cancel</Button>
+          <Button tone="text" autofocus @press="opened = null">Cancel</Button>
           <Button :tone="confirmation.tone" @press="finish('Deleted Margaret')">{{ confirmation.commit }}</Button>
         </template>
       </OverlayBody>
     </Overlay>
 
     <Overlay :open="opened === 'sheet'" placement="bottom" :labelledby="ids.sheet" @dismiss="opened = null">
-      <OverlayBody :title-id="ids.sheet" :title="sheet.title" :text="sheet.text">
+      <OverlayBody :title-id="ids.sheet" :title="sheet.title" :text="sheet.text" handle>
         <template #more>
           <Transition name="rp-reveal">
             <div v-if="sheetExpanded" class="rp-reveal">
@@ -91,28 +87,24 @@ defineExpose({ replay });
         </template>
         <template #actions>
           <Button tone="text" :aria-expanded="sheetExpanded" @press="sheetExpanded = !sheetExpanded">
-            {{ sheetExpanded ? "Show less" : "Show more" }}
+            {{ sheetExpanded ? "Show less" : sheet.actions.secondary }}
           </Button>
-          <Button tone="filled" @press="finish('Sorted newest first')">Newest first</Button>
+          <Button tone="filled" @press="finish('Sorted newest first')">{{ sheet.actions.commit }}</Button>
         </template>
       </OverlayBody>
     </Overlay>
 
     <Overlay :open="opened === 'flat-sheet'" placement="bottom" :raised="false" :labelledby="ids.flatSheet" @dismiss="opened = null">
-      <OverlayBody :title-id="ids.flatSheet" :title="flatSheet.title" :text="flatSheet.text">
+      <OverlayBody :title-id="ids.flatSheet" :title="flatSheet.title" :text="flatSheet.text" handle>
         <template #actions>
-          <Button tone="text" @press="opened = null">Cancel</Button>
-          <Button tone="filled" @press="finish('Link copied')">Copy link</Button>
+          <Button tone="text" @press="opened = null">{{ flatSheet.actions.secondary }}</Button>
+          <Button tone="filled" @press="finish('Link copied')">{{ flatSheet.actions.commit }}</Button>
         </template>
       </OverlayBody>
     </Overlay>
 
     <Overlay :open="opened === 'drawer'" placement="end" :labelledby="ids.drawer" @dismiss="opened = null">
-      <OverlayBody :title-id="ids.drawer" :title="drawer.title" :text="drawer.text">
-        <template #actions>
-          <Button tone="text" @press="opened = null">Close</Button>
-        </template>
-      </OverlayBody>
+      <OverlayBody :title-id="ids.drawer" :title="drawer.title" :text="drawer.text" closable @close="opened = null" />
     </Overlay>
   </div>
 </template>
