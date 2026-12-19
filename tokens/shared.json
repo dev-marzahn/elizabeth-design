@@ -300,6 +300,20 @@
     "dense": { "$type": "dimension", "$value": {"value": 36, "unit": "px"}, "$description": "Avatar circle size on dense layouts" }
   },
   "image-tile": { "$type": "dimension", "$value": {"value": 56, "unit": "px"}, "$description": "ImageTile size" },
+  "switch": {
+    "width": { "$type": "dimension", "$value": {"value": 40, "unit": "px"}, "$description": "Switch track width" },
+    "height": { "$type": "dimension", "$value": {"value": 24, "unit": "px"}, "$description": "Switch track height" },
+    "thumb-off": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Switch thumb diameter when off" },
+    "thumb-on": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Switch thumb diameter when on" }
+  },
+  "choice": {
+    "size": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Checkbox square and Radio circle size" },
+    "dot": { "$type": "dimension", "$value": {"value": 8, "unit": "px"}, "$description": "Selected Radio dot diameter" }
+  },
+  "slider": {
+    "track": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Slider track thickness" },
+    "thumb": { "$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Slider thumb diameter" }
+  },
   "radius": {
     "none": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
     "tag": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },

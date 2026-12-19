@@ -1,0 +1,236 @@
+<script setup lang="ts">
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch, type PropType } from "vue";
+import { lookClass, type Look } from "../parts/look.ts";
+import { motionReduced } from "../parts/press.ts";
+
+const props = defineProps({
+  caption: { type: String, required: true },
+  options: { type: Array as PropType<readonly string[]>, required: true },
+  lookOn: { type: String as PropType<string | undefined>, default: undefined },
+  look: { type: String as PropType<Look | undefined>, default: undefined },
+  disabled: Boolean,
+});
+const selected = defineModel<string>({ required: true });
+
+const captionId = useId();
+const scroller = ref<HTMLElement | null>(null);
+const track = ref<HTMLElement | null>(null);
+const buttons = ref<HTMLButtonElement[]>([]);
+const indicator = ref<{ start: number; width: number } | null>(null);
+const placed = ref(false);
+const shift = ref(0);
+const jumping = ref(false);
+
+function activeButton(): HTMLButtonElement | undefined {
+  return buttons.value[props.options.indexOf(selected.value)];
+}
+
+function measure(): void {
+  const button = activeButton();
+  const container = track.value;
+  if (!button || !container) return;
+  const start = button.getBoundingClientRect().left - container.getBoundingClientRect().left - container.clientLeft;
+  indicator.value = { start, width: button.offsetWidth };
+}
+
+function nextFrame(): Promise<void> {
+  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+}
+
+async function revealActive(): Promise<void> {
+  const button = activeButton();
+  const view = scroller.value;
+  if (!button || !view || view.scrollWidth <= view.clientWidth) return;
+  const before = view.scrollLeft;
+  button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+  const moved = view.scrollLeft - before;
+  if (moved === 0 || motionReduced()) return;
+  jumping.value = true;
+  shift.value = moved;
+  await nextFrame();
+  await nextFrame();
+  jumping.value = false;
+  shift.value = 0;
+}
+
+const observer = new ResizeObserver(measure);
+onMounted(() => {
+  if (track.value) observer.observe(track.value);
+  measure();
+  requestAnimationFrame(() => (placed.value = true));
+});
+onBeforeUnmount(() => observer.disconnect());
+watch(selected, async () => {
+  await nextTick();
+  await revealActive();
+  measure();
+});
+
+function choose(index: number): void {
+  const option = props.options[index];
+  if (option === undefined) return;
+  selected.value = option;
+  buttons.value[index]?.focus({ preventScroll: true });
+}
+
+function step(event: KeyboardEvent): void {
+  const count = props.options.length;
+  const index = props.options.indexOf(selected.value);
+  const mirrored = track.value !== null && getComputedStyle(track.value).direction === "rtl";
+  const targets: Record<string, number> = {
+    [mirrored ? "ArrowLeft" : "ArrowRight"]: (index + 1) % count,
+    ArrowDown: (index + 1) % count,
+    [mirrored ? "ArrowRight" : "ArrowLeft"]: (index - 1 + count) % count,
+    ArrowUp: (index - 1 + count) % count,
+    Home: 0,
+    End: count - 1,
+  };
+  const target = targets[event.key];
+  if (target === undefined) return;
+  event.preventDefault();
+  choose(target);
+}
+</script>
+
+<template>
+  <div class="ai-segmented">
+    <span :id="captionId" class="caption type-label-medium">{{ caption }}</span>
+    <div ref="scroller" class="scroller">
+      <div
+        ref="track"
+        class="track"
+        :class="{ jumping }"
+        :style="{ translate: `${shift}px 0` }"
+        role="radiogroup"
+        :aria-labelledby="captionId"
+        :aria-disabled="disabled || undefined"
+        @keydown="step"
+      >
+        <span
+          v-if="indicator"
+          class="indicator"
+          :class="{ placed }"
+          aria-hidden="true"
+          :style="{ translate: `${indicator.start}px 0`, inlineSize: `${indicator.width}px` }"
+        />
+        <button
+          v-for="(option, index) in options"
+          :key="option"
+          ref="buttons"
+          type="button"
+          role="radio"
+          class="ai-control option type-label-large"
+          :class="option === lookOn && lookClass(look)"
+          :aria-checked="option === selected"
+          :tabindex="option === selected ? 0 : -1"
+          :disabled="disabled"
+          @click="choose(index)"
+        >
+          {{ option }}
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.ai-segmented {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.caption {
+  color: var(--text-muted);
+}
+
+.scroller {
+  --ai-ring-room: calc(var(--focus-width) + var(--focus-offset));
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: calc(100% + 2 * var(--ai-ring-room));
+  margin: calc(-1 * var(--ai-ring-room));
+  padding: var(--ai-ring-room);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.track {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  padding: var(--segment-inset);
+  border-radius: var(--radius-brand);
+  background-color: var(--surface-2);
+  transition: translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
+}
+
+.track.jumping {
+  transition: none;
+}
+
+.track[aria-disabled="true"] {
+  opacity: var(--disabled-alpha);
+}
+
+.indicator {
+  position: absolute;
+  inset-block: var(--segment-inset);
+  left: 0;
+  border-radius: var(--segment-radius);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.indicator.placed {
+  transition:
+    translate var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    inline-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.indicator::after {
+  content: "";
+  position: absolute;
+  inset-block-end: var(--focus-offset);
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: var(--icon-inline);
+  block-size: var(--focus-width);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+}
+
+.option {
+  min-block-size: var(--target);
+  padding-inline: var(--space-12);
+  border: none;
+  border-radius: var(--segment-radius);
+  background: none;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.option:disabled {
+  opacity: 1;
+}
+
+.option[aria-checked="true"] {
+  color: var(--text);
+}
+
+.option[aria-checked="false"]:hover,
+.option[aria-checked="false"].is-hover {
+  background-color: var(--surface);
+}
+
+.track:has([aria-checked="true"]:hover, [aria-checked="true"].is-hover) .indicator {
+  background-color: var(--surface-2);
+}
+
+.option[aria-checked="false"]:active,
+.option[aria-checked="false"].is-pressed,
+.track:has([aria-checked="true"]:active, [aria-checked="true"].is-pressed) .indicator {
+  background-color: var(--surface-3);
+}
+</style>

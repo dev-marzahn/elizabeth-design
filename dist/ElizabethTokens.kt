@@ -184,6 +184,14 @@ object ElizabethTokens {
   val avatarTouch: Dp = 48.dp
   val avatarDense: Dp = 36.dp
   val imageTile: Dp = 56.dp
+  val switchWidth: Dp = 40.dp
+  val switchHeight: Dp = 24.dp
+  val switchThumbOff: Dp = 12.dp
+  val switchThumbOn: Dp = 16.dp
+  val choiceSize: Dp = 16.dp
+  val choiceDot: Dp = 8.dp
+  val sliderTrack: Dp = 4.dp
+  val sliderThumb: Dp = 20.dp
   val radiusNone: Dp = 0.dp
   val radiusTag: Dp = 4.dp
   val radiusBrand: Dp = 10.dp
