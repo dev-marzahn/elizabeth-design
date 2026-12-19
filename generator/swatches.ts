@@ -141,11 +141,9 @@ function radii(lookup: Lookup, paths: readonly string[]): string {
 
 function shadowSection(theme: Theme, shadows: readonly string[]): string {
   const lookup = new Lookup(theme);
-  const cards = shadows.map((path) => {
-    const warm = path.endsWith(".warm");
-    return `<li class="shadow-card${warm ? " warm" : ""}" style="box-shadow: var(--${cssName(path)})">` +
-      `<code>${escape(path)}</code><span class="value">${escape(lookup.css(path))}</span></li>`;
-  });
+  const cards = shadows.map((path) =>
+    `<li class="shadow-card" style="box-shadow: var(--${cssName(path)})">` +
+      `<code>${escape(path)}</code><span class="value">${escape(lookup.css(path))}</span></li>`);
   const focus = `<li class="shadow-card focus-sample"><code>focus</code>` +
     `<span class="value">accent, width ${lookup.css("focus.width")}, offset ${lookup.css("focus.offset")}</span></li>`;
   return `<section class="theme ${themeClass(theme)}" aria-labelledby="shadows-${themeClass(theme)}">` +

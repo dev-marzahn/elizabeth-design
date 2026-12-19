@@ -193,8 +193,6 @@ object ElizabethTokens {
   val choiceSize: Dp = 18.dp
   val choiceRadio: Dp = 20.dp
   val choiceDot: Dp = 10.dp
-  val sliderTrack: Dp = 4.dp
-  val sliderThumb: Dp = 20.dp
   val sliderGrooveTouch: Dp = 16.dp
   val sliderGrooveDense: Dp = 12.dp
   val sliderHandleTouch: Dp = 44.dp
@@ -222,7 +220,6 @@ object ElizabethTokens {
   val elevationSoft: Dp = 1.dp
   val elevationElev: Dp = 12.dp
   val elevationElevPopup: Dp = 6.dp
-  val elevationWarmFlat: Dp = 0.dp
   val motionSkeletonDelay: Duration = 300.milliseconds
   val motionCopyFeedback: Duration = 1200.milliseconds
   val motionSnackbarTimeout: Duration = 4000.milliseconds
@@ -314,7 +311,6 @@ class ElizabethScheme(
   val primaryFixedDim: Color,
   val onPrimaryFixed: Color,
   val onPrimaryFixedVariant: Color,
-  val shadowWarm: List<ElizabethShadow>,
 )
 
 val ElizabethLight: ElizabethScheme = ElizabethScheme(
@@ -387,7 +383,6 @@ val ElizabethLight: ElizabethScheme = ElizabethScheme(
   primaryFixedDim = Color(0xFFBFB0FF),
   onPrimaryFixed = Color(0xFF1C123D),
   onPrimaryFixedVariant = Color(0xFF493886),
-  shadowWarm = listOf(ElizabethShadow(Color(0xB35B4A9E), 0.dp, 4.dp, 14.dp, (-4).dp, inset = false)),
 )
 
 val ElizabethDark: ElizabethScheme = ElizabethScheme(
@@ -460,5 +455,4 @@ val ElizabethDark: ElizabethScheme = ElizabethScheme(
   primaryFixedDim = Color(0xFFBFB0FF),
   onPrimaryFixed = Color(0xFF1C123D),
   onPrimaryFixedVariant = Color(0xFF493886),
-  shadowWarm = listOf(ElizabethShadow(Color(0x59BFB0FF), 0.dp, 4.dp, 14.dp, (-4).dp, inset = false)),
 )

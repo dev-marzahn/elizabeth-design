@@ -69,7 +69,7 @@ Use `none` (0), `tag` (4), `brand` (10) for inputs, rows and buttons, `brand-lg`
 
 ## Shadow
 
-Use `soft` for resting surfaces and `elev` for overlays; interactive surfaces signal state with neutral fills, never a lift shadow. Reserve `warm` for raised primary actions. Use `focus` for an opaque 2-unit accent outline with a 2-unit offset outside the clip. Never use tonal elevation. Where native rendering lacks blur control, use elevation 1 for `soft` and 12 for `elev` (6 for popups). Use `shadow-ink` for spot and ambient shadows where supported, platform grey otherwise.
+Use `soft` for resting surfaces and `elev` for overlays; interactive surfaces signal state with neutral fills, never a lift shadow. Use `focus` for an opaque 2-unit accent outline with a 2-unit offset outside the clip. Never use tonal elevation. Where native rendering lacks blur control, use elevation 1 for `soft` and 12 for `elev` (6 for popups). Use `shadow-ink` for spot and ambient shadows where supported, platform grey otherwise.
 
 ## Motion
 

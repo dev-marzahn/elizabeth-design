@@ -314,8 +314,6 @@
     "dot": { "$type": "dimension", "$value": {"value": 10, "unit": "px"}, "$description": "Selected Radio dot diameter" }
   },
   "slider": {
-    "track": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Slider track thickness", "$deprecated": "Use slider.groove, which scales with density" },
-    "thumb": { "$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Slider thumb diameter", "$deprecated": "The round thumb became a bar handle: use slider.handle and slider.handle-width" },
     "groove": {
       "touch": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Slider track thickness on touch" },
       "dense": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Slider track thickness on dense layouts" }
@@ -376,11 +374,6 @@
       "$type": "dimension",
       "$value": { "value": 6, "unit": "px" },
       "$description": "Native elevation for shadow.elev on a popup"
-    },
-    "warm-flat": {
-      "$type": "dimension",
-      "$value": { "value": 0, "unit": "px" },
-      "$description": "Native elevation for the flat variant of shadow.warm"
     }
   },
   "motion": {
