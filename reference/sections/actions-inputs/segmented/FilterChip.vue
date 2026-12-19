@@ -26,7 +26,7 @@ defineProps({
     class="rp-control rp-reach ai-filter-chip type-label-large"
     :class="[size, look, { on }]"
     :aria-pressed="picker ? undefined : on"
-    :aria-haspopup="picker ? 'menu' : undefined"
+    :aria-haspopup="picker ? 'listbox' : undefined"
     :aria-expanded="picker ? expanded : undefined"
     :disabled="disabled"
   >

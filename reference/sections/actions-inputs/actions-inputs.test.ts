@@ -78,7 +78,7 @@ test("the owner picker opens above its chip when the room below is too short, gr
   await live.get("[aria-haspopup]").trigger("click");
   await nextTick();
 
-  const menu = live.get("[role='menu']");
+  const menu = live.get("[role='listbox']");
   expect(menu.classes()).toContain("above");
   expect(menu.attributes("style")).toContain("transform-origin: 31.25% 100%");
 });
