@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch, type PropType } from "vue";
+import IconButton from "../../../parts/IconButton.vue";
 import type { Look } from "../../../parts/states.ts";
 import { fraction, placement, read, snap, spoken, valueAt, widestBound, withUnit, type Range } from "./range.ts";
 
@@ -34,6 +35,11 @@ function commitDraft(): void {
     return;
   }
   value.value = typed.kind === "number" ? typed.value : undefined;
+}
+
+function clear(): void {
+  value.value = undefined;
+  rail.value?.focus();
 }
 
 function moveBy(steps: number): void {
@@ -90,6 +96,14 @@ function drag(event: PointerEvent): void {
   <div class="ai-slider">
     <div class="header">
       <span :id="labelId" class="type-label-medium">{{ label }}</span>
+      <IconButton
+        v-if="value !== undefined && !disabled"
+        class="clear"
+        size="xs"
+        icon="close"
+        :label="`Clear ${label}`"
+        @click="clear"
+      />
       <label class="rp-control rp-field-box amount type-label-large" :class="{ 'is-disabled': disabled }">
         <span class="digits">
           <span class="widest" aria-hidden="true">{{ widestBound(range) }}</span>
@@ -158,6 +172,11 @@ function drag(event: PointerEvent): void {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
+}
+
+.clear {
+  margin-inline-start: auto;
+  color: var(--text-subtle);
 }
 
 .amount {

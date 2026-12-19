@@ -18,6 +18,8 @@ const cap = ref<number>();
 .ai-live-sliders {
   display: grid;
   gap: var(--space-16);
+  inline-size: calc(var(--space-32) * 10);
+  max-inline-size: 100%;
   min-inline-size: 0;
 }
 </style>

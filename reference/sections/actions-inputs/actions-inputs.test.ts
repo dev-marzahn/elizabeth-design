@@ -50,6 +50,14 @@ test("pressing either end of the visible track picks the minimum or the maximum"
   expect(slider.emitted("update:modelValue")).toEqual([[0], [500]]);
 });
 
+test("the clear button beside a set amount clears the slider and is gone once unset", async () => {
+  const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue: 250 } });
+  await slider.get("button[aria-label='Clear Budget']").trigger("click");
+  expect(slider.emitted("update:modelValue")).toEqual([[undefined]]);
+  await slider.setProps({ modelValue: undefined });
+  expect(slider.find("button[aria-label='Clear Budget']").exists()).toBe(false);
+});
+
 test("Delete or Backspace on a focused slider clears its value", async () => {
   for (const key of ["Delete", "Backspace"]) {
     const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue: 250 } });

@@ -86,7 +86,7 @@ export default [
         sizes: [grid("Slider", sliderVariants, interactionStates, "own")],
         live: {
           prompt: "Set a budget",
-          instruction: "Drag the handle and it follows the pointer; press an arrow key or type an amount and it springs to the new value; Delete clears it. The budget starts out of range, the alert unset.",
+          instruction: "Drag the handle and it follows the pointer; press an arrow key or type an amount and it springs to the new value; the × beside the amount or Delete clears it. The budget starts out of range, the alert unset.",
           component: SliderLive,
           replayable: false,
         },
