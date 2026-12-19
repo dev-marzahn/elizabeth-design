@@ -342,82 +342,35 @@
     }
   },
   "motion": {
-    "standard": {
-      "duration": {
-        "$type": "duration",
-        "$value": { "value": 150, "unit": "ms" },
-        "$description": "Hover, press, selection, skeleton fade"
-      },
-      "easing": {
-        "$type": "cubicBezier",
-        "$value": [0.2, 0, 0, 1],
-        "$description": "Hover, press, selection, skeleton fade"
-      }
-    },
-    "enter": {
-      "duration": { "$type": "duration", "$value": {"value": 300, "unit": "ms"}, "$description": "Appear, expand" },
-      "easing": { "$type": "cubicBezier", "$value": [0.05, 0.7, 0.1, 1], "$description": "Appear, expand" }
-    },
-    "exit": {
-      "duration": { "$type": "duration", "$value": {"value": 200, "unit": "ms"}, "$description": "Remove, collapse" },
-      "easing": { "$type": "cubicBezier", "$value": [0.3, 0, 0.8, 0.15], "$description": "Remove, collapse" }
-    },
-    "emphasized": {
-      "duration": {
-        "$type": "duration",
-        "$value": { "value": 300, "unit": "ms" },
-        "$description": "Placement, segment slide"
-      },
-      "easing": {
-        "start": {
-          "$type": "cubicBezier",
-          "$value": [0.3, 0, 0.8, 0.15],
-          "$description": "First part of the path, from 0, 0 to the joint"
-        },
-        "end": {
-          "$type": "cubicBezier",
-          "$value": [0.05, 0.7, 0.1, 1],
-          "$description": "Second part of the path, from the joint to 1, 1"
-        },
-        "joint-x": { "$type": "number", "$value": 0.166666, "$description": "Where the two parts meet: progress in time" },
-        "joint-y": { "$type": "number", "$value": 0.4, "$description": "Where the two parts meet: progress in value" }
-      }
-    },
-    "scrub": {
-      "duration": { "$type": "duration", "$value": {"value": 400, "unit": "ms"}, "$description": "Predictive slide" },
-      "easing": { "$type": "cubicBezier", "$value": [0, 0, 1, 1], "$description": "Predictive slide" }
-    },
-    "live-flash": {
-      "duration": {
-        "$type": "duration",
-        "$value": { "value": 1200, "unit": "ms" },
-        "$description": "One changed-row highlight"
-      },
-      "easing": { "$type": "cubicBezier", "$value": [0, 0, 0.58, 1], "$description": "One changed-row highlight" }
-    },
     "skeleton-delay": { "$type": "duration", "$value": {"value": 300, "unit": "ms"} },
     "copy-feedback": { "$type": "duration", "$value": {"value": 1200, "unit": "ms"} },
     "cursor-half-period": { "$type": "duration", "$value": {"value": 500, "unit": "ms"}, "$description": "A step, on first" },
-    "spring": {
-      "spatialFast": {
-        "damping-ratio": { "$type": "number", "$value": 0.6, "$description": "Small shared picture, about 10% overshoot" },
-        "stiffness": { "$type": "number", "$value": 800, "$description": "Small shared picture, about 10% overshoot" }
+    "spatial": {
+      "fast": {
+        "damping-ratio": { "$type": "number", "$value": 0.6 },
+        "stiffness": { "$type": "number", "$value": 800 }
       },
-      "spatial": {
-        "damping-ratio": { "$type": "number", "$value": 0.8, "$description": "Name, detail rise, scale, about 1.5% overshoot" },
-        "stiffness": { "$type": "number", "$value": 380, "$description": "Name, detail rise, scale, about 1.5% overshoot" }
+      "default": {
+        "damping-ratio": { "$type": "number", "$value": 0.8 },
+        "stiffness": { "$type": "number", "$value": 380 }
       },
-      "screen": {
-        "damping-ratio": { "$type": "number", "$value": 1, "$description": "Edges, containers and slides, no bounce" },
-        "stiffness": { "$type": "number", "$value": 550, "$description": "Edges, containers and slides, no bounce" }
+      "slow": {
+        "damping-ratio": { "$type": "number", "$value": 0.8 },
+        "stiffness": { "$type": "number", "$value": 200 }
+      }
+    },
+    "effects": {
+      "fast": {
+        "damping-ratio": { "$type": "number", "$value": 1 },
+        "stiffness": { "$type": "number", "$value": 3800 }
       },
-      "effectsFast": {
-        "damping-ratio": { "$type": "number", "$value": 1, "$description": "Outgoing fade" },
-        "stiffness": { "$type": "number", "$value": 3800, "$description": "Outgoing fade" }
+      "default": {
+        "damping-ratio": { "$type": "number", "$value": 1 },
+        "stiffness": { "$type": "number", "$value": 1600 }
       },
-      "effects": {
-        "damping-ratio": { "$type": "number", "$value": 1, "$description": "Incoming fade, colour" },
-        "stiffness": { "$type": "number", "$value": 1600, "$description": "Incoming fade, colour" }
+      "slow": {
+        "damping-ratio": { "$type": "number", "$value": 1 },
+        "stiffness": { "$type": "number", "$value": 800 }
       }
     },
     "settle": {

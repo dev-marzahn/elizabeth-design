@@ -122,7 +122,7 @@ code, .value { font-family: var(--font-mono); font-size: var(--type-code-dense-s
 .motion-row button:focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
 .motion-row button[aria-disabled="true"] { opacity: var(--disabled-alpha); cursor: default; }
 .curve { width: 96px; height: 96px; }
-.curve path, .curve polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.curve polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .curve line { stroke: var(--border-strong); vector-effect: non-scaling-stroke; }
 .stage { display: grid; gap: var(--space-8); }
 .track {

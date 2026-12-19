@@ -21,6 +21,24 @@ test("the headline specimen uses scalable tracking, size and line height", () =>
   expect(specimen).toContain("letter-spacing: -0.0375rem; font-size: 1.875rem; line-height: 2.25rem");
 });
 
+test("swatches play the CSS springs with overshoot only on spatial motion", () => {
+  expect(page.match(/data-motion="spring"/g)).toHaveLength(6);
+  for (const family of ["spatial", "effects"]) {
+    for (const speed of ["fast", "default", "slow"]) {
+      const prefix = `--motion-${family}-${speed}`;
+      const easing = css.split(`${prefix}-easing: `)[1]?.split(";")[0] ?? "";
+      const duration = Number(css.split(`${prefix}-duration: `)[1]?.split("ms;")[0]);
+      expect(easing).toMatch(/^linear\(0, .+, 1\)$/);
+      const samples = easing.slice(7, -1).split(", ").map(Number);
+      expect(Math.max(...samples) > 1).toBe(family === "spatial");
+      expect(duration).toBeCloseTo((samples.length - 1) * 1000 / 120, 2);
+      const row = page.split(`data-name="motion.${family}.${speed}"`)[1]?.split("</li>")[0];
+      expect(row).toContain(JSON.stringify({ duration, easing }).replaceAll('"', "&quot;"));
+      expect(row).toContain(family === "spatial" ? 'class="dot"' : 'class="target"');
+    }
+  }
+});
+
 test("the cursor is fully on at 250 ms and steps off at 500 ms", () => {
   const animation = timedAnimation("cursor", 500);
   const encoded = JSON.stringify(animation).replaceAll('"', "&quot;");

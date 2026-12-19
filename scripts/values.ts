@@ -2,6 +2,10 @@ import { byte } from "./srgb.ts";
 
 export const pixelsPerRem = 16;
 
+export function pixels({ value, unit }: Dimension): number {
+  return unit === "rem" ? value * pixelsPerRem : value;
+}
+
 export function isTypePath(path: string): boolean {
   return path.startsWith("type.");
 }

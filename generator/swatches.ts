@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import type { Theme } from "../scripts/tokens.ts";
-import { toHex, type Color, type CubicBezier, type Token } from "../scripts/values.ts";
+import { toHex, type Color, type Token } from "../scripts/values.ts";
 import { cssValue } from "./css.ts";
 import { cssName } from "./names.ts";
-import { springSamples } from "./spring.ts";
+import { expressiveSprings, maxTravelPixels } from "./spring.ts";
 import { splitByMode, themeOf, tokenOf } from "./themes.ts";
 
 const pageStyle = readFileSync(new URL("./swatches.css", import.meta.url), "utf8");
@@ -22,13 +22,6 @@ const faces = [
 
 const sample = "Aa 0123";
 const typeSlot = /^type\.([^.]+)\.family$/;
-const tween = /^motion\.([^.]+)\.duration$/;
-const spring = /^motion\.spring\.([^.]+)\.stiffness$/;
-const maxTravelPixels = 1024;
-const springEffects: Readonly<Record<string, "move" | "fade-out" | "fade-in">> = {
-  effectsFast: "fade-out",
-  effects: "fade-in",
-};
 const timedRows = [
   { path: "motion.skeleton-delay", kind: "delay", start: "hidden", final: "shown", label: "Skeleton" },
   { path: "motion.copy-feedback", kind: "feedback", start: "hidden", final: "hidden", label: "Copied" },
@@ -46,10 +39,6 @@ function attributes(values: Readonly<Record<string, string>>): string {
 class Lookup {
   constructor(private readonly theme: Theme) {}
 
-  has(path: string): boolean {
-    return this.theme.tokens.has(path);
-  }
-
   token(path: string): Token {
     return tokenOf(this.theme, path);
   }
@@ -64,12 +53,6 @@ class Lookup {
     if (token.type === "dimension") return token.value.value;
     if (token.type === "duration") return token.value.unit === "s" ? token.value.value * 1000 : token.value.value;
     throw new Error(`${path}: expected a number, a dimension or a duration`);
-  }
-
-  curve(path: string): CubicBezier {
-    const token = this.token(path);
-    if (token.type !== "cubicBezier") throw new Error(`${path}: expected a cubicBezier`);
-    return token.value;
   }
 }
 
@@ -191,17 +174,9 @@ function plot(points: string): string {
     `<line x1="0" y1="1" x2="1" y2="1"></line><line x1="0" y1="0" x2="1" y2="0"></line>${points}</svg>`;
 }
 
-function bezierPath([x1, y1, x2, y2]: CubicBezier, from = [0, 0], to = [1, 1]): string {
-  const [fromX = 0, fromY = 0] = from;
-  const [toX = 1, toY = 1] = to;
-  const x = (value: number) => fromX + value * (toX - fromX);
-  const y = (value: number) => 1 - (fromY + value * (toY - fromY));
-  return `C ${x(x1)},${y(y1)} ${x(x2)},${y(y2)} ${x(1)},${y(1)}`;
-}
-
-function springPoints({ frames }: ReturnType<typeof springSamples>): string {
-  const points = frames.map(([position], index) =>
-    `${index / (frames.length - 1)},${Number((1 - position).toFixed(4))}`,
+function springPoints(positions: readonly number[]): string {
+  const points = positions.map((position, index) =>
+    `${index / (positions.length - 1)},${Number((1 - position).toFixed(4))}`,
   );
   return `<polyline points="${points.join(" ")}"></polyline>`;
 }
@@ -220,48 +195,6 @@ function motionRow({ name, label, data, curve, stage }: MotionRow): string {
   return `<li class="motion-row final"${attributes({ "data-name": name, ...data })}>` +
     `<div><code>${escape(name)}</code><div class="value">${escape(label)}</div></div>${curve}` +
     `<div class="stage"><button type="button" hidden>Play ${escape(name)}</button>${stage}</div></li>`;
-}
-
-function cubicRow(lookup: Lookup, name: string, duration: number): MotionRow {
-  const easing = `${name}.easing`;
-  return {
-    name,
-    label: `${duration} ms, ${lookup.css(easing)}`,
-    data: { "data-motion": "tween", "data-duration": String(duration), "data-easing": lookup.css(easing) },
-    curve: plot(`<path d="M 0,1 ${bezierPath(lookup.curve(easing))}"></path>`),
-    stage: track,
-  };
-}
-
-function pathRow(lookup: Lookup, name: string, duration: number): MotionRow {
-  const easing = `${name}.easing`;
-  const joint = [lookup.number(`${easing}.joint-x`), lookup.number(`${easing}.joint-y`)];
-  const start = lookup.curve(`${easing}.start`);
-  const end = lookup.curve(`${easing}.end`);
-  return {
-    name,
-    label: `${duration} ms, ${lookup.css(`${easing}.start`)} to ${joint.join(", ")}, then ${lookup.css(`${easing}.end`)}`,
-    data: {
-      "data-motion": "path",
-      "data-duration": String(duration),
-      "data-easing-start": lookup.css(`${easing}.start`),
-      "data-easing-end": lookup.css(`${easing}.end`),
-      "data-joint-x": String(joint[0]),
-      "data-joint-y": String(joint[1]),
-    },
-    curve: plot(`<path d="M 0,1 ${bezierPath(start, [0, 0], joint)} ${bezierPath(end, joint, [1, 1])}"></path>`),
-    stage: track,
-  };
-}
-
-function tweenRows(lookup: Lookup, paths: readonly string[]): MotionRow[] {
-  return paths.flatMap((path) => {
-    const group = tween.exec(path)?.[1];
-    if (group === undefined) return [];
-    const name = `motion.${group}`;
-    const duration = lookup.number(path);
-    return [lookup.has(`${name}.easing`) ? cubicRow(lookup, name, duration) : pathRow(lookup, name, duration)];
-  });
 }
 
 export function timedAnimation(kind: (typeof timedRows)[number]["kind"], duration: number) {
@@ -293,38 +226,22 @@ function timedRowsFor(lookup: Lookup): MotionRow[] {
   });
 }
 
-function springRows(lookup: Lookup, paths: readonly string[]): MotionRow[] {
-  return paths.flatMap((path) => {
-    const spec = spring.exec(path)?.[1];
-    if (spec === undefined) return [];
-    const name = `motion.spring.${spec}`;
-    const ratio = lookup.number(`${name}.damping-ratio`);
-    const stiffness = lookup.number(path);
-    const effect = springEffects[spec] ?? "move";
-    const settle = effect === "move" ? lookup.number("motion.settle.bounds") : lookup.number("motion.settle.alpha");
-    const samples = springSamples(ratio, stiffness, settle, effect === "move" ? maxTravelPixels : 1);
-    const fadeTarget = `<div><span class="target">${effect === "fade-in" ? "Incoming" : "Outgoing"}</span></div>`;
-    return [{
-      name,
-      label: `ratio ${ratio}, stiffness ${stiffness}, ${effect === "move" ? "position" : effect}, settles within ${settle}${effect === "move" ? " px" : ""}`,
-      data: {
-        "data-motion": "spring",
-        "data-samples": JSON.stringify(samples),
-        "data-effect": effect,
-        "data-settle": String(settle),
-        ...(effect === "move" ? {} : {
-          "data-start": effect === "fade-in" ? "hidden" : "shown",
-          "data-final": effect === "fade-in" ? "shown" : "hidden",
-        }),
-      },
-      curve: plot(springPoints(samples)),
-      stage: effect === "move" ? track : fadeTarget,
-    }];
-  });
+function springRows(theme: Theme): MotionRow[] {
+  return expressiveSprings(theme).map(({ name, spatial, ratio, stiffness, settle, positions, easing, duration }): MotionRow => ({
+    name,
+    label: `ratio ${ratio}, stiffness ${stiffness}, ${duration} ms, settles within ${settle}${spatial ? " px" : " alpha"}`,
+    data: {
+      "data-motion": "spring",
+      "data-animation": JSON.stringify({ duration, easing }),
+      ...(spatial ? {} : { "data-start": "hidden", "data-final": "shown" }),
+    },
+    curve: plot(springPoints(positions)),
+    stage: spatial ? track : `<div><span class="target">Incoming</span></div>`,
+  }));
 }
 
-function motionSection(lookup: Lookup, paths: readonly string[]): string {
-  const rows = [...tweenRows(lookup, paths), ...timedRowsFor(lookup), ...springRows(lookup, paths)];
+function motionSection(theme: Theme): string {
+  const rows = [...springRows(theme), ...timedRowsFor(new Lookup(theme))];
   return `<p id="reduced-motion-notice" class="motion-notice" role="status" hidden>Reduced motion is on. Showing final states.</p>` +
     `<ul class="motion-rows">${rows.map(motionRow).join("")}</ul>`;
 }
@@ -369,7 +286,7 @@ export function swatchPage(themes: readonly Theme[]): string {
         `<h3>Radius</h3>${radii(lookup, within("radius."))}<h3>Other values</h3><ul>${otherList.join("")}</ul>` +
         `<h3>Shadows and focus</h3><div class="themes">${themes.map((theme) => shadowSection(theme, shadows)).join("")}</div>`,
     ),
-    section("Motion", motionSection(lookup, shared)),
+    section("Motion", motionSection(light)),
     "</main>",
     `<script>\n${player}</script>`,
     "</body>",

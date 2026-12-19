@@ -1,6 +1,6 @@
 import type { Theme } from "../scripts/tokens.ts";
 import { byte } from "../scripts/srgb.ts";
-import { isTypePath, pixelsPerRem, type Color, type Dimension, type Duration, type Shadow, type Token } from "../scripts/values.ts";
+import { isTypePath, pixels, type Color, type Dimension, type Duration, type Shadow, type Token } from "../scripts/values.ts";
 import { kotlinName, namesFor } from "./names.ts";
 import { splitByMode, tokenOf } from "./themes.ts";
 
@@ -9,7 +9,6 @@ const schemeClass = "ElizabethScheme";
 const shadowClass = "ElizabethShadow";
 
 const imports = [
-  "androidx.compose.animation.core.CubicBezierEasing",
   "androidx.compose.runtime.Immutable",
   "androidx.compose.ui.graphics.Color",
   "androidx.compose.ui.text.font.FontWeight",
@@ -34,10 +33,6 @@ function float(value: number): string {
 function color({ components, alpha }: Color): string {
   const bytes = [alpha, ...components].map((channel) => byte(channel).toString(16).padStart(2, "0"));
   return `Color(0x${bytes.join("").toUpperCase()})`;
-}
-
-function pixels({ value, unit }: Dimension): number {
-  return unit === "rem" ? value * pixelsPerRem : value;
 }
 
 function dp(value: Dimension): string {
@@ -119,6 +114,8 @@ export function glorianaKotlin(light: Theme, dark: Theme): string {
   return [
     `package ${packageName}`,
     "",
+    ...shared.some((path) => tokenOf(light, path).type === "cubicBezier")
+      ? ["import androidx.compose.animation.core.CubicBezierEasing"] : [],
     ...imports.map((path) => `import ${path}`),
     "",
     "@Immutable",

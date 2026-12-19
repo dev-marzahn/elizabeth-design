@@ -73,7 +73,8 @@ test("neutral markers must be boolean and belong on the source, not an alias", a
 test("springs refuse zero damping, stiffness and settle thresholds", async () => {
   const zero = { $type: "number", $value: 0 };
   const errors = await validate({ motion: {
-    spring: { screen: { "damping-ratio": zero, stiffness: zero } },
+    spatial: { fast: { "damping-ratio": zero } },
+    effects: { slow: { stiffness: zero } },
     settle: { alpha: zero, bounds: { $type: "dimension", $value: { value: 0, unit: "px" } } },
   } });
   for (const name of ["damping-ratio", "stiffness", "alpha", "bounds"]) {

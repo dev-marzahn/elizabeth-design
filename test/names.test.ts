@@ -14,7 +14,7 @@ test("Tailwind utilities compile to defined, noncyclic token references", async 
     font: { utility: "font-display", token: "elizabeth-font-display" },
     radius: { utility: "rounded-brand", token: "elizabeth-radius-brand" },
     shadow: { utility: "shadow-soft", token: "elizabeth-shadow-soft" },
-    ease: { utility: "ease-standard", token: "motion-standard-easing" },
+    ease: { utility: "ease-spatial-fast", token: "motion-spatial-fast-easing" },
     color: { utility: "bg-accent", token: "accent" },
   };
   const mappings = css.split("@theme inline {")[1]?.split("}")[0] ?? "";
@@ -53,18 +53,22 @@ test("Tailwind colour mappings cannot shadow a token", () => {
   expect(() => regentCss(source, source)).toThrow("color-bg");
 });
 
-test("every public CSS declaration has a Kotlin counterpart and no theme mapping references itself", () => {
+test("every CSS token has a Kotlin counterpart and no theme mapping references itself", () => {
   const kotlin = generated("dist/ElizabethTokens.kt");
   const rootRules = css.match(/:root[^{]*\{[^}]+\}/g)?.join("\n") ?? "";
   const declarations = [...rootRules.matchAll(/  --(?!elizabeth-)([\w-]+):/g)];
   const properties = [...kotlin.slice(kotlin.indexOf("object ElizabethTokens")).matchAll(/  val `?(\w+)`?:/g)];
-  expect(declarations.map((match) => match[1]?.replaceAll("-", "")).sort()).toEqual(properties.map((match) => match[1]?.toLowerCase()).sort());
+  const derived = ["spatial", "effects"].flatMap(family =>
+    ["fast", "default", "slow"].flatMap(speed => [`motion${family}${speed}duration`, `motion${family}${speed}easing`]),
+  );
+  const tokens = properties.map((match) => match[1]?.toLowerCase());
+  expect(declarations.map((match) => match[1]?.replaceAll("-", "")).sort()).toEqual([...tokens, ...derived].sort());
   expect(css.match(/--([\w-]+): var\(--\1\)/g)).toBeNull();
 });
 
 test.each([
   ["type.displayLarge.touch.line-height", "type-display-large-touch-line-height", "typeDisplayLargeTouchLineHeight"],
-  ["motion.spring.spatialFast.damping-ratio", "motion-spring-spatial-fast-damping-ratio", "motionSpringSpatialFastDampingRatio"],
+  ["motion.spatial.fast.damping-ratio", "motion-spatial-fast-damping-ratio", "motionSpatialFastDampingRatio"],
   ["surface-2", "surface-2", "surface2"],
 ])("%s keeps its words in CSS and Kotlin", (path, css, kotlin) => {
   expect(cssName(path)).toBe(css);

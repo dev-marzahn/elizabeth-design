@@ -4,42 +4,11 @@ const rows = [...document.querySelectorAll("[data-motion]")];
 const running = new Map();
 
 function animate(row) {
-  const data = row.dataset;
+  const { opacity = [0, 1], ...timing } = JSON.parse(row.dataset.animation);
   const dot = row.querySelector(".dot");
-  const target = row.querySelector(".target");
-  const distance = dot ? row.querySelector(".track").clientWidth - dot.offsetWidth : 0;
-  const at = (progress) => ({ transform: `translateX(${distance * progress}px)` });
-  const duration = Number(data.duration);
-  switch (data.motion) {
-    case "tween":
-      return dot.animate([at(0), at(1)], { duration, easing: data.easing });
-    case "path":
-      return dot.animate([
-        { ...at(0), offset: 0, easing: data.easingStart },
-        { ...at(Number(data.jointY)), offset: Number(data.jointX), easing: data.easingEnd },
-        { ...at(1), offset: 1 },
-      ], duration);
-    case "spring": {
-      const { frames, interval } = JSON.parse(data.samples);
-      const scale = dot ? distance : 1;
-      const settled = frames.findIndex(([, bound], i) => i > 0 && bound * scale < Number(data.settle));
-      const end = settled < 0 ? frames.length - 1 : settled;
-      const keyframes = frames.slice(0, end + 1).map(([position], index) => {
-        const progress = index === end ? 1 : position;
-        if (dot) return at(progress);
-        return { opacity: data.effect === "fade-in" ? progress : 1 - progress };
-      });
-      return (dot ?? target).animate(keyframes, end * interval);
-    }
-    case "delay":
-    case "feedback":
-    case "cursor": {
-      const { opacity, ...timing } = JSON.parse(data.animation);
-      return target.animate({ opacity }, timing);
-    }
-    default:
-      throw new Error(`Unknown motion: ${data.motion}`);
-  }
+  if (!dot) return row.querySelector(".target").animate({ opacity }, timing);
+  const distance = row.querySelector(".track").clientWidth - dot.offsetWidth;
+  return dot.animate({ transform: ["translateX(0)", `translateX(${distance}px)`] }, timing);
 }
 
 function showFinal(row) {

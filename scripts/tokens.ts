@@ -196,7 +196,7 @@ function resolve(
 function springProblem(path: string, token: Token): string | undefined {
   if (path === "motion.settle.bounds") {
     if (token.type !== "dimension" || token.value.value <= 0) return "expected a positive dimension";
-  } else if (path === "motion.settle.alpha" || /^motion\.spring\.[^.]+\.(stiffness|damping-ratio)$/.test(path)) {
+  } else if (path === "motion.settle.alpha" || /^motion\.(spatial|effects)\.[^.]+\.(stiffness|damping-ratio)$/.test(path)) {
     if (token.type !== "number" || token.value <= 0) return "expected a positive number";
   }
 }

@@ -1,6 +1,5 @@
 package dev.marzahn.elizabeth
 
-import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -194,34 +193,21 @@ object ElizabethTokens {
   val elevationElev: Dp = 12.dp
   val elevationElevPopup: Dp = 6.dp
   val elevationWarmFlat: Dp = 0.dp
-  val motionStandardDuration: Duration = 150.milliseconds
-  val motionStandardEasing: CubicBezierEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
-  val motionEnterDuration: Duration = 300.milliseconds
-  val motionEnterEasing: CubicBezierEasing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-  val motionExitDuration: Duration = 200.milliseconds
-  val motionExitEasing: CubicBezierEasing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
-  val motionEmphasizedDuration: Duration = 300.milliseconds
-  val motionEmphasizedEasingStart: CubicBezierEasing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
-  val motionEmphasizedEasingEnd: CubicBezierEasing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-  val motionEmphasizedEasingJointX: Float = 0.166666f
-  val motionEmphasizedEasingJointY: Float = 0.4f
-  val motionScrubDuration: Duration = 400.milliseconds
-  val motionScrubEasing: CubicBezierEasing = CubicBezierEasing(0f, 0f, 1f, 1f)
-  val motionLiveFlashDuration: Duration = 1200.milliseconds
-  val motionLiveFlashEasing: CubicBezierEasing = CubicBezierEasing(0f, 0f, 0.58f, 1f)
   val motionSkeletonDelay: Duration = 300.milliseconds
   val motionCopyFeedback: Duration = 1200.milliseconds
   val motionCursorHalfPeriod: Duration = 500.milliseconds
-  val motionSpringSpatialFastDampingRatio: Float = 0.6f
-  val motionSpringSpatialFastStiffness: Float = 800f
-  val motionSpringSpatialDampingRatio: Float = 0.8f
-  val motionSpringSpatialStiffness: Float = 380f
-  val motionSpringScreenDampingRatio: Float = 1f
-  val motionSpringScreenStiffness: Float = 550f
-  val motionSpringEffectsFastDampingRatio: Float = 1f
-  val motionSpringEffectsFastStiffness: Float = 3800f
-  val motionSpringEffectsDampingRatio: Float = 1f
-  val motionSpringEffectsStiffness: Float = 1600f
+  val motionSpatialFastDampingRatio: Float = 0.6f
+  val motionSpatialFastStiffness: Float = 800f
+  val motionSpatialDefaultDampingRatio: Float = 0.8f
+  val motionSpatialDefaultStiffness: Float = 380f
+  val motionSpatialSlowDampingRatio: Float = 0.8f
+  val motionSpatialSlowStiffness: Float = 200f
+  val motionEffectsFastDampingRatio: Float = 1f
+  val motionEffectsFastStiffness: Float = 3800f
+  val motionEffectsDefaultDampingRatio: Float = 1f
+  val motionEffectsDefaultStiffness: Float = 1600f
+  val motionEffectsSlowDampingRatio: Float = 1f
+  val motionEffectsSlowStiffness: Float = 800f
   val motionSettleBounds: Dp = 1.dp
   val motionSettleAlpha: Float = 0.01f
 }

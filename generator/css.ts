@@ -2,6 +2,7 @@ import type { Theme } from "../scripts/tokens.ts";
 import { byte } from "../scripts/srgb.ts";
 import { isTypePath, pixelsPerRem, toHex, type Color, type Dimension, type Shadow, type Token } from "../scripts/values.ts";
 import { cssName, namesFor } from "./names.ts";
+import { expressiveSprings } from "./spring.ts";
 import { sameValue, splitByMode, tokenOf } from "./themes.ts";
 
 const genericFamilies = new Set(["serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "emoji", "math"]);
@@ -52,12 +53,8 @@ export function cssValue(path: string, token: Token): string {
   }
 }
 
-const motionEasing = /^motion\.([^.]+)\.easing$/;
-
 function tailwindName(path: string, token: Token, name: string): string | undefined {
   if (token.type === "color") return `color-${name}`;
-  const easing = motionEasing.exec(path)?.[1];
-  if (token.type === "cubicBezier" && easing !== undefined) return `ease-${cssName(easing)}`;
   return nativeNamespace.test(path) ? name : undefined;
 }
 
@@ -87,6 +84,15 @@ export function regentCss(light: Theme, dark: Theme): string {
       mappings.push(alias);
       if (mapped === name) (changes ? themedAliases : base).push(alias);
     }
+  }
+  for (const { name, easing, duration } of expressiveSprings(light)) {
+    const prefix = cssName(name);
+    const utility = prefix.replace(/^motion-/, "ease-");
+    reserve(`${prefix}-easing`, name);
+    reserve(`${prefix}-duration`, name);
+    reserve(utility, name);
+    base.push(`--${prefix}-easing: ${easing};`, `--${prefix}-duration: ${duration}ms;`);
+    mappings.push(`--${utility}: var(--${prefix}-easing);`);
   }
   return [
     block(":root", base),

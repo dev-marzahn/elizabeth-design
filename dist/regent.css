@@ -179,34 +179,21 @@
   --elevation-elev: 12px;
   --elevation-elev-popup: 6px;
   --elevation-warm-flat: 0px;
-  --motion-standard-duration: 150ms;
-  --motion-standard-easing: cubic-bezier(0.2, 0, 0, 1);
-  --motion-enter-duration: 300ms;
-  --motion-enter-easing: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --motion-exit-duration: 200ms;
-  --motion-exit-easing: cubic-bezier(0.3, 0, 0.8, 0.15);
-  --motion-emphasized-duration: 300ms;
-  --motion-emphasized-easing-start: cubic-bezier(0.3, 0, 0.8, 0.15);
-  --motion-emphasized-easing-end: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --motion-emphasized-easing-joint-x: 0.166666;
-  --motion-emphasized-easing-joint-y: 0.4;
-  --motion-scrub-duration: 400ms;
-  --motion-scrub-easing: cubic-bezier(0, 0, 1, 1);
-  --motion-live-flash-duration: 1200ms;
-  --motion-live-flash-easing: cubic-bezier(0, 0, 0.58, 1);
   --motion-skeleton-delay: 300ms;
   --motion-copy-feedback: 1200ms;
   --motion-cursor-half-period: 500ms;
-  --motion-spring-spatial-fast-damping-ratio: 0.6;
-  --motion-spring-spatial-fast-stiffness: 800;
-  --motion-spring-spatial-damping-ratio: 0.8;
-  --motion-spring-spatial-stiffness: 380;
-  --motion-spring-screen-damping-ratio: 1;
-  --motion-spring-screen-stiffness: 550;
-  --motion-spring-effects-fast-damping-ratio: 1;
-  --motion-spring-effects-fast-stiffness: 3800;
-  --motion-spring-effects-damping-ratio: 1;
-  --motion-spring-effects-stiffness: 1600;
+  --motion-spatial-fast-damping-ratio: 0.6;
+  --motion-spatial-fast-stiffness: 800;
+  --motion-spatial-default-damping-ratio: 0.8;
+  --motion-spatial-default-stiffness: 380;
+  --motion-spatial-slow-damping-ratio: 0.8;
+  --motion-spatial-slow-stiffness: 200;
+  --motion-effects-fast-damping-ratio: 1;
+  --motion-effects-fast-stiffness: 3800;
+  --motion-effects-default-damping-ratio: 1;
+  --motion-effects-default-stiffness: 1600;
+  --motion-effects-slow-damping-ratio: 1;
+  --motion-effects-slow-stiffness: 800;
   --motion-settle-bounds: 1px;
   --motion-settle-alpha: 0.01;
   --secondary-fixed: #eae3d9;
@@ -272,6 +259,18 @@
   --on-primary-fixed: #3b1823;
   --on-primary-fixed-variant: #5c2737;
   --elizabeth-shadow-warm: 0px 4px 14px -4px rgb(168 77 104 / 0.7);
+  --motion-spatial-fast-easing: linear(0, 0.025219232, 0.091177373, 0.184660932, 0.294385907, 0.411065947, 0.5273675, 0.637781948, 0.738441351, 0.826900548, 0.901904416, 0.963155144, 1.011090735, 1.046682628, 1.071257496, 1.086345819, 1.093557966, 1.094486939, 1.090635925, 1.083368022, 1.073875089, 1.063162533, 1.052046811, 1.041162654, 1.030977267, 1.021809097, 1.013849141, 1.007183146, 1.001813408, 0.997679222, 0.994675325, 0.992667945, 0.991508268, 0.991043309, 0.991124313, 0.991612872, 0.99238505, 0.993333779, 0.994369868, 0.995421889, 0.996435245, 0.997370651, 0.998202256, 0.998915577, 0.999505395, 0.999973729, 1.000327949, 1.000579106, 1.000740494, 1.000826455, 1.000851431, 1);
+  --motion-spatial-fast-duration: 425ms;
+  --motion-spatial-default-easing: linear(0, 0.012095719, 0.044329709, 0.091345255, 0.148668957, 0.21261228, 0.28017744, 0.348968813, 0.417110658, 0.483171619, 0.546096205, 0.605143228, 0.659831058, 0.709889378, 0.755217088, 0.795845918, 0.831909288, 0.863615943, 0.891227869, 0.915042033, 0.935375492, 0.952553442, 0.966899815, 0.978730055, 0.988345752, 0.996030814, 1.002048934, 1.006642103, 1.010029963, 1.012409835, 1.013957246, 1.014826852, 1.015153626, 1.015054237, 1.01462853, 1.013961065, 1.013122652, 1.012171859, 1.011156455, 1.010114771, 1.009076977, 1.008066246, 1.00709982, 1.006189966, 1.005344834, 1.004569206, 1.003865158, 1.003232632, 1.002669925, 1.002174103, 1.001741355, 1.001367278, 1.001047117, 1.000775956, 1.000548866, 1.000361027, 1.000207809, 1.000084842, 1);
+  --motion-spatial-default-duration: 483.333ms;
+  --motion-spatial-slow-easing: linear(0, 0.006520327, 0.024481056, 0.051689062, 0.086211193, 0.126354037, 0.170644128, 0.217808785, 0.266757691, 0.316565343, 0.366454428, 0.415780187, 0.464015784, 0.510738703, 0.555618166, 0.598403543, 0.638913753, 0.677027601, 0.712675015, 0.745829151, 0.776499301, 0.804724565, 0.830568236, 0.854112842, 0.875455795, 0.894705605, 0.911978598, 0.927396101, 0.941082053, 0.953160987, 0.963756349, 0.972989133, 0.980976765, 0.987832235, 0.993663429, 0.998572644, 1.002656253, 1.006004508, 1.008701445, 1.010824897, 1.012446568, 1.013632188, 1.014441702, 1.014929508, 1.015144725, 1.015131477, 1.014929193, 1.014572916, 1.014093615, 1.013518492, 1.012871284, 1.012172564, 1.011440017, 1.010688718, 1.009931389, 1.009178641, 1.008439205, 1.007720142, 1.007027041, 1.006364205, 1.005734813, 1.005141074, 1.00458437, 1.004065374, 1.003584168, 1.003140341, 1.002733082, 1.002361255, 1.002023473, 1.001718155, 1.001443583, 1.001197945, 1.000979374, 1.000785982, 1.000615887, 1.000467236, 1.000338223, 1.000227105, 1.000132211, 1);
+  --motion-spatial-slow-duration: 658.333ms;
+  --motion-effects-fast-easing: linear(0, 0.094387176, 0.274320628, 0.455836249, 0.608624967, 0.726474072, 0.812798411, 0.873907787, 0.916129923, 0.944777785, 0.963943703, 0.976622676, 0.984933593, 1);
+  --motion-effects-fast-duration: 108.333ms;
+  --motion-effects-default-easing: linear(0, 0.044624919, 0.144304802, 0.264241118, 0.384940011, 0.496331726, 0.59399415, 0.676760107, 0.745227346, 0.800851727, 0.845412695, 0.880712845, 0.908421806, 0.93000678, 0.946713146, 0.959572318, 0.969422983, 0.976937484, 0.982648735, 0.986975241, 1);
+  --motion-effects-default-duration: 166.667ms;
+  --motion-effects-slow-easing: linear(0, 0.023775619, 0.081659571, 0.158279093, 0.243213543, 0.329592503, 0.413064282, 0.491041067, 0.562150032, 0.625837186, 0.682084022, 0.73120706, 0.773717957, 0.810227604, 0.841381888, 0.86782006, 0.89014904, 0.908928812, 0.924665371, 0.937808707, 0.948754014, 0.957844861, 0.965377448, 0.971605348, 0.976744351, 0.980977151, 0.984457729, 0.987315355, 0.989658179, 1);
+  --motion-effects-slow-duration: 241.667ms;
 }
 
 .dark {
@@ -339,11 +338,6 @@
   --radius-brand: var(--elizabeth-radius-brand);
   --radius-brand-lg: var(--elizabeth-radius-brand-lg);
   --radius-pill: var(--elizabeth-radius-pill);
-  --ease-standard: var(--motion-standard-easing);
-  --ease-enter: var(--motion-enter-easing);
-  --ease-exit: var(--motion-exit-easing);
-  --ease-scrub: var(--motion-scrub-easing);
-  --ease-live-flash: var(--motion-live-flash-easing);
   --color-secondary-fixed: var(--secondary-fixed);
   --color-secondary-fixed-dim: var(--secondary-fixed-dim);
   --color-on-secondary-fixed: var(--on-secondary-fixed);
@@ -407,4 +401,10 @@
   --color-on-primary-fixed: var(--on-primary-fixed);
   --color-on-primary-fixed-variant: var(--on-primary-fixed-variant);
   --shadow-warm: var(--elizabeth-shadow-warm);
+  --ease-spatial-fast: var(--motion-spatial-fast-easing);
+  --ease-spatial-default: var(--motion-spatial-default-easing);
+  --ease-spatial-slow: var(--motion-spatial-slow-easing);
+  --ease-effects-fast: var(--motion-effects-fast-easing);
+  --ease-effects-default: var(--motion-effects-default-easing);
+  --ease-effects-slow: var(--motion-effects-slow-easing);
 }
