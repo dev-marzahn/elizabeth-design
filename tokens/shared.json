@@ -302,14 +302,16 @@
   },
   "image-tile": { "$type": "dimension", "$value": {"value": 56, "unit": "px"}, "$description": "ImageTile size" },
   "switch": {
-    "width": { "$type": "dimension", "$value": {"value": 40, "unit": "px"}, "$description": "Switch track width" },
-    "height": { "$type": "dimension", "$value": {"value": 24, "unit": "px"}, "$description": "Switch track height" },
-    "thumb-off": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Switch thumb diameter when off" },
-    "thumb-on": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Switch thumb diameter when on" }
+    "width": { "$type": "dimension", "$value": {"value": 52, "unit": "px"}, "$description": "Switch track width" },
+    "height": { "$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "Switch track height" },
+    "thumb-off": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Switch thumb diameter when off without an icon" },
+    "thumb-on": { "$type": "dimension", "$value": {"value": 24, "unit": "px"}, "$description": "Switch thumb diameter when on, or off with an icon" },
+    "thumb-pressed": { "$type": "dimension", "$value": {"value": 28, "unit": "px"}, "$description": "Switch thumb diameter while pressed" }
   },
   "choice": {
-    "size": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Checkbox square and Radio circle size" },
-    "dot": { "$type": "dimension", "$value": {"value": 8, "unit": "px"}, "$description": "Selected Radio dot diameter" }
+    "size": { "$type": "dimension", "$value": {"value": 18, "unit": "px"}, "$description": "Checkbox square size" },
+    "radio": { "$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Radio circle size" },
+    "dot": { "$type": "dimension", "$value": {"value": 10, "unit": "px"}, "$description": "Selected Radio dot diameter" }
   },
   "slider": {
     "track": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Slider track thickness" },
