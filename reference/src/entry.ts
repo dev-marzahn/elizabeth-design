@@ -29,6 +29,7 @@ export interface LiveExample {
 
 export interface Entry {
   readonly id: string;
+  readonly label: string;
   readonly name: string;
   readonly rule: string;
   readonly sample: Component<SampleProps>;

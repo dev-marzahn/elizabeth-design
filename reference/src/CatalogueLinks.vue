@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { CatalogueGroup } from "./entry.ts";
-import Icon from "../parts/Icon.vue";
 
 defineProps<{
   groups: readonly CatalogueGroup[];
@@ -11,7 +10,7 @@ defineProps<{
 <template>
   <div class="groups">
     <section v-for="group in groups" :key="group.title" class="group">
-      <h2 class="label type-label-medium">{{ group.title }}</h2>
+      <h2 class="heading type-title-small">{{ group.title }}</h2>
       <ul class="links">
         <li v-for="entry in group.entries" :key="entry.id">
           <a
@@ -19,8 +18,8 @@ defineProps<{
             :href="`#${entry.id}`"
             :aria-current="entry.id === currentId ? 'page' : undefined"
           >
-            <Icon v-if="entry.id === currentId" name="current" size="inline" />
-            {{ entry.name }}
+            <span class="rp-state-layer" />
+            <span class="name">{{ entry.label }}</span>
           </a>
         </li>
       </ul>
@@ -31,7 +30,7 @@ defineProps<{
 <style scoped>
 .groups {
   display: grid;
-  gap: var(--space-16);
+  gap: var(--space-24);
 }
 
 .group {
@@ -39,9 +38,9 @@ defineProps<{
   gap: var(--space-4);
 }
 
-.label {
+.heading {
   margin: 0;
-  padding-inline: var(--gutter-list-header);
+  padding-inline: var(--space-16);
   color: var(--text-muted);
 }
 
@@ -56,21 +55,22 @@ defineProps<{
 .link {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
-  min-block-size: var(--target);
-  padding-inline: var(--gutter-list-header);
-  border-radius: var(--radius-brand);
+  isolation: isolate;
+  block-size: var(--target);
+  padding-inline: var(--space-16);
+  border-radius: var(--radius-pill);
   color: var(--text);
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 
-.link:hover {
-  background: var(--surface-2);
+.link > .rp-state-layer {
+  inset: 0;
 }
 
-.link:active {
-  background: var(--surface-3);
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .link[aria-current="page"] {

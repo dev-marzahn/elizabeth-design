@@ -25,6 +25,7 @@ const section: Section = [
     entries: [
       {
         id: "chip",
+        label: "Chips",
         name: "Chip",
         rule: "A chip shows one choice.",
         sample: Sample,
@@ -163,7 +164,7 @@ test("a touch tablet wide enough for the rail keeps it with touch density", asyn
 
 test("a malformed fragment falls back and grouped links still navigate and focus the destination", async () => {
   const first = section[0]!.entries[0]!;
-  const grouped = { ...first, id: "choices", name: "Switch, Checkbox, Radio" };
+  const grouped = { ...first, id: "choices", label: "Selection controls", name: "Switch, Checkbox, Radio" };
   history.replaceState(null, "", "#%");
   const page = mount(ReferencePage, { props: { groups: [{ title: "Actions", entries: [first, grouped] }] }, attachTo: document.body });
   expect(page.get("h2#chip").text()).toBe("Chip");

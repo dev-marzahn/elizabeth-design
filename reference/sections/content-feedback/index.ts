@@ -28,6 +28,7 @@ export default [
     entries: [
       {
         id: "panel",
+        label: "Panels",
         name: "Panel, SectionTitle, Eyebrow",
         rule: "A panel sits on surface with a border and the soft shadow and never nests. An interactive panel fills with surface-2 on hover and surface-3 on press, with its chevron at the far edge; an expandable one fills only its rounded header, inset in the panel, the same way, opens with spatial.default and fades its content with effects.default.",
         sample: PanelSample,
@@ -46,6 +47,7 @@ export default [
       },
       {
         id: "settings-section",
+        label: "Settings",
         name: "SettingsSection, SettingRow, SettingRowSkeleton",
         rule: "A heading aligned with the row text over a divided panel of rows: a chevron opens, a dropdown opens the Select menu from anywhere on the row, a switch toggles, and the control stacks below the copy when space runs out. The skeleton row keeps the same footprint.",
         sample: SettingsSample,
@@ -64,6 +66,7 @@ export default [
       },
       {
         id: "tag-note",
+        label: "Tags and notes",
         name: "Tag, Note",
         rule: "A Tag is a compact fact on surface-2, plain, mono or in a status tone. A Note pairs an icon with a sentence; danger uses its soft tint and border and keeps the retry outside it.",
         sample: TagNoteSample,
@@ -82,6 +85,7 @@ export default [
       },
       {
         id: "status-label",
+        label: "Status",
         name: "StatusDot, StatusLabel, RunningLine",
         rule: "Every dot is solid in its -text colour on a halo in its -soft colour and comes with words in the same -text colour. Unconfigured is a hollow ring without a halo, and nothing pulses.",
         sample: StatusSample,
@@ -98,6 +102,7 @@ export default [
       },
       {
         id: "stat-grid",
+        label: "Stats",
         name: "StatGrid, InlineStat, LiveNumber",
         rule: "Values pair with labels in tabular figures. A dash means missing and zero means measured zero; a LiveNumber counts to its new value without overshoot.",
         sample: StatSample,
@@ -111,6 +116,7 @@ export default [
       },
       {
         id: "avatar",
+        label: "Avatars",
         name: "Avatar, ImageTile, ProviderLogo",
         rule: "Circles of 48 or 36 in rows and a rounded 56 tile in detail, with a stable initial or icon when the image is missing. Selection draws a solid accent outline with a contrasting inner line.",
         sample: AvatarSample,
@@ -129,6 +135,7 @@ export default [
       },
       {
         id: "skeleton",
+        label: "Loading and empty",
         name: "Skeleton, ListSkeleton, EmptyState",
         rule: "Placeholders wait for the skeleton delay and match the content footprint. Empty content gets an icon, heading, next step and an AddButton; filtered results the same layout naming the filter, with Clear filter; partial content a Note; total failure a tonal retry.",
         sample: SkeletonSample,
@@ -146,6 +153,7 @@ export default [
       },
       {
         id: "copy-button",
+        label: "Copy and code",
         name: "CopyButton, CodeBlock",
         rule: "Copy sits after a mono value and confirms with a check it holds for the copy feedback time; a failure shows a Note. A CodeBlock scrolls sideways, may carry a language and copy header, and sinks into a panel it sits in.",
         sample: CopySample,

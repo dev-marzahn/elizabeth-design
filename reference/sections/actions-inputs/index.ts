@@ -30,6 +30,7 @@ export default [
     entries: [
       {
         id: "button",
+        label: "Buttons",
         name: "Button",
         rule: "Every variant shares one shape, round unless a layout asks for square, at XS 32, S 40 or M 56, with one filled commit per view. Hover, focus and press lay the content colour over the fill; a press steps the corners down one step and never moves the target.",
         sample: ButtonSample,
@@ -43,6 +44,7 @@ export default [
       },
       {
         id: "icon-button",
+        label: "Icon buttons",
         name: "IconButton, BackButton",
         rule: "Button tones at XS 32, S 40 or M 56 without a chip, narrow, uniform or wide, always with a label and tooltip. A toggle fills its icon when on: text turns accent, a container takes its tone and squares its corners, never an outline. BackButton is one text target with the arrow before the destination.",
         sample: IconButtonSample,
@@ -56,6 +58,7 @@ export default [
       },
       {
         id: "add-button",
+        label: "Add button",
         name: "AddButton",
         rule: "Creates the first or next item of a collection: a full-width action at Button heights with a dashed border-strong edge, brand corners, a leading plus and a text verb. Hover and press take the neutral surface-2 and surface-3 fills.",
         sample: AddButtonSample,
@@ -69,6 +72,7 @@ export default [
       },
       {
         id: "choices",
+        label: "Selection controls",
         name: "Switch, Checkbox, Radio",
         rule: "The labelled row is one target, but only the control reacts: a round state layer behind the mark or thumb, and the focus ring around it. Off is a text-subtle outline on surface-2; on is accent with an accent-fg thumb or mark that moves or scales into place, and a pressed thumb grows. An invalid checkbox turns danger; disabled greys the mark rather than fading the accent.",
         sample: ChoiceSample,
@@ -82,6 +86,7 @@ export default [
       },
       {
         id: "field-input-select",
+        label: "Text fields",
         name: "Field, Input, Select",
         rule: "A filled, rounded field with the label inside: it rests in the middle when empty and rises above the value on focus or input. Hover adds a state layer; focus turns the fill to surface with an accent edge. A hint sits below and an error replaces it. Invalid fills the field with danger-container. Select follows the field, shows its value and arrow, and opens with Popover motion.",
         sample: FieldSample,
@@ -95,6 +100,7 @@ export default [
       },
       {
         id: "slider",
+        label: "Sliders",
         name: "Slider",
         rule: "The label, bounds and an editable value with units frame an accent bar handle held clear of a thick track: accent before it, accent-container after it with an accent stop dot. Pressing narrows the handle and shows the value in a bubble. Unset draws the whole track accent-container with no handle; an out-of-range value stays readable until edited.",
         sample: SliderSample,
@@ -108,6 +114,7 @@ export default [
       },
       {
         id: "search",
+        label: "Search",
         name: "SearchInput, Kbd",
         rule: "A pill-shaped field without a label: a search icon and a pluralised scope hint name what is searched. Clear fades in once there is text; Escape clears first, then leaves. The shortcut hint works from anywhere outside a text field and fades out while the field has focus. Kbd is a static mono hint on the sunken fill, with modifier symbols named for screen readers.",
         sample: SearchSample,
@@ -121,6 +128,7 @@ export default [
       },
       {
         id: "segmented",
+        label: "Segmented and chips",
         name: "Segmented, FilterChip",
         rule: "Segmented raises one bright active tab with a soft shadow and an accent notch on a container-high track, sliding and resizing it between options while the notch stretches; state layers mark hover and press, and a press tightens the tab's corners. FilterChip is an outlined toggle or picker that turns accent-soft with a filled icon when on.",
         sample: SegmentedSample,
