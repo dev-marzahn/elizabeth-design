@@ -2,23 +2,13 @@ import { readFileSync } from "node:fs";
 import type { Theme } from "../scripts/tokens.ts";
 import { toHex, type Color, type Token } from "../scripts/values.ts";
 import { cssValue } from "./css.ts";
+import { faces, fontFaces } from "./fonts.ts";
 import { cssName } from "./names.ts";
 import { expressiveSprings, maxTravelPixels } from "./spring.ts";
 import { splitByMode, themeOf, tokenOf } from "./themes.ts";
 
 const pageStyle = readFileSync(new URL("./swatches.css", import.meta.url), "utf8");
 const player = readFileSync(new URL("./swatches-player.js", import.meta.url), "utf8");
-
-const faces = [
-  { token: "font.ui", family: "Inter", weight: 400, style: "normal", file: "inter/web/Inter-Regular.woff2" },
-  { token: "font.ui", family: "Inter", weight: 500, style: "normal", file: "inter/web/Inter-Medium.woff2" },
-  { token: "font.ui", family: "Inter", weight: 600, style: "normal", file: "inter/web/Inter-SemiBold.woff2" },
-  { token: "font.display", family: "Literata", weight: 400, style: "normal", file: "literata/web/Literata-Regular.woff2" },
-  { token: "font.display", family: "Literata", weight: 400, style: "italic", file: "literata/web/Literata-Italic.woff2" },
-  { token: "font.display", family: "Literata", weight: 700, style: "normal", file: "literata/web/Literata-Bold.woff2" },
-  { token: "font.display", family: "Literata", weight: 700, style: "italic", file: "literata/web/Literata-BoldItalic.woff2" },
-  { token: "font.mono", family: "JetBrains Mono", weight: 400, style: "normal", file: "jetbrains-mono/web/JetBrainsMono-Regular.woff2" },
-] as const;
 
 const sample = "Aa 0123";
 const typeSlot = /^type\.([^.]+)\.family$/;
@@ -86,13 +76,6 @@ function themeStyles(themes: readonly Theme[], themed: readonly string[]): strin
   ].join("\n");
 }
 
-function fontFaces(): string {
-  return faces
-    .map(({ family, weight, style, file }) =>
-      `@font-face { font-family: "${family}"; font-weight: ${weight}; font-style: ${style}; font-display: swap; src: url("../fonts/${file}") format("woff2"); }`,
-    )
-    .join("\n");
-}
 
 function colourSection(theme: Theme, colours: readonly string[]): string {
   const rows = colours.map((path) => {
@@ -271,7 +254,7 @@ export function swatchPage(themes: readonly Theme[]): string {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     "<title>Elizabeth Design swatches</title>",
-    `<style>\n${fontFaces()}\n:root { ${declarations(light, shared)} }\n${pageStyle}\n${themeStyles(themes, themed)}</style>`,
+    `<style>\n${fontFaces("../fonts")}\n:root { ${declarations(light, shared)} }\n${pageStyle}\n${themeStyles(themes, themed)}</style>`,
     "</head>",
   ];
   const body = [

@@ -1,0 +1,4 @@
+:root {
+  --ai-filter-chip: var(--target-dense);
+  --ai-filter-chip-dense: var(--button-chip);
+}

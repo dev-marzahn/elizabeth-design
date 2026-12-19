@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import type { SampleProps } from "../../../src/entry.ts";
+import { interactionStates, named } from "../../../parts/states.ts";
+import Choice from "./Choice.vue";
+import { choiceVariants } from "./choices.ts";
+
+const props = defineProps<{ size: string; variant: string; state: string }>() satisfies SampleProps;
+const choice = computed(() => named(choiceVariants, props.variant));
+const shown = computed(() => named(interactionStates, props.state));
+</script>
+
+<template>
+  <Choice :kind="choice.kind" :value="choice.value" :label="choice.label" :look="shown.look" :disabled="shown.disabled" />
+</template>

@@ -1,0 +1,60 @@
+:root {
+  --lo-stage-phone-inline: calc(var(--space-32) * 8);
+  --lo-stage-phone-block: calc(var(--space-32) * 9);
+  --lo-stage-tall-phone-block: calc(var(--space-32) * 14);
+  --lo-stage-workbench-block: calc(var(--space-32) * 12);
+  --lo-stage-workbench-narrow-inline: calc(var(--space-32) * 10);
+  --lo-stage-top-bar-inline: calc(var(--space-32) * 10);
+  --lo-stage-navigation-inline: calc(var(--space-32) * 14);
+  --lo-stage-navigation-block: calc(var(--space-32) * 10);
+  --lo-stage-snackbar-inline: calc(var(--space-32) * 9);
+  --lo-stage-snackbar-live-inline: calc(var(--space-32) * 12);
+  --lo-stage-snackbar-live-block: calc(var(--space-32) * 4);
+  --lo-stage-overlay-room-block: calc(var(--space-32) * 6);
+  --lo-stage-popover-end-room: calc(var(--space-32) * 3);
+}
+
+.lo-popover {
+  display: grid;
+  inline-size: max-content;
+  padding: var(--space-4);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-brand-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-elev);
+}
+
+.lo-screen {
+  position: relative;
+  overflow: hidden;
+  inline-size: var(--lo-stage-phone-inline);
+  block-size: var(--lo-stage-phone-block);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-brand-lg);
+  background: var(--bg);
+  text-align: start;
+}
+
+.lo-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+
+.lo-raised {
+  box-shadow: var(--shadow-elev);
+}
+
+.lo-sheet {
+  border-start-start-radius: var(--radius-brand-lg);
+  border-start-end-radius: var(--radius-brand-lg);
+  background: var(--surface);
+}
+
+.lo-sheet.frozen {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-block-size: calc(100% - var(--space-32));
+  overflow: auto;
+}

@@ -1,0 +1,30 @@
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { projects, searchShortcut } from "./scope.ts";
+import SearchInput from "../../../parts/SearchInput.vue";
+
+const names = ["Launch plan", "Quarterly report", "Studio site"];
+const query = ref("");
+const found = computed(() => names.filter((name) => name.toLowerCase().includes(query.value.trim().toLowerCase())));
+const scope = { ...projects, count: names.length };
+</script>
+
+<template>
+  <div class="ai-live-search">
+    <SearchInput v-model="query" :scope="scope" :shortcut="searchShortcut" />
+    <p class="outcome type-body-medium" role="status">{{ query ? `${found.length} of ${names.length} match` : "Showing every project" }}</p>
+  </div>
+</template>
+
+<style scoped>
+.ai-live-search {
+  display: grid;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+.outcome {
+  margin: 0;
+  color: var(--text-muted);
+}
+</style>

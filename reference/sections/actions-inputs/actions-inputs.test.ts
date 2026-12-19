@@ -1,0 +1,151 @@
+import { mount } from "@vue/test-utils";
+import { afterEach, expect, test, vi } from "vite-plus/test";
+import { nextTick } from "vue";
+import ButtonLive from "./button/ButtonLive.vue";
+import Select from "./field/Select.vue";
+import { placementFacing, type Box } from "../../parts/placement.ts";
+import SearchInput from "../../parts/SearchInput.vue";
+import { projects } from "./search/scope.ts";
+import SegmentedLive from "./segmented/SegmentedLive.vue";
+import { read, snap, spoken, type Range } from "./slider/range.ts";
+import Slider from "./slider/Slider.vue";
+
+const budget: Range = { min: 0, max: 500, step: 25, unit: "€" };
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  document.body.replaceChildren();
+});
+
+test("a slider names a value outside its range instead of clamping it", () => {
+  expect(spoken(650, budget)).toBe("650 €, above the 500 € maximum");
+  expect(spoken(-25, budget)).toBe("-25 €, below the 0 € minimum");
+  expect(spoken(undefined, budget)).toBe("Not set");
+});
+
+test("a typed slider value snaps to a step inside the range, and unreadable text is refused", () => {
+  expect(read("130", budget)).toEqual({ kind: "number", value: 125 });
+  expect(read("9000", budget)).toEqual({ kind: "number", value: 500 });
+  expect(read(" ", budget)).toEqual({ kind: "unset" });
+  expect(read("lots", budget)).toEqual({ kind: "unreadable" });
+  expect(snap(0.3, { min: 0, max: 1, step: 0.1, unit: "" })).toBe(0.3);
+});
+
+function boxAt(left: number, width: number): () => DOMRect {
+  return () => new DOMRect(left, 0, width, 44);
+}
+
+test("pressing either end of the visible track picks the minimum or the maximum", async () => {
+  const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue: 250 } });
+  const rail = slider.get("[role='slider']");
+  rail.element.getBoundingClientRect = boxAt(0, 300);
+  slider.get(".track").element.getBoundingClientRect = boxAt(10, 280);
+  rail.element.setPointerCapture = () => {};
+
+  await rail.trigger("pointerdown", { button: 0, pointerId: 1, clientX: 10 });
+  await rail.trigger("pointermove", { pointerId: 1, clientX: 290 });
+
+  expect(slider.emitted("update:modelValue")).toEqual([[0], [500]]);
+});
+
+test("the owner picker opens above its chip when the room below is too short, growing from the chip", async () => {
+  vi.stubGlobal("innerHeight", 400);
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(800);
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(20, 340, 100, 40));
+  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(160);
+  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(150);
+  const live = mount(SegmentedLive, { attachTo: document.body });
+
+  await live.get("[aria-haspopup]").trigger("click");
+  await nextTick();
+
+  const menu = live.get("[role='menu']");
+  expect(menu.classes()).toContain("above");
+  expect(menu.attributes("style")).toContain("transform-origin: 31.25% 100%");
+});
+
+test("a menu that would overflow its inline edge aligns to the anchor's end and grows from a point on the anchor", () => {
+  const menu = { width: 160, height: 120 };
+  const viewport = { width: 800, height: 600 };
+  const nearStart: Box = { top: 20, bottom: 60, left: 20, right: 100 };
+  const nearEnd: Box = { top: 20, bottom: 60, left: 700, right: 780 };
+  const cases = [
+    { anchor: nearEnd, rightToLeft: false, end: true },
+    { anchor: nearStart, rightToLeft: false, end: false },
+    { anchor: nearStart, rightToLeft: true, end: true },
+    { anchor: nearEnd, rightToLeft: true, end: false },
+  ];
+
+  for (const { anchor, rightToLeft, end } of cases) {
+    const placement = placementFacing(anchor, menu, viewport, rightToLeft);
+    const hugsRight = end !== rightToLeft;
+    const menuLeft = hugsRight ? anchor.right - menu.width : anchor.left;
+    const originX = menuLeft + (Number.parseFloat(placement.origin) / 100) * menu.width;
+
+    expect({ rightToLeft, end: placement.end }).toEqual({ rightToLeft, end });
+    expect(menuLeft).toBeGreaterThanOrEqual(0);
+    expect(menuLeft + menu.width).toBeLessThanOrEqual(viewport.width);
+    expect(originX).toBeGreaterThanOrEqual(anchor.left);
+    expect(originX).toBeLessThanOrEqual(anchor.right);
+  }
+});
+
+test("Escape clears the search first and leaves it on the second press", async () => {
+  const search = mount(SearchInput, { props: { scope: projects, modelValue: "launch" }, attachTo: document.body });
+  const field = search.get("input");
+  field.element.focus();
+
+  await field.trigger("keydown", { key: "Escape" });
+  expect(search.emitted("update:modelValue")).toEqual([[""]]);
+  await search.setProps({ modelValue: "" });
+  expect(document.activeElement).toBe(field.element);
+
+  await field.trigger("keydown", { key: "Escape" });
+  expect(document.activeElement).not.toBe(field.element);
+});
+
+test("Select opens from the keyboard, moves with the arrows and returns focus on pick", async () => {
+  const select = mount(Select, {
+    props: { options: ["Europe", "North America", "Asia Pacific"], placeholder: "Choose a region" },
+    attachTo: document.body,
+  });
+  const trigger = select.get("button");
+
+  await trigger.trigger("keydown", { key: "ArrowDown" });
+  await nextTick();
+  const list = select.get("[role='listbox']");
+  expect(document.activeElement).toBe(list.element);
+
+  await list.trigger("keydown", { key: "ArrowDown" });
+  await list.trigger("keydown", { key: "Enter" });
+  expect(select.emitted("update:modelValue")).toEqual([["North America"]]);
+  expect(select.find("[role='listbox']").exists()).toBe(false);
+  expect(document.activeElement).toBe(trigger.element);
+});
+
+test("Select refuses to open while it loads or has nothing to offer", async () => {
+  for (const props of [{ loading: true, options: ["Europe"] }, { options: [] }]) {
+    const select = mount(Select, { props: { placeholder: "Choose a region", ...props } });
+    await select.get("button").trigger("click");
+    expect(select.find("[role='listbox']").exists()).toBe(false);
+    expect(select.get("button").attributes("aria-disabled")).toBe("true");
+  }
+});
+
+test("pressing the live button cancels a replay before its release timer fires", async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  vi.stubGlobal("getComputedStyle", () => ({ getPropertyValue: () => "300" }));
+  const live = mount(ButtonLive, { attachTo: document.body });
+  const button = live.get("button");
+
+  live.vm.replay();
+  await nextTick();
+  expect(button.classes()).toContain("is-pressed");
+
+  await live.trigger("pointerdown");
+  expect(button.classes()).not.toContain("is-pressed");
+  expect(vi.getTimerCount()).toBe(0);
+});

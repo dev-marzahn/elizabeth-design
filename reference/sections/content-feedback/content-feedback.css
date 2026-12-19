@@ -1,0 +1,71 @@
+.cf-panel {
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-brand-lg);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-soft);
+  color: var(--text);
+}
+
+.cf-inset {
+  padding: var(--space-20);
+}
+
+[data-density="touch"] .cf-inset {
+  padding: var(--space-16);
+}
+
+.cf-eyebrow {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.cf-muted {
+  color: var(--text-muted);
+}
+
+.cf-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-bone {
+  border-radius: var(--radius-tag);
+  background-color: var(--surface-2);
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  user-select: none;
+}
+
+.cf-tone-neutral {
+  --tone-text: var(--text-muted);
+}
+
+.cf-tone-success {
+  --tone-core: var(--success);
+  --tone-text: var(--success-text);
+}
+
+.cf-tone-warning {
+  --tone-core: var(--warning);
+  --tone-text: var(--warning-text);
+}
+
+.cf-tone-info {
+  --tone-core: var(--info);
+  --tone-text: var(--info-text);
+}
+
+.cf-tone-paused {
+  --tone-core: var(--paused);
+  --tone-text: var(--paused-text);
+}
+
+.cf-tone-danger {
+  --tone-core: var(--danger);
+  --tone-text: var(--danger-text);
+}

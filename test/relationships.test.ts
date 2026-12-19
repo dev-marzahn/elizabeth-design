@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { themeOf, tokenOf } from "../generator/themes.ts";
-import { loadThemes } from "../scripts/tokens.ts";
+import { loadThemes, type Theme } from "../scripts/tokens.ts";
 import { toHex } from "../scripts/values.ts";
 
 test("only accent roles and the warm shadow are app-specific sources", async () => {
@@ -14,6 +14,12 @@ test("only accent roles and the warm shadow are app-specific sources", async () 
     }
   }
 });
+
+function pixels(theme: Theme, path: string): number {
+  const token = tokenOf(theme, path);
+  if (token.type !== "dimension" || token.value.unit !== "px") throw new Error(`${path} is not a pixel dimension`);
+  return token.value.value;
+}
 
 const fixed = {
   "secondary-fixed": "surface-3",
@@ -35,11 +41,7 @@ test("fixed roles, segment corners and translucent layers follow their source to
     for (const path of theme.tokens.keys()) {
       if (path.includes("primary-fixed")) expect(get(path)).toEqual(tokenOf(light, path));
     }
-    const px = (path: string) => {
-      const token = get(path);
-      if (token.type !== "dimension" || token.value.unit !== "px") throw new Error(path);
-      return token.value.value;
-    };
+    const px = (path: string) => pixels(theme, path);
     expect(px("segment.radius")).toBe(px("radius.brand") - px("segment.inset"));
     const color = (path: string) => {
       const token = get(path);
@@ -56,5 +58,18 @@ test("fixed roles, segment corners and translucent layers follow their source to
         if (!layer.inset) expect(toHex(layer.color)).toBe(color(path === "shadow.warm" ? "accent" : "shadow-ink"));
       }
     }
+  }
+});
+
+test("switch and radio marks sit inside their tracks, and the slider thumb covers its track", async () => {
+  const themes = await loadThemes(`${import.meta.dir}/..`);
+  if (!themes.ok) throw new Error(themes.problems.join());
+  for (const theme of themes.value) {
+    const px = (path: string) => pixels(theme, path);
+    expect(px("switch.thumb-off")).toBeLessThan(px("switch.thumb-on"));
+    expect(px("switch.thumb-on")).toBeLessThan(px("switch.height"));
+    expect(px("switch.height")).toBeLessThan(px("switch.width"));
+    expect(px("choice.dot")).toBeLessThan(px("choice.size"));
+    expect(px("slider.track")).toBeLessThan(px("slider.thumb"));
   }
 });
