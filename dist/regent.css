@@ -178,6 +178,10 @@
   --radius-none: var(--elizabeth-radius-none);
   --elizabeth-radius-tag: 4px;
   --radius-tag: var(--elizabeth-radius-tag);
+  --elizabeth-radius-small: 8px;
+  --radius-small: var(--elizabeth-radius-small);
+  --elizabeth-radius-medium: 12px;
+  --radius-medium: var(--elizabeth-radius-medium);
   --elizabeth-radius-brand: 10px;
   --radius-brand: var(--elizabeth-radius-brand);
   --elizabeth-radius-brand-lg: 16px;
@@ -187,6 +191,10 @@
   --segment-inset: 3px;
   --segment-radius: 7px;
   --disabled-alpha: 0.38;
+  --disabled-container-alpha: 0.12;
+  --state-layer-hover: 0.08;
+  --state-layer-focus: 0.1;
+  --state-layer-pressed: 0.1;
   --focus-width: 2px;
   --focus-offset: 2px;
   --elevation-soft: 1px;
@@ -246,9 +254,11 @@
   --info: #0ea5e9;
   --info-text: #0369a1;
   --paused-text: #4f4a45;
-  --danger: #dc2626;
+  --danger: #b2403d;
   --on-danger: #ffffff;
-  --danger-text: #b91c1c;
+  --danger-container: #ffdfdc;
+  --on-danger-container: #521615;
+  --danger-text: #9d3533;
   --danger-soft: #fceeec;
   --danger-border: #fecaca;
   --container-lowest: #ffffff;
@@ -268,6 +278,8 @@
   --accent-ring: rgb(168 77 104 / 0.35);
   --accent-text: #93405a;
   --accent-chip: rgb(255 255 255 / 0.18);
+  --accent-container: #f5d9e1;
+  --on-accent-container: #3b1823;
   --inverse-accent: #e596ad;
   --primary-fixed: #f5d9e1;
   --primary-fixed-dim: #e596ad;
@@ -311,9 +323,11 @@
   --warning-text: #fbbf24;
   --info-text: #38bdf8;
   --paused-text: #b8b2ad;
-  --danger: #ef4444;
-  --on-danger: #1c1917;
-  --danger-text: #f87171;
+  --danger: #f2a7a1;
+  --on-danger: #461211;
+  --danger-container: #642724;
+  --on-danger-container: #fbdcd9;
+  --danger-text: #f2a7a1;
   --danger-soft: #2a1514;
   --danger-border: #4b1e1c;
   --container-lowest: #0e0d0c;
@@ -333,6 +347,8 @@
   --accent-ring: rgb(229 150 173 / 0.4);
   --accent-text: #eba8bc;
   --accent-chip: rgb(42 13 22 / 0.14);
+  --accent-container: #5c2737;
+  --on-accent-container: #f5d9e1;
   --inverse-accent: #a84d68;
   --elizabeth-shadow-warm: 0px 4px 14px -4px rgb(229 150 173 / 0.35);
 }
@@ -350,6 +366,8 @@
   --font-mono: var(--elizabeth-font-mono);
   --radius-none: var(--elizabeth-radius-none);
   --radius-tag: var(--elizabeth-radius-tag);
+  --radius-small: var(--elizabeth-radius-small);
+  --radius-medium: var(--elizabeth-radius-medium);
   --radius-brand: var(--elizabeth-radius-brand);
   --radius-brand-lg: var(--elizabeth-radius-brand-lg);
   --radius-pill: var(--elizabeth-radius-pill);
@@ -390,6 +408,8 @@
   --color-paused-text: var(--paused-text);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
+  --color-danger-container: var(--danger-container);
+  --color-on-danger-container: var(--on-danger-container);
   --color-danger-text: var(--danger-text);
   --color-danger-soft: var(--danger-soft);
   --color-danger-border: var(--danger-border);
@@ -410,6 +430,8 @@
   --color-accent-ring: var(--accent-ring);
   --color-accent-text: var(--accent-text);
   --color-accent-chip: var(--accent-chip);
+  --color-accent-container: var(--accent-container);
+  --color-on-accent-container: var(--on-accent-container);
   --color-inverse-accent: var(--inverse-accent);
   --color-primary-fixed: var(--primary-fixed);
   --color-primary-fixed-dim: var(--primary-fixed-dim);

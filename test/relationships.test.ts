@@ -5,7 +5,7 @@ import { toHex } from "../scripts/values.ts";
 
 test("only accent roles and the warm shadow are app-specific sources", async () => {
   const roles = ["accent", "accent-hover", "accent-fg", "accent-soft", "accent-ring", "accent-text", "accent-chip",
-    "inverse-accent", "primary-fixed", "primary-fixed-dim", "on-primary-fixed", "on-primary-fixed-variant", "shadow"];
+    "accent-container", "on-accent-container", "inverse-accent", "primary-fixed", "primary-fixed-dim", "on-primary-fixed", "on-primary-fixed-variant", "shadow"];
   for (const app of ["regent", "gloriana"]) {
     for (const mode of ["light", "dark"]) {
       const { accent } = await Bun.file(`${import.meta.dir}/../tokens/${app}/${mode}.json`).json();
@@ -52,6 +52,11 @@ test("fixed roles, segment corners and translucent layers follow their source to
     expect(color("accent-chip")).toBe(color("accent-fg"));
     const opposite = themeOf(themes.value, theme.brand, theme.mode === "light" ? "dark" : "light");
     expect(get("inverse-accent")).toEqual(tokenOf(opposite, "accent"));
+    const tonal = theme.mode === "light"
+      ? { container: "primary-fixed", content: "on-primary-fixed" }
+      : { container: "on-primary-fixed-variant", content: "primary-fixed" };
+    expect(get("accent-container")).toEqual(get(tonal.container));
+    expect(get("on-accent-container")).toEqual(get(tonal.content));
     for (const [path, token] of theme.tokens) {
       if (token.type !== "shadow") continue;
       for (const layer of token.value) {

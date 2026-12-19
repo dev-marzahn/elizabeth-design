@@ -150,15 +150,25 @@
   "paused-text": { "$type": "color", "$value": "{text-muted}", "$description": "Turned off, as words and meaningful symbols" },
   "danger": {
     "$type": "color",
-    "$value": { "colorSpace": "srgb", "components": [0.9373, 0.2667, 0.2667], "hex": "#ef4444" },
+    "$value": { "colorSpace": "srgb", "components": [0.949, 0.6549, 0.6314], "hex": "#f2a7a1" },
     "$description": "Destructive confirmation fill; never text"
   },
-  "on-danger": { "$type": "color", "$value": "{inverse-fg}", "$description": "Content on danger" },
-  "danger-text": {
+  "on-danger": {
     "$type": "color",
-    "$value": { "colorSpace": "srgb", "components": [0.9725, 0.4431, 0.4431], "hex": "#f87171" },
-    "$description": "Failure text, pressed danger fill"
+    "$value": { "colorSpace": "srgb", "components": [0.2745, 0.0706, 0.0667], "hex": "#461211" },
+    "$description": "Content on danger"
   },
+  "danger-container": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.3922, 0.1529, 0.1412], "hex": "#642724" },
+    "$description": "Tonal destructive button fill"
+  },
+  "on-danger-container": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.9843, 0.8627, 0.851], "hex": "#fbdcd9" },
+    "$description": "Content on danger-container"
+  },
+  "danger-text": { "$type": "color", "$value": "{danger}", "$description": "Failure text" },
   "danger-soft": {
     "$type": "color",
     "$value": { "colorSpace": "srgb", "components": [0.1647, 0.0824, 0.0784], "hex": "#2a1514" },

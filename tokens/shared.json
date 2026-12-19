@@ -318,6 +318,8 @@
   "radius": {
     "none": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
     "tag": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },
+    "small": { "$type": "dimension", "$value": {"value": 8, "unit": "px"}, "$description": "Pressed corners of a square button up to S" },
+    "medium": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Square buttons up to S at rest; round ones pressed" },
     "brand": { "$type": "dimension", "$value": {"value": 10, "unit": "px"}, "$description": "Inputs, rows, buttons" },
     "brand-lg": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Panels, modals, bubbles" },
     "pill": { "$type": "dimension", "$value": {"value": 9999, "unit": "px"}, "$description": "Half the shorter edge" }
@@ -331,6 +333,12 @@
     }
   },
   "disabled-alpha": { "$type": "number", "$value": 0.38, "$description": "Disabled content; no shadow or interaction fills" },
+  "disabled-container-alpha": { "$type": "number", "$value": 0.12, "$description": "Disabled container, drawn in text over the surface" },
+  "state-layer": {
+    "hover": { "$type": "number", "$value": 0.08, "$description": "Opacity of the content colour laid over a hovered control" },
+    "focus": { "$type": "number", "$value": 0.1, "$description": "Opacity of the content colour laid over a focused control" },
+    "pressed": { "$type": "number", "$value": 0.1, "$description": "Opacity of the content colour laid over a pressed control" }
+  },
   "focus": {
     "width": {
       "$type": "dimension",

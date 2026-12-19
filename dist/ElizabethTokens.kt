@@ -195,12 +195,18 @@ object ElizabethTokens {
   val sliderThumb: Dp = 20.dp
   val radiusNone: Dp = 0.dp
   val radiusTag: Dp = 4.dp
+  val radiusSmall: Dp = 8.dp
+  val radiusMedium: Dp = 12.dp
   val radiusBrand: Dp = 10.dp
   val radiusBrandLg: Dp = 16.dp
   val radiusPill: Dp = 9999.dp
   val segmentInset: Dp = 3.dp
   val segmentRadius: Dp = 7.dp
   val disabledAlpha: Float = 0.38f
+  val disabledContainerAlpha: Float = 0.12f
+  val stateLayerHover: Float = 0.08f
+  val stateLayerFocus: Float = 0.1f
+  val stateLayerPressed: Float = 0.1f
   val focusWidth: Dp = 2.dp
   val focusOffset: Dp = 2.dp
   val elevationSoft: Dp = 1.dp
@@ -266,6 +272,8 @@ class ElizabethScheme(
   val pausedText: Color,
   val danger: Color,
   val onDanger: Color,
+  val dangerContainer: Color,
+  val onDangerContainer: Color,
   val dangerText: Color,
   val dangerSoft: Color,
   val dangerBorder: Color,
@@ -286,6 +294,8 @@ class ElizabethScheme(
   val accentRing: Color,
   val accentText: Color,
   val accentChip: Color,
+  val accentContainer: Color,
+  val onAccentContainer: Color,
   val inverseAccent: Color,
   val primaryFixed: Color,
   val primaryFixedDim: Color,
@@ -330,9 +340,11 @@ val ElizabethLight: ElizabethScheme = ElizabethScheme(
   info = Color(0xFF0EA5E9),
   infoText = Color(0xFF0369A1),
   pausedText = Color(0xFF4D4B48),
-  danger = Color(0xFFDC2626),
+  danger = Color(0xFFB2403D),
   onDanger = Color(0xFFFFFFFF),
-  dangerText = Color(0xFFB91C1C),
+  dangerContainer = Color(0xFFFFDFDC),
+  onDangerContainer = Color(0xFF521615),
+  dangerText = Color(0xFF9D3533),
   dangerSoft = Color(0xFFFCEEEC),
   dangerBorder = Color(0xFFFECACA),
   containerLowest = Color(0xFFFFFFFF),
@@ -352,6 +364,8 @@ val ElizabethLight: ElizabethScheme = ElizabethScheme(
   accentRing = Color(0x595B4A9E),
   accentText = Color(0xFF493886),
   accentChip = Color(0x2EFFFFFF),
+  accentContainer = Color(0xFFE4DDFF),
+  onAccentContainer = Color(0xFF1C123D),
   inverseAccent = Color(0xFFBFB0FF),
   primaryFixed = Color(0xFFE4DDFF),
   primaryFixedDim = Color(0xFFBFB0FF),
@@ -396,9 +410,11 @@ val ElizabethDark: ElizabethScheme = ElizabethScheme(
   info = Color(0xFF0EA5E9),
   infoText = Color(0xFF38BDF8),
   pausedText = Color(0xFFB5B3B0),
-  danger = Color(0xFFEF4444),
-  onDanger = Color(0xFF1B1918),
-  dangerText = Color(0xFFF87171),
+  danger = Color(0xFFF2A7A1),
+  onDanger = Color(0xFF461211),
+  dangerContainer = Color(0xFF642724),
+  onDangerContainer = Color(0xFFFBDCD9),
+  dangerText = Color(0xFFF2A7A1),
   dangerSoft = Color(0xFF2A1514),
   dangerBorder = Color(0xFF4B1E1C),
   containerLowest = Color(0xFF0E0D0D),
@@ -418,6 +434,8 @@ val ElizabethDark: ElizabethScheme = ElizabethScheme(
   accentRing = Color(0x66BFB0FF),
   accentText = Color(0xFFD1C6FF),
   accentChip = Color(0x241C123D),
+  accentContainer = Color(0xFF493886),
+  onAccentContainer = Color(0xFFE4DDFF),
   inverseAccent = Color(0xFF5B4A9E),
   primaryFixed = Color(0xFFE4DDFF),
   primaryFixedDim = Color(0xFFBFB0FF),

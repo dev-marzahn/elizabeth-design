@@ -35,6 +35,8 @@
       "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.18, "hex": "#ffffff" },
       "$description": "Chip on accent or accent-hover, with a graphical icon only"
     },
+    "accent-container": { "$type": "color", "$value": "{accent.primary-fixed}", "$description": "Tonal button fill" },
+    "on-accent-container": { "$type": "color", "$value": "{accent.on-primary-fixed}", "$description": "Content on accent-container" },
     "inverse-accent": {
       "$type": "color",
       "$value": { "colorSpace": "srgb", "components": [0.749, 0.6902, 1], "hex": "#bfb0ff" },
