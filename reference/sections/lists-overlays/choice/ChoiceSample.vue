@@ -20,7 +20,7 @@ const status = computed<ChoiceStatus>(() => {
 </script>
 
 <template>
-  <div v-if="current !== null" class="lo-popover" role="radiogroup" aria-label="Model" data-density="dense">
+  <div v-if="current !== null" class="rp-menu lo-fit" role="radiogroup" aria-label="Model" data-density="dense">
     <ChoiceRow :choice="quill" :current="current" :flags="interactionFlags(frozen)" />
   </div>
   <div v-else class="lo-screen" data-density="dense">

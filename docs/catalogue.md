@@ -135,7 +135,7 @@ Pair the title or breadcrumb with trailing actions. Use `bg-alt` for a Rail: exp
 
 ### Popover, MenuItem, Tooltip
 
-Anchor to the trigger within the viewport. Expand and collapse Popover from its anchor with `spatial.default` and fade it with `effects.default`. Give menu rows a leading icon and verb, optional check or `danger-text`, and `effects.fast` for interaction colours and check opacity. Arrows move focus, Enter picks, Escape dismisses and restores trigger focus. Show an inverse Tooltip on hover or focus without actions. Fade it in and out with `effects.fast`.
+Anchor to the trigger within the viewport. Expand and collapse Popover from its anchor with `spatial.default` and fade it with `effects.default`. Menus and the Select menu are one surface: `surface` with a `border` edge, `elev` shadow, `brand-lg` corners and 4 inner padding. Rows take concentric `radius.medium` corners, `labelLarge` text and the Button state layer. Give menu rows a leading icon and verb, optional check or `danger-text`; a checked row keeps `accent-soft` with `accent-text` beside its check. Use `effects.fast` for interaction colours and check opacity. Arrows move focus, Enter picks, Escape dismisses and restores trigger focus. Show an inverse Tooltip on hover or focus without actions. Fade it in and out with `effects.fast`.
 
 ### Dialog, ConfirmDialog, Sheet, Drawer
 

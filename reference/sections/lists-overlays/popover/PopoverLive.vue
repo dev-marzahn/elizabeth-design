@@ -104,7 +104,7 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", closeOutside))
           <div
             v-if="open"
             ref="panel"
-            class="lo-popover menu"
+            class="rp-menu menu"
             :class="{ above: placement.above, end: placement.end }"
             :style="{ transformOrigin: placement.origin }"
             role="menu"

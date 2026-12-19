@@ -62,7 +62,7 @@ function key(event: KeyboardEvent): void {
       v-if="open"
       :id="id"
       ref="list"
-      class="rp-option-menu"
+      class="rp-menu option-menu"
       :class="{ above }"
       role="listbox"
       tabindex="-1"
@@ -73,7 +73,7 @@ function key(event: KeyboardEvent): void {
         v-for="(option, index) in options"
         :id="optionId(index)"
         :key="option"
-        class="option type-body-large"
+        class="rp-menu-row option type-label-large"
         :class="{ active: index === active }"
         role="option"
         :aria-selected="option === chosen"
@@ -89,45 +89,20 @@ function key(event: KeyboardEvent): void {
 </template>
 
 <style scoped>
-.rp-option-menu {
+.option-menu {
   position: absolute;
   z-index: 1;
   inset-block-start: calc(100% + var(--space-4));
-  display: grid;
-  margin: 0;
-  padding: var(--space-4);
-  border: var(--hairline) solid var(--border);
-  border-radius: var(--radius-brand-lg);
-  background-color: var(--surface);
-  box-shadow: var(--shadow-elev);
-  list-style: none;
-  outline: none;
   transform-origin: top center;
 }
 
-.rp-option-menu.above {
+.option-menu.above {
   inset-block: auto calc(100% + var(--space-4));
   transform-origin: bottom center;
 }
 
 .option {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--space-8);
-  min-block-size: var(--target);
-  padding-inline: var(--space-12);
-  border-radius: var(--radius-medium);
-  color: var(--text);
-  cursor: pointer;
-  transition: background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.option[aria-selected="true"] {
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
 }
 
 .option.active > .rp-state-layer {

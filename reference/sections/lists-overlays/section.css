@@ -15,14 +15,9 @@
   --lo-stage-popover-end-room: calc(var(--space-32) * 3);
 }
 
-.lo-popover {
-  display: grid;
+.lo-fit {
+  justify-self: start;
   inline-size: max-content;
-  padding: var(--space-4);
-  border: var(--hairline) solid var(--border);
-  border-radius: var(--radius-brand-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-elev);
 }
 
 .lo-screen {

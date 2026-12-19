@@ -22,7 +22,7 @@ function dismiss(event: KeyboardEvent): void {
     @focusout="dismissed = false"
   >
     <slot />
-    <span v-if="enabled" class="lo-tooltip type-label-medium" :class="side" role="tooltip">{{ text }}</span>
+    <span v-if="enabled" class="lo-tooltip type-body-small" :class="side" role="tooltip">{{ text }}</span>
   </span>
 </template>
 

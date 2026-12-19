@@ -29,7 +29,6 @@ defineEmits<{ pick: [] }>();
   padding-inline: var(--space-12);
   border: none;
   border-radius: var(--radius-brand);
-  background: transparent;
   color: var(--text);
   text-align: start;
 }

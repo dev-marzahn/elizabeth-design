@@ -24,7 +24,7 @@ const tooltipSide = computed(() => (props.size === popoverTables.tooltip.title ?
 </script>
 
 <template>
-  <div v-if="menuItem" class="lo-popover" data-density="dense">
+  <div v-if="menuItem" class="rp-menu lo-fit" data-density="dense">
     <MenuItem
       :icon="menuItem.entry.icon"
       :label="menuItem.entry.label"
@@ -40,7 +40,7 @@ const tooltipSide = computed(() => (props.size === popoverTables.tooltip.title ?
   </div>
   <div v-else class="anchor-sample" data-density="dense">
     <Button tone="outlined">Actions</Button>
-    <div class="lo-popover" role="menu" aria-label="Actions">
+    <div class="rp-menu lo-fit" role="menu" aria-label="Actions">
       <MenuItem v-for="entry in sourceMenu" :key="entry.key" :icon="entry.icon" :label="entry.label" :danger="'danger' in entry" :checked="entry.key === 'pin' ? true : null" />
     </div>
   </div>
