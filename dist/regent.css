@@ -213,6 +213,7 @@
   --elevation-warm-flat: 0px;
   --motion-skeleton-delay: 300ms;
   --motion-copy-feedback: 1200ms;
+  --motion-snackbar-timeout: 4000ms;
   --motion-cursor-half-period: 500ms;
   --motion-spatial-fast-damping-ratio: 0.6;
   --motion-spatial-fast-stiffness: 800;

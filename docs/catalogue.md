@@ -149,7 +149,7 @@ Compose a Sheet with its handle, title and a text Cancel, a SearchInput for long
 
 ### Snackbar
 
-Use `inverse` for a transient result with an optional `inverse-accent` action and matching focus outline. On hover and press, keep the `inverse` fill and `inverse-accent` text. Fade the action underline with `effects.fast`. Slide the Snackbar in and out with `spatial.default` and fade it with `effects.default`. Announce once without taking focus. Keep the action reachable and provide another route to recovery.
+Use `inverse` for a transient result. The optional action is a text Button in `inverse-accent` and the close is an `inverse-fg` IconButton; both take the Button state layer and the `inverse-accent` focus outline. Without an action, dismiss after `motion.snackbar-timeout`, holding the timer while the Snackbar is hovered or holds focus; with an action, keep it until it is used or dismissed. Slide the Snackbar in and out with `spatial.default` and fade it with `effects.default`. Announce once without taking focus. Keep the action reachable and provide another route to recovery.
 
 ## What stays in each app
 

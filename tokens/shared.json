@@ -386,6 +386,7 @@
   "motion": {
     "skeleton-delay": { "$type": "duration", "$value": {"value": 300, "unit": "ms"} },
     "copy-feedback": { "$type": "duration", "$value": {"value": 1200, "unit": "ms"} },
+    "snackbar-timeout": { "$type": "duration", "$value": {"value": 4000, "unit": "ms"}, "$description": "A Snackbar without an action leaves after this, paused while hovered or focused" },
     "cursor-half-period": { "$type": "duration", "$value": {"value": 500, "unit": "ms"}, "$description": "A step, on first" },
     "spatial": {
       "fast": {

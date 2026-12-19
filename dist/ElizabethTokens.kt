@@ -225,6 +225,7 @@ object ElizabethTokens {
   val elevationWarmFlat: Dp = 0.dp
   val motionSkeletonDelay: Duration = 300.milliseconds
   val motionCopyFeedback: Duration = 1200.milliseconds
+  val motionSnackbarTimeout: Duration = 4000.milliseconds
   val motionCursorHalfPeriod: Duration = 500.milliseconds
   val motionSpatialFastDampingRatio: Float = 0.6f
   val motionSpatialFastStiffness: Float = 800f

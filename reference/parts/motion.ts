@@ -2,7 +2,7 @@ import { nextTick, ref } from "vue";
 
 export type SpringKind = "spatial" | "effects";
 export type SpringSpeed = "fast" | "default" | "slow";
-export type PlainDuration = "skeleton-delay" | "copy-feedback";
+export type PlainDuration = "skeleton-delay" | "copy-feedback" | "snackbar-timeout";
 
 const millisecondsPerSecond = 1000;
 
