@@ -115,7 +115,7 @@ export default [
         name: "Snackbar",
         rule: "An inverse surface for a transient result, with an optional inverse-accent action whose underline fades in on interaction. It slides in and out, is announced once without taking focus, and leaves on its action, its close button or Escape.",
         sample: SnackbarSample,
-        sizes: [comparison("Snackbar", ["Message", "With action"], ["Rest", "Hover", "Focus", "Pressed"])],
+        sizes: [comparison("Snackbar", ["Message", "With action"], ["Rest", "Hover", "Focus", "Pressed"], "own")],
         live: {
           prompt: "Archive and undo",
           instruction: "Archive Margaret, then Undo or close the snackbar. Replay shows it again.",

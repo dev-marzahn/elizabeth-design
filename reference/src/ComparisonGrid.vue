@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, type Component } from "vue";
 import type { ComparisonSize, SampleProps } from "./entry.ts";
-import { overflows, useFallbackLayout } from "./fallback.ts";
+import { doesNotFitIn, useFallbackLayout } from "./fallback.ts";
 
 const props = defineProps<{
   size: ComparisonSize;
   sample: Component<SampleProps>;
-  fullTableOnly: boolean;
 }>();
 
 const box = ref<HTMLElement | null>(null);
@@ -15,25 +14,25 @@ const stacked = ref<HTMLElement | null>(null);
 
 type GridLayout = "table" | "pairs" | "single";
 
-function shownLayoutOverflows(): boolean {
-  const shown = fitted.value === "table" ? table.value : stacked.value;
-  return shown ? overflows(shown) : false;
+function shownSamplesDoNotFit(): boolean {
+  const shown = layout.value === "table" ? table.value : stacked.value;
+  if (!shown) return false;
+  return [...shown.querySelectorAll(".sample")].some((sample) => doesNotFitIn(sample, shown));
 }
 
-const fitted = useFallbackLayout<GridLayout>(
+const layout = useFallbackLayout<GridLayout>(
   ["table", "pairs", "single"],
   box,
-  shownLayoutOverflows,
-  () => [props.size, props.fullTableOnly],
+  shownSamplesDoNotFit,
+  () => props.size,
 );
-const layout = computed(() => (props.fullTableOnly ? "table" : fitted.value));
-const columns = computed(() => `max-content repeat(${props.size.states.length}, 1fr)`);
+const columns = computed(() => `max-content repeat(${props.size.states.length}, minmax(0, 1fr))`);
 </script>
 
 <template>
   <section ref="box" class="size">
     <h3 class="title type-title-large">{{ size.title }}</h3>
-    <div v-if="layout === 'table'" ref="table" class="table-box" data-must-fit>
+    <div v-if="layout === 'table'" ref="table" class="table-box">
       <table class="table" :style="{ gridTemplateColumns: columns }" role="table">
         <thead>
           <tr>
@@ -52,7 +51,7 @@ const columns = computed(() => `max-content repeat(${props.size.states.length}, 
           <tr v-for="variant in size.variants" :key="variant">
             <th scope="row" class="variant type-label-large">{{ variant }}</th>
             <td v-for="state in size.states" :key="state" class="cell">
-              <div class="sample" inert>
+              <div class="sample" :class="{ 'own-width': size.width === 'own' }" inert>
                 <component :is="sample" :size="size.title" :variant="variant" :state="state" />
               </div>
             </td>
@@ -66,7 +65,7 @@ const columns = computed(() => `max-content repeat(${props.size.states.length}, 
         <ul class="states" :class="layout">
           <li v-for="state in size.states" :key="state" class="state-sample" :aria-label="`${variant}, ${state}`">
             <span class="state type-label-medium" aria-hidden="true">{{ state }}</span>
-            <div class="sample" inert>
+            <div class="sample" :class="{ 'own-width': size.width === 'own' }" inert>
               <component :is="sample" :size="size.title" :variant="variant" :state="state" />
             </div>
           </li>
@@ -94,7 +93,6 @@ const columns = computed(() => `max-content repeat(${props.size.states.length}, 
 
 .table {
   display: grid;
-  min-inline-size: max-content;
   column-gap: var(--space-12);
 }
 
@@ -139,7 +137,13 @@ tbody tr {
 
 .sample {
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
+  min-inline-size: 0;
+}
+
+.own-width > :deep(*) {
+  flex: 1 1 auto;
+  min-inline-size: calc(var(--space-32) * 5);
 }
 
 .stacked {
@@ -164,12 +168,13 @@ tbody tr {
 }
 
 .states.pairs {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .state-sample {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
-  justify-items: center;
+  text-align: center;
 }
 </style>

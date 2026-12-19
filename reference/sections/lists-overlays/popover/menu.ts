@@ -15,9 +15,9 @@ export const sourceMenu = [
 ] as const satisfies readonly MenuEntry[];
 
 export const popoverTables = {
-  menuItem: comparison("MenuItem", ["Plain", "Checked", "Danger"], pressableStates),
-  popover: comparison("Popover", ["Menu"], ["Open"]),
-  tooltip: comparison("Tooltip", ["Below", "End"], ["Shown"]),
+  menuItem: comparison("MenuItem", ["Plain", "Checked", "Danger"], pressableStates, "own"),
+  popover: comparison("Popover", ["Menu"], ["Open"], "own"),
+  tooltip: comparison("Tooltip", ["Below", "End"], ["Shown"], "own"),
 };
 
 export function nextIndex(key: string, index: number, length: number): number | null {

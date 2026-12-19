@@ -6,10 +6,13 @@ export interface SampleProps {
   readonly state: string;
 }
 
+export type SampleWidth = "fixed" | "own";
+
 export interface ComparisonSize {
   readonly title: string;
   readonly variants: readonly string[];
   readonly states: readonly string[];
+  readonly width: SampleWidth;
 }
 
 export interface Replayable {

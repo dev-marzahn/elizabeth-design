@@ -31,7 +31,7 @@ export default [
         name: "Button",
         rule: "The label comes before the trailing action icon, at 40 or 32 high, with one primary commit per view. A press tightens the corners and never moves the target.",
         sample: ButtonSample,
-        sizes: Object.keys(buttonSizes).map((size) => grid(size, buttonTones, buttonStates)),
+        sizes: Object.keys(buttonSizes).map((size) => grid(size, buttonTones, buttonStates, "fixed")),
         live: {
           prompt: "Hold Save",
           instruction: "Hold it with the pointer or Space to see the pressed shape and fill; release to let them spring back. Replay presses and releases it without saving.",
@@ -44,7 +44,7 @@ export default [
         name: "IconButton, BackButton",
         rule: "Button tones at 40 or 32 without a chip, always with a label and tooltip. A toggle fills its icon when on; BackButton is one ghost target with the arrow before the destination.",
         sample: IconButtonSample,
-        sizes: Object.entries(iconButtonGrids).map(([title, layout]) => grid(title, layout.variants, interactionStates)),
+        sizes: Object.entries(iconButtonGrids).map(([title, layout]) => grid(title, layout.variants, interactionStates, "fixed")),
         live: {
           prompt: "Pin the chat",
           instruction: "Press Pin to toggle it and watch the icon fill; hold it to see the corners tighten. Replay presses Pin without toggling it.",
@@ -57,7 +57,7 @@ export default [
         name: "Switch, Checkbox, Radio",
         rule: "The labelled row is one target. Off is a text-subtle outline on surface-2; on is accent with an accent-fg thumb or mark that moves or scales into place.",
         sample: ChoiceSample,
-        sizes: [grid("Choices", choiceVariants, interactionStates)],
+        sizes: [grid("Choices", choiceVariants, interactionStates, "fixed")],
         live: {
           prompt: "Set notifications",
           instruction: "Flip the switch, tick one notification to see All turn mixed, and pick a theme. Each row toggles from anywhere on it, by pointer or Space.",
@@ -70,7 +70,7 @@ export default [
         name: "Field, Input, Select",
         rule: "A persistent label and optional hint sit above the control; invalid input gets a danger-text icon and a specific error below. Select shows its value and arrow and opens with Popover motion.",
         sample: FieldSample,
-        sizes: Object.entries(fieldGrids).map(([title, table]) => grid(title, table.variants, table.states)),
+        sizes: Object.entries(fieldGrids).map(([title, table]) => grid(title, table.variants, table.states, "own")),
         live: {
           prompt: "Name the report",
           instruction: "Clear the name to see the error grow in below it, then type to dismiss it. Open Region with the pointer or the arrow keys and pick with Enter.",
@@ -83,7 +83,7 @@ export default [
         name: "Slider",
         rule: "The label, bounds and an editable value with units frame an accent thumb ringed off its accent track. Unset draws the whole track text-subtle with no thumb; an out-of-range value stays readable until edited.",
         sample: SliderSample,
-        sizes: [grid("Slider", sliderVariants, interactionStates)],
+        sizes: [grid("Slider", sliderVariants, interactionStates, "own")],
         live: {
           prompt: "Set a budget",
           instruction: "Drag the thumb and it follows the pointer; press an arrow key or type an amount and it springs to the new value. The budget starts out of range, the alert unset.",
@@ -96,7 +96,7 @@ export default [
         name: "SearchInput, Kbd",
         rule: "A search icon and a pluralised scope hint name what is searched. Clear fades in once there is text; Escape clears first, then leaves. Kbd is a static mono hint on the sunken fill.",
         sample: SearchSample,
-        sizes: [grid("SearchInput", searchVariants, typingStates), grid("Kbd", kbdVariants, kbdStates)],
+        sizes: [grid("SearchInput", searchVariants, typingStates, "own"), grid("Kbd", kbdVariants, kbdStates, "fixed")],
         live: {
           prompt: "Search projects",
           instruction: "Type to filter and watch Clear fade in. Press Escape once to clear, again to leave the field.",
@@ -109,7 +109,7 @@ export default [
         name: "Segmented, FilterChip",
         rule: "Segmented raises one active tab with a soft shadow and an underline on a surface-2 track, sliding and resizing it between options. FilterChip is an outlined toggle or picker that turns accent-soft with a filled icon when on.",
         sample: SegmentedSample,
-        sizes: Object.entries(segmentGrids).map(([title, layout]) => grid(title, layout.variants, interactionStates)),
+        sizes: Object.entries(segmentGrids).map(([title, layout]) => grid(title, layout.variants, interactionStates, layout.width)),
         live: {
           prompt: "Filter the activity",
           instruction: "Pick a period and watch the segment slide and resize; on a narrow screen the active tab scrolls into view. Star the filter or open Owner to pick someone. Replay moves to the next period.",

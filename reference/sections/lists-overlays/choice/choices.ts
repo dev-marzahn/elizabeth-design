@@ -57,7 +57,7 @@ export function labelOf(groups: readonly ChoiceGroup[], key: string): string {
 }
 
 export const choiceTables = {
-  choiceRow: comparison("Choice row", ["Plain", "Current"], pressableStates),
-  choiceSheet: comparison("ChoiceSheet", ["Sort order"], ["Choices"]),
-  modelPicker: comparison("ModelPicker", ["Grouped with search"], ["Choices", "Loading", "No results", "Retry"]),
+  choiceRow: comparison("Choice row", ["Plain", "Current"], pressableStates, "own"),
+  choiceSheet: comparison("ChoiceSheet", ["Sort order"], ["Choices"], "own"),
+  modelPicker: comparison("ModelPicker", ["Grouped with search"], ["Choices", "Loading", "No results", "Retry"], "own"),
 };

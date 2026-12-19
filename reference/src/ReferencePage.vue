@@ -9,28 +9,30 @@ import { overflows, useFallbackLayout } from "./fallback.ts";
 import { useCurrentEntry } from "./navigation.ts";
 import Segmented from "../parts/Segmented.vue";
 import { accentLabels, accents, modeLabels, modes, useDensity, useTheme } from "./theme.ts";
+import { useViewport } from "./viewport.ts";
 
 const props = defineProps<{ groups: readonly CatalogueGroup[] }>();
 
 const root = document.documentElement;
-const page = ref<HTMLElement | null>(null);
+const topBar = ref<HTMLElement | null>(null);
 const { accent, mode } = useTheme(root);
 const current = useCurrentEntry(placedEntries(props.groups));
 const currentId = computed(() => current.value?.entry.id);
 
-const layout = useFallbackLayout(
-  ["wide", "narrow"],
-  page,
-  () => [...(page.value?.querySelectorAll("[data-must-fit]") ?? [])].some(overflows),
-  currentId,
+const { layout, density } = useViewport();
+useDensity(root, () => density.value);
+
+const switchArrangement = useFallbackLayout(
+  ["beside", "fill"],
+  topBar,
+  () => layout.value === "narrow" || (topBar.value !== null && overflows(topBar.value)),
+  layout,
 );
-useDensity(root, () => (layout.value === "wide" ? "dense" : "touch"));
-const switchArrangement = computed(() => (layout.value === "wide" ? "beside" : "fill"));
 </script>
 
 <template>
-  <div ref="page" class="page" :class="layout">
-    <header class="top-bar" :data-must-fit="layout === 'wide' ? '' : undefined">
+  <div class="page" :class="layout">
+    <header ref="topBar" class="top-bar" :class="{ stacked: switchArrangement === 'fill' }">
       <div class="title-row">
         <h1 class="title type-title-large">Elizabeth Design</h1>
         <CatalogueDrawer v-if="layout === 'narrow'" :groups="groups" :current-id="currentId" />
@@ -52,7 +54,6 @@ const switchArrangement = computed(() => (layout.value === "wide" ? "beside" : "
           :key="current.entry.id"
           :entry="current.entry"
           :group="current.group"
-          :full-tables-only="layout === 'wide'"
         />
       </main>
     </div>
@@ -98,23 +99,26 @@ const switchArrangement = computed(() => (layout.value === "wide" ? "beside" : "
   gap: var(--space-24);
 }
 
-.wide .top-bar > * {
+.top-bar:not(.stacked) > * {
   flex-shrink: 0;
 }
 
-.narrow .top-bar {
+.top-bar.stacked {
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-12);
+}
+
+.narrow .top-bar {
   padding-inline: var(--gutter-touch);
 }
 
-.narrow .switches {
+.stacked .switches {
   flex-wrap: wrap;
   gap: var(--space-12);
 }
 
-.narrow .switches > * {
+.stacked .switches > * {
   flex: 1 1 auto;
   min-inline-size: 0;
   max-inline-size: 100%;

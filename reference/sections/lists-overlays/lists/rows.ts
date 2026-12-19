@@ -5,10 +5,10 @@ const rowStates = [...pressableStates, "Selected", "Live highlight", "Selected, 
 const rowVariants = ["Row with time", "Row with action"];
 
 export const listTables = {
-  touchRows: comparison("Touch rows", rowVariants, rowStates),
-  denseRows: comparison("Dense rows", rowVariants, rowStates),
-  addRow: comparison("ListAddRow", ["Touch", "Dense"], pressableStates),
-  group: comparison("ListGroup", ["Labelled", "Danger"], ["Rest"]),
+  touchRows: comparison("Touch rows", rowVariants, rowStates, "own"),
+  denseRows: comparison("Dense rows", rowVariants, rowStates, "own"),
+  addRow: comparison("ListAddRow", ["Touch", "Dense"], pressableStates, "own"),
+  group: comparison("ListGroup", ["Labelled", "Danger"], ["Rest"], "own"),
 };
 
 export const sampleRows = [

@@ -73,6 +73,7 @@ const summary = computed(() => counts[current.value.key]);
 <style scoped>
 .live-navigation {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-12);
   min-inline-size: 0;
 }

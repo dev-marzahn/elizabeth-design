@@ -32,9 +32,9 @@ export default [
         rule: "A panel sits on surface with a border and the soft shadow and never nests. An interactive panel lifts to the elevated shadow; an expandable one opens with spatial.default and fades its content with effects.default.",
         sample: PanelSample,
         sizes: [
-          { title: "Static", variants: ["Panel", "SectionTitle", "SectionTitle with icon", "Eyebrow"], states: rest },
-          { title: "Interactive panel", variants: ["Lift"], states: pressableStates },
-          { title: "Expandable panel", variants: ["Collapsed", "Expanded"], states: pressableStates },
+          { title: "Static", variants: ["Panel", "SectionTitle", "SectionTitle with icon", "Eyebrow"], states: rest, width: "own" },
+          { title: "Interactive panel", variants: ["Lift"], states: pressableStates, width: "own" },
+          { title: "Expandable panel", variants: ["Collapsed", "Expanded"], states: pressableStates, width: "own" },
         ],
         live: {
           prompt: "Lift and open a panel",
@@ -50,9 +50,9 @@ export default [
         rule: "A heading over a divided panel of rows: a chevron opens, a dropdown chooses, a switch toggles, and the control stacks below the copy when space runs out. The skeleton row keeps the same footprint.",
         sample: SettingsSample,
         sizes: [
-          { title: "SettingRow", variants: ["Chevron", "Dropdown", "Switch", "Stacked"], states: pressableStates },
-          { title: "SettingRowSkeleton", variants: ["Chevron", "Dropdown", "Switch"], states: rest },
-          { title: "SettingsSection", variants: ["Collapsed", "Expanded"], states: pressableStates },
+          { title: "SettingRow", variants: ["Chevron", "Dropdown", "Switch", "Stacked"], states: pressableStates, width: "own" },
+          { title: "SettingRowSkeleton", variants: ["Chevron", "Dropdown", "Switch"], states: rest, width: "own" },
+          { title: "SettingsSection", variants: ["Collapsed", "Expanded"], states: pressableStates, width: "own" },
         ],
         live: {
           prompt: "Change a setting",
@@ -68,10 +68,10 @@ export default [
         rule: "A Tag is a compact fact on surface-2, plain, mono or in a status tone. A Note pairs an icon with a sentence; danger uses its soft tint and border and keeps the retry outside it.",
         sample: TagNoteSample,
         sizes: [
-          { title: "Tag", variants: ["Plain", "Mono", "Success", "Warning", "Info", "Paused", "Danger"], states: rest },
-          { title: "Note", variants: ["Neutral", "Success", "Warning", "Info", "Danger"], states: ["Sentence", "With retry"] },
-          { title: "Retry", variants: ["Inside a note", "Below a danger note"], states: pressableStates },
-          { title: "Dismiss", variants: ["Neutral", "Danger"], states: pressableStates },
+          { title: "Tag", variants: ["Plain", "Mono", "Success", "Warning", "Info", "Paused", "Danger"], states: rest, width: "fixed" },
+          { title: "Note", variants: ["Neutral", "Success", "Warning", "Info", "Danger"], states: ["Sentence", "With retry"], width: "own" },
+          { title: "Retry", variants: ["Inside a note", "Below a danger note"], states: pressableStates, width: "fixed" },
+          { title: "Dismiss", variants: ["Neutral", "Danger"], states: pressableStates, width: "fixed" },
         ],
         live: {
           prompt: "Show and dismiss a note",
@@ -86,8 +86,8 @@ export default [
         rule: "Every dot comes with words in the matching -text colour. Unconfigured is a hollow ring, pending a static accent dot with a halo, and nothing pulses.",
         sample: StatusSample,
         sizes: [
-          { title: "StatusLabel", variants: statuses, states: rest },
-          { title: "RunningLine", variants: ["Syncing"], states: rest },
+          { title: "StatusLabel", variants: statuses, states: rest, width: "own" },
+          { title: "RunningLine", variants: ["Syncing"], states: rest, width: "own" },
         ],
         live: {
           prompt: "Change a status",
@@ -101,7 +101,7 @@ export default [
         name: "StatGrid, InlineStat, LiveNumber",
         rule: "Values pair with labels in tabular figures. A dash means missing and zero means measured zero; a LiveNumber counts to its new value without overshoot.",
         sample: StatSample,
-        sizes: [{ title: "Value", variants: ["StatGrid", "InlineStat"], states: ["Value", "Missing", "Measured zero"] }],
+        sizes: [{ title: "Value", variants: ["StatGrid", "InlineStat"], states: ["Value", "Missing", "Measured zero"], width: "own" }],
         live: {
           prompt: "Count to a new value",
           instruction: "Replay to add films and watch both numbers count.",
@@ -115,10 +115,10 @@ export default [
         rule: "Circles of 48 or 36 in rows and a rounded 56 tile in detail, with a stable initial or icon when the image is missing. Selection draws a solid accent outline with a contrasting inner line.",
         sample: AvatarSample,
         sizes: [
-          { title: "Row · 48", variants: ["Image", "Initial", "Icon"], states: avatarStates },
-          { title: "Row · 36", variants: ["Image", "Initial", "Icon"], states: avatarStates },
-          { title: "Detail · 56", variants: ["Image", "Labelled", "Icon"], states: avatarStates },
-          { title: "ProviderLogo", variants: ["Frame", "Fallback"], states: rest },
+          { title: "Row · 48", variants: ["Image", "Initial", "Icon"], states: avatarStates, width: "fixed" },
+          { title: "Row · 36", variants: ["Image", "Initial", "Icon"], states: avatarStates, width: "fixed" },
+          { title: "Detail · 56", variants: ["Image", "Labelled", "Icon"], states: avatarStates, width: "fixed" },
+          { title: "ProviderLogo", variants: ["Frame", "Fallback"], states: rest, width: "fixed" },
         ],
         live: {
           prompt: "Select and replace a picture",
@@ -133,9 +133,9 @@ export default [
         rule: "Placeholders wait for the skeleton delay and match the content footprint. Empty content gets an icon, heading, next step and action; filtered results a muted line and Clear; partial content a Note; total failure a retry.",
         sample: SkeletonSample,
         sizes: [
-          { title: "Placeholders", variants: ["Skeleton", "ListSkeleton"], states: rest },
-          { title: "EmptyState", variants: ["Empty", "Filtered", "Failed"], states: pressableStates },
-          { title: "Partial content", variants: ["Partial"], states: rest },
+          { title: "Placeholders", variants: ["Skeleton", "ListSkeleton"], states: rest, width: "own" },
+          { title: "EmptyState", variants: ["Empty", "Filtered", "Failed"], states: pressableStates, width: "own" },
+          { title: "Partial content", variants: ["Partial"], states: rest, width: "own" },
         ],
         live: {
           prompt: "Load a list",
@@ -150,8 +150,8 @@ export default [
         rule: "Copy sits after a mono value and confirms with a check it holds for the copy feedback time; a failure shows a Note. A CodeBlock scrolls sideways, may carry a language and copy header, and sinks into a panel it sits in.",
         sample: CopySample,
         sizes: [
-          { title: "CopyButton", variants: ["After a mono value"], states: [...pressableStates, "Copied", "Failed"] },
-          { title: "CodeBlock", variants: ["On its own", "Inside a panel"], states: ["Body only", "With header", "Copy failed"] },
+          { title: "CopyButton", variants: ["After a mono value"], states: [...pressableStates, "Copied", "Failed"], width: "fixed" },
+          { title: "CodeBlock", variants: ["On its own", "Inside a panel"], states: ["Body only", "With header", "Copy failed"], width: "own" },
         ],
         live: {
           prompt: "Copy a value",

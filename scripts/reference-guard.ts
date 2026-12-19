@@ -63,12 +63,18 @@ function isZero(text: string): boolean {
   return Number.parseFloat(text) === 0;
 }
 
+const pageExpandedBreakpoint = /\(\s*min-width\s*:\s*840px\s*\)/gi;
+
+function withoutPageBreakpoint(text: string): string {
+  return text.replace(pageExpandedBreakpoint, condition => " ".repeat(condition.length));
+}
+
 function valueHits(text: string, offset: number, property: string): Hit[] {
   const hits: Hit[] = [];
   const add = (index: number, message: string) => hits.push({ at: offset + index, message });
   for (const match of matches(hexColour, text)) add(match.index, `colour ${match[0]} is not a token`);
   for (const match of matches(colourFunction, text)) add(match.index, `colour ${match[1]}() is not a token`);
-  for (const match of matches(length, text)) if (!isZero(match[0])) add(match.index, `size ${match[0]} is not a token`);
+  for (const match of matches(length, withoutPageBreakpoint(text))) if (!isZero(match[0])) add(match.index, `size ${match[0]} is not a token`);
   for (const match of matches(duration, text)) if (!isZero(match[0])) add(match.index, `duration ${match[0]} is not a token`);
   for (const match of matches(curveFunction, text)) add(match.index, `curve ${match[1]}() is not a spring; use motion.spatial.* or motion.effects.*`);
   if (dimension.test(property) && /^-?[\d.]+$/.test(text) && !isZero(text)) add(0, `size ${text} is not a token`);

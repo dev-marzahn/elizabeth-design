@@ -29,6 +29,6 @@ export function inScope(item: WorkbenchItem, scope: WorkbenchScope, query: strin
 }
 
 export const workbenchTables = {
-  wide: comparison("Wide", ["Before selection", "Selected"], ["Rest"]),
-  narrow: comparison("Narrow", ["List", "Detail"], ["Rest"]),
+  wide: comparison("Wide", ["Before selection", "Selected"], ["Rest"], "own"),
+  narrow: comparison("Narrow", ["List", "Detail"], ["Rest"], "own"),
 };

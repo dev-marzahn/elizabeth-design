@@ -127,6 +127,16 @@ test("timer and animation arguments and duration literals in script copy are che
   expect(guard("a.ts", 'const entry = {rule:"Saved 3s ago"}')).toEqual(["a.ts:1: duration 3s is not a token"]);
 });
 
+test("the page's one viewport breakpoint is allowed by name and every other width still fails", () => {
+  const viewport = 'const expanded = "(min-width: 840px)";\nconst dense = `${expanded} and (pointer: fine)`;';
+  expect(guard("viewport.ts", viewport)).toEqual([]);
+  expect(guard("page.css", "@media (min-width: 840px) { .rail { display: block; } }")).toEqual([]);
+  expect(guard("viewport.ts", 'const expanded = "(min-width: 600px)";')).toEqual(["viewport.ts:1: size 600px is not a token"]);
+  expect(guard("viewport.ts", 'const compact = "(max-width: 840px)";')).toEqual(["viewport.ts:1: size 840px is not a token"]);
+  expect(guard("page.css", "@media (min-width: 841px) { .a { display: none; } }")).toEqual(["page.css:1: size 841px is not a token"]);
+  expect(guard("page.css", ".rail { inline-size: 840px; }")).toEqual(["page.css:1: size 840px is not a token"]);
+});
+
 test("mentioning a custom property does not declare it", () => {
   expect(guard("a.ts", 'const a="--typo";const b="var(--typo)"')).toHaveLength(1);
   expect(guard("a.ts", 'el.style.setProperty("--ink", "var(--surface)"); el.style.color="var(--ink)"')).toEqual([]);

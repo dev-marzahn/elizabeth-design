@@ -35,6 +35,7 @@ const describedBy = computed(() => [props.error && errorId, props.hint && hintId
 <style scoped>
 .ai-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
   text-align: start;
 }

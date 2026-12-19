@@ -7,7 +7,6 @@ import Button from "../parts/Button.vue";
 const props = defineProps<{
   entry: Entry;
   group: string;
-  fullTablesOnly: boolean;
 }>();
 
 const live = ref<unknown>(null);
@@ -41,7 +40,6 @@ function replay(): void {
         :key="size.title"
         :size="size"
         :sample="entry.sample"
-        :full-table-only="fullTablesOnly"
       />
     </div>
   </article>
@@ -89,6 +87,7 @@ function replay(): void {
 
 [data-density="touch"] .try {
   flex-direction: column;
+  flex-wrap: nowrap;
   align-items: stretch;
   gap: var(--space-8);
   padding: var(--space-16);

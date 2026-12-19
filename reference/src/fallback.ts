@@ -4,6 +4,18 @@ export function overflows(element: Element): boolean {
   return element.scrollWidth > element.clientWidth;
 }
 
+const subpixelRounding = 0.5;
+
+function sticksOut(inner: Element, outer: Element): boolean {
+  const inside = inner.getBoundingClientRect();
+  const bounds = outer.getBoundingClientRect();
+  return inside.left < bounds.left - subpixelRounding || inside.right > bounds.right + subpixelRounding;
+}
+
+export function doesNotFitIn(box: Element, area: Element): boolean {
+  return sticksOut(box, area) || [...box.children].some((child) => sticksOut(child, box));
+}
+
 export function useFallbackLayout<Mode extends string>(
   modes: readonly [Mode, ...Mode[]],
   box: Ref<HTMLElement | null>,
@@ -17,7 +29,8 @@ export function useFallbackLayout<Mode extends string>(
     const element = box.value;
     if (!element) return;
     const width = element.clientWidth;
-    if (doesNotFit() && index.value < modes.length - 1) {
+    if (doesNotFit()) {
+      if (index.value === modes.length - 1) return;
       overflowWidths[index.value] = width;
       index.value += 1;
     } else if (index.value > 0 && width > (overflowWidths[index.value - 1] ?? 0)) {

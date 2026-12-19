@@ -28,13 +28,13 @@ export const chipVariants: StateTable<ChipSample> = {
 };
 
 export type SegmentGrid =
-  | { readonly kind: "segmented"; readonly variants: typeof segmentedVariants }
-  | { readonly kind: "chip"; readonly size: ChipSize; readonly variants: typeof chipVariants };
+  | { readonly kind: "segmented"; readonly width: "own"; readonly variants: typeof segmentedVariants }
+  | { readonly kind: "chip"; readonly width: "fixed"; readonly size: ChipSize; readonly variants: typeof chipVariants };
 
 export const segmentGrids: StateTable<SegmentGrid> = {
-  Segmented: { kind: "segmented", variants: segmentedVariants },
-  "FilterChip, 32": { kind: "chip", size: "regular", variants: chipVariants },
-  "FilterChip, 28": { kind: "chip", size: "dense", variants: chipVariants },
+  Segmented: { kind: "segmented", width: "own", variants: segmentedVariants },
+  "FilterChip, 32": { kind: "chip", width: "fixed", size: "regular", variants: chipVariants },
+  "FilterChip, 28": { kind: "chip", width: "fixed", size: "dense", variants: chipVariants },
 };
 
 export type SegmentShape =

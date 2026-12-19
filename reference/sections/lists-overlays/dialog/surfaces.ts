@@ -2,9 +2,9 @@ import { comparison } from "../../../parts/states.ts";
 import type { Placement } from "./Overlay.vue";
 
 export const dialogTables = {
-  dialog: comparison("Dialog", ["Prompt"], ["Open"]),
-  confirm: comparison("ConfirmDialog", ["Primary commit", "Danger commit"], ["Open", "Working"]),
-  surfaces: comparison("Sheet and Drawer", ["Bottom sheet", "Scrim-only sheet", "End drawer", "Standing panel"], ["Open"]),
+  dialog: comparison("Dialog", ["Prompt"], ["Open"], "own"),
+  confirm: comparison("ConfirmDialog", ["Primary commit", "Danger commit"], ["Open", "Working"], "own"),
+  surfaces: comparison("Sheet and Drawer", ["Bottom sheet", "Scrim-only sheet", "End drawer", "Standing panel"], ["Open"], "own"),
 };
 
 export const prompt = { title: "Rename source", text: "Give Margaret a name the team will recognise.", value: "Margaret" };

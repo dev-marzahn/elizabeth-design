@@ -1,4 +1,4 @@
-import type { ComparisonSize } from "../src/entry.ts";
+import type { ComparisonSize, SampleWidth } from "../src/entry.ts";
 
 export const sampleProps = {
   size: { type: String, required: true },
@@ -100,10 +100,15 @@ export function named<Value>(table: Readonly<Record<string, Value>>, name: strin
   return table[name] as Value;
 }
 
-export function comparison(title: string, variants: readonly string[], states: readonly string[]): ComparisonSize {
-  return { title, variants, states };
+export function comparison(title: string, variants: readonly string[], states: readonly string[], width: SampleWidth): ComparisonSize {
+  return { title, variants, states, width };
 }
 
-export function grid(title: string, variants: Readonly<Record<string, unknown>>, states: Readonly<Record<string, unknown>>): ComparisonSize {
-  return comparison(title, Object.keys(variants), Object.keys(states));
+export function grid(
+  title: string,
+  variants: Readonly<Record<string, unknown>>,
+  states: Readonly<Record<string, unknown>>,
+  width: SampleWidth,
+): ComparisonSize {
+  return comparison(title, Object.keys(variants), Object.keys(states), width);
 }
