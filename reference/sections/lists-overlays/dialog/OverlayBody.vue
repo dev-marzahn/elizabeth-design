@@ -13,7 +13,7 @@ defineEmits<{ close: [] }>();
   <div class="overlay-body" :class="{ handled: handle }">
     <span v-if="handle" class="handle" aria-hidden="true" />
     <div class="header">
-      <h4 :id="titleId" class="title type-title-large">{{ title }}</h4>
+      <h4 :id="titleId" class="title type-headline-small">{{ title }}</h4>
       <IconButton v-if="closable" class="close" icon="close" label="Close" @click="$emit('close')" />
     </div>
     <div v-if="text || $slots.more">
