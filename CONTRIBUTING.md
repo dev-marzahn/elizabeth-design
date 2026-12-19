@@ -87,7 +87,12 @@ A token may also hold `$description` (string), `$extensions` (object) and `$depr
 
 `bun run reference` serves the page and prints its address. It builds all four themes from the token files in memory, so a token change shows on save without `bun run generate`. The accent and mode switches set `data-app` and `data-mode` on `<html>`, and every colour, size and motion on the page follows them.
 
-The page swaps its side rail for a drawer when the top bar or an entry's full comparison table no longer fits beside the rail, not at a fixed width. It then sets `data-density` on `<html>` from `dense` to `touch`.
+The viewport alone sets the layout and the density, never the page's content:
+
+- At 840 px of viewport width and up, the catalogue links sit in a side rail; below 840 px they move into a drawer opened from the top bar.
+- `data-density` on `<html>` is `dense` at 840 px and up when the primary pointer is fine, such as a mouse or trackpad, and `touch` otherwise.
+
+The accent and mode switches sit beside the page title while they fit, and below it when they don't or the drawer shows.
 
 ### Sections
 
@@ -118,7 +123,7 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 | `SearchInput.vue`, `search.ts`, `Kbd.vue` | The search field with its scope hint ("Search 12 notes"), clear button and keyboard shortcut |
 | `Reveal.vue` | Opens and closes its slot from zero height, by `open`; `instant` skips the transition |
 | `buttons.ts` | The button tones and sizes, and `toneRules`: which tones fill under the pointer and which carry the icon chip |
-| `states.ts` | The state names and their `is-` classes: `controlState` and `interactionStates` turn a state into the `look` and `disabled` a part takes, `interactionFlags` and `hasFlag` read its classes, and `named` and `grid` look up and lay out a sample's variants and states |
+| `states.ts` | The state names and their `is-` classes: `controlState` and `interactionStates` turn a state into the `look` and `disabled` a part takes, `interactionFlags` and `hasFlag` read its classes, `named` looks up a sample's variant or state, and `comparison` and `grid` build a size for an entry's `sizes`, taking the samples' width last |
 | `press.ts` | `usePressDemo`: presses and releases a control for an entry's Replay |
 | `placement.ts` | `placementOf`: whether a menu opens below or above its anchor, and whether it lines up with the anchor's start or end edge, so it stays in the viewport in either text direction |
 | `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump`, `restartTransition`, `moveFrom` and `useShowAgain` to replay or skip a transition |
@@ -136,10 +141,10 @@ An entry (`Entry` in `reference/src/entry.ts`) is what the frame needs to show o
 | `name` | The heading |
 | `rule` | The catalogue rule, in one or two sentences |
 | `sample` | A component that draws one cell. It gets `size`, `variant` and `state` as string props and must show that state without being touched |
-| `sizes` | One comparison grid per size: a `title`, its `variants` (rows) and `states` (columns). `sharedStates` in `entry.ts` holds the catalogue's six: Rest, Hover, Focus, Pressed, Disabled, Loading |
+| `sizes` | One comparison grid per size: a `title`, its `variants` (rows), `states` (columns) and the samples' `width`. `sharedStates` in `entry.ts` holds the catalogue's six: Rest, Hover, Focus, Pressed, Disabled, Loading. `width` is required: `"fixed"` keeps each sample at its own size, centred in its cell, and `"own"` stretches it to fill its column, no narrower than `space-32` × 5 |
 | `live` | Optional: a working copy, with a `prompt` (its heading), an `instruction`, the `component` and `replayable` (`true` or `false`). With `replayable: true` the frame shows a Replay button, and the component must expose `replay()` (`defineExpose({ replay })`); without it, pressing Replay throws an error naming the entry. The optional `containsPanel: true` drops the frame's own panel for a component that draws one |
 
-Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. Beside the rail each grid is a full table. In the drawer layout a grid shows the table while it fits, then each variant's states two to a row, then one to a row.
+Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A sample stops fitting when it reaches past the grid's edge or the component it draws reaches past the sample.
 
 ### Values on the page
 
@@ -149,7 +154,7 @@ Write every colour, size and motion as a token's custom property, named from its
 - one alias for each token with a `dense` and a `touch` form, without that segment, which follows the page's density: `var(--target)`, `var(--type-label-large-size)`;
 - a class per type role that sets its family, weight, size, line height and tracking: `type-label-large`, `type-body-medium`.
 
-A custom property the page declares itself, such as `--inset: var(--space-8)`, can be used anywhere on the page. An `@media`, `@container` or `@supports` condition cannot read a token, so the guard fails a size in one; a section's condition names a feature, such as `prefers-reduced-motion`, never a width. The shell fits its layout by measuring, and its own reduced-motion rule turns off every CSS transition and animation on the page. A section adds a reduced-motion rule only for motion the shell's rule does not cover, such as `scroll-behavior: smooth`; a script asks `motionReduced()` from `reference/parts/motion.ts`.
+A custom property the page declares itself, such as `--inset: var(--space-8)`, can be used anywhere on the page. An `@media`, `@container` or `@supports` condition cannot read a token, so the guard fails a size in one; a section's condition names a feature, such as `prefers-reduced-motion`, never a width. The page's one width is the layout and density breakpoint, the literal `(min-width: 840px)` in `reference/src/viewport.ts`, and a section never repeats it. The guard lets that condition through wherever it appears and fails any other width in a condition or a script. Only the top bar's switches and the comparison grids measure whether their content fits. The shell's own reduced-motion rule turns off every CSS transition and animation on the page. A section adds a reduced-motion rule only for motion the shell's rule does not cover, such as `scroll-behavior: smooth`; a script asks `motionReduced()` from `reference/parts/motion.ts`.
 
 ## The check
 
@@ -178,7 +183,7 @@ The check failed:
 | Message | Rejects | Fix |
 | --- | --- | --- |
 | `colour … is not a token` | A hex colour, a colour function such as `rgb()` or `color-mix()`, or a named colour such as `red` | A colour token: `var(--text)` |
-| `size … is not a token` | A length in `px`, `rem`, `em` or another absolute or font-relative unit, or a bare number in a size attribute; zero, `%`, `fr` and viewport units pass | A size token: `var(--space-12)` |
+| `size … is not a token` | A length in `px`, `rem`, `em` or another absolute or font-relative unit, or a bare number in a size attribute; zero, `%`, `fr` and viewport units pass, and so does the page's breakpoint `(min-width: 840px)` (see [Values on the page](#values-on-the-page)) | A size token: `var(--space-12)` |
 | `duration … is not a token` | A time in `ms` or `s` | A spring's or a duration token's property: `var(--motion-effects-fast-duration)` |
 | `curve … is not a spring` | `cubic-bezier()`, `steps()`, `linear()`, or a keyword such as `ease-out` | A spring easing: `var(--motion-effects-fast-easing)` |
 | `transition needs a … easing in every layer` (or `animation`, `easing`, `transition-timing-function`, `animation-timing-function`) | A layer of that property with no spring easing; in CSS, a `transition-duration` or `animation-duration` whose value holds a `var()` and whose rule has no timing function is checked the same way (a literal time there is a `duration … is not a token`) | Give every layer a spring easing |
