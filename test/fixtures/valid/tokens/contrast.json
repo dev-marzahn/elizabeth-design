@@ -1,0 +1,5 @@
+[
+  { "foreground": "text.primary", "background": "surface.base", "role": "text" },
+  { "foreground": "onFill", "background": "fill", "role": "text" },
+  { "foreground": "fill", "background": "surface.base", "role": "control" }
+]

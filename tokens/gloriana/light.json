@@ -1,0 +1,77 @@
+{
+  "accent": {
+    "accent": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.3569, 0.2902, 0.6196], "hex": "#5b4a9e" },
+      "$description": "Fill, focus outline or graphic; use accent-text for words"
+    },
+    "accent-hover": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.2863, 0.2196, 0.5255], "hex": "#493886" },
+      "$description": "Accent fill while hovered"
+    },
+    "accent-fg": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+      "$description": "Content on accent"
+    },
+    "accent-soft": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.9216, 0.9059, 0.9451], "hex": "#ebe7f1" },
+      "$description": "Soft accent fill"
+    },
+    "accent-ring": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.3569, 0.2902, 0.6196], "alpha": 0.35, "hex": "#5b4a9e" },
+      "$description": "Edges soft fills; never indicates focus"
+    },
+    "accent-text": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.2863, 0.2196, 0.5255], "hex": "#493886" },
+      "$description": "Accent words"
+    },
+    "accent-chip": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.18, "hex": "#ffffff" },
+      "$description": "Chip on accent or accent-hover, with a graphical icon only"
+    },
+    "inverse-accent": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.749, 0.6902, 1], "hex": "#bfb0ff" },
+      "$description": "Action and its focus outline on inverse"
+    },
+    "primary-fixed": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.8941, 0.8667, 1], "hex": "#e4ddff" },
+      "$description": "Fixed role, the same in both modes"
+    },
+    "primary-fixed-dim": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.749, 0.6902, 1], "hex": "#bfb0ff" },
+      "$description": "Fixed role, the same in both modes"
+    },
+    "on-primary-fixed": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.1098, 0.0706, 0.2392], "hex": "#1c123d" },
+      "$description": "Fixed role, the same in both modes"
+    },
+    "on-primary-fixed-variant": {
+      "$type": "color",
+      "$value": { "colorSpace": "srgb", "components": [0.2863, 0.2196, 0.5255], "hex": "#493886" },
+      "$description": "Fixed role, the same in both modes"
+    },
+    "shadow": {
+      "warm": {
+        "$type": "shadow",
+        "$value": {
+          "color": { "colorSpace": "srgb", "components": [0.3569, 0.2902, 0.6196], "alpha": 0.7, "hex": "#5b4a9e" },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 14, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        },
+        "$description": "Reserved for a raised primary action"
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+# Component catalogue
+
+Build each component in the app’s own kit. Use the same component for the same task. See [design tokens](design.md) for colours, dimensions, type and motion.
+
+## Shared states
+
+Apply these rules to every interactive variant, including actions inside a static component. Each entry below adds to these defaults. Static content has no press, keyboard focus, disabled state or animation of its own unless specified.
+
+- Give each control an accessible name. Centre its visual in a distinct target of at least 48 touch or 32 dense. Mirror start and end in right-to-left layouts.
+- From rest, show `surface-2` on hover and `surface-3` on press. Press takes precedence. On release or cancellation return to the current hover or rest state. Use `effects.fast` for these fills, selection colours and mark opacity. Filled controls use the colours below.
+- Show keyboard focus with `focus`: a solid `accent` outline 2 units wide, offset 2 outside the clip. Use `inverse-accent` on inverse surfaces. Keep focus visible through press and selection.
+- Preserve selection through input. Expose selected semantics and show a filled icon, mark, underline or solid leading stroke in addition to tint. Keep labels legible throughout.
+- Disable at 0.38 alpha without shadow, interaction fills or events. While busy, keep the action’s width, announce progress and reject repeats. Announce results without moving focus. Keep failed edits in place.
+- Show the outline immediately on focus. Use `effects.fast` for focus fill changes, outline removal, disabled opacity and busy indicator appearance or removal.
+- Spring names omit `motion.`. Use the same spring in both directions unless specified. Start related changes together. With reduced motion or system scale zero show the final state without repeats; leave running indicators steady.
+
+## Actions and inputs
+
+### Button
+
+Place the label before the trailing action icon. Use regular height 40 or small 32. Offer one primary commit per view.
+
+On press, tighten the corners with `spatial.fast` and restore them on release or cancellation. Keep the target fixed. Use `effects.fast` for hover and press colours or underline opacity.
+
+| Variant | Rest | Hover and press |
+| --- | --- | --- |
+| Primary | `pill`, `accent` with `accent-fg`, 28-unit round `accent-chip` behind the icon. Flat or raised with `warm`. | `accent-hover` with `accent-fg` |
+| Secondary | `surface`, `border-strong`, `soft` shadow | Shared fills |
+| Ghost | Transparent, `text-muted` | Shared fills |
+| Inverse | `inverse` with `inverse-fg` | Keep colours and underline on interaction |
+| Danger | `danger` with `on-danger`, only to confirm destruction | `danger-text` with `on-danger` |
+
+### IconButton, BackButton
+
+Use Button tones at 40 or 32 without a chip. Follow Button for press shape (`spatial.fast`) and hover, press and toggle colours (`effects.fast`). Supply a label and tooltip. For toggles fill the icon when on. BackButton has one ghost target with the arrow before the optional destination.
+
+### Switch, Checkbox, Radio
+
+Make the labelled row one target or label the standalone control. Off, use `text-subtle` outline and thumb on `surface-2`. On, use `accent` with an `accent-fg` mark or thumb and `accent-hover` on hover or press. On selection move the thumb or scale the mark with `spatial.fast`. Use `effects.fast` for colour and mark opacity. Checkbox is a 16-unit square with a dash for mixed. Allow one Radio per group to be selected.
+
+### Field, Input, Select
+
+Keep a persistent label and optional hint above or beside single-line, multiline, masked, read-only or picker content. Use `surface` and `border-strong`. Retain a label or icon and use a `text-subtle` outline where the boundary identifies the control. Show 2-unit `accent` focus. Use `effects.fast` for interaction colours and error fades, `spatial.fast` for the extra error height. Open and close Select using Popover motion. Mark invalid input with a `danger-text` icon and a specific error below. Show the Select value and dropdown arrow; disable picking while loading or empty.
+
+### Slider
+
+Show the label, minimum, maximum and editable actual value with units. Keep out-of-range values readable until edited. Separate the `accent` thumb from the active `accent` track with a panel-coloured ring. Use `text-subtle` for the remainder. For unset values, say so and draw the entire track in `text-subtle` without a thumb. Maintain 3:1 track contrast against the panel before focus. Use `effects.fast` for interaction colours and thumb visibility. Track the input directly during a drag. For discrete changes move the thumb and track end together with `spatial.fast`, bounded by the range.
+
+### SearchInput, Kbd
+
+Show a search icon and pluralised scope hint. Follow Input for focus. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. Set Kbd as a static mono shortcut hint on sunken fill.
+
+### Segmented, FilterChip
+
+Segmented has one active tab raised with `soft` on a `surface-2` track. Use `text` for the active label and `text-muted` elsewhere. Add a subtle underline if shape alone is ambiguous. Keep the visual at least 30 high, slide and resize the segment with `spatial.fast` and scroll the active tab into view with `spatial.default`.
+
+Use FilterChip as an independent toggle or picker trigger, 32 high or 28 dense. Outline when off. When on, use `accent-soft`, a filled icon and `accent-text`. Use `effects.fast` for interaction and selection colours on both controls and for the chip icon fade. Follow the picker’s own motion on open and close.
+
+## Content and feedback
+
+### Panel, SectionTitle, Eyebrow
+
+Use `surface`, `border` and `soft` shadow. Never nest panels. For interactive lift crossfade the shadow to `elevated` with `effects.fast` on hover or focus. Expand and collapse panels with `spatial.default` and fade content with `effects.default`. Set a free SectionTitle in `titleLarge` with an optional icon. Keep Eyebrow a subdued `labelMedium` below heading prominence.
+
+### SettingsSection, SettingRow, SettingRowSkeleton
+
+Place the heading above a divided panel or grouped list. Pair the row title and wrapping explanation with a trailing control, stacking it below if space runs out. A chevron opens, a dropdown chooses and a switch toggles. Use `effects.fast` for row feedback and the trailing control’s own springs for its action. Expand or collapse the section with `spatial.default` and fade rows with `effects.default`. Match the text and control footprint in SettingRowSkeleton and follow Skeleton timing and `effects.fast` fade.
+
+### Tag, Note
+
+Use Tag for a compact fact on `surface-2`, with optional mono text or a named status `-text` tone. Pair a Note icon with a sentence in neutral, success, warning, info or danger tone. Use `effects.fast` for tone changes and `effects.default` to show or dismiss a Note. Offer a retry Button where useful. For danger use `danger-soft` and `danger-border`; place the action outside the tint if needed for contrast.
+
+### StatusDot, StatusLabel, RunningLine
+
+Pair each dot with words. Map working to success, degraded to warning, failure to danger, paused to paused and ready to info. Use the matching `-text` colour for meaningful marks and labels. Draw unconfigured as a hollow `text-subtle` ring and pending as a static `accent` dot with halo. RunningLine uses an 8-unit dot in a 14-unit slot and an `accent-text` verb. Change status colours and fade marks with `effects.fast`. No decorative pulse.
+
+### StatGrid, InlineStat, LiveNumber
+
+Pair values with labels in a grid or inline. Use tabular figures and a dash for missing values, reserving zero for measured zero. In either layout count LiveNumber to a changed value with `effects.default` so the count never overshoots. Announce the final value once.
+
+### Avatar, ImageTile, ProviderLogo
+
+Use circles of 48 or 36 in rows and a rounded 56-unit tile in detail. For missing or failed images show a stable initial or icon. Put picture labels over `picture-shade`. Use `effects.fast` for image replacement fades, interaction colours and selection outline opacity. Give selected images a solid `accent` outline with a contrasting inner line. Move and resize a small shared picture with `spatial.fast`.
+
+### Skeleton, ListSkeleton, EmptyState
+
+Wait 300 ms before showing static placeholders matching the content footprint. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and action. For filtered empty results show a muted explanation and Clear. Keep usable partial or offline content with a Note. On total failure replace placeholders with retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
+
+### CopyButton, CodeBlock
+
+Place Copy after a mono value. Use Button press shape (`spatial.fast`) and interaction colours (`effects.fast`). On success crossfade to a check with `effects.fast`, hold for 1200 ms, then crossfade back. Show a Note on failure. Give CodeBlock a horizontally scrollable body and optional language and copy header. Use a panel on its own or a sunken body inside an existing panel.
+
+## Lists and navigation
+
+### ListGroup, ListRow, ListAddRow
+
+Label groups, allow a danger tone and omit empty groups. Keep rows at least 72 high on touch or 56 dense. Include a leading image and name, optional excerpt and status, then a time or independent action. For selection use `accent-soft`, a 1-unit inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. Give the add row a dashed edge, plus and verb. Hide it during search.
+
+### WorkbenchList, WorkbenchDetail
+
+On wide layouts keep a 330-unit `pane` beside the flexible canvas. Scroll the selection into view with `spatial.default`. On narrow layouts show list or detail; Back restores the list. Allow search, scope and a hint footer. Before selection show an overview or EmptyState. Scroll the detail header’s tile, name, metadata and actions with content. Use `effects.fast` for row feedback. For a full-page change slide with `spatial.slow` and fade with `effects.slow`. Move the shared name and raise detail content with `spatial.default`. Within a pane fade outgoing content with `effects.fast` and incoming content with `effects.default`.
+
+### TopBar, Rail, NavigationBar
+
+Pair the title or breadcrumb with trailing actions. Use `bg-alt` for a wide Rail with labels or icons with tooltips. On narrow layouts use a bar or drawer as the app requires. Mark the current destination with a filled `accent-text` icon on `accent-soft` and a text label. Use `effects.fast` for interaction and selection colours and `spatial.fast` for the selection indicator’s shape. Slide bars and rails in or out and expand or collapse them with `spatial.default`. Fade changing titles and labels with `effects.default`.
+
+## Overlays
+
+### Popover, MenuItem, Tooltip
+
+Anchor to the trigger within the viewport. Expand and collapse Popover from its anchor with `spatial.default` and fade it with `effects.default`. Give menu rows a leading icon and verb, optional check or `danger-text`, and `effects.fast` for interaction colours and check opacity. Arrows move focus, Enter picks, Escape dismisses and restores trigger focus. Show an inverse Tooltip on hover or focus without actions. Fade it in and out with `effects.fast`.
+
+### Dialog, ConfirmDialog, Sheet, Drawer
+
+Use a centred prompt, bottom sheet, end drawer or standing panel. Raise overlays above a `scrim` with `elev` except scrim-only sheets. On open and close, scale dialogs and standing panels with `spatial.default` and fade them with `effects.default`. Fade all scrims with `effects.default`. Slide sheets and drawers from their edge with `spatial.default`, including expansion and collapse. Actions use Button feedback.
+
+Label by title. Trap focus in the top modal and restore it on close. Let Escape, Back or a scrim press dismiss only when safe. In ConfirmDialog focus Cancel first, use a primary or danger commit and lock dismissal during irreversible work.
+
+### ChoiceSheet, ModelPicker
+
+Follow Sheet focus, slide (`spatial.default`) and scrim fade (`effects.default`). Mark the current choice with a check. Group long lists and offer search. Show loading, no results or retry in place. Use `effects.fast` for row feedback and check opacity. Commit on pick; Cancel leaves the choice intact.
+
+### Snackbar
+
+Use `inverse` for a transient result with an optional `inverse-accent` action and matching focus outline. On hover and press, keep the `inverse` fill and `inverse-accent` text. Fade the action underline with `effects.fast`. Slide the Snackbar in and out with `spatial.default` and fade it with `effects.default`. Announce once without taking focus. Keep the action reachable and provide another route to recovery.
+
+## What stays in each app
+
+The shared list and detail layout does not prescribe either app’s workbench workflow. Use components where the app needs them; sharing a component does not require adding a feature.
+
+**Regent** owns its workbench’s status-first overview and ordering, overview row, many-kind radio grid, header stats, mobile drawer, ProviderLogo assets, live data subscriptions, key rotation, model grouping and multi-step selection. Its web utilities stay local: `useListKeyboard` handles arrows or j/k, slash search, Enter and Escape outside fields and modals; `useFlashOnChange` triggers the ListRow highlight on version change; `cn` composes classes.
+
+**Gloriana** owns its crown, bottom destinations, medium rail, expanded workbench, per-destination stacks and predictive Back. Character grids, Folder paths, Tags editor, favourites, drag reorder, pronoun forms, Default mark, avatar gradients and full-screen preview stay local.
+
+Gloriana builds its chat header, bubbles, quote and narration spans, composer, shortcut strip, Swipe controls, side panel and streaming cursor from shared primitives. Never animate individual words. User Themes override defaults globally, then per chat. Gloriana handles native rendering, keyboard insets, save/discard and offline behaviour.

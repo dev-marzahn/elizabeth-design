@@ -1,0 +1,6 @@
+{
+  "accent": {
+    "fill": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.357, 0.29, 0.62] } },
+    "onFill": { "$type": "color", "$value": "{text.inverse}" }
+  }
+}

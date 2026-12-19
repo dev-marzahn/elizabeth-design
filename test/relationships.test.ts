@@ -1,0 +1,60 @@
+import { expect, test } from "bun:test";
+import { themeOf, tokenOf } from "../generator/themes.ts";
+import { loadThemes } from "../scripts/tokens.ts";
+import { toHex } from "../scripts/values.ts";
+
+test("only accent roles and the warm shadow are app-specific sources", async () => {
+  const roles = ["accent", "accent-hover", "accent-fg", "accent-soft", "accent-ring", "accent-text", "accent-chip",
+    "inverse-accent", "primary-fixed", "primary-fixed-dim", "on-primary-fixed", "on-primary-fixed-variant", "shadow"];
+  for (const app of ["regent", "gloriana"]) {
+    for (const mode of ["light", "dark"]) {
+      const { accent } = await Bun.file(`${import.meta.dir}/../tokens/${app}/${mode}.json`).json();
+      expect(Object.keys(accent).sort()).toEqual(roles.toSorted());
+      expect(Object.keys(accent.shadow)).toEqual(["warm"]);
+    }
+  }
+});
+
+const fixed = {
+  "secondary-fixed": "surface-3",
+  "secondary-fixed-dim": "border-strong",
+  "on-secondary-fixed": "text",
+  "on-secondary-fixed-variant": "text-muted",
+};
+
+test("fixed roles, segment corners and translucent layers follow their source tokens", async () => {
+  const themes = await loadThemes(`${import.meta.dir}/..`);
+  if (!themes.ok) throw new Error(themes.problems.join());
+  for (const theme of themes.value) {
+    const light = themeOf(themes.value, theme.brand, "light");
+    const get = (path: string) => tokenOf(theme, path);
+    for (const [role, source] of Object.entries(fixed)) {
+      expect(get(role)).toEqual(tokenOf(light, source));
+      expect(get(role.replace("secondary", "tertiary"))).toEqual(get(role));
+    }
+    for (const path of theme.tokens.keys()) {
+      if (path.includes("primary-fixed")) expect(get(path)).toEqual(tokenOf(light, path));
+    }
+    const px = (path: string) => {
+      const token = get(path);
+      if (token.type !== "dimension" || token.value.unit !== "px") throw new Error(path);
+      return token.value.value;
+    };
+    expect(px("segment.radius")).toBe(px("radius.brand") - px("segment.inset"));
+    const color = (path: string) => {
+      const token = get(path);
+      if (token.type !== "color") throw new Error(path);
+      return toHex(token.value);
+    };
+    expect(color("accent-ring")).toBe(color("accent"));
+    expect(color("accent-chip")).toBe(color("accent-fg"));
+    const opposite = themeOf(themes.value, theme.brand, theme.mode === "light" ? "dark" : "light");
+    expect(get("inverse-accent")).toEqual(tokenOf(opposite, "accent"));
+    for (const [path, token] of theme.tokens) {
+      if (token.type !== "shadow") continue;
+      for (const layer of token.value) {
+        if (!layer.inset) expect(toHex(layer.color)).toBe(color(path === "shadow.warm" ? "accent" : "shadow-ink"));
+      }
+    }
+  }
+});
