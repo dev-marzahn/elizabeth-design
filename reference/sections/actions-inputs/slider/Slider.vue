@@ -99,7 +99,7 @@ function drag(event: PointerEvent): void {
             inputmode="decimal"
             :aria-label="`${label} in ${range.unit}`"
             :aria-invalid="unreadable || undefined"
-            placeholder="Not set"
+            placeholder="—"
             :disabled="disabled"
             @change="commitDraft"
           />
