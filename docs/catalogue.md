@@ -87,7 +87,7 @@ Use `surface`, `border` and `soft` shadow. Never nest panels. Fill an interactiv
 
 ### SettingsSection, SettingRow, SettingRowSkeleton
 
-Place the heading above a divided panel or grouped list. Pair the row title and wrapping explanation with a trailing control, stacking it below if space runs out. A chevron opens, a dropdown chooses and a switch toggles. Use `effects.fast` for row feedback and the trailing control’s own springs for its action. Expand or collapse the section with `spatial.default` and fade rows with `effects.default`. Match the text and control footprint in SettingRowSkeleton and follow Skeleton timing and `effects.fast` fade.
+Place the heading above a divided panel or grouped list, its text and chevron aligned with the rows’ text and trailing controls. Pair the row title and wrapping explanation with a trailing control, stacking it below if space runs out. A chevron opens, a dropdown opens the Select menu from anywhere on the row, and a switch toggles. Row fills take the `medium` corner, concentric with the panel. Use `effects.fast` for row feedback and the trailing control’s own springs for its action. Expand or collapse the section with `spatial.default` and fade rows with `effects.default`. Match the text and control footprint in SettingRowSkeleton and follow Skeleton timing and `effects.fast` fade.
 
 ### Tag, Note
 

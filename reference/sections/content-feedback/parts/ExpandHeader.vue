@@ -6,6 +6,7 @@ import { hasFlag, interactionFlags, type PressableState } from "../../../parts/s
 defineProps({
   open: { type: Boolean, required: true },
   state: { type: String as PropType<PressableState>, default: "Rest" },
+  over: { type: String as PropType<"panel" | "rows">, default: "panel" },
 });
 const emit = defineEmits<{ toggle: [] }>();
 </script>
@@ -14,7 +15,7 @@ const emit = defineEmits<{ toggle: [] }>();
   <button
     type="button"
     class="header rp-control rp-fills rp-bare"
-    :class="[interactionFlags(state), { open }]"
+    :class="[interactionFlags(state), over, { open }]"
     :disabled="hasFlag(state, 'is-disabled')"
     :aria-expanded="open"
     @click="emit('toggle')"
@@ -35,6 +36,11 @@ const emit = defineEmits<{ toggle: [] }>();
   border-radius: var(--radius-small);
   text-align: start;
   transition: background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.header.rows {
+  padding-inline: calc(var(--space-4) + var(--space-16));
+  border-radius: var(--radius-medium);
 }
 
 .turn {

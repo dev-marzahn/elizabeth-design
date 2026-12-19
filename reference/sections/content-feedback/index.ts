@@ -47,7 +47,7 @@ export default [
       {
         id: "settings-section",
         name: "SettingsSection, SettingRow, SettingRowSkeleton",
-        rule: "A heading over a divided panel of rows: a chevron opens, a dropdown chooses, a switch toggles, and the control stacks below the copy when space runs out. The skeleton row keeps the same footprint.",
+        rule: "A heading aligned with the row text over a divided panel of rows: a chevron opens, a dropdown opens the Select menu from anywhere on the row, a switch toggles, and the control stacks below the copy when space runs out. The skeleton row keeps the same footprint.",
         sample: SettingsSample,
         sizes: [
           { title: "SettingRow", variants: ["Chevron", "Dropdown", "Switch", "Stacked"], states: pressableStates, width: "own" },

@@ -26,6 +26,7 @@ defineExpose({ replay: showAgain });
 }
 
 .settings-live > :first-child {
-  justify-self: stretch;
+  inline-size: calc(var(--space-32) * 11);
+  max-inline-size: 100%;
 }
 </style>
