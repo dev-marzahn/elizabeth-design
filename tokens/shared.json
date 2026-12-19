@@ -290,6 +290,16 @@
     "touch": { "$type": "dimension", "$value": {"value": 48, "unit": "px"}, "$description": "Touch target minimum" },
     "dense": { "$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "Dense control minimum" }
   },
+  "list-row": {
+    "touch": { "$type": "dimension", "$value": {"value": 72, "unit": "px"}, "$description": "List row minimum height on touch" },
+    "dense": { "$type": "dimension", "$value": {"value": 56, "unit": "px"}, "$description": "List row minimum height on dense layouts" }
+  },
+  "list-pane": { "$type": "dimension", "$value": {"value": 330, "unit": "px"}, "$description": "WorkbenchList pane width beside the canvas" },
+  "avatar": {
+    "touch": { "$type": "dimension", "$value": {"value": 48, "unit": "px"}, "$description": "Avatar circle size on touch" },
+    "dense": { "$type": "dimension", "$value": {"value": 36, "unit": "px"}, "$description": "Avatar circle size on dense layouts" }
+  },
+  "image-tile": { "$type": "dimension", "$value": {"value": 56, "unit": "px"}, "$description": "ImageTile size" },
   "radius": {
     "none": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
     "tag": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },

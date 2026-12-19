@@ -1,0 +1,21 @@
+import type { IconName } from "../parts/Icon.vue";
+import { comparison, interactionStates } from "../parts/states.ts";
+
+export interface DestinationContent {
+  readonly key: string;
+  readonly icon: IconName;
+  readonly label: string;
+}
+
+export const destinations = [
+  { key: "home", icon: "home", label: "Home" },
+  { key: "library", icon: "folder", label: "Library" },
+  { key: "people", icon: "person", label: "People" },
+] as const satisfies readonly [DestinationContent, ...DestinationContent[]];
+
+export type NavigationDestination = (typeof destinations)[number];
+
+export const navigationTables = {
+  topBar: comparison("TopBar", ["Title", "Breadcrumb"], ["Rest"]),
+  destination: comparison("Destination", ["Rail, labelled", "Rail, icon", "NavigationBar"], [...interactionStates, "Current", "Current, focus"]),
+};
