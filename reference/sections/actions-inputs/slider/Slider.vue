@@ -57,6 +57,8 @@ function key(event: KeyboardEvent): void {
     PageDown: () => moveBy(-page),
     Home: () => (value.value = min),
     End: () => (value.value = max),
+    Delete: () => (value.value = undefined),
+    Backspace: () => (value.value = undefined),
   };
   const handle = keys[event.key];
   if (!handle) return;

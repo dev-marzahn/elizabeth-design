@@ -50,6 +50,14 @@ test("pressing either end of the visible track picks the minimum or the maximum"
   expect(slider.emitted("update:modelValue")).toEqual([[0], [500]]);
 });
 
+test("Delete or Backspace on a focused slider clears its value", async () => {
+  for (const key of ["Delete", "Backspace"]) {
+    const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue: 250 } });
+    await slider.get("[role='slider']").trigger("keydown", { key });
+    expect(slider.emitted("update:modelValue")).toEqual([[undefined]]);
+  }
+});
+
 test("the owner picker opens above its chip when the room below is too short, growing from the chip", async () => {
   vi.stubGlobal("innerHeight", 400);
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(800);
