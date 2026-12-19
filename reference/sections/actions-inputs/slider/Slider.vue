@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch, type PropType } from "vue";
 import type { Look } from "../../../parts/states.ts";
-import { fraction, placement, read, snap, spoken, valueAt, withUnit, type Range } from "./range.ts";
+import { fraction, placement, read, snap, spoken, valueAt, widestBound, withUnit, type Range } from "./range.ts";
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -89,16 +89,19 @@ function drag(event: PointerEvent): void {
     <div class="header">
       <span :id="labelId" class="type-label-medium">{{ label }}</span>
       <label class="rp-control rp-field-box amount type-label-large" :class="{ 'is-disabled': disabled }">
-        <input
-          v-model="draft"
-          class="rp-bare-input"
-          inputmode="decimal"
-          :aria-label="`${label} in ${range.unit}`"
-          :aria-invalid="unreadable || undefined"
-          placeholder="Not set"
-          :disabled="disabled"
-          @change="commitDraft"
-        />
+        <span class="digits">
+          <span class="widest" aria-hidden="true">{{ widestBound(range) }}</span>
+          <input
+            v-model="draft"
+            class="rp-bare-input"
+            inputmode="decimal"
+            :aria-label="`${label} in ${range.unit}`"
+            :aria-invalid="unreadable || undefined"
+            placeholder="Not set"
+            :disabled="disabled"
+            @change="commitDraft"
+          />
+        </span>
         <span class="unit">{{ range.unit }}</span>
       </label>
     </div>
@@ -160,8 +163,23 @@ function drag(event: PointerEvent): void {
   cursor: text;
 }
 
+.digits {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.digits > * {
+  grid-area: 1 / 1;
+}
+
+.widest {
+  visibility: hidden;
+  white-space: pre;
+}
+
 .amount input {
   field-sizing: content;
+  min-inline-size: 100%;
   text-align: end;
 }
 
@@ -189,6 +207,7 @@ function drag(event: PointerEvent): void {
   display: block;
   block-size: var(--target);
   touch-action: none;
+  user-select: none;
 }
 
 .rail::before {
