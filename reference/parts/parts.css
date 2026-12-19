@@ -400,7 +400,7 @@
 }
 
 .rp-field {
-  --field-labelled: calc(var(--target) + var(--space-8));
+  --field-labelled: var(--target-touch);
   --field-label-room: var(--type-body-small-line-height);
   --field-edge: calc((var(--field-labelled) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
   position: relative;
