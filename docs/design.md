@@ -73,16 +73,16 @@ Use `soft` for resting surfaces, `elevated` for lift and `elev` for overlays. Re
 
 ## Motion
 
-Start changes together and preserve position and focus. With reduced motion or system scale zero, jump to the end state, stop repeats and keep running indicators steady. Never use decorative loops. Native expressive controls can own their transitions.
+All motion uses one of the six Material 3 Expressive springs. The [catalogue](catalogue.md#shared-states) assigns a spring to each animated property. Spatial springs move, resize or reshape an element and may overshoot. Effects springs change colour or opacity without overshoot.
 
-| Tween | Duration | Use |
+| Choose by the extent of the change | Position, size or shape | Colour or opacity |
 | --- | --- | --- |
-| `standard` | 150 ms | Hover, press, selection, skeleton fade |
-| `enter` / `exit` | 300 / 200 ms | Appear or expand / remove or collapse |
-| `emphasized` | 300 ms | Placement and segment slides |
-| `scrub` | 400 ms | Linear predictive slide |
-| `live-flash` | 1200 ms | One changed-row highlight |
+| Fast: feedback within a control, such as a button press | `motion.spatial.fast` | `motion.effects.fast` |
+| Default: a component moving in its layout, such as a row or dialog | `motion.spatial.default` | `motion.effects.default` |
+| Slow: a large change of context, such as a full-page transition | `motion.spatial.slow` | `motion.effects.slow` |
 
-Use `spatialFast` for a small shared picture, `spatial` for a name, detail rise or scale, and `screen` for edges, containers and slides without bounce. Fade out with `effectsFast`, fade in or change colour with `effects`. Retarget springs from current position and velocity. For CSS, sample springs and the two-part `emphasized` path into a linear easing rather than approximating either with one cubic.
+Start related changes together. Preserve scroll position and focus. Follow a drag directly. On release or interruption, retarget from the current value and carry over the current velocity. For effects springs, reset that velocity to zero if it would cause overshoot. In CSS use the generated spring samples with their matching settle durations.
 
-Delay skeletons 300 ms. Show copy feedback for 1200 ms. The cursor starts on and steps every 500 ms.
+With reduced motion or system scale zero, jump to the end state, stop repeats and keep running indicators steady. Never use decorative loops.
+
+Three plain durations govern when a state changes: wait 300 ms before showing skeletons, hold copy feedback for 1200 ms and switch the cursor on or off every 500 ms, starting on. They do not set spring speeds.
