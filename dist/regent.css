@@ -208,7 +208,6 @@
   --focus-width: 2px;
   --focus-offset: 2px;
   --elevation-soft: 1px;
-  --elevation-elevated: 12px;
   --elevation-elev: 12px;
   --elevation-elev-popup: 6px;
   --elevation-warm-flat: 0px;
@@ -279,7 +278,6 @@
   --container-dim: #eae3d9;
   --container-bright: #ffffff;
   --elizabeth-shadow-soft: 0px 1px 2px 0px rgb(60 50 45 / 0.04);
-  --elizabeth-shadow-elevated: 0px 12px 28px -8px rgb(60 50 45 / 0.15);
   --elizabeth-shadow-elev: inset 0px 1px 0px 0px rgb(255 255 255 / 0.8), 0px 1px 2px 0px rgb(60 50 45 / 0.04), 0px 12px 36px -8px rgb(60 50 45 / 0.12);
   --accent: #a84d68;
   --accent-hover: #93405a;
@@ -348,7 +346,6 @@
   --container-dim: #0e0d0c;
   --container-bright: #2d2925;
   --elizabeth-shadow-soft: 0px 1px 2px 0px rgb(0 0 0 / 0.3);
-  --elizabeth-shadow-elevated: 0px 12px 28px -8px rgb(0 0 0 / 0.5);
   --elizabeth-shadow-elev: inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), 0px 1px 2px 0px rgb(0 0 0 / 0.4), 0px 16px 48px -8px rgb(0 0 0 / 0.55);
   --accent: #e596ad;
   --accent-hover: #ebabbe;
@@ -365,7 +362,6 @@
 
 :root, .dark {
   --shadow-soft: var(--elizabeth-shadow-soft);
-  --shadow-elevated: var(--elizabeth-shadow-elevated);
   --shadow-elev: var(--elizabeth-shadow-elev);
   --shadow-warm: var(--elizabeth-shadow-warm);
 }
@@ -431,7 +427,6 @@
   --color-container-dim: var(--container-dim);
   --color-container-bright: var(--container-bright);
   --shadow-soft: var(--elizabeth-shadow-soft);
-  --shadow-elevated: var(--elizabeth-shadow-elevated);
   --shadow-elev: var(--elizabeth-shadow-elev);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);

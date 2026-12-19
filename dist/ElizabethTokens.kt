@@ -220,7 +220,6 @@ object ElizabethTokens {
   val focusWidth: Dp = 2.dp
   val focusOffset: Dp = 2.dp
   val elevationSoft: Dp = 1.dp
-  val elevationElevated: Dp = 12.dp
   val elevationElev: Dp = 12.dp
   val elevationElevPopup: Dp = 6.dp
   val elevationWarmFlat: Dp = 0.dp
@@ -295,7 +294,6 @@ class ElizabethScheme(
   val containerDim: Color,
   val containerBright: Color,
   val shadowSoft: List<ElizabethShadow>,
-  val shadowElevated: List<ElizabethShadow>,
   val shadowElev: List<ElizabethShadow>,
   val accent: Color,
   val accentHover: Color,
@@ -365,7 +363,6 @@ val ElizabethLight: ElizabethScheme = ElizabethScheme(
   containerDim = Color(0xFFE7E4DF),
   containerBright = Color(0xFFFFFFFF),
   shadowSoft = listOf(ElizabethShadow(Color(0x0A383331), 0.dp, 1.dp, 2.dp, 0.dp, inset = false)),
-  shadowElevated = listOf(ElizabethShadow(Color(0x26383331), 0.dp, 12.dp, 28.dp, (-8).dp, inset = false)),
   shadowElev = listOf(ElizabethShadow(Color(0xCCFFFFFF), 0.dp, 1.dp, 0.dp, 0.dp, inset = true), ElizabethShadow(Color(0x0A383331), 0.dp, 1.dp, 2.dp, 0.dp, inset = false), ElizabethShadow(Color(0x1F383331), 0.dp, 12.dp, 36.dp, (-8).dp, inset = false)),
   accent = Color(0xFF5B4A9E),
   accentHover = Color(0xFF493886),
@@ -435,7 +432,6 @@ val ElizabethDark: ElizabethScheme = ElizabethScheme(
   containerDim = Color(0xFF0E0D0D),
   containerBright = Color(0xFF2B2928),
   shadowSoft = listOf(ElizabethShadow(Color(0x4D000000), 0.dp, 1.dp, 2.dp, 0.dp, inset = false)),
-  shadowElevated = listOf(ElizabethShadow(Color(0x80000000), 0.dp, 12.dp, 28.dp, (-8).dp, inset = false)),
   shadowElev = listOf(ElizabethShadow(Color(0x0DFFFFFF), 0.dp, 1.dp, 0.dp, 0.dp, inset = true), ElizabethShadow(Color(0x66000000), 0.dp, 1.dp, 2.dp, 0.dp, inset = false), ElizabethShadow(Color(0x8C000000), 0.dp, 16.dp, 48.dp, (-8).dp, inset = false)),
   accent = Color(0xFFBFB0FF),
   accentHover = Color(0xFFD1C6FF),

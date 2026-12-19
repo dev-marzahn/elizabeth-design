@@ -367,11 +367,6 @@
       "$value": { "value": 1, "unit": "px" },
       "$description": "Native elevation for shadow.soft"
     },
-    "elevated": {
-      "$type": "dimension",
-      "$value": { "value": 12, "unit": "px" },
-      "$description": "Native elevation for shadow.elevated"
-    },
     "elev": {
       "$type": "dimension",
       "$value": { "value": 12, "unit": "px" },

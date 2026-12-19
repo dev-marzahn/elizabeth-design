@@ -26,12 +26,13 @@ const emit = defineEmits<{ toggle: [] }>();
 <style scoped>
 .expandable {
   display: grid;
+  align-content: start;
   padding: var(--space-8);
 }
 
 .body {
   margin: 0;
-  padding: var(--ring-room) var(--space-12) var(--space-12);
+  padding: var(--ring-room) var(--space-12) var(--space-8);
   color: var(--text-muted);
   text-align: start;
 }

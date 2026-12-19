@@ -199,18 +199,6 @@
       "$description": "Soft rest shadow",
       "$extensions": { "elizabeth-design": {"neutral": true} }
     },
-    "elevated": {
-      "$type": "shadow",
-      "$value": {
-        "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.5, "hex": "#000000" },
-        "offsetX": { "value": 0, "unit": "px" },
-        "offsetY": { "value": 12, "unit": "px" },
-        "blur": { "value": 28, "unit": "px" },
-        "spread": { "value": -8, "unit": "px" }
-      },
-      "$description": "Elevated surface",
-      "$extensions": { "elizabeth-design": {"neutral": true} }
-    },
     "elev": {
       "$type": "shadow",
       "$value": [
