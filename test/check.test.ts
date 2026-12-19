@@ -66,8 +66,25 @@ test("one dark control below 3:1 fails even when every text pair passes", async 
   const result = run("check", project);
   expect(result.output).not.toContain("dist/");
   expect(result.passed).toBe(false);
-  expect(result.output).toContain("gloriana dark  control accent.fill on surface.base  1.00:1  FAIL, below 3:1");
+  expect(result.output).toContain("gloriana dark  control fill on surface.base  1.00:1  FAIL, below 3:1");
   expect(result.output).not.toMatch(/text .*FAIL/);
+});
+
+test("a pair on a translucent background is measured over the layer it names", async () => {
+  const project = await copyOfFixture();
+  const veil = `"veil": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.6 } },\n  "surface": {`;
+  for (const mode of ["light", "dark"]) await edit(project, `tokens/${mode}.json`, (text) => text.replace('"surface": {', veil));
+  const pairs = (base: string) => (text: string) =>
+    text.replace("\n]", `,\n  { "foreground": "text.inverse", "background": "veil",${base} "role": "text" }\n]`);
+
+  await edit(project, "tokens/contrast.json", pairs(""));
+  const unlayered = run("check", project);
+  expect(unlayered.passed).toBe(false);
+  expect(unlayered.output).toContain(`veil is translucent, so its contrast depends on what lies under it; name what lies under it with "over"`);
+
+  await edit(project, "tokens/contrast.json", (text) => text.replace('"background": "veil",', '"background": "veil", "over": "text.inverse",'));
+  const layered = run("check", project);
+  expect(layered.output).toContain("regent light   text    text.inverse on veil over text.inverse  5.74:1  ok");
 });
 
 test("an accent token only one app defines fails the check", async () => {

@@ -1,3 +1,11 @@
+import { byte } from "./srgb.ts";
+
+export const pixelsPerRem = 16;
+
+export function isTypePath(path: string): boolean {
+  return path.startsWith("type.");
+}
+
 export type Color = {
   readonly components: readonly [number, number, number];
   readonly alpha: number;
@@ -50,7 +58,14 @@ function parseColor(raw: unknown): Color | undefined {
   const [red, green, blue] = components;
   if (!isUnitInterval(red) || !isUnitInterval(green) || !isUnitInterval(blue)) return undefined;
   if (!isUnitInterval(alpha)) return undefined;
-  return { components: [red, green, blue], alpha };
+  const color: Color = { components: [red, green, blue], alpha };
+  const hex = raw["hex"];
+  if (hex !== undefined && (typeof hex !== "string" || hex.toLowerCase() !== toHex(color))) return undefined;
+  return color;
+}
+
+export function toHex({ components }: Color): string {
+  return `#${components.map((channel) => byte(channel).toString(16).padStart(2, "0")).join("")}`;
 }
 
 function parseMeasure<Unit extends string>(
@@ -104,7 +119,9 @@ function parseShadow(raw: unknown): readonly Shadow[] | undefined {
 }
 
 const expectedValue: Record<TokenType, string> = {
-  color: '{ "colorSpace": "srgb", "components": [r, g, b] } with components and an optional alpha in 0..1',
+  color:
+    '{ "colorSpace": "srgb", "components": [r, g, b] } with components and an optional alpha in 0..1, ' +
+    'and an optional "hex" that matches the components',
   dimension: '{ "value": <number>, "unit": "px" | "rem" }',
   duration: '{ "value": <number ≥ 0>, "unit": "ms" | "s" }',
   cubicBezier: "[x1, y1, x2, y2] with x1 and x2 in 0..1",

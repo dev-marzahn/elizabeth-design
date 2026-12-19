@@ -29,8 +29,12 @@ A product that takes its look from Elizabeth Design: Regent or Gloriana.
 _Avoid_: Consumer, client, brand
 
 **Accent set**:
-The group of colours that differ between apps. Each app has one, with the same token paths.
+The colours and shadows that differ between apps, led by `accent`. Each app has one, with the same token paths.
 _Avoid_: Brand colours, primary palette
+
+**Neutral**:
+A shared colour or shadow written once with Regent's value, whose chroma every other app scales to its own accent's warmth.
+_Avoid_: Grey, base colour
 
 **Mode**:
 Light or dark.

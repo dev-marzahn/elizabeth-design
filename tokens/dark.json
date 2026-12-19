@@ -1,1 +1,234 @@
-{}
+{
+  "bg": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.0706, 0.0667, 0.0627], "hex": "#121110" },
+    "$description": "Canvas",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "bg-alt": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.0549, 0.051, 0.0471], "hex": "#0e0d0c" },
+    "$description": "Rail, sunken chrome",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "pane": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.0863, 0.0784, 0.0706], "hex": "#161412" },
+    "$description": "List pane",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "surface": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.102, 0.0941, 0.0863], "hex": "#1a1816" },
+    "$description": "Raised",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "surface-2": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.1373, 0.1255, 0.1137], "hex": "#23201d" },
+    "$description": "Hover, track",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "surface-3": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.1765, 0.1608, 0.1451], "hex": "#2d2925" },
+    "$description": "Pressed",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "text": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.9059, 0.898, 0.8941], "hex": "#e7e5e4" },
+    "$description": "Names, values",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "text-muted": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.7216, 0.698, 0.6784], "hex": "#b8b2ad" },
+    "$description": "Secondary lines, icons",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "text-subtle": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.6118, 0.5804, 0.5569], "hex": "#9c948e" },
+    "$description": "Labels, times, hints",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "on-neutral": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.0706, 0.0667, 0.0627], "hex": "#121110" },
+    "$description": "On muted or subtle fills",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "border-strong": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.2078, 0.1961, 0.1882], "hex": "#353230" },
+    "$description": "Fields, secondary actions",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "border": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.1451, 0.1373, 0.1294], "hex": "#252321" },
+    "$description": "Panels, bar edges",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "border-subtle": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.1176, 0.1098, 0.1059], "hex": "#1e1c1b" },
+    "$description": "Inner dividers",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "inverse": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.9608, 0.9608, 0.9569], "hex": "#f5f5f4" },
+    "$description": "Transient feedback",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "inverse-fg": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.1098, 0.098, 0.0902], "hex": "#1c1917" },
+    "$description": "Inverse content",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "scrim": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.6, "hex": "#000000" },
+    "$description": "Modal backdrop",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "paused": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.3412, 0.3255, 0.3059], "hex": "#57534e" },
+    "$description": "Turned off",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "shadow-ink": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "hex": "#000000" },
+    "$description": "Shadows",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "on-avatar": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+    "$description": "Image labels on a shaded picture"
+  },
+  "picture-shade": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.55, "hex": "#000000" },
+    "$description": "Shade under image labels: 55% at least, up to 72%"
+  },
+  "success": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.0627, 0.7255, 0.5059], "hex": "#10b981" },
+    "$description": "Working: a decorative core inside a success-text perimeter"
+  },
+  "success-text": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.2039, 0.8275, 0.6], "hex": "#34d399" },
+    "$description": "Working, as words and meaningful symbols"
+  },
+  "warning": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.9608, 0.6196, 0.0431], "hex": "#f59e0b" },
+    "$description": "Degraded: a decorative core inside a warning-text perimeter"
+  },
+  "warning-text": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.9843, 0.749, 0.1412], "hex": "#fbbf24" },
+    "$description": "Degraded, as words and meaningful symbols"
+  },
+  "info": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.0549, 0.6471, 0.9137], "hex": "#0ea5e9" },
+    "$description": "Ready: a decorative core inside an info-text perimeter"
+  },
+  "info-text": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.2196, 0.7412, 0.9725], "hex": "#38bdf8" },
+    "$description": "Ready, as words and meaningful symbols"
+  },
+  "paused-text": { "$type": "color", "$value": "{text-muted}", "$description": "Turned off, as words and meaningful symbols" },
+  "danger": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.9373, 0.2667, 0.2667], "hex": "#ef4444" },
+    "$description": "Destructive confirmation fill; never text"
+  },
+  "on-danger": { "$type": "color", "$value": "{inverse-fg}", "$description": "Content on danger" },
+  "danger-text": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.9725, 0.4431, 0.4431], "hex": "#f87171" },
+    "$description": "Failure text, pressed danger fill"
+  },
+  "danger-soft": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.1647, 0.0824, 0.0784], "hex": "#2a1514" },
+    "$description": "Failure panel"
+  },
+  "danger-border": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.2941, 0.1176, 0.1098], "hex": "#4b1e1c" },
+    "$description": "Failure panel edge"
+  },
+  "container-lowest": { "$type": "color", "$value": "{bg-alt}" },
+  "container-low": { "$type": "color", "$value": "{pane}" },
+  "container-middle": { "$type": "color", "$value": "{surface}" },
+  "container-high": { "$type": "color", "$value": "{surface-2}" },
+  "container-highest": { "$type": "color", "$value": "{surface-3}" },
+  "container-dim": { "$type": "color", "$value": "{bg-alt}" },
+  "container-bright": { "$type": "color", "$value": "{surface-3}" },
+  "shadow": {
+    "soft": {
+      "$type": "shadow",
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.3, "hex": "#000000" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 1, "unit": "px" },
+        "blur": { "value": 2, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$description": "Soft rest shadow",
+      "$extensions": { "elizabeth-design": {"neutral": true} }
+    },
+    "elevated": {
+      "$type": "shadow",
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.5, "hex": "#000000" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 12, "unit": "px" },
+        "blur": { "value": 28, "unit": "px" },
+        "spread": { "value": -8, "unit": "px" }
+      },
+      "$description": "Elevated surface",
+      "$extensions": { "elizabeth-design": {"neutral": true} }
+    },
+    "elev": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.05, "hex": "#ffffff" },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" },
+          "inset": true
+        },
+        {
+          "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4, "hex": "#000000" },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.55, "hex": "#000000" },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 16, "unit": "px" },
+          "blur": { "value": 48, "unit": "px" },
+          "spread": { "value": -8, "unit": "px" }
+        }
+      ],
+      "$description": "Popups and menus",
+      "$extensions": { "elizabeth-design": {"neutral": true} }
+    }
+  }
+}

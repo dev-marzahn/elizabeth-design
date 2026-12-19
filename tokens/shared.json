@@ -1,1 +1,460 @@
-{}
+{
+  "font": {
+    "ui": { "$type": "fontFamily", "$value": ["Inter", "sans-serif"], "$description": "Inter 4.1: 400, 500, 600" },
+    "display": {
+      "$type": "fontFamily",
+      "$value": ["Literata", "serif"],
+      "$description": "Literata 3.103: 400 and 700, upright and italic"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": ["JetBrains Mono", "monospace"],
+      "$description": "JetBrains Mono 2.304: 400"
+    }
+  },
+  "type": {
+    "displayLarge": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": -0.25, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 57, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 64, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 57, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 64, "unit": "px"} }
+      }
+    },
+    "displayMedium": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 45, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 52, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 45, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 52, "unit": "px"} }
+      }
+    },
+    "displaySmall": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 36, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 44, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 36, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 44, "unit": "px"} }
+      }
+    },
+    "headlineLarge": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": -0.6, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 30, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 36, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 30, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 36, "unit": "px"} }
+      }
+    },
+    "headlineMedium": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": -0.56, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 28, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 34, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 28, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 34, "unit": "px"} }
+      }
+    },
+    "headlineSmall": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": -0.36, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 32, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 32, "unit": "px"} }
+      }
+    },
+    "titleLarge": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": -0.2, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 28, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 28, "unit": "px"} }
+      }
+    },
+    "titleMedium": {
+      "family": { "$type": "fontFamily", "$value": "{font.ui}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 13, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 18, "unit": "px"} }
+      }
+    },
+    "titleSmall": {
+      "family": { "$type": "fontFamily", "$value": "{font.ui}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 13, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 18, "unit": "px"} }
+      }
+    },
+    "bodyLarge": {
+      "family": { "$type": "fontFamily", "$value": "{font.ui}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 13, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 18, "unit": "px"} }
+      }
+    },
+    "bodyMedium": {
+      "family": { "$type": "fontFamily", "$value": "{font.ui}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 12, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} }
+      }
+    },
+    "bodySmall": {
+      "family": { "$type": "fontFamily", "$value": "{font.ui}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 12, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 11, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} }
+      }
+    },
+    "labelLarge": {
+      "family": { "$type": "fontFamily", "$value": "{font.ui}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 13, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 18, "unit": "px"} }
+      }
+    },
+    "labelMedium": {
+      "family": { "$type": "fontFamily", "$value": "{font.ui}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 12, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 12, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} }
+      }
+    },
+    "labelSmall": {
+      "family": { "$type": "fontFamily", "$value": "{font.ui}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 12, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 11, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} }
+      }
+    },
+    "message": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 15, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 15, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} }
+      }
+    },
+    "messageDetail": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 22, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 22, "unit": "px"} }
+      }
+    },
+    "reading": {
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 25, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 25, "unit": "px"} }
+      }
+    },
+    "code": {
+      "family": { "$type": "fontFamily", "$value": "{font.mono}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+      "touch": {
+        "size": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} }
+      },
+      "dense": {
+        "size": { "$type": "dimension", "$value": {"value": 12, "unit": "px"} },
+        "line-height": { "$type": "dimension", "$value": {"value": 18, "unit": "px"} }
+      }
+    }
+  },
+  "space": {
+    "0": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+    "2": { "$type": "dimension", "$value": {"value": 2, "unit": "px"} },
+    "4": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },
+    "6": { "$type": "dimension", "$value": {"value": 6, "unit": "px"} },
+    "8": { "$type": "dimension", "$value": {"value": 8, "unit": "px"} },
+    "10": { "$type": "dimension", "$value": {"value": 10, "unit": "px"} },
+    "12": { "$type": "dimension", "$value": {"value": 12, "unit": "px"} },
+    "14": { "$type": "dimension", "$value": {"value": 14, "unit": "px"} },
+    "16": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} },
+    "20": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} },
+    "24": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} },
+    "32": { "$type": "dimension", "$value": {"value": 32, "unit": "px"} }
+  },
+  "hairline": { "$type": "dimension", "$value": {"value": 1, "unit": "px"} },
+  "gutter": {
+    "touch": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} },
+    "detail": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} },
+    "list-header": { "$type": "dimension", "$value": {"value": 12, "unit": "px"} }
+  },
+  "icon": {
+    "default": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} },
+    "small": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} },
+    "inline": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} }
+  },
+  "target": {
+    "touch": { "$type": "dimension", "$value": {"value": 48, "unit": "px"}, "$description": "Touch target minimum" },
+    "dense": { "$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "Dense control minimum" }
+  },
+  "radius": {
+    "none": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
+    "tag": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },
+    "brand": { "$type": "dimension", "$value": {"value": 10, "unit": "px"}, "$description": "Inputs, rows, buttons" },
+    "brand-lg": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Panels, modals, bubbles" },
+    "pill": { "$type": "dimension", "$value": {"value": 9999, "unit": "px"}, "$description": "Half the shorter edge" }
+  },
+  "segment": {
+    "inset": { "$type": "dimension", "$value": {"value": 3, "unit": "px"} },
+    "radius": {
+      "$type": "dimension",
+      "$value": { "value": 7, "unit": "px" },
+      "$description": "Inner radius: brand minus the segment inset"
+    }
+  },
+  "disabled-alpha": { "$type": "number", "$value": 0.38, "$description": "Disabled content; no shadow or interaction fills" },
+  "focus": {
+    "width": {
+      "$type": "dimension",
+      "$value": { "value": 2, "unit": "px" },
+      "$description": "Opaque accent outline, outside the clip"
+    },
+    "offset": { "$type": "dimension", "$value": {"value": 2, "unit": "px"} }
+  },
+  "elevation": {
+    "soft": {
+      "$type": "dimension",
+      "$value": { "value": 1, "unit": "px" },
+      "$description": "Native elevation for shadow.soft"
+    },
+    "elevated": {
+      "$type": "dimension",
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "Native elevation for shadow.elevated"
+    },
+    "elev": {
+      "$type": "dimension",
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "Native elevation for shadow.elev"
+    },
+    "elev-popup": {
+      "$type": "dimension",
+      "$value": { "value": 6, "unit": "px" },
+      "$description": "Native elevation for shadow.elev on a popup"
+    },
+    "warm-flat": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "Native elevation for the flat variant of shadow.warm"
+    }
+  },
+  "motion": {
+    "standard": {
+      "duration": {
+        "$type": "duration",
+        "$value": { "value": 150, "unit": "ms" },
+        "$description": "Hover, press, selection, skeleton fade"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": [0.2, 0, 0, 1],
+        "$description": "Hover, press, selection, skeleton fade"
+      }
+    },
+    "enter": {
+      "duration": { "$type": "duration", "$value": {"value": 300, "unit": "ms"}, "$description": "Appear, expand" },
+      "easing": { "$type": "cubicBezier", "$value": [0.05, 0.7, 0.1, 1], "$description": "Appear, expand" }
+    },
+    "exit": {
+      "duration": { "$type": "duration", "$value": {"value": 200, "unit": "ms"}, "$description": "Remove, collapse" },
+      "easing": { "$type": "cubicBezier", "$value": [0.3, 0, 0.8, 0.15], "$description": "Remove, collapse" }
+    },
+    "emphasized": {
+      "duration": {
+        "$type": "duration",
+        "$value": { "value": 300, "unit": "ms" },
+        "$description": "Placement, segment slide"
+      },
+      "easing": {
+        "start": {
+          "$type": "cubicBezier",
+          "$value": [0.3, 0, 0.8, 0.15],
+          "$description": "First part of the path, from 0, 0 to the joint"
+        },
+        "end": {
+          "$type": "cubicBezier",
+          "$value": [0.05, 0.7, 0.1, 1],
+          "$description": "Second part of the path, from the joint to 1, 1"
+        },
+        "joint-x": { "$type": "number", "$value": 0.166666, "$description": "Where the two parts meet: progress in time" },
+        "joint-y": { "$type": "number", "$value": 0.4, "$description": "Where the two parts meet: progress in value" }
+      }
+    },
+    "scrub": {
+      "duration": { "$type": "duration", "$value": {"value": 400, "unit": "ms"}, "$description": "Predictive slide" },
+      "easing": { "$type": "cubicBezier", "$value": [0, 0, 1, 1], "$description": "Predictive slide" }
+    },
+    "live-flash": {
+      "duration": {
+        "$type": "duration",
+        "$value": { "value": 1200, "unit": "ms" },
+        "$description": "One changed-row highlight"
+      },
+      "easing": { "$type": "cubicBezier", "$value": [0, 0, 0.58, 1], "$description": "One changed-row highlight" }
+    },
+    "skeleton-delay": { "$type": "duration", "$value": {"value": 300, "unit": "ms"} },
+    "copy-feedback": { "$type": "duration", "$value": {"value": 1200, "unit": "ms"} },
+    "cursor-half-period": { "$type": "duration", "$value": {"value": 500, "unit": "ms"}, "$description": "A step, on first" },
+    "spring": {
+      "spatialFast": {
+        "damping-ratio": { "$type": "number", "$value": 0.6, "$description": "Small shared picture, about 10% overshoot" },
+        "stiffness": { "$type": "number", "$value": 800, "$description": "Small shared picture, about 10% overshoot" }
+      },
+      "spatial": {
+        "damping-ratio": { "$type": "number", "$value": 0.8, "$description": "Name, detail rise, scale, about 1.5% overshoot" },
+        "stiffness": { "$type": "number", "$value": 380, "$description": "Name, detail rise, scale, about 1.5% overshoot" }
+      },
+      "screen": {
+        "damping-ratio": { "$type": "number", "$value": 1, "$description": "Edges, containers and slides, no bounce" },
+        "stiffness": { "$type": "number", "$value": 550, "$description": "Edges, containers and slides, no bounce" }
+      },
+      "effectsFast": {
+        "damping-ratio": { "$type": "number", "$value": 1, "$description": "Outgoing fade" },
+        "stiffness": { "$type": "number", "$value": 3800, "$description": "Outgoing fade" }
+      },
+      "effects": {
+        "damping-ratio": { "$type": "number", "$value": 1, "$description": "Incoming fade, colour" },
+        "stiffness": { "$type": "number", "$value": 1600, "$description": "Incoming fade, colour" }
+      }
+    },
+    "settle": {
+      "bounds": {
+        "$type": "dimension",
+        "$value": { "value": 1, "unit": "px" },
+        "$description": "A spring on bounds settles within this distance"
+      },
+      "alpha": { "$type": "number", "$value": 0.01, "$description": "A spring on alpha settles within this difference" }
+    }
+  },
+  "secondary-fixed": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.9176, 0.8902, 0.851], "hex": "#eae3d9" },
+    "$description": "Fixed role: surface-3 in light, in both modes",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "secondary-fixed-dim": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.8392, 0.8078, 0.7608], "hex": "#d6cec2" },
+    "$description": "Fixed role: border-strong in light, in both modes",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "on-secondary-fixed": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.1098, 0.098, 0.0902], "hex": "#1c1917" },
+    "$description": "Fixed role: text in light, in both modes",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "on-secondary-fixed-variant": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.3098, 0.2902, 0.2706], "hex": "#4f4a45" },
+    "$description": "Fixed role: text-muted in light, in both modes",
+    "$extensions": { "elizabeth-design": {"neutral": true} }
+  },
+  "tertiary-fixed": { "$type": "color", "$value": "{secondary-fixed}" },
+  "tertiary-fixed-dim": { "$type": "color", "$value": "{secondary-fixed-dim}" },
+  "on-tertiary-fixed": { "$type": "color", "$value": "{on-secondary-fixed}" },
+  "on-tertiary-fixed-variant": { "$type": "color", "$value": "{on-secondary-fixed-variant}" }
+}

@@ -13,12 +13,15 @@ bun run check
 
 | Path | Holds |
 | --- | --- |
-| `tokens/shared.json` | Tokens with one value in every theme: spacing, radius, type, motion |
-| `tokens/light.json`, `tokens/dark.json` | Shared colours for each mode |
+| `tokens/shared.json` | Mode-independent tokens: spacing, radius, type, motion and fixed neutrals (these vary by app using the light accent share) |
+| `tokens/light.json`, `tokens/dark.json` | Shared colours and shadows for each mode |
 | `tokens/regent/`, `tokens/gloriana/` | Each app's accent set, one file per mode |
 | `tokens/contrast.json` | The contrast pairs the check measures |
 | `generator/` | Turns the tokens into each output |
 | `dist/` | The generated outputs; never edit them by hand |
+| `dist/regent.css` | Regent's custom properties: `:root` for light, `.dark` for the values that change, and a Tailwind `@theme inline` block |
+| `dist/ElizabethTokens.kt` | Gloriana's Compose values: `ElizabethTokens` for shared tokens, `ElizabethLight` and `ElizabethDark` schemes |
+| `dist/swatches.html` | Every token in the four themes, with motion played on request; open it from a checkout so the fonts load |
 | `scripts/` | The `generate` and `check` commands: reading and validating tokens, contrast, comparing outputs |
 | `test/` | Tests of the check, on fixtures in `test/fixtures/` |
 
@@ -26,41 +29,34 @@ Each app's theme is `shared.json`, its mode's file and its own accent file for t
 
 ## Add or change a token
 
-1. Pick the file from the layout above. A colour that is the same for both apps goes in `light.json` and `dark.json`, with a value in each. An accent colour goes in all four accent files. An app's file holds only the `accent` group, and every theme must end up with the same token paths.
-2. Add the token inside its group. Every token states its `$type`. On an empty checkout, put this in **both** `tokens/light.json` and `tokens/dark.json` to try the same pair in every theme:
+1. Pick the file from the layout above. A colour that is the same for both apps goes in `light.json` and `dark.json`, with a value in each. An accent colour goes in all four accent files. An app's file holds only the `accent` group of colours and shadows. Its group prefix belongs to the source, not the public names: `accent.accent` becomes `accent`, `accent.shadow.warm` becomes `shadow.warm`. Use source paths in aliases and public names in contrast pairs. All themes must have the same paths and types.
+2. Give every token a `$type`. Start paths with a letter and use ASCII letters, digits and hyphens within each segment. For example, add this property alongside `text` in **both** `tokens/light.json` and `tokens/dark.json`, keeping the existing tokens:
 
    ```json
    {
-     "surface": {
-       "base": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [1, 1, 1] } }
-     },
-     "text": {
-       "secondary": {
-         "$type": "color",
-         "$value": { "colorSpace": "srgb", "components": [0.36, 0.34, 0.4] },
-         "$description": "Supporting text on a surface"
-       }
-     }
+     "supporting-text": { "$type": "color", "$value": "{text-muted}" }
    }
    ```
 
    To reuse another token's value, write its path in braces as the value: `"$value": "{text.primary}"`. Both tokens must have the same `$type`. Shared aliases can only reference shared tokens. Mode aliases can reference shared tokens or tokens in the same mode file. Only accent files can reference accent colours.
+
+   A neutral colour or shadow is written once, with Regent's value, and marked `"$extensions": { "elizabeth-design": { "neutral": true } }`. Every other app gets it with its chroma scaled to that app's accent: warmth is the cosine of the accent's OKLCH hue minus 75°, and the share kept is 1 − (Regent's warmth − the app's warmth) / 2 for that mode. Lightness and hue stay; a colour with chroma under 0.0005 passes through. Neutrals in `shared.json` use the light share. Mark the original token in a shared or mode file, never an alias.
 3. If the token is a text or control colour, add every background it appears on to `tokens/contrast.json`:
 
    ```json
    [
-     { "foreground": "text.secondary", "background": "surface.base", "role": "text" }
+     { "foreground": "supporting-text", "background": "surface", "role": "text" }
    ]
    ```
 
-   The background must be opaque (omit `alpha` or set it to `1`). `text` needs 4.5:1 and `control` needs 3:1, in every theme.
+   A translucent background needs `"over"`, the opaque token it lies on: `{ "foreground": "accent-fg", "background": "accent-chip", "over": "accent", "role": "control" }`. The one exception to a token path is `"over": "#ffffff"`: the fixed opaque white reference for the brightest possible picture, independent of the label colour. The check rounds only the inputs to emitted 8-bit sRGB channels with CSS decimal alpha or Kotlin byte alpha. It keeps fractional channels when blending layers and measuring luminance. `text` needs 4.5:1 and `control` needs 3:1, in every theme.
 4. Run `bun run generate`, then `bun run check`, and commit the token files and `dist/` together.
 
 ### Supported types and values
 
 | `$type` | `$value` |
 | --- | --- |
-| `color` | `{ "colorSpace": "srgb", "components": [r, g, b], "alpha": a }`, each from 0 to 1; `alpha` is optional |
+| `color` | `{ "colorSpace": "srgb", "components": [r, g, b], "alpha": a }`, each from 0 to 1; `alpha` is optional, and an optional `"hex": "#rrggbb"` must match the components |
 | `dimension` | `{ "value": 16, "unit": "px" }`; the unit is `px` or `rem` |
 | `duration` | `{ "value": 200, "unit": "ms" }`; the unit is `ms` or `s` |
 | `cubicBezier` | `[x1, y1, x2, y2]`, with `x1` and `x2` from 0 to 1 |

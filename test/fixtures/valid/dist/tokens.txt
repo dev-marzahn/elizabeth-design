@@ -6,8 +6,8 @@ motion.standard = [0.2,0,0,1]
 surface.base = {"components":[1,1,1],"alpha":1}
 text.primary = {"components":[0.1,0.1,0.1],"alpha":1}
 text.inverse = {"components":[1,1,1],"alpha":1}
-accent.fill = {"components":[0.55,0.25,0.35],"alpha":1}
-accent.onFill = {"components":[1,1,1],"alpha":1}
+fill = {"components":[0.55,0.25,0.35],"alpha":1}
+onFill = {"components":[1,1,1],"alpha":1}
 
 [regent dark]
 space.md = {"value":16,"unit":"px"}
@@ -17,8 +17,8 @@ motion.standard = [0.2,0,0,1]
 surface.base = {"components":[0.1,0.1,0.1],"alpha":1}
 text.primary = {"components":[0.93,0.93,0.93],"alpha":1}
 text.inverse = {"components":[0.1,0.1,0.1],"alpha":1}
-accent.fill = {"components":[0.85,0.6,0.7],"alpha":1}
-accent.onFill = {"components":[0.1,0.1,0.1],"alpha":1}
+fill = {"components":[0.85,0.6,0.7],"alpha":1}
+onFill = {"components":[0.1,0.1,0.1],"alpha":1}
 
 [gloriana light]
 space.md = {"value":16,"unit":"px"}
@@ -28,8 +28,8 @@ motion.standard = [0.2,0,0,1]
 surface.base = {"components":[1,1,1],"alpha":1}
 text.primary = {"components":[0.1,0.1,0.1],"alpha":1}
 text.inverse = {"components":[1,1,1],"alpha":1}
-accent.fill = {"components":[0.357,0.29,0.62],"alpha":1}
-accent.onFill = {"components":[1,1,1],"alpha":1}
+fill = {"components":[0.357,0.29,0.62],"alpha":1}
+onFill = {"components":[1,1,1],"alpha":1}
 
 [gloriana dark]
 space.md = {"value":16,"unit":"px"}
@@ -39,5 +39,5 @@ motion.standard = [0.2,0,0,1]
 surface.base = {"components":[0.1,0.1,0.1],"alpha":1}
 text.primary = {"components":[0.93,0.93,0.93],"alpha":1}
 text.inverse = {"components":[0.1,0.1,0.1],"alpha":1}
-accent.fill = {"components":[0.75,0.68,0.95],"alpha":1}
-accent.onFill = {"components":[0.1,0.1,0.1],"alpha":1}
+fill = {"components":[0.75,0.68,0.95],"alpha":1}
+onFill = {"components":[0.1,0.1,0.1],"alpha":1}
