@@ -213,7 +213,6 @@ function step(event: KeyboardEvent): void {
   left: 0;
   border-radius: var(--segment-radius);
   background-color: var(--container-bright);
-  box-shadow: var(--shadow-soft);
 }
 
 .indicator.placed {

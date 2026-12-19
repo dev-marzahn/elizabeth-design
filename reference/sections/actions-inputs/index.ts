@@ -130,7 +130,7 @@ export default [
         id: "segmented",
         label: "Segmented and chips",
         name: "Segmented, FilterChip",
-        rule: "Segmented raises one bright active tab with a soft shadow and an accent notch on a container-high track, sliding and resizing it between options while the notch stretches; state layers mark hover and press, and a press tightens the tab's corners. FilterChip is an outlined toggle or picker that turns accent-soft with a filled icon when on.",
+        rule: "Segmented sets one flat, bright active tab with an accent notch on a container-high track, sliding and resizing it between options while the notch stretches; state layers mark hover and press, and a press tightens the tab's corners. FilterChip is an outlined toggle or picker that turns accent-soft with a filled icon when on.",
         sample: SegmentedSample,
         sizes: Object.entries(segmentGrids).map(([title, layout]) => grid(title, layout.variants, interactionStates, "fixed")),
         live: {
