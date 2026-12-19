@@ -101,10 +101,10 @@ export default [
         name: "StatGrid, InlineStat, LiveNumber",
         rule: "Values pair with labels in tabular figures. A dash means missing and zero means measured zero; a LiveNumber counts to its new value without overshoot.",
         sample: StatSample,
-        sizes: [{ title: "Value", variants: ["StatGrid", "InlineStat"], states: ["Value", "Missing", "Measured zero"], width: "own" }],
+        sizes: [{ title: "Value", variants: ["StatGrid", "InlineStat"], states: ["Value", "Missing", "Measured zero"], width: "fixed" }],
         live: {
           prompt: "Count to a new value",
-          instruction: "Replay to add films and watch both numbers count.",
+          instruction: "Add films and watch both numbers count up; replay to start from the first count.",
           component: StatsLive,
           replayable: true,
         },
