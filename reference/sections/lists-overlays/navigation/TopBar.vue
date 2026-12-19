@@ -73,9 +73,12 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
   display: flex;
 }
 
-.lo-title-enter-active,
+.lo-title-enter-active {
+  transition: opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing) var(--motion-effects-fast-duration);
+}
+
 .lo-title-leave-active {
-  transition: opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
 .lo-title-enter-from,

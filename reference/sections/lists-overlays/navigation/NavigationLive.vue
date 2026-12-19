@@ -19,6 +19,20 @@ const contents: Readonly<Record<NavigationDestination["key"], { heading: string;
 };
 const content = computed(() => contents[current.value.key]);
 const onRail = computed(() => navigation.value === "rail");
+const movingAhead = ref(true);
+const axis = computed(() => {
+  if (onRail.value) return movingAhead.value ? "lo-later" : "lo-earlier";
+  return movingAhead.value ? "lo-forward" : "lo-backward";
+});
+
+function destinationPosition(key: NavigationDestination["key"]): number {
+  return destinations.findIndex((destination) => destination.key === key);
+}
+
+function choose(destination: NavigationDestination) {
+  movingAhead.value = destinationPosition(destination.key) > destinationPosition(current.value.key);
+  current.value = destination;
+}
 </script>
 
 <template>
@@ -49,14 +63,14 @@ const onRail = computed(() => navigation.value === "rail");
                   :label="destination.label"
                   :kind="railExpanded ? 'rail' : 'collapsed-rail'"
                   :current="destination.key === current.key"
-                  @choose="current = destination"
+                  @choose="choose(destination)"
                 />
               </div>
             </Transition>
           </nav>
         </Transition>
         <div class="canvas">
-          <Transition name="lo-summary">
+          <Transition :name="axis">
             <div :key="current.key" class="summary">
               <h5 class="heading type-title-medium">{{ content.heading }}</h5>
               <p class="line type-body-medium">{{ content.line }}</p>
@@ -73,7 +87,7 @@ const onRail = computed(() => navigation.value === "rail");
             :label="destination.label"
             kind="bar"
             :current="destination.key === current.key"
-            @choose="current = destination"
+            @choose="choose(destination)"
           />
         </nav>
       </Transition>
@@ -182,6 +196,7 @@ const onRail = computed(() => navigation.value === "rail");
   align-content: start;
   min-inline-size: 0;
   padding: var(--space-16);
+  overflow: hidden;
 }
 
 .summary {
@@ -231,18 +246,5 @@ const onRail = computed(() => navigation.value === "rail");
 .lo-bar-enter-from,
 .lo-bar-leave-to {
   translate: 0 100%;
-}
-
-.lo-summary-enter-active {
-  transition: opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing) var(--motion-effects-fast-duration);
-}
-
-.lo-summary-leave-active {
-  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.lo-summary-enter-from,
-.lo-summary-leave-to {
-  opacity: 0;
 }
 </style>

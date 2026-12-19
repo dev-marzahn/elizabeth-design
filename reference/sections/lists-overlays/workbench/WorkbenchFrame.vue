@@ -43,8 +43,6 @@ watch(
 
 <style scoped>
 .frame {
-  --lo-ahead: var(--space-32);
-  --lo-below: var(--space-24);
   display: grid;
   overflow: hidden;
   block-size: var(--lo-stage-workbench-block);
@@ -52,10 +50,6 @@ watch(
   border-radius: var(--radius-brand-lg);
   background: var(--bg);
   text-align: start;
-}
-
-.frame:dir(rtl) {
-  --lo-ahead: calc(var(--space-32) * -1);
 }
 
 .wide {
@@ -81,47 +75,5 @@ watch(
 .layer {
   grid-area: 1 / 1;
   min-block-size: 0;
-}
-
-.lo-later-enter-active,
-.lo-earlier-enter-active,
-.lo-forward-enter-active,
-.lo-backward-enter-active {
-  transition:
-    translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
-    opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing) var(--motion-effects-fast-duration);
-}
-
-.lo-later-leave-active,
-.lo-earlier-leave-active,
-.lo-forward-leave-active,
-.lo-backward-leave-active {
-  transition:
-    translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
-    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.lo-later-enter-from,
-.lo-earlier-leave-to {
-  translate: 0 var(--lo-below);
-  opacity: 0;
-}
-
-.lo-later-leave-to,
-.lo-earlier-enter-from {
-  translate: 0 calc(var(--lo-below) * -1);
-  opacity: 0;
-}
-
-.lo-forward-enter-from,
-.lo-backward-leave-to {
-  translate: var(--lo-ahead) 0;
-  opacity: 0;
-}
-
-.lo-forward-leave-to,
-.lo-backward-enter-from {
-  translate: calc(var(--lo-ahead) * -1) 0;
-  opacity: 0;
 }
 </style>
