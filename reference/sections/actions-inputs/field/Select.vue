@@ -87,7 +87,7 @@ function leave(event: FocusEvent): void {
       :id="id"
       ref="trigger"
       type="button"
-      class="rp-control rp-field-box rp-fills trigger type-body-large"
+      class="rp-control rp-field-box trigger type-body-large"
       :class="[look, { unset: !chosen || !pickable }]"
       aria-haspopup="listbox"
       :aria-expanded="open"
@@ -130,6 +130,7 @@ function leave(event: FocusEvent): void {
           @click="choose(index)"
           @pointermove="active = index"
         >
+          <span class="rp-state-layer" />
           {{ option }}
           <Icon v-if="option === chosen" name="check" size="small" />
         </li>
@@ -191,6 +192,8 @@ function leave(event: FocusEvent): void {
 }
 
 .option {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -203,20 +206,16 @@ function leave(event: FocusEvent): void {
   transition: background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
-.option.active {
-  background-color: var(--surface-2);
-}
-
 .option[aria-selected="true"] {
   background-color: var(--accent-soft);
   color: var(--accent-text);
 }
 
-.option[aria-selected="true"].active {
-  background-color: var(--surface-2);
+.option.active > .rp-state-layer {
+  opacity: var(--state-layer-hover);
 }
 
-.option:active {
-  background-color: var(--surface-3);
+.option:active > .rp-state-layer {
+  opacity: var(--state-layer-pressed);
 }
 </style>

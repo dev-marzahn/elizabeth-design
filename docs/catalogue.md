@@ -61,7 +61,7 @@ Disabled keeps the label at `disabled-alpha` and greys the mark instead of fadin
 
 ### Field, Input, Select
 
-Keep a persistent label and optional hint above or beside single-line, multiline, masked, read-only or picker content. Use `surface` and `border-strong`. Retain a label or icon and use a `text-subtle` outline where the boundary identifies the control. Show 2-unit `accent` focus. Use `effects.fast` for interaction colours and error fades, `spatial.fast` for the extra error height. Open and close Select using Popover motion. Mark invalid input with a `danger-text` icon and a specific error below. Show the Select value and dropdown arrow; disable picking while loading or empty.
+Follow the Material 3 outlined text field for single-line, multiline, masked, read-only or picker content. Keep a persistent label above the field and an optional hint below it; an error replaces the hint in the same slot. Fill with `surface` inside a `text-subtle` outline. Hover darkens the outline to `text` with no fill; focus thickens it to 2 units of `accent`, with no outer ring. Invalid turns the outline `danger`, and the label, icon and message `danger-text`. Disabled draws the outline in `text` at `disabled-container-alpha` and the label, value and hint at `disabled-alpha`. Use `effects.fast` for interaction colours and error fades, `spatial.fast` for the extra error height. Select follows the field: it shows its value and dropdown arrow, opens and closes with Popover motion, and disables picking while loading or empty. Its options take the Button state layer, and the chosen option keeps `accent-soft`.
 
 ### Slider
 

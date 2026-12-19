@@ -18,7 +18,7 @@ const nameError = computed(() => (name.value.trim() === "" ? "Enter a name" : un
         v-model="name"
         :described-by="control.describedBy"
         :invalid="control.invalid"
-        placeholder="Quarterly report"
+        placeholder="For example, Quarterly report"
       />
     </Field>
     <Field v-slot="control" label="Region">

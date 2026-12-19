@@ -28,7 +28,8 @@ export interface SelectSample {
 }
 
 export const inputVariants: StateTable<InputSample> = {
-  "Single line": { kind: "single", label: "Name", value: "", placeholder: "Quarterly report", error: "Enter a name" },
+  "Single line": { kind: "single", label: "Name", value: "Quarterly report", error: "Enter a name" },
+  Empty: { kind: "single", label: "Name", value: "", placeholder: "For example, Quarterly report", error: "Enter a name" },
   Multiline: { kind: "multiline", label: "Notes", value: "Draft for review.\nShare on Friday.", error: "Keep notes under 500 characters" },
   Masked: { kind: "masked", label: "Token", value: "sk-reference", error: "This token has expired" },
   "Read-only": { kind: "read-only", label: "Workspace", value: "Studio", error: "This workspace was removed" },

@@ -9,23 +9,24 @@ const props = defineProps({
 });
 
 const controlId = useId();
-const hintId = useId();
-const errorId = useId();
-const describedBy = computed(() => [props.error && errorId, props.hint && hintId].filter(Boolean).join(" ") || undefined);
+const supportId = useId();
+const support = computed(() => props.error ?? props.hint);
 </script>
 
 <template>
-  <div class="ai-field">
+  <div class="ai-field" :class="{ invalid: error }">
     <label :for="controlId" class="label type-label-medium">{{ label }}</label>
-    <p v-if="hint" :id="hintId" class="hint type-body-small">{{ hint }}</p>
-    <slot :id="controlId" :described-by="describedBy" :invalid="Boolean(error)" />
+    <slot :id="controlId" :described-by="support && supportId" :invalid="Boolean(error)" />
     <Transition name="rp-reveal">
-      <div v-if="error" class="rp-reveal fast">
+      <div v-if="support" class="rp-reveal fast">
         <div>
-          <p :id="errorId" class="error type-body-small">
-            <Icon name="error" size="inline" />
-            {{ error }}
-          </p>
+          <Transition name="rp-fade" mode="out-in">
+            <p v-if="error" :id="supportId" key="error" class="support error type-body-small">
+              <Icon name="error" size="inline" />
+              {{ error }}
+            </p>
+            <p v-else :id="supportId" key="hint" class="support type-body-small">{{ hint }}</p>
+          </Transition>
         </div>
       </div>
     </Transition>
@@ -41,28 +42,30 @@ const describedBy = computed(() => [props.error && errorId, props.hint && hintId
 }
 
 .label {
-  color: var(--text);
-}
-
-.hint,
-.error {
-  margin: 0;
-}
-
-.label,
-.hint {
   margin-block-end: var(--space-4);
+  color: var(--text);
+  transition: color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
-.hint {
+.invalid .label {
+  color: var(--danger-text);
+}
+
+.ai-field:has(:disabled, .is-disabled) :is(.label, .support) {
+  opacity: var(--disabled-alpha);
+}
+
+.support {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding-block-start: var(--space-4);
+  padding-inline: var(--space-12);
   color: var(--text-subtle);
 }
 
 .error {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding-block-start: var(--space-4);
   color: var(--danger-text);
 }
 </style>

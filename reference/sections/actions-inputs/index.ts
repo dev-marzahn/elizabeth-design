@@ -68,7 +68,7 @@ export default [
       {
         id: "field-input-select",
         name: "Field, Input, Select",
-        rule: "A persistent label and optional hint sit above the control; invalid input gets a danger-text icon and a specific error below. Select shows its value and arrow and opens with Popover motion.",
+        rule: "An outlined field: a persistent label above, a text-subtle outline that darkens on hover and thickens to accent on focus, and a hint below that an error replaces. Invalid turns the outline, label and message danger. Select follows the field, shows its value and arrow, and opens with Popover motion.",
         sample: FieldSample,
         sizes: Object.entries(fieldGrids).map(([title, table]) => grid(title, table.variants, table.states, "own")),
         live: {
