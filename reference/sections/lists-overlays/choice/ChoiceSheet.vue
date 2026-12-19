@@ -25,14 +25,14 @@ const query = defineModel<string>("query", { default: "" });
 
 <template>
   <OverlayBody :title-id="titleId" :title="title" handle>
-    <SearchInput v-if="scope" v-model="query" :scope="scope" />
+    <SearchInput v-if="scope" v-model="query" class="bleed" :scope="scope" />
     <p v-if="status === 'loading'" class="in-place type-body-medium" role="status"><ProgressArc /> Loading choices</p>
     <div v-else-if="status === 'failed'" class="in-place" role="status">
       <p class="type-body-medium">Couldn't load the choices.</p>
       <Button tone="tonal" @press="$emit('retry')">Retry</Button>
     </div>
     <p v-else-if="status === 'empty'" class="in-place type-body-medium" role="status">Nothing matches “{{ query }}”.</p>
-    <div v-else class="choices" role="radiogroup" :aria-labelledby="titleId">
+    <div v-else class="choices bleed" role="radiogroup" :aria-labelledby="titleId">
       <ListGroup v-for="group in groups" :key="group.label ?? 'all'" :label="group.label">
         <li v-for="choice in group.choices" :key="choice.key">
           <OptionRow
@@ -54,10 +54,13 @@ const query = defineModel<string>("query", { default: "" });
 </template>
 
 <style scoped>
+.bleed {
+  margin-inline: calc(var(--space-12) * -1);
+}
+
 .choices {
   display: grid;
   gap: var(--space-8);
-  margin-inline: calc(var(--space-12) * -1);
 }
 
 .choice {

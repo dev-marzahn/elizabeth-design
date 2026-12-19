@@ -288,6 +288,10 @@
     color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
+.rp-menu-row > .rp-state-layer {
+  inset: 0;
+}
+
 .rp-menu-row:is([aria-selected="true"], [aria-checked="true"]) {
   background-color: var(--accent-soft);
   color: var(--accent-text);
