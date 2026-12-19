@@ -21,8 +21,10 @@ const emit = defineEmits<{ act: [] }>();
       <AddButton class="add" v-bind="controlState(state)" @press="emit('act')">Add folder</AddButton>
     </template>
     <template v-else-if="kind === 'filtered'">
-      <p class="next cf-muted type-body-medium">No films match 8K.</p>
-      <Button tone="text" icon="close" v-bind="controlState(state)" @press="emit('act')">Clear</Button>
+      <Icon name="filter" size="default" class="mark" />
+      <h3 class="heading type-title-medium">No matching films</h3>
+      <p class="next cf-muted type-body-medium">Nothing in your library matches 8K.</p>
+      <Button tone="tonal" icon="close" class="act" v-bind="controlState(state)" @press="emit('act')">Clear filter</Button>
     </template>
     <template v-else>
       <Icon name="error" size="default" class="mark failed-mark" />
@@ -36,16 +38,11 @@ const emit = defineEmits<{ act: [] }>();
 <style scoped>
 .empty-state {
   display: grid;
+  align-content: center;
   justify-items: center;
   gap: var(--space-8);
   padding: var(--space-24) var(--space-16);
   text-align: center;
-}
-
-.filtered {
-  justify-items: start;
-  padding: var(--space-8) 0;
-  text-align: start;
 }
 
 .mark {

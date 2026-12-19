@@ -58,6 +58,8 @@ export const buttonForms: StateTable<ButtonForm> = {
   "S, square": { size: "s", shape: "square" },
 };
 
+export const addButtonSizes: StateTable<ButtonSize> = { XS: "xs", S: "s", M: "m" };
+
 export type IconButtonGrid =
   | { readonly kind: "tone"; readonly size: ButtonSize; readonly variants: typeof iconButtonTones }
   | { readonly kind: "toggle"; readonly variants: typeof toggles }

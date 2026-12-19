@@ -130,7 +130,7 @@ export default [
       {
         id: "skeleton",
         name: "Skeleton, ListSkeleton, EmptyState",
-        rule: "Placeholders wait for the skeleton delay and match the content footprint. Empty content gets an icon, heading, next step and action; filtered results a muted line and Clear; partial content a Note; total failure a retry.",
+        rule: "Placeholders wait for the skeleton delay and match the content footprint. Empty content gets an icon, heading, next step and an AddButton; filtered results the same layout naming the filter, with Clear filter; partial content a Note; total failure a tonal retry.",
         sample: SkeletonSample,
         sizes: [
           { title: "Placeholders", variants: ["Skeleton", "ListSkeleton"], states: rest, width: "own" },

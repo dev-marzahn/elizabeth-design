@@ -32,8 +32,6 @@ On press, step the corners down one step (round to `radius.medium`, square to `r
 | Danger | `danger` with `on-danger`, only to confirm destruction |
 | Danger, tonal | `danger-container` with `on-danger-container`, for a reversible destructive step |
 
-Use AddButton to create the first or next item of a collection: a full-width `target`-high action with a transparent fill, a dashed `border-strong` edge, `radius.brand` corners, a leading plus and a `text` verb. It fills like other neutral surfaces: `surface-2` on hover and `surface-3` on press.
-
 ### IconButton, BackButton
 
 Use Button tones at XS 32, S 40 or M 56 without a chip. Offer narrow, uniform and wide widths (XS 28, 32, 40; S 32, 40, 52; M 48, 56, 72), keeping the full touch target at every width. Follow Button for press shape (`spatial.fast`) and state layers (`effects.fast`). Supply a label and tooltip.
@@ -48,6 +46,10 @@ A toggle fills its icon when on and never gains an outline:
 | Outlined | `border-strong` edge, `text` | `inverse` with `inverse-fg`, no edge, square corners |
 
 BackButton has one text-tone target with the arrow before the optional destination.
+
+### AddButton
+
+Use AddButton to create the first or next item of a collection, such as an empty list or the end of a library. It fills its container's width at the Button heights, XS 32, S 40 or M 56, keeping the full touch target at XS. Draw a transparent fill with a dashed `border-strong` edge, `radius.brand` corners (`brand-lg` at M), a leading plus and a `text` verb in the Button label type. Fill with `surface-2` on hover and `surface-3` on press with `effects.fast`.
 
 ### Switch, Checkbox, Radio
 
@@ -109,7 +111,7 @@ Use circles of 48 or 36 in rows and a rounded 56-unit tile in detail. For missin
 
 ### Skeleton, ListSkeleton, EmptyState
 
-Wait 300 ms before showing static placeholders matching the content footprint. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. For filtered empty results show a muted explanation and a text Clear. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
+Wait 300 ms before showing static placeholders matching the content footprint. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
 
 ### CopyButton, CodeBlock
 

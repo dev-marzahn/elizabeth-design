@@ -1,10 +1,12 @@
 import "./section.css";
 import type { Section } from "../../src/entry.ts";
+import AddButtonLive from "./button/AddButtonLive.vue";
+import AddButtonSample from "./button/AddButtonSample.vue";
 import ButtonLive from "./button/ButtonLive.vue";
 import ButtonSample from "./button/ButtonSample.vue";
 import IconButtonLive from "./button/IconButtonLive.vue";
 import IconButtonSample from "./button/IconButtonSample.vue";
-import { buttonForms, buttonStates, buttonTones, iconButtonGrids } from "./button/tones.ts";
+import { addButtonSizes, buttonForms, buttonStates, buttonTones, iconButtonGrids } from "./button/tones.ts";
 import ChoiceSample from "./choices/ChoiceSample.vue";
 import ChoicesLive from "./choices/ChoicesLive.vue";
 import { choiceVariants } from "./choices/choices.ts";
@@ -49,6 +51,19 @@ export default [
           prompt: "Pin the chat",
           instruction: "Press Pin to toggle it and watch the icon fill; hold it to see the corners tighten. Replay presses Pin without toggling it.",
           component: IconButtonLive,
+          replayable: true,
+        },
+      },
+      {
+        id: "add-button",
+        name: "AddButton",
+        rule: "Creates the first or next item of a collection: a full-width action at Button heights with a dashed border-strong edge, brand corners, a leading plus and a text verb. Hover and press take the neutral surface-2 and surface-3 fills.",
+        sample: AddButtonSample,
+        sizes: [grid("AddButton", addButtonSizes, interactionStates, "own")],
+        live: {
+          prompt: "Create a preset",
+          instruction: "Press it with the pointer, Enter or Space to create presets. Replay clears them.",
+          component: AddButtonLive,
           replayable: true,
         },
       },
