@@ -3,6 +3,7 @@ import type { IconSize } from "./icons.ts";
 export type Tone = "filled" | "tonal" | "outlined" | "text" | "inverse" | "danger" | "danger-tonal";
 export type ButtonSize = "xs" | "s" | "m";
 export type ButtonShape = "round" | "square";
+export type IconButtonWidth = "narrow" | "uniform" | "wide";
 
 const tonesWithoutContainer: ReadonlySet<Tone> = new Set(["outlined", "text"]);
 

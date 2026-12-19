@@ -25,7 +25,17 @@ const shown = computed(() => named(interactionStates, props.state));
     v-else-if="sample.kind === 'toggle'"
     icon="pin"
     label="Pin"
-    :on="sample.on"
+    :tone="sample.toggle.tone"
+    :on="sample.toggle.on"
+    :look="shown.look"
+    :disabled="shown.disabled"
+  />
+  <IconButton
+    v-else-if="sample.kind === 'width'"
+    tone="tonal"
+    icon="copy"
+    label="Copy"
+    :width="sample.width"
     :look="shown.look"
     :disabled="shown.disabled"
   />

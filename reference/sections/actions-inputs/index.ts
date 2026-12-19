@@ -42,7 +42,7 @@ export default [
       {
         id: "icon-button",
         name: "IconButton, BackButton",
-        rule: "Button tones at 40 or 32 without a chip, always with a label and tooltip. A toggle fills its icon when on; BackButton is one ghost target with the arrow before the destination.",
+        rule: "Button tones at XS 32, S 40 or M 56 without a chip, narrow, uniform or wide, always with a label and tooltip. A toggle fills its icon when on: text turns accent, a container takes its tone and squares its corners, never an outline. BackButton is one text target with the arrow before the destination.",
         sample: IconButtonSample,
         sizes: Object.entries(iconButtonGrids).map(([title, layout]) => grid(title, layout.variants, interactionStates, "fixed")),
         live: {

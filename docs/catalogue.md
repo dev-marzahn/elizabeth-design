@@ -34,7 +34,18 @@ On press, step the corners down one step (round to `radius.medium`, square to `r
 
 ### IconButton, BackButton
 
-Use Button tones at 40 or 32 without a chip. Follow Button for press shape (`spatial.fast`) and hover, press and toggle colours (`effects.fast`). Supply a label and tooltip. For toggles fill the icon when on. BackButton has one ghost target with the arrow before the optional destination.
+Use Button tones at XS 32, S 40 or M 56 without a chip. Offer narrow, uniform and wide widths (XS 28, 32, 40; S 32, 40, 52; M 48, 56, 72), keeping the full touch target at every width. Follow Button for press shape (`spatial.fast`) and state layers (`effects.fast`). Supply a label and tooltip.
+
+A toggle fills its icon when on and never gains an outline:
+
+| Tone | Off | On |
+| --- | --- | --- |
+| Text | `text` | `accent-text` |
+| Filled | `surface-2` with `text` | `accent` with `accent-fg`, square corners |
+| Tonal | `surface-2` with `text` | `accent-container` with `on-accent-container`, square corners |
+| Outlined | `border-strong` edge, `text` | `inverse` with `inverse-fg`, no edge, square corners |
+
+BackButton has one text-tone target with the arrow before the optional destination.
 
 ### Switch, Checkbox, Radio
 

@@ -13,6 +13,7 @@
 
 .rp-control {
   --control-visual: var(--target);
+  --control-inline: var(--control-visual);
   position: relative;
   cursor: pointer;
   outline: none;
@@ -61,7 +62,8 @@
 .rp-reach::after {
   content: "";
   position: absolute;
-  inset: calc((var(--control-visual) - max(var(--control-visual), var(--target))) / 2);
+  inset-block: calc((var(--control-visual) - max(var(--control-visual), var(--target))) / 2);
+  inset-inline: calc((var(--control-inline) - max(var(--control-inline), var(--target))) / 2);
 }
 
 .rp-bare {
@@ -76,6 +78,8 @@
   --chip: var(--button-chip);
   --rest-radius: calc(var(--control-visual) / 2);
   --press-radius: var(--radius-medium);
+  --narrow-trim: var(--space-8);
+  --wide-room: var(--space-12);
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -94,6 +98,8 @@
   --control-visual: var(--button-xs);
   --pad: var(--space-12);
   --chip: var(--space-24);
+  --narrow-trim: var(--space-4);
+  --wide-room: var(--space-8);
   gap: var(--space-4);
 }
 
@@ -102,14 +108,17 @@
   --pad: var(--space-24);
   --chip: calc(var(--icon-default) + var(--space-16));
   --press-radius: var(--radius-brand-lg);
+  --wide-room: var(--space-16);
 }
 
-.rp-button.square {
+.rp-button.square,
+.rp-button[aria-pressed="true"]:not(.text) {
   --rest-radius: var(--radius-medium);
   --press-radius: var(--radius-small);
 }
 
-.rp-button.square.m {
+.rp-button.square.m,
+.rp-button.m[aria-pressed="true"]:not(.text) {
   --rest-radius: var(--radius-brand-lg);
   --press-radius: var(--radius-medium);
 }
@@ -119,8 +128,16 @@
 }
 
 .rp-button.icon-only {
-  inline-size: var(--control-visual);
+  inline-size: var(--control-inline);
   padding-inline: 0;
+}
+
+.rp-button.icon-only.narrow {
+  --control-inline: calc(var(--control-visual) - var(--narrow-trim));
+}
+
+.rp-button.icon-only.wide {
+  --control-inline: calc(var(--control-visual) + var(--wide-room));
 }
 
 .rp-button:active:not([aria-disabled="true"]),
@@ -188,6 +205,21 @@
   color: var(--on-danger-container);
 }
 
+.rp-button.contained[aria-pressed="false"]:enabled {
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+
+.rp-button.text[aria-pressed="true"]:enabled {
+  color: var(--accent-text);
+}
+
+.rp-button.outlined[aria-pressed="true"]:enabled {
+  border-color: transparent;
+  background-color: var(--inverse);
+  color: var(--inverse-fg);
+}
+
 .rp-button:disabled {
   border-color: transparent;
   background-color: transparent;
@@ -219,12 +251,6 @@
 .rp-fills:active,
 .rp-fills.is-pressed {
   background-color: var(--surface-3);
-}
-
-.rp-button[aria-pressed="true"] {
-  border-color: var(--accent-ring);
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
 }
 
 .rp-visually-hidden {

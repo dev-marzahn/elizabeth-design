@@ -1,4 +1,4 @@
-import type { ButtonShape, ButtonSize, Tone } from "../../../parts/buttons.ts";
+import type { ButtonShape, ButtonSize, IconButtonWidth, Tone } from "../../../parts/buttons.ts";
 import type { IconName } from "../../../parts/icons.ts";
 import { controlState, extendStates, interactionStates, named, type ControlState, type StateTable } from "../../../parts/states.ts";
 
@@ -25,7 +25,26 @@ export const iconButtonTones: StateTable<ToneSample> = {
   Text: { tone: "text", label: "Close", icon: "close" },
   Inverse: { tone: "inverse", label: "Open", icon: "arrow" },
   Danger: { tone: "danger", label: "Delete", icon: "trash" },
+  "Danger, tonal": { tone: "danger-tonal", label: "Discard", icon: "close" },
 };
+
+export interface ToggleSample {
+  readonly tone: Tone;
+  readonly on: boolean;
+}
+
+const toggles: StateTable<ToggleSample> = {
+  "Text, off": { tone: "text", on: false },
+  "Text, on": { tone: "text", on: true },
+  "Filled, off": { tone: "filled", on: false },
+  "Filled, on": { tone: "filled", on: true },
+  "Tonal, off": { tone: "tonal", on: false },
+  "Tonal, on": { tone: "tonal", on: true },
+  "Outlined, off": { tone: "outlined", on: false },
+  "Outlined, on": { tone: "outlined", on: true },
+};
+
+const widths: StateTable<IconButtonWidth> = { Narrow: "narrow", Uniform: "uniform", Wide: "wide" };
 
 export interface ButtonForm {
   readonly size: ButtonSize;
@@ -41,25 +60,30 @@ export const buttonForms: StateTable<ButtonForm> = {
 
 export type IconButtonGrid =
   | { readonly kind: "tone"; readonly size: ButtonSize; readonly variants: typeof iconButtonTones }
-  | { readonly kind: "toggle"; readonly variants: StateTable<boolean> }
+  | { readonly kind: "toggle"; readonly variants: typeof toggles }
+  | { readonly kind: "width"; readonly variants: typeof widths }
   | { readonly kind: "back"; readonly variants: StateTable<{ readonly destination?: string }> };
 
 export const iconButtonGrids: StateTable<IconButtonGrid> = {
-  S: { kind: "tone", size: "s", variants: iconButtonTones },
   XS: { kind: "tone", size: "xs", variants: iconButtonTones },
-  Toggle: { kind: "toggle", variants: { Off: false, On: true } },
+  S: { kind: "tone", size: "s", variants: iconButtonTones },
+  M: { kind: "tone", size: "m", variants: iconButtonTones },
+  Toggle: { kind: "toggle", variants: toggles },
+  Width: { kind: "width", variants: widths },
   BackButton: { kind: "back", variants: { Arrow: {}, "With destination": { destination: "Projects" } } },
 };
 
 export type IconButtonShape =
   | { readonly kind: "tone"; readonly size: ButtonSize; readonly button: ToneSample }
-  | { readonly kind: "toggle"; readonly on: boolean }
+  | { readonly kind: "toggle"; readonly toggle: ToggleSample }
+  | { readonly kind: "width"; readonly width: IconButtonWidth }
   | { readonly kind: "back"; readonly destination: string | undefined };
 
 export function iconButtonShape(size: string, variant: string): IconButtonShape {
   const layout = named(iconButtonGrids, size);
   if (layout.kind === "tone") return { kind: "tone", size: layout.size, button: named(layout.variants, variant) };
-  if (layout.kind === "toggle") return { kind: "toggle", on: named(layout.variants, variant) };
+  if (layout.kind === "toggle") return { kind: "toggle", toggle: named(layout.variants, variant) };
+  if (layout.kind === "width") return { kind: "width", width: named(layout.variants, variant) };
   return { kind: "back", destination: named(layout.variants, variant).destination };
 }
 
