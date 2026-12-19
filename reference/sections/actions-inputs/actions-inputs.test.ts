@@ -69,6 +69,16 @@ test("Delete or Backspace on a focused slider clears its value", async () => {
   }
 });
 
+test.each(["ArrowDown", "ArrowUp"])("%s on the owner chip opens and focuses the menu", async (key) => {
+  const live = mount(SegmentedLive, { attachTo: document.body });
+  const chip = live.get<HTMLButtonElement>("[aria-haspopup]");
+  chip.element.focus();
+  await chip.trigger("keydown", { key });
+  await nextTick();
+  expect(chip.attributes("aria-expanded")).toBe("true");
+  expect(document.activeElement).toBe(live.get("[role='listbox']").element);
+});
+
 test("the owner picker opens above its chip when the room below is too short, growing from the chip", async () => {
   vi.stubGlobal("innerHeight", 400);
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(800);

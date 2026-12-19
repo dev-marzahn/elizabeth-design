@@ -57,7 +57,7 @@ const columns = computed(() => `max-content repeat(${props.size.states.length}, 
           <tr v-for="variant in size.variants" :key="variant">
             <th scope="row" class="variant type-label-large">{{ variant }}</th>
             <td v-for="state in size.states" :key="state" class="cell">
-              <div class="sample" :class="{ 'own-width': size.width === 'own' }" inert>
+              <div class="sample" :data-variant="variant" :class="{ 'own-width': size.width === 'own' }" inert>
                 <component :is="sample" :size="size.title" :variant="variant" :state="state" />
               </div>
             </td>
@@ -71,7 +71,7 @@ const columns = computed(() => `max-content repeat(${props.size.states.length}, 
         <ul class="states" :class="layout">
           <li v-for="state in size.states" :key="state" class="state-sample" :aria-label="`${variant}, ${state}`">
             <span class="state type-label-medium" aria-hidden="true">{{ state }}</span>
-            <div class="sample" :class="{ 'own-width': size.width === 'own' }" inert>
+            <div class="sample" :data-variant="variant" :class="{ 'own-width': size.width === 'own' }" inert>
               <component :is="sample" :size="size.title" :variant="variant" :state="state" />
             </div>
           </li>

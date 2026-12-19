@@ -11,7 +11,7 @@ const owners = [anyone, "Ada", "Grace"] as const;
 const period = ref("Week");
 const starred = ref(false);
 const owner = ref<string>(anyone);
-const { menuId, open: picking, holder, toggle, closeWhenFocusLeaves, returnFocus } = useMenuTrigger();
+const { menuId, open: picking, holder, toggle, openByKey, closeWhenFocusLeaves, returnFocus } = useMenuTrigger();
 const ownerLabel = computed(() => (owner.value === anyone ? "Owner" : `Owner: ${owner.value}`));
 
 function replay(): void {
@@ -35,6 +35,7 @@ defineExpose({ replay });
           :expanded="picking"
           :aria-controls="menuId"
           @click="toggle"
+          @keydown="openByKey"
         />
         <OptionMenu
           :id="menuId"

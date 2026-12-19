@@ -49,6 +49,17 @@ test("a grid whose samples are wider than any column falls back to one column an
   expect(grid.findAll(".drawn")).toHaveLength(6);
 });
 
+test("a nested indicator drawn past the start of its sample forces a wider layout", async () => {
+  const Indicator = sampleDrawing(() => h("div", [h("span", { class: "indicator" }, "650 €")]));
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    if (this.matches("table .indicator")) return new DOMRect(-28, 0, 60, 26);
+    return new DOMRect(0, 0, 100, 40);
+  });
+  const grid = mount(ComparisonGrid, { props: { size, sample: Indicator }, attachTo: document.body });
+  await flushPromises();
+  expect(grid.get(".states").classes()).toContain("pairs");
+});
+
 const clippedName = (text: string) => h("span", { class: "name", style: { overflowX: "hidden" } }, text);
 const RowSample = sampleDrawing((props) => h("div", { class: "row" }, [clippedName(`${props.variant}/${props.state}`)]));
 const ScrollingSample = sampleDrawing(() => h("pre", { class: scrollsByDesign, style: { overflowX: "auto" } }, [clippedName("a long line")]));

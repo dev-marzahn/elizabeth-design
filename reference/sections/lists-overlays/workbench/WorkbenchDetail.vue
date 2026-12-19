@@ -37,6 +37,7 @@ defineEmits<{ back: [] }>();
 .detail {
   display: grid;
   align-content: start;
+  overflow: auto;
   gap: var(--space-16);
   padding: var(--gutter-detail);
 }
@@ -53,8 +54,9 @@ defineEmits<{ back: [] }>();
 }
 
 .identity {
-  flex: 1;
+  flex: 1 1 min-content;
   min-inline-size: 0;
+  overflow-wrap: break-word;
 }
 
 .name {

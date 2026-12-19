@@ -10,33 +10,31 @@ export function overflows(element: Element): boolean {
   return element.scrollWidth > element.clientWidth + scrollWidthRounding;
 }
 
-function sticksOut(inner: Element, outer: Element): boolean {
-  const inside = inner.getBoundingClientRect();
-  const bounds = outer.getBoundingClientRect();
-  return inside.left < bounds.left - boundingRectRounding || inside.right > bounds.right + boundingRectRounding;
-}
-
-function exemptFromFit(element: Element): boolean {
-  return element.classList.contains(scrollsByDesign) || element.classList.contains(visuallyHidden);
+function sticksOut(inside: DOMRect, bounds: DOMRect): boolean {
+  return inside.width > 0 && (inside.left < bounds.left - boundingRectRounding || inside.right > bounds.right + boundingRectRounding);
 }
 
 function cutsOff(element: Element): boolean {
   return getComputedStyle(element).overflowX !== "visible";
 }
 
-function clipsItsContent(element: Element): boolean {
-  return [...element.children].some(
-    (child) => !exemptFromFit(child) && ((cutsOff(child) && overflows(child)) || clipsItsContent(child)),
-  );
+function contentDoesNotFit(element: Element, bounds: DOMRect): boolean {
+  for (const child of element.children) {
+    if (child.classList.contains(visuallyHidden)) continue;
+    if (sticksOut(child.getBoundingClientRect(), bounds)) return true;
+    if (child.classList.contains(scrollsByDesign)) continue;
+    if ((cutsOff(child) && overflows(child)) || contentDoesNotFit(child, bounds)) return true;
+  }
+  return false;
 }
 
 export function sampleDoesNotFit(sample: Element, cell: Element, area: Element): boolean {
+  const bounds = sample.getBoundingClientRect();
   return (
-    sticksOut(sample, cell) ||
-    sticksOut(sample, area) ||
+    sticksOut(bounds, cell.getBoundingClientRect()) ||
+    sticksOut(bounds, area.getBoundingClientRect()) ||
     overflows(sample) ||
-    [...sample.children].some((drawn) => sticksOut(drawn, sample)) ||
-    clipsItsContent(sample)
+    contentDoesNotFit(sample, bounds)
   );
 }
 

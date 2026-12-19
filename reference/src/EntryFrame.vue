@@ -116,6 +116,7 @@ function replay(): void {
 
 .controls {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--space-16);
 }

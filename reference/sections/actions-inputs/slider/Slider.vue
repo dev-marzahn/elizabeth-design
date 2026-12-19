@@ -227,6 +227,8 @@ function drag(event: PointerEvent): void {
   --active-ink: var(--accent);
   --inactive-ink: var(--accent-container);
   display: block;
+  container-type: inline-size;
+  margin-block-start: calc(var(--type-label-large-line-height) + 3 * var(--space-4));
   block-size: var(--target);
   touch-action: none;
   user-select: none;
@@ -320,12 +322,18 @@ function drag(event: PointerEvent): void {
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  translate: -50% 0;
+  --from-left: var(--ai-fraction);
+  --handle-center: calc(var(--handle-room) / 2 + var(--from-left) * (100cqi - var(--handle-room)));
+  translate: clamp(calc(-1 * var(--handle-center)), -50%, calc(100cqi - var(--handle-center) - 100%)) 0;
   scale: var(--overlay-from-scale);
   transform-origin: bottom center;
   transition:
     opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     scale var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
+}
+
+.bubble:dir(rtl) {
+  --from-left: calc(1 - var(--ai-fraction));
 }
 
 .rail:active .bubble,
