@@ -1,0 +1,80 @@
+<script setup lang="ts">
+import Button from "../../../parts/Button.vue";
+import OptionRow from "../../../parts/OptionRow.vue";
+import ProgressArc from "../../../parts/ProgressArc.vue";
+import SearchInput from "../../../parts/SearchInput.vue";
+import type { Scope } from "../../../parts/search.ts";
+import OverlayBody from "../dialog/OverlayBody.vue";
+import ListGroup from "../lists/ListGroup.vue";
+import type { ChoiceGroup, ChoiceStatus } from "./choices.ts";
+
+withDefaults(
+  defineProps<{
+    titleId: string;
+    title: string;
+    groups: readonly ChoiceGroup[];
+    current: string;
+    status?: ChoiceStatus;
+    scope?: Scope | null;
+  }>(),
+  { status: "choices", scope: null },
+);
+defineEmits<{ pick: [key: string]; retry: []; cancel: [] }>();
+const query = defineModel<string>("query", { default: "" });
+</script>
+
+<template>
+  <OverlayBody :title-id="titleId" :title="title" handle>
+    <SearchInput v-if="scope" v-model="query" :scope="scope" />
+    <p v-if="status === 'loading'" class="in-place type-body-medium" role="status"><ProgressArc /> Loading choices</p>
+    <div v-else-if="status === 'failed'" class="in-place" role="status">
+      <p class="type-body-medium">Couldn't load the choices.</p>
+      <Button tone="tonal" @press="$emit('retry')">Retry</Button>
+    </div>
+    <p v-else-if="status === 'empty'" class="in-place type-body-medium" role="status">Nothing matches “{{ query }}”.</p>
+    <div v-else class="choices" role="radiogroup" :aria-labelledby="titleId">
+      <ListGroup v-for="group in groups" :key="group.label ?? 'all'" :label="group.label">
+        <li v-for="choice in group.choices" :key="choice.key">
+          <OptionRow
+            tag="button"
+            class="choice"
+            :label="choice.label"
+            :detail="choice.detail"
+            role="radio"
+            :aria-checked="choice.key === current"
+            @click="$emit('pick', choice.key)"
+          />
+        </li>
+      </ListGroup>
+    </div>
+    <template #actions>
+      <Button tone="text" @press="$emit('cancel')">Cancel</Button>
+    </template>
+  </OverlayBody>
+</template>
+
+<style scoped>
+.choices {
+  display: grid;
+  gap: var(--space-8);
+  margin-inline: calc(var(--space-12) * -1);
+}
+
+.choice {
+  inline-size: 100%;
+}
+
+.in-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  padding-block: var(--space-12);
+  color: var(--text-muted);
+}
+
+.in-place > p {
+  margin: 0;
+}
+</style>

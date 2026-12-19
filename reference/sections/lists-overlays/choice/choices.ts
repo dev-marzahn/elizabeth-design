@@ -1,4 +1,5 @@
-import { comparison, pressableStates } from "../../../parts/states.ts";
+import type { Scope } from "../../../parts/search.ts";
+import { comparison } from "../../../parts/states.ts";
 
 export interface Choice {
   readonly key: string;
@@ -24,13 +25,11 @@ export const sortOrders: readonly ChoiceGroup[] = [
   },
 ];
 
-export const quill: Choice = { key: "quill", label: "Quill", detail: "Short replies" };
-
 export const models: readonly ChoiceGroup[] = [
   {
     label: "Quick",
     choices: [
-      quill,
+      { key: "quill", label: "Quill", detail: "Short replies" },
       { key: "quill-mini", label: "Quill mini", detail: "Lowest cost" },
     ],
   },
@@ -56,8 +55,9 @@ export function labelOf(groups: readonly ChoiceGroup[], key: string): string {
   return choice.label;
 }
 
+export const modelScope: Scope = { count: models.flatMap((group) => group.choices).length, one: "model", other: "models" };
+
 export const choiceTables = {
-  choiceRow: comparison("Choice row", ["Plain", "Current"], pressableStates, "own"),
-  choiceSheet: comparison("ChoiceSheet", ["Sort order"], ["Choices"], "own"),
-  modelPicker: comparison("ModelPicker", ["Grouped with search"], ["Choices", "Loading", "No results", "Retry"], "own"),
+  choiceSheet: comparison("ChoiceSheet", ["Sort order"], ["Choices"], "fixed"),
+  modelPicker: comparison("ModelPicker", ["Grouped with search"], ["Choices", "Loading", "No results", "Retry"], "fixed"),
 };

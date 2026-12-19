@@ -100,7 +100,7 @@ export default [
       {
         id: "choice-sheet",
         name: "ChoiceSheet, ModelPicker",
-        rule: "Sheets of choices follow Sheet focus, slide and scrim. A check marks the current choice; long lists are grouped and searchable. Loading, no results and retry show in place. A pick commits; Cancel leaves the choice as it was.",
+        rule: "A Sheet of Select option rows: a tinted row and a check mark the current choice; long lists take ListGroup labels and a SearchInput. Loading, no results and retry show in place. A pick commits; Cancel leaves the choice as it was.",
         sample: ChoiceSample,
         sizes: Object.values(choiceTables),
         live: {

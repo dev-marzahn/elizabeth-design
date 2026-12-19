@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import IconButton from "../../../parts/IconButton.vue";
 
-withDefaults(defineProps<{ titleId: string; title: string; text: string; handle?: boolean; closable?: boolean }>(), {
+withDefaults(defineProps<{ titleId: string; title: string; text?: string | null; handle?: boolean; closable?: boolean }>(), {
+  text: null,
   handle: false,
   closable: false,
 });
@@ -15,8 +16,8 @@ defineEmits<{ close: [] }>();
       <h4 :id="titleId" class="title type-title-large">{{ title }}</h4>
       <IconButton v-if="closable" class="close" icon="close" label="Close" @click="$emit('close')" />
     </div>
-    <div>
-      <p class="text type-body-medium">{{ text }}</p>
+    <div v-if="text || $slots.more">
+      <p v-if="text" class="text type-body-medium">{{ text }}</p>
       <slot name="more" />
     </div>
     <slot />

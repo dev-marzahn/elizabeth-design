@@ -145,7 +145,7 @@ Label by title. Trap focus in the top modal and restore it on close. Let Escape,
 
 ### ChoiceSheet, ModelPicker
 
-Follow Sheet focus, slide (`spatial.default`) and scrim fade (`effects.default`). Mark the current choice with a check. Group long lists and offer search. Show loading, no results or retry in place. Use `effects.fast` for row feedback and check opacity. Commit on pick; Cancel leaves the choice intact.
+Compose a Sheet with its handle, title and a text Cancel, a SearchInput for long lists, ListGroup labels and the Select option rows as radios. Follow Sheet focus, slide (`spatial.default`) and scrim fade (`effects.default`). The current choice keeps `accent-soft` with `accent-text` beside its check. Show loading, no results or a tonal Retry in place. Commit on pick; Cancel leaves the choice intact.
 
 ### Snackbar
 

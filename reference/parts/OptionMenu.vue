@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, ref, watch, type PropType } from "vue";
-import Icon from "./Icon.vue";
+import OptionRow from "./OptionRow.vue";
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -69,21 +69,17 @@ function key(event: KeyboardEvent): void {
       :aria-activedescendant="optionId(active)"
       @keydown="key"
     >
-      <li
+      <OptionRow
         v-for="(option, index) in options"
         :id="optionId(index)"
         :key="option"
-        class="rp-menu-row option type-label-large"
-        :class="{ active: index === active }"
+        :label="option"
+        :class="{ 'is-hover': index === active }"
         role="option"
         :aria-selected="option === chosen"
         @click="choose(index)"
         @pointermove="active = index"
-      >
-        <span class="rp-state-layer" />
-        {{ option }}
-        <Icon v-if="option === chosen" name="check" size="small" />
-      </li>
+      />
     </ul>
   </Transition>
 </template>
@@ -99,17 +95,5 @@ function key(event: KeyboardEvent): void {
 .option-menu.above {
   inset-block: auto calc(100% + var(--space-4));
   transform-origin: bottom center;
-}
-
-.option {
-  justify-content: space-between;
-}
-
-.option.active > .rp-state-layer {
-  opacity: var(--state-layer-hover);
-}
-
-.option:active > .rp-state-layer {
-  opacity: var(--state-layer-pressed);
 }
 </style>

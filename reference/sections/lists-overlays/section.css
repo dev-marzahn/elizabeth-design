@@ -1,7 +1,7 @@
 :root {
   --lo-stage-phone-inline: calc(var(--space-32) * 10);
   --lo-stage-phone-block: calc(var(--space-32) * 9);
-  --lo-stage-tall-phone-block: calc(var(--space-32) * 14);
+  --lo-stage-tall-phone-block: calc(var(--space-32) * 15);
   --lo-stage-workbench-block: calc(var(--space-32) * 12);
   --lo-stage-workbench-narrow-inline: calc(var(--space-32) * 10);
   --lo-stage-top-bar-inline: calc(var(--space-32) * 10);
