@@ -49,11 +49,11 @@ BackButton has one text-tone target with the arrow before the optional destinati
 
 ### Switch, Checkbox, Radio
 
-Make the labelled row one target or label the standalone control. Hover, focus and press lay the Button state layer over the whole row; the mark itself keeps its colour. Off, use `text-subtle` outline and thumb on `surface-2`. On, use `accent` with an `accent-fg` mark or thumb. On selection move the thumb or scale the mark with `spatial.fast`. Use `effects.fast` for colour and mark opacity.
+Make the labelled row one target or label the standalone control. Only the control reacts to hover, focus and press: a round, `target`-sized state layer behind the mark or switch thumb, in `text` when off and the mark colour when on, and the focus ring around the mark or track. The row takes no fill and no ring. Off, use `text-subtle` outline and thumb on `surface-2`. On, use `accent` with an `accent-fg` mark or thumb. On selection move the thumb or scale the mark with `spatial.fast`. Use `effects.fast` for colour and mark opacity.
 
 | Control | Size | Detail |
 | --- | --- | --- |
-| Switch | 52 × 32 track | Thumb 16 off, 24 on, 28 while pressed. With icons, a close or check glyph sits in a 24 thumb in either state |
+| Switch | 40 × 24 track | Thumb 12 off, 16 on, 20 while pressed. With icons, a 12 close or check glyph sits in a 16 thumb in either state |
 | Checkbox | 18 square, `radius.tag` | Check when on, dash when mixed. Invalid swaps `accent` for `danger` and the off outline for `danger-text` |
 | Radio | 20 circle | A 10 accent dot inside the accent ring when on. Allow one per group |
 

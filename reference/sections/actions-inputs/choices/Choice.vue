@@ -28,7 +28,6 @@ function changed(event: Event): void {
 
 <template>
   <label class="rp-control choice" :class="[kind, value, look, { invalid }]">
-    <span class="rp-state-layer" />
     <span class="label type-body-large">{{ label }}</span>
     <input
       class="rp-visually-hidden"
@@ -41,8 +40,9 @@ function changed(event: Event): void {
       :disabled="disabled"
       @change="changed"
     />
-    <SwitchMark v-if="kind === 'switch'" :on="value === 'on'" :icons="icons" />
+    <SwitchMark v-if="kind === 'switch'" :on="value === 'on'" :icons="icons" standalone />
     <span v-else class="mark" aria-hidden="true">
+      <span class="halo" />
       <Icon v-if="kind === 'checkbox'" class="tick" :name="value === 'mixed' ? 'dash' : 'check'" />
       <span v-else class="dot" />
     </span>
@@ -62,8 +62,11 @@ function changed(event: Event): void {
   isolation: isolate;
   min-block-size: var(--target);
   padding-inline: var(--space-12);
-  border-radius: var(--radius-brand);
   color: var(--text);
+}
+
+.choice::before {
+  content: none;
 }
 
 .choice.invalid {
@@ -81,10 +84,45 @@ function changed(event: Event): void {
   inline-size: var(--mark);
   block-size: var(--mark);
   border: var(--focus-width) solid var(--mark-off);
+  outline: var(--focus-width) solid transparent;
+  outline-offset: var(--focus-offset);
   background-color: var(--mark-rest);
   transition:
     background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     border-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.choice:is(:has(:focus-visible), .is-focus) .mark {
+  outline-color: var(--accent);
+}
+
+.halo {
+  position: absolute;
+  z-index: -1;
+  inline-size: var(--target);
+  block-size: var(--target);
+  border-radius: var(--radius-pill);
+  background-color: var(--mark-off);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.on .halo,
+.mixed .halo {
+  background-color: var(--mark-on);
+}
+
+.choice:is(:hover, .is-hover) .halo {
+  opacity: var(--state-layer-hover);
+}
+
+.choice:is(:has(:focus-visible), .is-focus) .halo {
+  opacity: var(--state-layer-focus);
+}
+
+.choice:is(:active, .is-pressed) .halo {
+  opacity: var(--state-layer-pressed);
 }
 
 .checkbox.on .mark,

@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import Icon from "./Icon.vue";
 
-defineProps<{ on: boolean; icons?: boolean }>();
+defineProps<{ on: boolean; icons?: boolean; standalone?: boolean }>();
 </script>
 
 <template>
-  <span class="track" :class="{ on, icons }" aria-hidden="true">
+  <span class="track" :class="{ on, icons, standalone }" aria-hidden="true">
     <span class="knob">
+      <span v-if="standalone" class="halo" />
       <span class="thumb">
         <Icon v-if="icons" class="glyph" :name="on ? 'check' : 'close'" size="inline" />
       </span>
@@ -25,6 +26,8 @@ defineProps<{ on: boolean; icons?: boolean }>();
   block-size: var(--switch-height);
   border: var(--focus-width) solid var(--text-subtle);
   border-radius: var(--radius-pill);
+  outline: var(--focus-width) solid transparent;
+  outline-offset: var(--focus-offset);
   background-color: var(--surface-2);
   transition:
     background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
@@ -40,6 +43,10 @@ defineProps<{ on: boolean; icons?: boolean }>();
   background-color: var(--accent);
 }
 
+.rp-control:is(:has(:focus-visible), .is-focus) .standalone {
+  outline-color: var(--accent);
+}
+
 .knob {
   position: absolute;
   inset-block: 0;
@@ -52,6 +59,31 @@ defineProps<{ on: boolean; icons?: boolean }>();
 
 .on .knob {
   translate: calc((var(--switch-width) - var(--switch-height)) * var(--direction)) 0;
+}
+
+.halo {
+  position: absolute;
+  inset: calc((100% - var(--target)) / 2);
+  border-radius: var(--radius-pill);
+  background-color: var(--text);
+  opacity: 0;
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.on .halo {
+  background-color: var(--accent);
+}
+
+.rp-control:is(:hover, .is-hover) .halo {
+  opacity: var(--state-layer-hover);
+}
+
+.rp-control:is(:has(:focus-visible), .is-focus) .halo {
+  opacity: var(--state-layer-focus);
+}
+
+.rp-control:is(:active, .is-pressed) .halo {
+  opacity: var(--state-layer-pressed);
 }
 
 .thumb {
@@ -81,11 +113,13 @@ defineProps<{ on: boolean; icons?: boolean }>();
   --thumb: var(--switch-thumb-pressed);
 }
 
-.glyph {
+.thumb > .glyph {
+  inline-size: var(--space-12);
+  block-size: var(--space-12);
   color: var(--surface-2);
 }
 
-.on .glyph {
+.on .thumb > .glyph {
   color: var(--accent);
 }
 
@@ -118,7 +152,7 @@ defineProps<{ on: boolean; icons?: boolean }>();
   opacity: 1;
 }
 
-.rp-control:is(:disabled, :has(:disabled), .is-disabled) .on .glyph {
+.rp-control:is(:disabled, :has(:disabled), .is-disabled) .on .thumb > .glyph {
   color: var(--text);
   opacity: var(--disabled-alpha);
 }
