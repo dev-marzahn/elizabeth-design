@@ -17,9 +17,11 @@ defineExpose({ replay: showAgain });
 
 <style scoped>
 .panels {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-32) * 8), 1fr));
   align-items: start;
   gap: var(--space-16);
+  inline-size: calc(var(--space-32) * 17);
+  max-inline-size: 100%;
 }
 </style>

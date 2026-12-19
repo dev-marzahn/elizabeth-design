@@ -29,7 +29,7 @@ export default [
       {
         id: "panel",
         name: "Panel, SectionTitle, Eyebrow",
-        rule: "A panel sits on surface with a border and the soft shadow and never nests. An interactive panel takes a state layer on hover, focus and press and lifts to the elevated shadow only on hover, with its chevron at the far edge; an expandable one lays the state layer across its whole header, opens with spatial.default and fades its content with effects.default.",
+        rule: "A panel sits on surface with a border and the soft shadow and never nests. An interactive panel fills with surface-2 on hover and surface-3 on press, with its chevron at the far edge; an expandable one fills only its rounded header, inset in the panel, the same way, opens with spatial.default and fades its content with effects.default.",
         sample: PanelSample,
         sizes: [
           { title: "Static", variants: ["Panel", "SectionTitle", "SectionTitle with icon", "Eyebrow"], states: rest, width: "own" },

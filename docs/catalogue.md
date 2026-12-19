@@ -83,7 +83,7 @@ Use FilterChip as an independent toggle or picker trigger, 32 high or 28 dense. 
 
 ### Panel, SectionTitle, Eyebrow
 
-Use `surface`, `border` and `soft` shadow. Never nest panels. Give an interactive panel a state layer for hover, focus and press, crossfade the shadow to `elevated` with `effects.fast` on hover only, and put its chevron at the far edge. Lay an expandable panel’s state layer across the full header inside its corners. Expand and collapse panels with `spatial.default` and fade content with `effects.default`. Set a free SectionTitle in `titleLarge` with an optional icon. Keep Eyebrow a subdued `labelMedium` below heading prominence.
+Use `surface`, `border` and `soft` shadow. Never nest panels. Fill an interactive panel with `surface-2` on hover and `surface-3` on press with `effects.fast`, keep its shadow `soft`, and put its chevron at the far edge. Give an expandable panel an inset header with concentric `small` corners that fills the same way. Expand and collapse panels with `spatial.default` and fade content with `effects.default`. Set a free SectionTitle in `titleLarge` with an optional icon. Keep Eyebrow a subdued `labelMedium` below heading prominence.
 
 ### SettingsSection, SettingRow, SettingRowSkeleton
 

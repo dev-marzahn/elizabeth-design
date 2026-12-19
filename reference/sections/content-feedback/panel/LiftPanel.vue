@@ -7,8 +7,7 @@ defineProps({ state: { type: String as PropType<PressableState>, default: "Rest"
 </script>
 
 <template>
-  <button type="button" class="lift rp-control rp-bare cf-panel cf-inset" :class="interactionFlags(state)" :disabled="hasFlag(state, 'is-disabled')">
-    <span class="rp-state-layer" />
+  <button type="button" class="lift rp-control rp-fills rp-bare cf-panel cf-inset" :class="interactionFlags(state)" :disabled="hasFlag(state, 'is-disabled')">
     <span class="copy">
       <span class="cf-eyebrow type-label-medium">Library</span>
       <span class="type-title-medium">Films</span>
@@ -23,16 +22,10 @@ defineProps({ state: { type: String as PropType<PressableState>, default: "Rest"
   display: flex;
   align-items: center;
   gap: var(--space-16);
-  isolation: isolate;
   text-align: start;
   transition:
-    box-shadow var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.lift:hover:not(:active, .is-pressed),
-.lift.is-hover {
-  box-shadow: var(--shadow-elevated);
 }
 
 .copy {

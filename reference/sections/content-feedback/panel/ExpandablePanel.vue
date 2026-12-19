@@ -13,7 +13,7 @@ const emit = defineEmits<{ toggle: [] }>();
 </script>
 
 <template>
-  <section class="expandable cf-panel" :class="{ open }">
+  <section class="expandable cf-panel">
     <ExpandHeader :open="open" :state="headerState" @toggle="emit('toggle')">
       <span class="type-title-medium">Downloads</span>
     </ExpandHeader>
@@ -25,25 +25,13 @@ const emit = defineEmits<{ toggle: [] }>();
 
 <style scoped>
 .expandable {
-  --edge: var(--space-20);
-  --inner-corner: calc(var(--radius-brand-lg) - var(--hairline));
-  --header-inline: var(--edge);
-  --header-block: var(--space-12);
-  --header-radius: var(--inner-corner);
   display: grid;
-}
-
-[data-density="touch"] .expandable {
-  --edge: var(--space-16);
-}
-
-.expandable.open {
-  --header-radius: var(--inner-corner) var(--inner-corner) 0 0;
+  padding: var(--space-8);
 }
 
 .body {
   margin: 0;
-  padding: var(--ring-room) var(--edge) var(--edge);
+  padding: var(--ring-room) var(--space-12) var(--space-12);
   color: var(--text-muted);
   text-align: start;
 }

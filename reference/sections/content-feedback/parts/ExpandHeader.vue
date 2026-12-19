@@ -13,13 +13,12 @@ const emit = defineEmits<{ toggle: [] }>();
 <template>
   <button
     type="button"
-    class="header rp-control rp-bare"
+    class="header rp-control rp-fills rp-bare"
     :class="[interactionFlags(state), { open }]"
     :disabled="hasFlag(state, 'is-disabled')"
     :aria-expanded="open"
     @click="emit('toggle')"
   >
-    <span class="rp-state-layer" />
     <slot />
     <Icon size="inline" name="expand" class="turn cf-muted" />
   </button>
@@ -31,13 +30,11 @@ const emit = defineEmits<{ toggle: [] }>();
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
-  isolation: isolate;
   min-block-size: var(--target);
-  padding: var(--header-block, 0) var(--header-inline, var(--space-12));
-  border-radius: var(--header-radius, var(--radius-brand));
-  background: none;
-  color: inherit;
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-small);
   text-align: start;
+  transition: background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
 .turn {
