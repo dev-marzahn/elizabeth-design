@@ -23,7 +23,7 @@ defineProps({
 <template>
   <button
     type="button"
-    class="rp-control rp-reach ai-filter-chip type-label-large"
+    class="rp-control rp-reach rp-edged ai-filter-chip type-label-large"
     :class="[size, look, { on }]"
     :aria-pressed="picker ? undefined : on"
     :aria-haspopup="picker ? 'listbox' : undefined"
@@ -59,7 +59,7 @@ defineProps({
   padding-inline: var(--space-8);
 }
 
-.ai-filter-chip.on {
+.ai-filter-chip.on:enabled {
   border-color: transparent;
   background-color: var(--accent-soft);
   color: var(--accent-text);

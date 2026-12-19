@@ -239,6 +239,40 @@
   border-color: var(--border);
 }
 
+.rp-control.rp-edged:disabled {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--text);
+  opacity: 1;
+}
+
+.rp-control.rp-edged:disabled::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--hairline) * -1);
+  border: var(--hairline) currentColor;
+  border-style: inherit;
+  border-radius: inherit;
+  opacity: var(--disabled-container-alpha);
+  pointer-events: none;
+}
+
+.rp-control.rp-edged.on:disabled::after {
+  content: none;
+}
+
+.rp-control.rp-edged:disabled > :not(.rp-state-layer) {
+  opacity: var(--disabled-alpha);
+}
+
+.rp-control.rp-edged:disabled > .rp-state-layer {
+  opacity: 0;
+}
+
+.rp-control.rp-edged.on:disabled > .rp-state-layer {
+  opacity: var(--disabled-container-alpha);
+}
+
 .rp-button:disabled > :not(.rp-state-layer) {
   opacity: var(--disabled-alpha);
 }

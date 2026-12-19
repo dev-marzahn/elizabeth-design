@@ -16,7 +16,7 @@ const rules = computed(() => sizeRules[props.size]);
 <template>
   <button
     type="button"
-    class="add-button rp-control rp-reach"
+    class="add-button rp-control rp-reach rp-edged"
     :class="[size, look, rules.labelType]"
     :disabled="disabled"
     @click="emit('press')"
