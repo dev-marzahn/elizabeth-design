@@ -48,7 +48,7 @@ const selected = defineModel<boolean>("selected", { default: false });
 }
 
 .target.tile-56 {
-  border-radius: var(--radius-brand);
+  border-radius: calc(var(--radius-brand) + var(--space-4));
 }
 
 .picture {

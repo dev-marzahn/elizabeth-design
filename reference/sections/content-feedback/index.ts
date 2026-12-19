@@ -122,7 +122,7 @@ export default [
         ],
         live: {
           prompt: "Select and replace a picture",
-          instruction: "Select the avatar, replace its picture, and replay to move it between row and detail size.",
+          instruction: "Select the avatar, replace its picture and change it between row and detail size.",
           component: AvatarLive,
           replayable: true,
         },
