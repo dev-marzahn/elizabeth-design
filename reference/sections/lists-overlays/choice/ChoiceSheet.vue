@@ -33,27 +33,29 @@ const query = defineModel<string>("query", { default: "" });
       <Button tone="tonal" @press="$emit('retry')">Retry</Button>
     </div>
     <div v-else class="results">
-      <Reveal :open="status === 'empty'">
+      <Reveal class="fast" :open="status === 'empty'">
         <p class="in-place type-body-medium" role="status">Nothing matches “{{ query }}”.</p>
       </Reveal>
       <div class="bleed" role="radiogroup" :aria-labelledby="titleId">
         <TransitionGroup name="rp-reveal">
-          <div v-for="group in groups" :key="group.label ?? 'all'" class="rp-reveal">
-            <ListGroup class="group" :label="group.label">
-              <li v-for="choice in group.choices" :key="choice.key" class="rp-reveal">
-                <div>
-                  <OptionRow
-                    tag="button"
-                    class="choice"
-                    :label="choice.label"
-                    :detail="choice.detail"
-                    role="radio"
-                    :aria-checked="choice.key === current"
-                    @click="$emit('pick', choice.key)"
-                  />
-                </div>
-              </li>
-            </ListGroup>
+          <div v-for="group in groups" :key="group.label ?? 'all'" class="rp-reveal fast">
+            <div>
+              <ListGroup class="group" :label="group.label">
+                <li v-for="choice in group.choices" :key="choice.key" class="rp-reveal fast">
+                  <div>
+                    <OptionRow
+                      tag="button"
+                      class="choice"
+                      :label="choice.label"
+                      :detail="choice.detail"
+                      role="radio"
+                      :aria-checked="choice.key === current"
+                      @click="$emit('pick', choice.key)"
+                    />
+                  </div>
+                </li>
+              </ListGroup>
+            </div>
           </div>
         </TransitionGroup>
       </div>
