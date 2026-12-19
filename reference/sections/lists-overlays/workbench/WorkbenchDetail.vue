@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Avatar from "../../../parts/Avatar.vue";
 import BackButton from "../../../parts/BackButton.vue";
 import Button from "../../../parts/Button.vue";
 import Icon from "../../../parts/Icon.vue";
@@ -14,7 +15,7 @@ defineEmits<{ back: [] }>();
     <BackButton v-if="narrow" class="back" destination="Sources" @click="$emit('back')" />
     <template v-if="item">
       <header class="header">
-        <span class="tile type-title-large" aria-hidden="true">{{ item.name.charAt(0) }}</span>
+        <Avatar shape="tile-56" :initial="item.name.charAt(0)" />
         <div class="identity">
           <h4 class="name type-headline-small">{{ item.name }}</h4>
           <p class="meta type-body-medium">{{ item.meta }}</p>
@@ -49,17 +50,6 @@ defineEmits<{ back: [] }>();
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-16);
-}
-
-.tile {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: var(--image-tile);
-  block-size: var(--image-tile);
-  border-radius: var(--radius-brand-lg);
-  background: var(--surface-3);
-  color: var(--text);
 }
 
 .identity {

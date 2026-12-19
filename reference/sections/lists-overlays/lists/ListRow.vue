@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import Avatar from "../../../parts/Avatar.vue";
 import IconButton from "../../../parts/IconButton.vue";
 import type { InteractionFlag } from "../../../parts/states.ts";
 import StatusLabel from "../../content-feedback/status/StatusLabel.vue";
@@ -62,7 +63,7 @@ watch(
       @transitioncancel="settleHighlight"
     >
       <span class="rp-state-layer" />
-      <span class="avatar type-title-small" aria-hidden="true">{{ row.name.charAt(0) }}</span>
+      <Avatar shape="row" :initial="row.name.charAt(0)" />
       <span class="text">
         <span class="name type-title-medium">{{ row.name }}</span>
         <span class="excerpt type-body-medium">{{ row.excerpt }}</span>
@@ -136,17 +137,6 @@ watch(
 
 .main.is-selected::after {
   opacity: 1;
-}
-
-.avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: var(--avatar);
-  block-size: var(--avatar);
-  border-radius: var(--radius-pill);
-  background: var(--surface-3);
-  color: var(--text);
 }
 
 .text {

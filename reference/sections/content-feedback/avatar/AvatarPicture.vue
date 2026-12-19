@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
+import Avatar, { type AvatarShape } from "../../../parts/Avatar.vue";
 import Icon from "../../../parts/Icon.vue";
 import { hasFlag, interactionFlags, type PressableState } from "../../../parts/states.ts";
 import ScenePicture from "../parts/ScenePicture.vue";
 
 defineProps({
-  shape: { type: String as PropType<"row-48" | "row-36" | "tile-56">, required: true },
+  shape: { type: String as PropType<Exclude<AvatarShape, "row">>, required: true },
   content: { type: String as PropType<"image" | "initial" | "icon">, required: true },
   scene: { type: String as PropType<"dusk" | "noon">, default: "dusk" },
   label: { type: String, default: "" },
@@ -25,16 +26,13 @@ const selected = defineModel<boolean>("selected", { default: false });
     @click="selected = !selected"
   >
     <span class="rp-state-layer" />
-    <span class="picture">
-      <template v-if="content === 'image'">
-        <Transition name="rp-fade">
-          <ScenePicture :key="scene" :scene="scene" />
-        </Transition>
-      </template>
-      <span v-else-if="content === 'initial'" class="fallback type-title-medium">L</span>
-      <span v-else class="fallback"><Icon name="person" size="small" /></span>
+    <Avatar class="picture" :shape="shape" :initial="content === 'initial' ? 'L' : undefined">
+      <Transition v-if="content === 'image'" name="rp-fade">
+        <ScenePicture :key="scene" :scene="scene" />
+      </Transition>
+      <Icon v-else-if="content === 'icon'" name="person" size="small" />
       <span v-if="label" class="caption type-label-small">{{ label }}</span>
-    </span>
+    </Avatar>
   </button>
 </template>
 
@@ -52,36 +50,6 @@ const selected = defineModel<boolean>("selected", { default: false });
   border-radius: calc(var(--radius-brand) + var(--space-4));
 }
 
-.picture {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 50%;
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
-  transition:
-    inline-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
-    block-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
-    border-radius var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
-}
-
-.row-48 .picture {
-  inline-size: var(--avatar-touch);
-  block-size: var(--avatar-touch);
-}
-
-.row-36 .picture {
-  inline-size: var(--avatar-dense);
-  block-size: var(--avatar-dense);
-}
-
-.tile-56 .picture {
-  inline-size: var(--image-tile);
-  block-size: var(--image-tile);
-  border-radius: var(--radius-brand);
-}
-
 .picture::after {
   content: "";
   position: absolute;
@@ -96,10 +64,6 @@ const selected = defineModel<boolean>("selected", { default: false });
 
 .selected .picture::after {
   opacity: 1;
-}
-
-.picture > * {
-  grid-area: 1 / 1;
 }
 
 .caption {

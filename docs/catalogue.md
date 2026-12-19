@@ -107,7 +107,7 @@ Pair values with labels in a grid or inline. Use tabular figures and a dash for 
 
 ### Avatar, ImageTile, ProviderLogo
 
-Use circles of 48 or 36 in rows and a rounded 56-unit tile in detail. For missing or failed images show a stable initial or icon. Put picture labels over `picture-shade`. Use `effects.fast` for image replacement fades, interaction colours and selection outline opacity. Give selected images a solid `accent` outline with a contrasting inner line. Move and resize a small shared picture with `spatial.fast`.
+Use circles of 48 or 36 in rows and a rounded 56-unit tile in detail. For missing or failed images show a stable initial or icon in `on-accent-container` on `accent-container`. Lists and detail headers use the same Avatar. Put picture labels over `picture-shade`. Use `effects.fast` for image replacement fades, interaction colours and selection outline opacity. Give selected images a solid `accent` outline with a contrasting inner line. Move and resize a small shared picture with `spatial.fast`.
 
 ### Skeleton, ListSkeleton, EmptyState
 
