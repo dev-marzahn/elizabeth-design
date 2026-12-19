@@ -129,7 +129,7 @@ On wide layouts keep a 330-unit `pane` beside the flexible canvas. Scroll the se
 
 ### TopBar, Rail, NavigationBar
 
-Pair the title or breadcrumb with trailing actions. Use `bg-alt` for a wide Rail with labels or icons with tooltips. On narrow layouts use a bar or drawer as the app requires. Mark the current destination with a filled `accent-text` icon on `accent-soft` and a text label. Use `effects.fast` for interaction and selection colours and `spatial.fast` for the selection indicator’s shape. Slide bars and rails in or out and expand or collapse them with `spatial.default`. Fade changing titles and labels with `effects.default`.
+Pair the title or breadcrumb with trailing actions. Use `bg-alt` for a Rail: expanded, labels sit beside the icons; collapsed, they sit beneath. On narrow layouts use a bar or drawer as the app requires. Mark the current destination with a filled `accent-text` icon on `accent-soft` and a text label; in a collapsed Rail and a NavigationBar the `accent-soft` pill sits behind the icon and carries the hover, press and focus states. Use `effects.fast` for interaction and selection colours and `spatial.fast` for the selection indicator’s shape. Slide bars and rails in or out and expand or collapse them with `spatial.default`. Fade changing titles and labels with `effects.default`.
 
 ## Overlays
 

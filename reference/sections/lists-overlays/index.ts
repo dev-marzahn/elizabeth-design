@@ -56,7 +56,7 @@ export default [
       {
         id: "top-bar",
         name: "TopBar, Rail, NavigationBar",
-        rule: "A top bar carries the title or a breadcrumb and a few actions. A rail lists destinations on wide layouts and collapses to icons with tooltips; a navigation bar takes its place on narrow ones. The current destination is tint, accent text and a filled icon.",
+        rule: "A top bar carries the title or a breadcrumb and a few actions. A rail lists destinations on wide layouts and collapses to icons with their labels beneath; a navigation bar takes its place on narrow ones. The current destination is tint, accent text and a filled icon.",
         sample: NavigationSample,
         sizes: Object.values(navigationTables),
         live: {

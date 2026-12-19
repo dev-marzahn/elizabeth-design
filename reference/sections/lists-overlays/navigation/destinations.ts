@@ -17,5 +17,5 @@ export type NavigationDestination = (typeof destinations)[number];
 
 export const navigationTables = {
   topBar: comparison("TopBar", ["Title", "Breadcrumb"], ["Rest"], "own"),
-  destination: comparison("Destination", ["Rail, labelled", "Rail, icon", "NavigationBar"], [...pressableStates, "Current", "Current, focus"], "own"),
+  destination: comparison("Destination", ["Rail, expanded", "Rail, collapsed", "NavigationBar"], [...pressableStates, "Current", "Current, focus"], "own"),
 };
