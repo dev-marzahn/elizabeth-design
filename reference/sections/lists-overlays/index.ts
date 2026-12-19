@@ -34,7 +34,7 @@ export default [
         sizes: Object.values(listTables),
         live: {
           prompt: "Pick, add and remove rows",
-          instruction: "Select a row, add a source, or remove the failing row and its group goes. Replay highlights a live change.",
+          instruction: "Select a row, add a source, or remove the failing row and its group goes. Search to hide the add row. Replay restores the list and highlights a live change.",
           component: ListsLive,
           replayable: true,
         },

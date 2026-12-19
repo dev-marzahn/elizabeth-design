@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import Icon from "../../../parts/Icon.vue";
+import IconButton from "../../../parts/IconButton.vue";
 import type { InteractionFlag } from "../../../parts/states.ts";
+import StatusLabel from "../../content-feedback/status/StatusLabel.vue";
+import type { Status } from "../../content-feedback/status/statuses.ts";
 
 export interface RowContent {
   readonly name: string;
   readonly excerpt: string;
-  readonly status?: string;
+  readonly status?: Status;
   readonly time?: string;
 }
 
@@ -58,7 +60,7 @@ watch(
     <button
       ref="main"
       type="button"
-      class="rp-control rp-fills main"
+      class="rp-control rp-fills rp-bare main"
       :class="classes"
       :aria-pressed="selected"
       @click="select"
@@ -70,19 +72,17 @@ watch(
         <span ref="name" class="name type-title-medium">{{ row.name }}</span>
         <span class="excerpt type-body-medium">{{ row.excerpt }}</span>
       </span>
-      <span v-if="row.status" class="status type-label-medium">{{ row.status }}</span>
+      <StatusLabel v-if="row.status" :status="row.status" />
       <span v-if="row.time && !removable" class="time type-label-small">{{ row.time }}</span>
     </button>
-    <button
+    <IconButton
       v-if="removable"
-      type="button"
-      class="rp-control rp-fills action"
-      :class="{ 'is-disabled': flags.includes('is-disabled') }"
-      :aria-label="`Remove ${row.name}`"
+      class="action"
+      icon="trash"
+      :label="`Remove ${row.name}`"
+      :disabled="flags.includes('is-disabled')"
       @click="$emit('remove')"
-    >
-      <Icon name="trash" size="small" />
-    </button>
+    />
   </div>
 </template>
 
@@ -99,15 +99,13 @@ watch(
   min-block-size: var(--list-row);
   padding-block: var(--space-8);
   padding-inline: var(--space-12);
-  border: none;
   border-radius: var(--radius-brand);
-  background: transparent;
   color: var(--text);
   text-align: start;
 }
 
 .removable .main {
-  padding-inline-end: calc(var(--target) + var(--space-12));
+  padding-inline-end: calc(var(--button-s) + var(--space-12));
 }
 
 .main.is-selected,
@@ -178,10 +176,6 @@ watch(
   color: var(--text-muted);
 }
 
-.status {
-  color: var(--info-text);
-}
-
 .time {
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -191,14 +185,6 @@ watch(
   position: absolute;
   inset-block: 0;
   inset-inline-end: var(--space-8);
-  display: grid;
-  place-items: center;
-  inline-size: var(--target);
-  block-size: var(--target);
   margin-block: auto;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-muted);
 }
 </style>

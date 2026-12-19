@@ -121,7 +121,7 @@ Place Copy after a mono value as an XS text IconButton, keeping its full touch t
 
 ### ListGroup, ListRow, ListAddRow
 
-Label groups, allow a danger tone and omit empty groups. Keep rows at least 72 high on touch or 56 dense. Include a leading image and name, optional excerpt and status, then a time or independent action. For selection use `accent-soft`, a 1-unit inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. Give the add row a dashed edge, plus and verb. Hide it during search.
+Label groups, allow a danger tone and omit empty groups. Keep rows at least 72 high on touch or 56 dense. Include a leading image and name, an optional excerpt and StatusLabel, then a time or one independent text IconButton with a label and tooltip. For selection use `accent-soft`, a 1-unit inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. ListAddRow is an M AddButton after the last group. Fade it out during search with `effects.default` and back in when the search clears.
 
 ### WorkbenchList, WorkbenchDetail
 

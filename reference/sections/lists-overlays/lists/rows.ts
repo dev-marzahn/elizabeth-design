@@ -7,8 +7,13 @@ const rowVariants = ["Row with time", "Row with action"];
 export const listTables = {
   touchRows: comparison("Touch rows", rowVariants, rowStates, "own"),
   denseRows: comparison("Dense rows", rowVariants, rowStates, "own"),
-  addRow: comparison("ListAddRow", ["Touch", "Dense"], pressableStates, "own"),
   group: comparison("ListGroup", ["Labelled", "Danger"], ["Rest"], "own"),
+  addRow: comparison("ListAddRow", ["Browsing", "Searching"], ["Rest"], "own"),
+};
+
+export const addRowModes: Readonly<Record<string, { searching: boolean }>> = {
+  Browsing: { searching: false },
+  Searching: { searching: true },
 };
 
 export const sampleRows = [
