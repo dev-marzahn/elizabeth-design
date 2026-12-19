@@ -3,6 +3,11 @@
   --button-regular: calc(var(--target-dense) + var(--space-8));
   --button-small: var(--target-dense);
   --button-chip: calc(var(--icon-small) + var(--space-8));
+  --ring-room: calc(var(--focus-width) + var(--focus-offset));
+}
+
+.rp-scroll-x {
+  overflow-x: auto;
 }
 
 .rp-control {
@@ -243,8 +248,7 @@
 
 .rp-reveal-enter-active > *,
 .rp-reveal-leave-active > * {
-  overflow: clip;
-  overflow-clip-margin: calc(var(--focus-width) + var(--focus-offset));
+  clip-path: inset(calc(-1 * var(--ring-room)));
 }
 
 .rp-reveal-enter-from,

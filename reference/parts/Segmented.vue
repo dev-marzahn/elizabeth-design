@@ -174,7 +174,6 @@ function step(event: KeyboardEvent): void {
 }
 
 .scroller {
-  --ring-room: calc(var(--focus-width) + var(--focus-offset));
   display: flex;
   min-inline-size: 0;
   max-inline-size: calc(100% + 2 * var(--ring-room));
@@ -190,8 +189,7 @@ function step(event: KeyboardEvent): void {
   flex: none;
   padding: var(--segment-inset);
   border-radius: var(--radius-brand);
-  overflow: clip;
-  overflow-clip-margin: var(--ring-room);
+  clip-path: inset(calc(-1 * var(--ring-room)));
   background-color: var(--surface-2);
   transition: translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
 }

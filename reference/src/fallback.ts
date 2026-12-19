@@ -1,19 +1,43 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type Ref, type WatchSource } from "vue";
 
-export function overflows(element: Element): boolean {
-  return element.scrollWidth > element.clientWidth;
-}
+const scrollWidthRounding = 1;
+const boundingRectRounding = 0.5;
 
-const subpixelRounding = 0.5;
+export const scrollsByDesign = "rp-scroll-x";
+const visuallyHidden = "rp-visually-hidden";
+
+export function overflows(element: Element): boolean {
+  return element.scrollWidth > element.clientWidth + scrollWidthRounding;
+}
 
 function sticksOut(inner: Element, outer: Element): boolean {
   const inside = inner.getBoundingClientRect();
   const bounds = outer.getBoundingClientRect();
-  return inside.left < bounds.left - subpixelRounding || inside.right > bounds.right + subpixelRounding;
+  return inside.left < bounds.left - boundingRectRounding || inside.right > bounds.right + boundingRectRounding;
 }
 
-export function doesNotFitIn(box: Element, area: Element): boolean {
-  return sticksOut(box, area) || [...box.children].some((child) => sticksOut(child, box));
+function exemptFromFit(element: Element): boolean {
+  return element.classList.contains(scrollsByDesign) || element.classList.contains(visuallyHidden);
+}
+
+function cutsOff(element: Element): boolean {
+  return getComputedStyle(element).overflowX !== "visible";
+}
+
+function clipsItsContent(element: Element): boolean {
+  return [...element.children].some(
+    (child) => !exemptFromFit(child) && ((cutsOff(child) && overflows(child)) || clipsItsContent(child)),
+  );
+}
+
+export function sampleDoesNotFit(sample: Element, cell: Element, area: Element): boolean {
+  return (
+    sticksOut(sample, cell) ||
+    sticksOut(sample, area) ||
+    overflows(sample) ||
+    [...sample.children].some((drawn) => sticksOut(drawn, sample)) ||
+    clipsItsContent(sample)
+  );
 }
 
 export function useFallbackLayout<Mode extends string>(

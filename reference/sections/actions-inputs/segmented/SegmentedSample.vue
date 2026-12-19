@@ -12,15 +12,16 @@ const shown = computed(() => named(interactionStates, props.state));
 </script>
 
 <template>
-  <Segmented
-    v-if="sample.kind === 'segmented'"
-    caption="Period"
-    :options="periods.slice(0, 3)"
-    model-value="Week"
-    :look-on="sample.lookOn"
-    :look="shown.look"
-    :disabled="shown.disabled"
-  />
+  <div v-if="sample.kind === 'segmented'" class="whole-track">
+    <Segmented
+      caption="Period"
+      :options="periods.slice(0, 3)"
+      model-value="Week"
+      :look-on="sample.lookOn"
+      :look="shown.look"
+      :disabled="shown.disabled"
+    />
+  </div>
   <FilterChip
     v-else
     icon="star"
@@ -32,3 +33,11 @@ const shown = computed(() => named(interactionStates, props.state));
     :disabled="shown.disabled"
   />
 </template>
+
+<style scoped>
+.whole-track {
+  display: grid;
+  grid-template-columns: max-content;
+  padding-inline: var(--ring-room);
+}
+</style>

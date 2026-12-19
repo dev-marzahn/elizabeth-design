@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, type Component } from "vue";
 import type { ComparisonSize, SampleProps } from "./entry.ts";
-import { doesNotFitIn, useFallbackLayout } from "./fallback.ts";
+import { sampleDoesNotFit, useFallbackLayout } from "./fallback.ts";
 
 const props = defineProps<{
   size: ComparisonSize;
@@ -17,7 +17,13 @@ type GridLayout = "table" | "pairs" | "single";
 function shownSamplesDoNotFit(): boolean {
   const shown = layout.value === "table" ? table.value : stacked.value;
   if (!shown) return false;
-  return [...shown.querySelectorAll(".sample")].some((sample) => doesNotFitIn(sample, shown));
+  return [...shown.querySelectorAll(".sample")].some((sample) => sampleDoesNotFit(sample, cellOf(sample), shown));
+}
+
+function cellOf(sample: Element): Element {
+  const cell = sample.parentElement;
+  if (!cell) throw new Error("A frozen sample is always drawn inside its cell");
+  return cell;
 }
 
 const layout = useFallbackLayout<GridLayout>(

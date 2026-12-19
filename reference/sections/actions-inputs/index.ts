@@ -109,7 +109,7 @@ export default [
         name: "Segmented, FilterChip",
         rule: "Segmented raises one active tab with a soft shadow and an underline on a surface-2 track, sliding and resizing it between options. FilterChip is an outlined toggle or picker that turns accent-soft with a filled icon when on.",
         sample: SegmentedSample,
-        sizes: Object.entries(segmentGrids).map(([title, layout]) => grid(title, layout.variants, interactionStates, layout.width)),
+        sizes: Object.entries(segmentGrids).map(([title, layout]) => grid(title, layout.variants, interactionStates, "fixed")),
         live: {
           prompt: "Filter the activity",
           instruction: "Pick a period and watch the segment slide and resize; on a narrow screen the active tab scrolls into view. Star the filter or open Owner to pick someone. Replay moves to the next period.",

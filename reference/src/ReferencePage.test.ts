@@ -93,7 +93,7 @@ afterEach(() => {
 
 function everythingOverflows(): void {
   vi.spyOn(Element.prototype, "scrollWidth", "get").mockImplementation(function (this: Element) {
-    return this.clientWidth + 1;
+    return this.clientWidth + 40;
   });
 }
 

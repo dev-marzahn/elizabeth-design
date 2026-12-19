@@ -1,13 +1,18 @@
-import { mount } from "@vue/test-utils";
+import { enableAutoUnmount, flushPromises, mount } from "@vue/test-utils";
 import { afterEach, expect, test, vi } from "vite-plus/test";
-import { defineComponent, h } from "vue";
+import { defineComponent, h, type VNode } from "vue";
 import ComparisonGrid from "./ComparisonGrid.vue";
-import type { ComparisonSize } from "./entry.ts";
+import { scrollsByDesign } from "./fallback.ts";
+import type { ComparisonSize, SampleProps } from "./entry.ts";
 
-const Sample = defineComponent({
-  props: { size: { type: String, required: true }, variant: { type: String, required: true }, state: { type: String, required: true } },
-  setup: (props) => () => h("span", { class: "drawn" }, `${props.variant}/${props.state}`),
-});
+function sampleDrawing(draw: (props: SampleProps) => VNode) {
+  return defineComponent({
+    props: { size: { type: String, required: true }, variant: { type: String, required: true }, state: { type: String, required: true } },
+    setup: (props) => () => draw(props),
+  });
+}
+
+const Sample = sampleDrawing((props) => h("span", { class: "drawn" }, `${props.variant}/${props.state}`));
 
 const size: ComparisonSize = { title: "Regular", variants: ["Outline", "Filled"], states: ["Rest", "Hover", "Pressed"], width: "own" };
 
@@ -17,19 +22,22 @@ function boxesWide(widthOf: (element: Element) => number): void {
   });
 }
 
+enableAutoUnmount(afterEach);
 afterEach(() => vi.restoreAllMocks());
 
 test("a grid whose samples fit their columns stays a table", async () => {
   boxesWide(() => 100);
   const grid = mount(ComparisonGrid, { props: { size, sample: Sample } });
-  await vi.waitFor(() => expect(grid.find("table").exists()).toBe(true));
+  await flushPromises();
+  expect(grid.find("table").exists()).toBe(true);
   expect(grid.findAll("tbody .drawn")).toHaveLength(6);
 });
 
 test("a grid whose samples are wider than any column falls back to one column and still shows every state", async () => {
   boxesWide((element) => (element.matches(".sample > *") ? 300 : 100));
   const grid = mount(ComparisonGrid, { props: { size, sample: Sample } });
-  await vi.waitFor(() => expect(grid.find(".states").classes()).toContain("single"));
+  await flushPromises();
+  expect(grid.find(".states").classes()).toContain("single");
   expect(grid.findAll("li").map((item) => item.attributes("aria-label"))).toEqual([
     "Outline, Rest",
     "Outline, Hover",
@@ -39,4 +47,45 @@ test("a grid whose samples are wider than any column falls back to one column an
     "Filled, Pressed",
   ]);
   expect(grid.findAll(".drawn")).toHaveLength(6);
+});
+
+const clippedName = (text: string) => h("span", { class: "name", style: { overflowX: "hidden" } }, text);
+const RowSample = sampleDrawing((props) => h("div", { class: "row" }, [clippedName(`${props.variant}/${props.state}`)]));
+const ScrollingSample = sampleDrawing(() => h("pre", { class: scrollsByDesign, style: { overflowX: "auto" } }, [clippedName("a long line")]));
+const UnmarkedScrollerSample = sampleDrawing((props) =>
+  h("div", { class: "pane", style: { overflowX: "auto", overflowY: "auto" } }, [h("div", { class: "row" }, [clippedName(`${props.variant}/${props.state}`)])]),
+);
+
+function namesNeed(width: number, shownIn: (element: Element) => number): void {
+  vi.spyOn(Element.prototype, "scrollWidth", "get").mockImplementation(function (this: Element) {
+    return this.matches(".name") ? width : 0;
+  });
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: Element) {
+    return this.matches(".name") ? shownIn(this) : 0;
+  });
+}
+
+test("a row whose name clips inside a table that fits its samples falls back until every name shows in full", async () => {
+  boxesWide(() => 100);
+  namesNeed(80, (name) => (name.closest("table") ? 4 : 120));
+  const grid = mount(ComparisonGrid, { props: { size, sample: RowSample }, attachTo: document.body });
+  await flushPromises();
+  expect(grid.find(".states").classes()).toContain("pairs");
+  expect(grid.findAll(".name")).toHaveLength(6);
+});
+
+test("a name that clips inside a scroller not marked to scroll by design still makes the grid fall back", async () => {
+  boxesWide(() => 100);
+  namesNeed(80, (name) => (name.closest("table") ? 4 : 120));
+  const grid = mount(ComparisonGrid, { props: { size, sample: UnmarkedScrollerSample }, attachTo: document.body });
+  await flushPromises();
+  expect(grid.find(".states").classes()).toContain("pairs");
+});
+
+test("a line that scrolls inside its sample by design keeps the table", async () => {
+  boxesWide(() => 100);
+  namesNeed(80, () => 4);
+  const grid = mount(ComparisonGrid, { props: { size, sample: ScrollingSample }, attachTo: document.body });
+  await flushPromises();
+  expect(grid.find("table").exists()).toBe(true);
 });

@@ -17,7 +17,7 @@ const showsFailure = computed(() => failed.value || props.copyFailed);
         <span class="cf-muted type-label-medium">Shell</span>
         <CopyButton :text="code" @copied="failed = false" @failed="failed = true" />
       </figcaption>
-      <pre class="body type-code" tabindex="0"><code>{{ code }}</code></pre>
+      <pre class="body rp-scroll-x type-code" tabindex="0"><code>{{ code }}</code></pre>
     </figure>
     <CopyFailureNote :shown="showsFailure" @dismiss="failed = false">Couldn’t copy. Select the command and copy it by hand.</CopyFailureNote>
   </div>
@@ -56,7 +56,6 @@ const showsFailure = computed(() => failed.value || props.copyFailed);
 .body {
   margin: 0;
   padding: var(--space-12) var(--space-16);
-  overflow-x: auto;
   outline: none;
 }
 
