@@ -2,6 +2,7 @@
 import Button from "../../../parts/Button.vue";
 import OptionRow from "../../../parts/OptionRow.vue";
 import ProgressArc from "../../../parts/ProgressArc.vue";
+import Reveal from "../../../parts/Reveal.vue";
 import SearchInput from "../../../parts/SearchInput.vue";
 import type { Scope } from "../../../parts/search.ts";
 import OverlayBody from "../dialog/OverlayBody.vue";
@@ -31,21 +32,31 @@ const query = defineModel<string>("query", { default: "" });
       <p class="type-body-medium">Couldn't load the choices.</p>
       <Button tone="tonal" @press="$emit('retry')">Retry</Button>
     </div>
-    <p v-else-if="status === 'empty'" class="in-place type-body-medium" role="status">Nothing matches “{{ query }}”.</p>
-    <div v-else class="choices bleed" role="radiogroup" :aria-labelledby="titleId">
-      <ListGroup v-for="group in groups" :key="group.label ?? 'all'" :label="group.label">
-        <li v-for="choice in group.choices" :key="choice.key">
-          <OptionRow
-            tag="button"
-            class="choice"
-            :label="choice.label"
-            :detail="choice.detail"
-            role="radio"
-            :aria-checked="choice.key === current"
-            @click="$emit('pick', choice.key)"
-          />
-        </li>
-      </ListGroup>
+    <div v-else class="results">
+      <Reveal :open="status === 'empty'">
+        <p class="in-place type-body-medium" role="status">Nothing matches “{{ query }}”.</p>
+      </Reveal>
+      <div class="bleed" role="radiogroup" :aria-labelledby="titleId">
+        <TransitionGroup name="rp-reveal">
+          <div v-for="group in groups" :key="group.label ?? 'all'" class="rp-reveal">
+            <ListGroup class="group" :label="group.label">
+              <li v-for="choice in group.choices" :key="choice.key" class="rp-reveal">
+                <div>
+                  <OptionRow
+                    tag="button"
+                    class="choice"
+                    :label="choice.label"
+                    :detail="choice.detail"
+                    role="radio"
+                    :aria-checked="choice.key === current"
+                    @click="$emit('pick', choice.key)"
+                  />
+                </div>
+              </li>
+            </ListGroup>
+          </div>
+        </TransitionGroup>
+      </div>
     </div>
     <template #actions>
       <Button tone="text" @press="$emit('cancel')">Cancel</Button>
@@ -58,9 +69,13 @@ const query = defineModel<string>("query", { default: "" });
   margin-inline: calc(var(--space-12) * -1);
 }
 
-.choices {
-  display: grid;
-  gap: var(--space-8);
+.results {
+  overflow-y: clip;
+  overflow-clip-margin: var(--ring-room);
+}
+
+.group {
+  padding-block-end: var(--space-8);
 }
 
 .choice {

@@ -31,7 +31,7 @@ const status = computed<ChoiceStatus>(() => {
         v-else
         :title-id="titleId"
         title="Model"
-        :groups="models"
+        :groups="status === 'empty' ? [] : models"
         current="quill"
         :status="status"
         :scope="modelScope"
