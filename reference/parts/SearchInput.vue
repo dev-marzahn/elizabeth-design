@@ -28,12 +28,12 @@ function escape(): void {
 </script>
 
 <template>
-  <div class="rp-control rp-field-box search-box" :class="[look, { 'is-disabled': disabled }]">
+  <div class="rp-control rp-field-box search-box type-body-large" :class="[look, { 'is-disabled': disabled }]">
     <Icon name="search" size="small" class="glass" />
     <input
       ref="field"
       v-model="query"
-      class="rp-bare-input type-body-large"
+      class="rp-bare-input"
       type="search"
       :aria-label="hint"
       :placeholder="hint"

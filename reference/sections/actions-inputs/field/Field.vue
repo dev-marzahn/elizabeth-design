@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, useId, type PropType } from "vue";
-import Icon from "../../../parts/Icon.vue";
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -23,10 +22,7 @@ const support = computed(() => props.error ?? props.hint);
       <div v-if="support" class="rp-reveal fast">
         <div>
           <Transition name="rp-fade" mode="out-in">
-            <p v-if="error" :id="supportId" key="error" class="support error type-body-small">
-              <Icon name="error" size="inline" />
-              {{ error }}
-            </p>
+            <p v-if="error" :id="supportId" key="error" class="support error type-body-small">{{ error }}</p>
             <p v-else :id="supportId" key="hint" class="support type-body-small">{{ hint }}</p>
           </Transition>
         </div>
@@ -49,9 +45,6 @@ const support = computed(() => props.error ?? props.hint);
 }
 
 .support {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
   margin: 0;
   padding-block-start: var(--space-4);
   padding-inline: var(--space-16);

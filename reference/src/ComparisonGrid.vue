@@ -180,6 +180,7 @@ tbody tr {
 .state-sample {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: var(--space-8);
   text-align: center;
 }
