@@ -42,7 +42,8 @@ test("fixed roles, segment corners and translucent layers follow their source to
       if (path.includes("primary-fixed")) expect(get(path)).toEqual(tokenOf(light, path));
     }
     const px = (path: string) => pixels(theme, path);
-    expect(px("segment.radius")).toBe(px("radius.brand") - px("segment.inset"));
+    expect(px("segment.radius")).toBe(px("radius.medium") - px("segment.inset"));
+    expect(px("segment.radius")).toBe(px("radius.small"));
     const color = (path: string) => {
       const token = get(path);
       if (token.type !== "color") throw new Error(path);

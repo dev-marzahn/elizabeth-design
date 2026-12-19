@@ -210,8 +210,8 @@ object ElizabethTokens {
   val radiusBrand: Dp = 10.dp
   val radiusBrandLg: Dp = 16.dp
   val radiusPill: Dp = 9999.dp
-  val segmentInset: Dp = 3.dp
-  val segmentRadius: Dp = 7.dp
+  val segmentInset: Dp = 4.dp
+  val segmentRadius: Dp = 8.dp
   val disabledAlpha: Float = 0.38f
   val disabledContainerAlpha: Float = 0.12f
   val stateLayerHover: Float = 0.08f

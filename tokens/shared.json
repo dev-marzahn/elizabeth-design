@@ -339,11 +339,11 @@
     "pill": { "$type": "dimension", "$value": {"value": 9999, "unit": "px"}, "$description": "Half the shorter edge" }
   },
   "segment": {
-    "inset": { "$type": "dimension", "$value": {"value": 3, "unit": "px"} },
+    "inset": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },
     "radius": {
       "$type": "dimension",
-      "$value": { "value": 7, "unit": "px" },
-      "$description": "Inner radius: brand minus the segment inset"
+      "$value": { "value": 8, "unit": "px" },
+      "$description": "Inner radius: the medium track corner minus the segment inset, landing on small"
     }
   },
   "disabled-alpha": { "$type": "number", "$value": 0.38, "$description": "Disabled content; no shadow or interaction fills" },

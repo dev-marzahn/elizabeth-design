@@ -198,8 +198,8 @@
   --radius-brand-lg: var(--elizabeth-radius-brand-lg);
   --elizabeth-radius-pill: 9999px;
   --radius-pill: var(--elizabeth-radius-pill);
-  --segment-inset: 3px;
-  --segment-radius: 7px;
+  --segment-inset: 4px;
+  --segment-radius: 8px;
   --disabled-alpha: 0.38;
   --disabled-container-alpha: 0.12;
   --state-layer-hover: 0.08;

@@ -65,7 +65,7 @@ Dimensions use CSS px at default zoom or Compose dp. `space-N` measures N units:
 
 ## Radius
 
-Use `none` (0), `tag` (4), `brand` (10) for inputs, rows and buttons, `brand-lg` (16) for panels, modals and bubbles, and `pill` (half the shorter edge). Square buttons rest at `medium` (12) and press to `small` (8). Inset segments by 3 and subtract that inset from `brand` for the inner radius.
+Use `none` (0), `tag` (4), `brand` (10) for inputs, rows and buttons, `brand-lg` (16) for panels, modals and bubbles, and `pill` (half the shorter edge). Square buttons rest at `medium` (12) and press to `small` (8). Give a segmented track `medium` corners, inset its segments by 4 and subtract that inset for the inner radius, which lands on `small`.
 
 ## Shadow
 

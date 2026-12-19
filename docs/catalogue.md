@@ -75,7 +75,7 @@ Set Kbd as a static mono shortcut hint on sunken fill, each key at least as wide
 
 ### Segmented, FilterChip
 
-Segmented has one active tab raised with `soft` on a `surface-2` track. Use `text` for the active label and `text-muted` elsewhere. Add a subtle underline if shape alone is ambiguous. Keep the visual at least 30 high, slide and resize the segment with `spatial.fast` and scroll the active tab into view with `spatial.default`.
+Segmented has one active tab in `container-bright`, raised with `soft` on a `container-high` track with `medium` corners; the tab takes `segment.radius`. Use `text` for the active label and `text-muted` elsewhere, and mark the active tab with a short `accent` notch under its label. Hover, focus and press lay the label colour over the track or the tab as state layers. Pressing a tab tightens its corners to `tag` with `spatial.fast`. Keep the visual at least 30 high, slide and resize the tab with `spatial.fast`, stretch the notch while it travels, and scroll the active tab into view with `spatial.default`.
 
 Use FilterChip as an independent toggle or picker trigger, 32 high or 28 dense. Outline when off. When on, use `accent-soft` without an outline, a filled icon and `accent-text`. Hover, focus and press lay the content colour over either fill as state layers, so an on chip keeps its fill. A picker chip turns its arrow half a turn with `spatial.fast` while its menu is open. Use `effects.fast` for interaction and selection colours on both controls and for the chip icon fade. Follow the picker’s own motion on open and close.
 
