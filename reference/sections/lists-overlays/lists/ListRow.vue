@@ -54,13 +54,14 @@ watch(
     <button
       ref="main"
       type="button"
-      class="rp-control rp-fills rp-bare main"
+      class="rp-control rp-bare main"
       :class="classes"
       :aria-pressed="selected"
       @click="emit('select')"
       @transitionend="settleHighlight"
       @transitioncancel="settleHighlight"
     >
+      <span class="rp-state-layer" />
       <span class="avatar type-title-small" aria-hidden="true">{{ row.name.charAt(0) }}</span>
       <span class="text">
         <span class="name type-title-medium">{{ row.name }}</span>
@@ -102,11 +103,10 @@ watch(
   padding-inline-end: calc(var(--button-s) + var(--space-12));
 }
 
-.main.is-selected,
-.main.is-selected:hover,
-.main.is-selected:active {
+.main.is-selected {
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 var(--hairline) var(--accent-ring);
+  color: var(--accent-text);
 }
 
 .main.is-live:not(.is-selected) {

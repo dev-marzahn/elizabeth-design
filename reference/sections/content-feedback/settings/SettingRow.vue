@@ -49,13 +49,14 @@ function leave(event: FocusEvent): void {
     <button
       ref="row"
       type="button"
-      class="row cf-setting-row rp-control rp-fills rp-bare"
+      class="row cf-setting-row rp-control rp-bare"
       :class="[interactionFlags(state), { stacked }]"
       :disabled="hasFlag(state, 'is-disabled')"
       v-bind="roleSemantics"
       @click="press"
       @keydown="rowKey"
     >
+      <span class="rp-state-layer" />
       <span class="cf-setting-copy">
         <span class="type-title-medium">{{ title }}</span>
         <span class="cf-setting-explanation type-body-medium">{{ explanation }}</span>

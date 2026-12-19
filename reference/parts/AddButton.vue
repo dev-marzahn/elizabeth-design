@@ -16,11 +16,12 @@ const rules = computed(() => sizeRules[props.size]);
 <template>
   <button
     type="button"
-    class="add-button rp-control rp-reach rp-fills rp-bare"
+    class="add-button rp-control rp-reach"
     :class="[size, look, rules.labelType]"
     :disabled="disabled"
     @click="emit('press')"
   >
+    <span class="rp-state-layer" />
     <Icon name="plus" :size="rules.icon" />
     <slot />
   </button>
@@ -39,9 +40,9 @@ const rules = computed(() => sizeRules[props.size]);
   padding-inline: var(--space-16);
   border: var(--hairline) dashed var(--border-strong);
   border-radius: var(--radius-brand);
+  background-color: transparent;
   color: var(--text);
   text-align: start;
-  transition: background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
 .add-button.xs {

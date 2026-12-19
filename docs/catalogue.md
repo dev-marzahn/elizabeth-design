@@ -7,7 +7,7 @@ Build each component in the app’s own kit. Use the same component for the same
 Apply these rules to every interactive variant, including actions inside a static component. Each entry below adds to these defaults. Static content has no press, keyboard focus, disabled state or animation of its own unless specified.
 
 - Give each control an accessible name. Centre its visual in a distinct target of at least 48 touch or 32 dense. Mirror start and end in right-to-left layouts.
-- From rest, show `surface-2` on hover and `surface-3` on press. Press takes precedence. On release or cancellation return to the current hover or rest state. Use `effects.fast` for these fills, selection colours and mark opacity. Filled controls use the colours below.
+- Lay a state layer in the content colour over the control’s fill: `state-layer.hover` on hover, `state-layer.focus` on focus and `state-layer.pressed` on press. Press takes precedence. A selected or current control keeps its tint and takes the layer in its own content colour. On release or cancellation return to the current hover or rest state. Use `effects.fast` for the layer, selection colours and mark opacity. Filled controls use the colours below.
 - Show keyboard focus with `focus`: a solid `accent` outline 2 units wide, offset 2 outside the clip. Use `inverse-accent` on inverse surfaces. Keep focus visible through press and selection.
 - Preserve selection through input. Expose selected semantics and show a filled icon, mark, underline or solid leading stroke in addition to tint. Keep labels legible throughout.
 - Disable at 0.38 alpha without shadow, interaction fills or events. While busy, keep the action’s width, announce progress and reject repeats. Announce results without moving focus. Keep failed edits in place.
@@ -49,7 +49,7 @@ BackButton has one text-tone target with the arrow before the optional destinati
 
 ### AddButton
 
-Use AddButton to create the first or next item of a collection, such as an empty list or the end of a library. It fills its container's width at the Button heights, XS 32, S 40 or M 56, keeping the full touch target at XS. Draw a transparent fill with a dashed `border-strong` edge, `radius.brand` corners (`brand-lg` at M), a leading plus and a `text` verb in the Button label type. Fill with `surface-2` on hover and `surface-3` on press with `effects.fast`.
+Use AddButton to create the first or next item of a collection, such as an empty list or the end of a library. It fills its container's width at the Button heights, XS 32, S 40 or M 56, keeping the full touch target at XS. Draw a transparent fill with a dashed `border-strong` edge, `radius.brand` corners (`brand-lg` at M), a leading plus and a `text` verb in the Button label type. Hover, focus and press take the shared state layer.
 
 ### Switch, Checkbox, Radio
 
@@ -87,11 +87,11 @@ Use FilterChip as an independent toggle or picker trigger, 32 high or 28 dense. 
 
 ### Panel, SectionTitle, Eyebrow
 
-Use `surface`, `border` and `soft` shadow. Never nest panels. Fill an interactive panel with `surface-2` on hover and `surface-3` on press with `effects.fast`, keep its shadow `soft`, and put its chevron at the far edge. Give an expandable panel an inset header with concentric `small` corners that fills the same way. Expand and collapse panels with `spatial.default` and fade content with `effects.default`. Set a free SectionTitle in `titleLarge` with an optional icon. Keep Eyebrow a subdued `labelMedium` below heading prominence.
+Use `surface`, `border` and `soft` shadow. Never nest panels. Give an interactive panel the shared state layer, keep its shadow `soft`, and put its chevron at the far edge. Give an expandable panel an inset header with concentric `small` corners that takes the layer the same way. Expand and collapse panels with `spatial.default` and fade content with `effects.default`. Set a free SectionTitle in `titleLarge` with an optional icon. Keep Eyebrow a subdued `labelMedium` below heading prominence.
 
 ### SettingsSection, SettingRow, SettingRowSkeleton
 
-Place the heading above a divided panel or grouped list, its text and chevron aligned with the rows’ text and trailing controls. Pair the row title and wrapping explanation with a trailing control, stacking it below if space runs out. A chevron opens, a dropdown opens the Select menu from anywhere on the row, and a switch toggles. Row fills take the `medium` corner, concentric with the panel. Use `effects.fast` for row feedback and the trailing control’s own springs for its action. Expand or collapse the section with `spatial.default` and fade rows with `effects.default`. Match the text and control footprint in SettingRowSkeleton and follow Skeleton timing and `effects.fast` fade.
+Place the heading above a divided panel or grouped list, its text and chevron aligned with the rows’ text and trailing controls. Pair the row title and wrapping explanation with a trailing control, stacking it below if space runs out. A chevron opens, a dropdown opens the Select menu from anywhere on the row, and a switch toggles. Row state layers take the `medium` corner, concentric with the panel. Use `effects.fast` for row feedback and the trailing control’s own springs for its action. Expand or collapse the section with `spatial.default` and fade rows with `effects.default`. Match the text and control footprint in SettingRowSkeleton and follow Skeleton timing and `effects.fast` fade.
 
 ### Tag, Note
 
@@ -121,7 +121,7 @@ Place Copy after a mono value as an XS text IconButton, keeping its full touch t
 
 ### ListGroup, ListRow, ListAddRow
 
-Label groups, allow a danger tone and omit empty groups. Keep rows at least 72 high on touch or 56 dense. Include a leading image and name, an optional excerpt and StatusLabel, then a time or one independent text IconButton with a label and tooltip. For selection use `accent-soft`, a 1-unit inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. ListAddRow is an M AddButton after the last group. Fade it out during search with `effects.default` and back in when the search clears.
+Label groups, allow a danger tone and omit empty groups. Keep rows at least 72 high on touch or 56 dense. Include a leading image and name, an optional excerpt and StatusLabel, then a time or one independent text IconButton with a label and tooltip. For selection use `accent-soft`, an `accent-text` name, a 1-unit inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. ListAddRow is an M AddButton after the last group. Fade it out during search with `effects.default` and back in when the search clears.
 
 ### WorkbenchList, WorkbenchDetail
 

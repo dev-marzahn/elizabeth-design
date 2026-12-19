@@ -17,13 +17,14 @@ const selected = defineModel<boolean>("selected", { default: false });
 <template>
   <button
     type="button"
-    class="target rp-control rp-fills rp-bare"
+    class="target rp-control rp-bare"
     :class="[shape, interactionFlags(state), { selected }]"
     :disabled="hasFlag(state, 'is-disabled')"
     :aria-pressed="selected"
     aria-label="Lena Marsh"
     @click="selected = !selected"
   >
+    <span class="rp-state-layer" />
     <span class="picture">
       <template v-if="content === 'image'">
         <Transition name="rp-fade">

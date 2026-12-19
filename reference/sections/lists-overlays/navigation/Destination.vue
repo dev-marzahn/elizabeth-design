@@ -18,12 +18,13 @@ const stacked = computed(() => props.kind !== "rail");
   <a
     href="#"
     class="rp-control destination"
-    :class="[kind, flags, { 'is-current': current, stacked, 'rp-fills': !stacked }]"
+    :class="[kind, flags, { 'is-current': current, stacked }]"
     :aria-current="current ? 'page' : undefined"
     @click.prevent="$emit('choose')"
   >
     <span class="pill">
       <span class="indicator" aria-hidden="true" />
+      <span class="rp-state-layer layer" />
       <Icon :name="icon" :filled="current" />
     </span>
     <span class="label" :class="stacked ? 'type-label-medium' : 'type-label-large'">{{ label }}</span>
@@ -62,6 +63,23 @@ const stacked = computed(() => props.kind !== "rail");
     opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
+.layer {
+  inset: 0;
+  border-radius: var(--radius-brand);
+}
+
+.destination:is(:hover, .is-hover) .layer {
+  opacity: var(--state-layer-hover);
+}
+
+.destination:is(:focus-visible, .is-focus) .layer {
+  opacity: var(--state-layer-focus);
+}
+
+.destination:is(:active, .is-pressed) .layer {
+  opacity: var(--state-layer-pressed);
+}
+
 .is-current {
   color: var(--accent-text);
 }
@@ -90,7 +108,7 @@ const stacked = computed(() => props.kind !== "rail");
   content: none;
 }
 
-.stacked .pill {
+.stacked > .pill {
   position: relative;
   display: grid;
   place-items: center;
@@ -100,28 +118,22 @@ const stacked = computed(() => props.kind !== "rail");
   isolation: isolate;
   outline: var(--focus-width) solid transparent;
   outline-offset: var(--focus-offset);
-  transition:
-    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    outline-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+  transition: outline-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
-.stacked .indicator {
+.stacked > .pill > .indicator {
   clip-path: inset(0 50% round var(--radius-pill));
 }
 
-.stacked.is-current .indicator {
+.stacked.is-current > .pill > .indicator {
   clip-path: inset(0 0 round var(--radius-pill));
 }
 
-.stacked:is(:hover, .is-hover) .pill {
-  background-color: var(--surface-2);
+.stacked > .pill > .layer {
+  border-radius: var(--radius-pill);
 }
 
-.stacked:is(:active, .is-pressed) .pill {
-  background-color: var(--surface-3);
-}
-
-.stacked:is(:focus-visible, .is-focus) .pill {
+.stacked:is(:focus-visible, .is-focus) > .pill {
   outline-color: var(--accent);
   transition: none;
 }

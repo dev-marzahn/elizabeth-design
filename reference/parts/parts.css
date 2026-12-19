@@ -156,6 +156,14 @@
   transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
+.rp-control:has(> .rp-state-layer) {
+  isolation: isolate;
+}
+
+.rp-bare > .rp-state-layer {
+  inset: 0;
+}
+
 .rp-control:hover > .rp-state-layer,
 .rp-control.is-hover > .rp-state-layer {
   opacity: var(--state-layer-hover);
@@ -241,20 +249,6 @@
 
 .rp-button:not(.contained):disabled > .rp-state-layer {
   opacity: 0;
-}
-
-.rp-fills {
-  background-color: transparent;
-}
-
-.rp-fills:hover,
-.rp-fills.is-hover {
-  background-color: var(--surface-2);
-}
-
-.rp-fills:active,
-.rp-fills.is-pressed {
-  background-color: var(--surface-3);
 }
 
 .rp-menu {

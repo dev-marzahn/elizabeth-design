@@ -60,7 +60,7 @@ export default [
         id: "add-button",
         label: "Add button",
         name: "AddButton",
-        rule: "Creates the first or next item of a collection: a full-width action at Button heights with a dashed border-strong edge, brand corners, a leading plus and a text verb. Hover and press take the neutral surface-2 and surface-3 fills.",
+        rule: "Creates the first or next item of a collection: a full-width action at Button heights with a dashed border-strong edge, brand corners, a leading plus and a text verb. Hover, focus and press lay the text state layer over it.",
         sample: AddButtonSample,
         sizes: [grid("AddButton", addButtonSizes, interactionStates, "own")],
         live: {
