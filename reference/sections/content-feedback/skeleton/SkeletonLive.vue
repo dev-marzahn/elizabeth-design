@@ -21,13 +21,14 @@ function recover(): void {
   else start();
 }
 
-defineExpose({ replay: start });
+defineExpose({ replay: () => finish("loaded") });
 </script>
 
 <template>
   <div class="skeleton-live">
     <div class="stage" aria-live="polite" :aria-busy="loading">
       <FilmRows bones class="footprint" />
+      <EmptyState kind="failed" class="footprint" />
       <Transition name="rp-fade">
         <FilmRows v-if="placeholder" bones />
       </Transition>
@@ -60,6 +61,8 @@ defineExpose({ replay: start });
 .skeleton-live {
   display: grid;
   gap: var(--space-12);
+  inline-size: calc(var(--space-32) * 11);
+  max-inline-size: 100%;
 }
 
 .stage {

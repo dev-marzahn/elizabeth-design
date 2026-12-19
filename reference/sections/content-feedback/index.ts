@@ -139,7 +139,7 @@ export default [
         ],
         live: {
           prompt: "Load a list",
-          instruction: "Replay to start a load, then finish or fail it, filter the list and clear the filter.",
+          instruction: "Reload to start a load, then finish or fail it, filter the list and clear the filter.",
           component: SkeletonLive,
           replayable: true,
         },
