@@ -38,6 +38,10 @@ const emit = defineEmits<{ toggle: [] }>();
   transition: background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
+.header > :slotted(*) {
+  text-box: trim-both cap alphabetic;
+}
+
 .header.rows {
   padding-inline: calc(var(--space-4) + var(--space-16));
   border-radius: var(--radius-medium);
