@@ -1,0 +1,44 @@
+.cf-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+  inline-size: 100%;
+  min-block-size: var(--target);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-brand);
+  color: var(--text);
+  text-align: start;
+}
+
+.cf-setting-row.stacked {
+  flex-direction: column;
+  align-items: start;
+}
+
+.cf-setting-copy {
+  display: grid;
+  flex: 999 1 0;
+  gap: var(--space-2);
+  min-inline-size: 50%;
+}
+
+.cf-setting-row.stacked .cf-setting-copy {
+  flex: none;
+}
+
+.cf-setting-explanation {
+  color: var(--text-muted);
+}
+
+.cf-setting-trailing {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.cf-setting-dropdown {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}

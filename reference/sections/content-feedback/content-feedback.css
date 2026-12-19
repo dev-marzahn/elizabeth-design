@@ -1,0 +1,171 @@
+.cf-control {
+  position: relative;
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.cf-control:hover,
+.cf-control.is-hover {
+  background-color: var(--surface-2);
+}
+
+.cf-control:active,
+.cf-control.is-pressed {
+  background-color: var(--surface-3);
+}
+
+.cf-control::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.cf-control:focus-visible::before,
+.cf-control.is-focus::before {
+  opacity: 1;
+  transition: none;
+}
+
+.cf-control:disabled,
+.cf-control.is-disabled {
+  opacity: var(--disabled-alpha);
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.cf-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-block-size: var(--target);
+  min-inline-size: var(--target);
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-brand);
+  color: var(--text);
+  transition:
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    border-radius var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
+}
+
+.cf-button:active,
+.cf-button.is-pressed {
+  border-radius: var(--radius-tag);
+}
+
+.cf-button.icon-only {
+  padding-inline: 0;
+}
+
+.cf-panel {
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-brand-lg);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-soft);
+  color: var(--text);
+}
+
+.cf-inset {
+  padding: var(--space-20);
+}
+
+[data-density="touch"] .cf-inset {
+  padding: var(--space-16);
+}
+
+.cf-eyebrow {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.cf-muted {
+  color: var(--text-muted);
+}
+
+.cf-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-bone {
+  border-radius: var(--radius-tag);
+  background-color: var(--surface-2);
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  user-select: none;
+}
+
+.cf-announce {
+  position: absolute;
+  inline-size: var(--hairline);
+  block-size: var(--hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cf-tone-neutral {
+  --tone-text: var(--text-muted);
+}
+
+.cf-tone-success {
+  --tone-core: var(--success);
+  --tone-text: var(--success-text);
+}
+
+.cf-tone-warning {
+  --tone-core: var(--warning);
+  --tone-text: var(--warning-text);
+}
+
+.cf-tone-info {
+  --tone-core: var(--info);
+  --tone-text: var(--info-text);
+}
+
+.cf-tone-paused {
+  --tone-core: var(--paused);
+  --tone-text: var(--paused-text);
+}
+
+.cf-tone-danger {
+  --tone-core: var(--danger);
+  --tone-text: var(--danger-text);
+}
+
+.cf-fade-fast-enter-active,
+.cf-fade-fast-leave-active {
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.cf-fade-default-enter-active,
+.cf-fade-default-leave-active {
+  transition: opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
+}
+
+.cf-fade-fast-enter-from,
+.cf-fade-fast-leave-to,
+.cf-fade-default-enter-from,
+.cf-fade-default-leave-to {
+  opacity: 0;
+}
