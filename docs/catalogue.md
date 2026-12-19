@@ -49,7 +49,15 @@ BackButton has one text-tone target with the arrow before the optional destinati
 
 ### Switch, Checkbox, Radio
 
-Make the labelled row one target or label the standalone control. Off, use `text-subtle` outline and thumb on `surface-2`. On, use `accent` with an `accent-fg` mark or thumb and `accent-hover` on hover or press. On selection move the thumb or scale the mark with `spatial.fast`. Use `effects.fast` for colour and mark opacity. Checkbox is a 16-unit square with a dash for mixed. Allow one Radio per group to be selected.
+Make the labelled row one target or label the standalone control. Hover, focus and press lay the Button state layer over the whole row; the mark itself keeps its colour. Off, use `text-subtle` outline and thumb on `surface-2`. On, use `accent` with an `accent-fg` mark or thumb. On selection move the thumb or scale the mark with `spatial.fast`. Use `effects.fast` for colour and mark opacity.
+
+| Control | Size | Detail |
+| --- | --- | --- |
+| Switch | 52 × 32 track | Thumb 16 off, 24 on, 28 while pressed. With icons, a close or check glyph sits in a 24 thumb in either state |
+| Checkbox | 18 square, `radius.tag` | Check when on, dash when mixed. Invalid swaps `accent` for `danger` and the off outline for `danger-text` |
+| Radio | 20 circle | A 10 accent dot inside the accent ring when on. Allow one per group |
+
+Disabled keeps the label at `disabled-alpha` and greys the mark instead of fading the accent: outlines and marks take `text` at `disabled-alpha`, a checked mark's content takes `surface`, and a switch track takes `text` at `disabled-container-alpha` with a `surface` thumb when on.
 
 ### Field, Input, Select
 

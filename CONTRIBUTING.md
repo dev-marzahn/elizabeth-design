@@ -115,7 +115,7 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 | `Button.vue` | A text button: a `tone` and a `size` from `buttons.ts`, a `shape`, an optional trailing `icon`, `busy`, `disabled`, a `lead` slot before the label, and a `press` event |
 | `IconButton.vue` | A button with only an icon: `icon` and `label` (its accessible name and tooltip), `tone`, `size`, `shape`, a `width` of `narrow`, `uniform` or `wide`, `on` for a toggle drawn filled, `disabled`, and a slot that replaces the icon |
 | `BackButton.vue` | A text-tone Button showing a back icon and its `destination`, with "Back to" the destination as its accessible name, or a back IconButton without one |
-| `SwitchMark.vue` | The switch's track and thumb, drawn from `on` |
+| `SwitchMark.vue` | The switch's track and thumb, drawn from `on`, with optional `icons`; the thumb grows while its `rp-control` is pressed and greys while it is disabled |
 | `Icon.vue`, `icons.ts` | One icon by `name` from the glyph table `iconPaths` in `icons.ts`, at `default`, `small` or `inline` size, `filled` where the glyph has a closed shape; to add a glyph, add its paths to the table |
 | `ProgressArc.vue` | The open ring a busy control shows in place of its icon |
 | `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` shown above it that names the group, optional `labels`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |

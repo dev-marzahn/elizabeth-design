@@ -55,7 +55,7 @@ export default [
       {
         id: "choices",
         name: "Switch, Checkbox, Radio",
-        rule: "The labelled row is one target. Off is a text-subtle outline on surface-2; on is accent with an accent-fg thumb or mark that moves or scales into place.",
+        rule: "The labelled row is one target with a state layer. Off is a text-subtle outline on surface-2; on is accent with an accent-fg thumb or mark that moves or scales into place, and a pressed thumb grows. An invalid checkbox turns danger; disabled greys the mark rather than fading the accent.",
         sample: ChoiceSample,
         sizes: [grid("Choices", choiceVariants, interactionStates, "fixed")],
         live: {

@@ -11,5 +11,13 @@ const shown = computed(() => named(interactionStates, props.state));
 </script>
 
 <template>
-  <Choice :kind="choice.kind" :value="choice.value" :label="choice.label" :look="shown.look" :disabled="shown.disabled" />
+  <Choice
+    :kind="choice.kind"
+    :value="choice.value"
+    :label="choice.label"
+    :icons="choice.icons"
+    :invalid="choice.invalid"
+    :look="shown.look"
+    :disabled="shown.disabled"
+  />
 </template>
