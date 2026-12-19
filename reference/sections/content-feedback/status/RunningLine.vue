@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import StatusDot from "../../../parts/StatusDot.vue";
+</script>
+
 <template>
-  <p class="running type-body-medium">
-    <span class="slot" aria-hidden="true"><span class="dot" /></span>
+  <p class="running rp-tone-pending type-body-medium">
+    <StatusDot />
     <span><span class="verb">Syncing</span> 12 of 40 films</span>
   </p>
 </template>
@@ -14,22 +18,7 @@
   color: var(--text-muted);
 }
 
-.slot {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: var(--space-14);
-  block-size: var(--space-14);
-}
-
-.dot {
-  inline-size: var(--space-8);
-  block-size: var(--space-8);
-  border-radius: var(--radius-pill);
-  background-color: var(--accent);
-}
-
 .verb {
-  color: var(--accent-text);
+  color: var(--tone-text);
 }
 </style>

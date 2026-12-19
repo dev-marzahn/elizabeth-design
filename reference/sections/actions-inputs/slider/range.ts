@@ -19,10 +19,19 @@ export function clamp(value: number, range: Range): number {
   return Math.min(range.max, Math.max(range.min, value));
 }
 
+function decimals(range: Range): number {
+  return (String(range.step).split(".")[1] ?? "").length;
+}
+
 export function snap(value: number, range: Range): number {
   const steps = Math.round((value - range.min) / range.step);
-  const precision = (String(range.step).split(".")[1] ?? "").length;
-  return clamp(Number((range.min + steps * range.step).toFixed(precision)), range);
+  return clamp(Number((range.min + steps * range.step).toFixed(decimals(range))), range);
+}
+
+export function widestBound(range: Range): string {
+  const low = range.min.toFixed(decimals(range));
+  const high = range.max.toFixed(decimals(range));
+  return low.length > high.length ? low : high;
 }
 
 export function fraction(value: number | undefined, range: Range): number {

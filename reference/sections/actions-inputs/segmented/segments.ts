@@ -1,3 +1,4 @@
+import type { IconName } from "../../../parts/icons.ts";
 import { named, type StateTable } from "../../../parts/states.ts";
 import type { ChipSize } from "./FilterChip.vue";
 
@@ -16,15 +17,16 @@ export const segmentedVariants: StateTable<{ readonly lookOn: string }> = {
 
 export interface ChipSample {
   readonly label: string;
+  readonly icon: IconName;
   readonly on: boolean;
   readonly picker: boolean;
 }
 
 export const chipVariants: StateTable<ChipSample> = {
-  Off: { label: "Starred", on: false, picker: false },
-  On: { label: "Starred", on: true, picker: false },
-  "Picker, unset": { label: "Owner", on: false, picker: true },
-  "Picker, set": { label: "Owner: Ada", on: true, picker: true },
+  Off: { label: "Starred", icon: "star", on: false, picker: false },
+  On: { label: "Starred", icon: "star", on: true, picker: false },
+  "Picker, unset": { label: "Owner", icon: "pin", on: false, picker: true },
+  "Picker, set": { label: "Owner: Ada", icon: "pin", on: true, picker: true },
 };
 
 export type SegmentGrid =

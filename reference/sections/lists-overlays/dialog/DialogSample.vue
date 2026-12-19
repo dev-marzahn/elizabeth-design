@@ -25,11 +25,22 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
     <template v-if="surface">
       <div v-if="surface.scrim" class="lo-scrim" />
       <div
-        :class="[surface.placement === 'bottom' ? 'lo-sheet frozen' : `panel ${surface.placement}`, { 'lo-raised': surface.raised }]"
+        :class="[surface.placement === 'bottom' ? 'lo-sheet frozen' : `panel ${surface.placement}`, { 'lo-drawer': surface.placement === 'end', 'lo-raised': surface.raised }]"
         role="dialog"
         :aria-labelledby="titleId"
       >
-        <OverlayBody :title-id="titleId" :title="surface.title" :text="surface.text" />
+        <OverlayBody
+          :title-id="titleId"
+          :title="surface.title"
+          :text="surface.text"
+          :handle="surface.placement === 'bottom'"
+          :closable="surface.actions === null"
+        >
+          <template v-if="surface.actions" #actions>
+            <Button tone="text">{{ surface.actions.secondary }}</Button>
+            <Button tone="filled">{{ surface.actions.commit }}</Button>
+          </template>
+        </OverlayBody>
       </div>
     </template>
     <template v-else>
@@ -37,15 +48,15 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
       <div class="panel center lo-raised" :role="confirmation ? 'alertdialog' : 'dialog'" :aria-labelledby="titleId">
         <OverlayBody v-if="confirmation" :title-id="titleId" :title="confirmation.title" :text="confirmation.text">
           <template #actions>
-            <Button tone="secondary" :disabled="working">Cancel</Button>
+            <Button tone="text" :disabled="working">Cancel</Button>
             <Button :tone="confirmation.tone" :busy="working">{{ confirmation.commit }}</Button>
           </template>
         </OverlayBody>
         <OverlayBody v-else :title-id="titleId" :title="prompt.title" :text="prompt.text">
           <TextInput :model-value="prompt.value" aria-label="Name" />
           <template #actions>
-            <Button tone="ghost">Cancel</Button>
-            <Button tone="primary">Save</Button>
+            <Button tone="text">Cancel</Button>
+            <Button tone="filled">Save</Button>
           </template>
         </OverlayBody>
       </div>
@@ -65,6 +76,9 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
 
 .panel {
   position: absolute;
+}
+
+.panel:not(.lo-drawer) {
   background: var(--surface);
 }
 
@@ -79,7 +93,6 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
   inset-block: 0;
   inset-inline-end: 0;
   inline-size: 75%;
-  background: var(--bg-alt);
 }
 
 .standing {

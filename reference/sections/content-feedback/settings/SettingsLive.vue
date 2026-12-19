@@ -13,8 +13,8 @@ defineExpose({ replay: showAgain });
 <template>
   <div class="settings-live">
     <SettingsSection :open="shown" :instant="instant" :placeholder="placeholder" @toggle="shown = !shown" />
-    <Button tone="ghost" v-if="loading" icon="check" @press="stop">Finish loading</Button>
-    <Button tone="ghost" v-else icon="retry" @press="start">Reload</Button>
+    <Button tone="text" v-if="loading" icon="check" @press="stop">Finish loading</Button>
+    <Button tone="text" v-else icon="retry" @press="start">Reload</Button>
   </div>
 </template>
 
@@ -26,6 +26,7 @@ defineExpose({ replay: showAgain });
 }
 
 .settings-live > :first-child {
-  justify-self: stretch;
+  inline-size: calc(var(--space-32) * 11);
+  max-inline-size: 100%;
 }
 </style>

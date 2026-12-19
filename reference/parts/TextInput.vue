@@ -36,13 +36,13 @@ const inputAttrs = computed(() => {
 </script>
 
 <template>
-  <div class="rp-control rp-field-box text-input" :class="[kind, look]" v-bind="boxAttrs">
+  <div class="rp-control rp-field-box text-input type-body-large" :class="[kind, look]" :data-empty="value === '' || undefined" v-bind="boxAttrs">
     <textarea
       v-if="kind === 'multiline'"
       v-bind="inputAttrs"
       :id="id"
       v-model="value"
-      class="rp-bare-input type-body-large"
+      class="rp-bare-input"
       :placeholder="placeholder"
       :aria-invalid="invalid || undefined"
       :aria-describedby="describedBy"
@@ -53,7 +53,7 @@ const inputAttrs = computed(() => {
       v-bind="inputAttrs"
       :id="id"
       v-model="value"
-      class="rp-bare-input type-body-large"
+      class="rp-bare-input"
       :type="inputTypes[kind]"
       :readonly="kind === 'read-only'"
       :placeholder="placeholder"
@@ -70,7 +70,7 @@ const inputAttrs = computed(() => {
 <style scoped>
 .multiline {
   align-items: start;
-  padding-block: var(--space-12);
+  padding-block: var(--field-edge, var(--space-12));
 }
 
 textarea {

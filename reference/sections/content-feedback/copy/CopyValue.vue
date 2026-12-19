@@ -23,7 +23,7 @@ defineExpose({ showCopied: () => button.value?.showCopied() });
     <p class="line">
       <span class="cf-muted type-label-medium">Pairing code</span>
       <code class="value type-code">{{ value }}</code>
-      <CopyButton ref="button" :text="value" :state="state" :copied="copied" @copied="failed = false" @failed="failed = true" />
+      <CopyButton ref="button" size="xs" :text="value" :state="state" :copied="copied" @copied="failed = false" @failed="failed = true" />
     </p>
     <CopyFailureNote :shown="showsFailure" @dismiss="failed = false">Couldn’t copy. Select the code and copy it by hand.</CopyFailureNote>
   </div>
@@ -34,6 +34,10 @@ defineExpose({ showCopied: () => button.value?.showCopied() });
   display: grid;
   gap: var(--space-8);
   justify-items: start;
+}
+
+.copy-value.centred {
+  justify-items: center;
 }
 
 .line {

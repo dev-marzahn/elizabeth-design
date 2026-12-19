@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { oneOf, sampleProps } from "../../../parts/states.ts";
+import StatusLabel from "../../../parts/StatusLabel.vue";
+import { statuses } from "../../../parts/statuses.ts";
 import RunningLine from "./RunningLine.vue";
-import StatusLabel from "./StatusLabel.vue";
-import { statuses } from "./statuses.ts";
 
 const props = defineProps(sampleProps);
 

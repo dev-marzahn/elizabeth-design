@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, useId } from "vue";
-import Choice, { type ChoiceValue } from "./Choice.vue";
+import Choice, { type ChoiceValue } from "../../../parts/Choice.vue";
 
 const sync = ref(false);
 const notify = reactive({ Mentions: true, Replies: false });

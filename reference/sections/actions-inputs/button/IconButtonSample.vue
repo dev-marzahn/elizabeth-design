@@ -12,22 +12,6 @@ const shown = computed(() => named(interactionStates, props.state));
 </script>
 
 <template>
-  <IconButton
-    v-if="sample.kind === 'tone'"
-    :tone="sample.button.tone"
-    :icon="sample.button.icon"
-    :label="sample.button.label"
-    :size="sample.size"
-    :look="shown.look"
-    :disabled="shown.disabled"
-  />
-  <IconButton
-    v-else-if="sample.kind === 'toggle'"
-    icon="pin"
-    label="Pin"
-    :on="sample.on"
-    :look="shown.look"
-    :disabled="shown.disabled"
-  />
+  <IconButton v-if="sample.kind === 'icon'" v-bind="sample.button" :look="shown.look" :disabled="shown.disabled" />
   <BackButton v-else :destination="sample.destination" :look="shown.look" :disabled="shown.disabled" />
 </template>

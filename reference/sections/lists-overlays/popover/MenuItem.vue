@@ -16,33 +16,23 @@ const checkable = computed(() => props.checked !== null);
 <template>
   <button
     type="button"
-    class="rp-control rp-fills menu-item type-label-large"
+    class="rp-control rp-menu-row menu-item type-label-large"
     :class="[flags, { danger }]"
     :role="checkable ? 'menuitemcheckbox' : 'menuitem'"
     :aria-checked="checkable ? checked === true : undefined"
     tabindex="-1"
     @click="$emit('pick')"
   >
+    <span class="rp-state-layer" />
     <Icon :name="icon" />
     <span class="label">{{ label }}</span>
-    <Icon v-if="checkable" name="check" class="check" :class="{ on: checked }" />
+    <Icon v-if="checkable" name="check" size="small" class="check" :class="{ on: checked }" />
   </button>
 </template>
 
 <style scoped>
 .menu-item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-12);
   inline-size: 100%;
-  min-block-size: var(--target);
-  padding-inline: var(--space-12);
-  border: none;
-  border-radius: var(--radius-brand);
-  background: transparent;
-  color: var(--text);
-  text-align: start;
 }
 
 .danger {
@@ -50,13 +40,13 @@ const checkable = computed(() => props.checked !== null);
 }
 
 .label {
+  flex: 1;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .check {
-  color: var(--accent-text);
   opacity: 0;
   transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }

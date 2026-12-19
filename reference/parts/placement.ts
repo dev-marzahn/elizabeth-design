@@ -11,12 +11,18 @@ export interface MenuPlacement {
   readonly origin: string;
 }
 
+export type MenuAlign = "start" | "end";
+
 export const belowFromStart: MenuPlacement = { above: false, end: false, origin: "0% 0%" };
 
-export function placementFacing(anchor: Box, menu: Size, viewport: Size, rightToLeft: boolean): MenuPlacement {
+export function placementFacing(anchor: Box, menu: Size, viewport: Size, rightToLeft: boolean, align: MenuAlign = "start"): MenuPlacement {
   const roomBelow = viewport.height - anchor.bottom;
   const above = menu.height > roomBelow && anchor.top > roomBelow;
-  const end = rightToLeft ? anchor.right - menu.width < 0 : anchor.left + menu.width > viewport.width;
+  const leftAlignedOverflows = anchor.left + menu.width > viewport.width;
+  const rightAlignedOverflows = anchor.right - menu.width < 0;
+  const startOverflows = rightToLeft ? rightAlignedOverflows : leftAlignedOverflows;
+  const endOverflows = rightToLeft ? leftAlignedOverflows : rightAlignedOverflows;
+  const end = align === "start" ? startOverflows : !endOverflows;
   const alignedRight = end !== rightToLeft;
   const menuLeft = alignedRight ? anchor.right - menu.width : anchor.left;
   const anchorCentre = (anchor.left + anchor.right) / 2 - menuLeft;
@@ -24,11 +30,12 @@ export function placementFacing(anchor: Box, menu: Size, viewport: Size, rightTo
   return { above, end, origin: `${(nearest / menu.width) * 100}% ${above ? "100%" : "0%"}` };
 }
 
-export function placementOf(anchor: HTMLElement, menu: HTMLElement): MenuPlacement {
+export function placementOf(anchor: HTMLElement, menu: HTMLElement, align: MenuAlign = "start"): MenuPlacement {
   return placementFacing(
     anchor.getBoundingClientRect(),
     { width: menu.offsetWidth, height: menu.offsetHeight },
     { width: document.documentElement.clientWidth, height: window.innerHeight },
     getComputedStyle(menu).direction === "rtl",
+    align,
   );
 }

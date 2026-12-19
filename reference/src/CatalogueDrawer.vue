@@ -25,12 +25,12 @@ function closeOnScrim(event: MouseEvent): void {
 </script>
 
 <template>
-  <Button tone="ghost" icon="expand" class="trigger" aria-haspopup="dialog" @press="open">Components</Button>
+  <Button tone="text" icon="expand" class="trigger" aria-haspopup="dialog" @press="open">Components</Button>
   <dialog ref="dialog" class="drawer" aria-labelledby="drawer-title" @click="closeOnScrim">
     <nav class="sheet" aria-label="Components" @click="closeOnLink">
       <header>
         <h2 id="drawer-title" class="title type-title-large">Components</h2>
-        <Button tone="ghost" @press="dialog?.close()">Close</Button>
+        <Button tone="text" @press="dialog?.close()">Close</Button>
       </header>
       <CatalogueLinks :groups="groups" :current-id="currentId" />
     </nav>

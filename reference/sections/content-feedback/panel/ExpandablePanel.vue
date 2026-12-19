@@ -25,13 +25,17 @@ const emit = defineEmits<{ toggle: [] }>();
 
 <style scoped>
 .expandable {
+  --body-block-size: calc(var(--open-block-size) - var(--target) - 2 * var(--space-8) - 2 * var(--hairline));
   display: grid;
+  align-content: start;
   padding: var(--space-8);
 }
 
 .body {
+  min-block-size: var(--body-block-size, auto);
   margin: 0;
-  padding: var(--space-4) var(--space-12) var(--space-12);
+  padding: var(--ring-room) var(--space-12) var(--space-8);
   color: var(--text-muted);
+  text-align: start;
 }
 </style>

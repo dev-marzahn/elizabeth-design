@@ -1,42 +1,39 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
+import { movesAhead, sharedAxis } from "../parts/sharedAxis.ts";
 import { workbenchItems } from "./items.ts";
-import { provideNameHandOff } from "./nameHandOff.ts";
 import WorkbenchDetail from "./WorkbenchDetail.vue";
 import WorkbenchPane from "./WorkbenchPane.vue";
 
 export type WorkbenchLayout = "wide" | "narrow";
 
 const props = defineProps<{ layout: WorkbenchLayout; selectedId: number | null; showDetail: boolean }>();
-const emit = defineEmits<{ pick: [id: number]; back: [] }>();
-const handOffName = provideNameHandOff();
+const emit = defineEmits<{ pick: [id: number]; back: []; detailClosed: [] }>();
 const selected = computed(() => workbenchItems.find((item) => item.id === props.selectedId) ?? null);
-const direction = computed(() => (props.showDetail ? "lo-forward" : "lo-backward"));
+const itemIds: readonly (number | null)[] = workbenchItems.map((item) => item.id);
+const pageAxis = computed(() => sharedAxis("horizontal", props.showDetail));
+const listAxis = ref(sharedAxis("vertical", true));
 
-function opensNewDetail(id: number): boolean {
-  return props.layout === "narrow" || id !== props.selectedId;
-}
-
-function pick(id: number, nameFrom: DOMRect): void {
-  if (opensNewDetail(id)) handOffName(nameFrom);
-  emit("pick", id);
-}
+watch(
+  () => props.selectedId,
+  (next, previous) => (listAxis.value = sharedAxis("vertical", movesAhead(itemIds, previous, next))),
+);
 </script>
 
 <template>
   <div class="frame" :class="layout">
     <template v-if="layout === 'wide'">
-      <WorkbenchPane class="side" :items="workbenchItems" :selected-id="selectedId" @select="pick" />
+      <WorkbenchPane class="side" :items="workbenchItems" :selected-id="selectedId" @select="emit('pick', $event)" />
       <div class="canvas">
-        <Transition name="lo-swap">
-          <WorkbenchDetail :key="selectedId ?? 'overview'" class="layer" :item="selected" :with-back="false" />
+        <Transition :name="listAxis">
+          <WorkbenchDetail :key="selectedId ?? 'overview'" class="layer" :item="selected" :narrow="false" />
         </Transition>
       </div>
     </template>
     <div v-else class="canvas">
-      <Transition :name="direction">
-        <WorkbenchDetail v-if="showDetail" key="detail" class="layer" :item="selected" with-back @back="emit('back')" />
-        <WorkbenchPane v-else key="list" class="layer" :items="workbenchItems" :selected-id="selectedId" @select="pick" />
+      <Transition :name="pageAxis" @after-leave="showDetail || emit('detailClosed')">
+        <WorkbenchDetail v-if="showDetail" key="detail" class="layer" :item="selected" narrow @back="emit('back')" />
+        <WorkbenchPane v-else key="list" class="layer" :items="workbenchItems" :selected-id="selectedId" @select="emit('pick', $event)" />
       </Transition>
     </div>
   </div>
@@ -44,7 +41,6 @@ function pick(id: number, nameFrom: DOMRect): void {
 
 <style scoped>
 .frame {
-  --lo-ahead: 100%;
   display: grid;
   overflow: hidden;
   block-size: var(--lo-stage-workbench-block);
@@ -55,6 +51,7 @@ function pick(id: number, nameFrom: DOMRect): void {
 }
 
 .wide {
+  inline-size: 100%;
   grid-template-columns: var(--list-pane) minmax(0, 1fr);
 }
 
@@ -76,43 +73,5 @@ function pick(id: number, nameFrom: DOMRect): void {
 .layer {
   grid-area: 1 / 1;
   min-block-size: 0;
-}
-
-.lo-swap-enter-active {
-  transition: opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
-}
-
-.lo-swap-leave-active {
-  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.lo-swap-enter-from,
-.lo-swap-leave-to {
-  opacity: 0;
-}
-
-.frame:dir(rtl) {
-  --lo-ahead: -100%;
-}
-
-.lo-forward-enter-active,
-.lo-forward-leave-active,
-.lo-backward-enter-active,
-.lo-backward-leave-active {
-  transition:
-    translate var(--motion-spatial-slow-duration) var(--motion-spatial-slow-easing),
-    opacity var(--motion-effects-slow-duration) var(--motion-effects-slow-easing);
-}
-
-.lo-forward-enter-from,
-.lo-backward-leave-to {
-  translate: var(--lo-ahead) 0;
-  opacity: 0;
-}
-
-.lo-forward-leave-to,
-.lo-backward-enter-from {
-  translate: calc(var(--lo-ahead) * -1) 0;
-  opacity: 0;
 }
 </style>

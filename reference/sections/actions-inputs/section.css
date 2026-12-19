@@ -1,4 +1,68 @@
 :root {
   --ai-filter-chip: var(--target-dense);
   --ai-filter-chip-dense: var(--button-chip);
+  --ai-stage-add-inline: calc(var(--space-32) * 11);
+  --ai-stage-search-inline: calc(var(--space-32) * 10);
+  --ai-stage-slider-inline: calc(var(--space-32) * 10);
+}
+
+.ai-labelled {
+  --field-labelled: var(--target-touch);
+  --field-label-room: var(--type-body-small-line-height);
+  --field-edge: calc((var(--field-labelled) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
+  position: relative;
+  display: grid;
+}
+
+.ai-labelled .rp-field-box {
+  min-block-size: var(--field-labelled);
+  padding-inline: var(--space-16);
+}
+
+.ai-labelled .rp-field-box :is(.rp-bare-input, .ai-field-value) {
+  padding-block-start: var(--field-label-room);
+}
+
+.ai-field-label {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc((var(--field-labelled) - var(--type-body-large-line-height)) / 2);
+  inset-inline-start: var(--space-16);
+  max-inline-size: calc(100% - var(--space-32));
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: var(--type-body-large-size);
+  line-height: var(--type-body-large-line-height);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition:
+    inset-block-start var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    font-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    line-height var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.ai-labelled:is(:focus-within, :has(.is-focus), :has(.rp-field-box:not([data-empty]))) > .ai-field-label {
+  inset-block-start: var(--field-edge);
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line-height);
+}
+
+.ai-labelled:is(:focus-within, :has(.is-focus)) > .ai-field-label {
+  color: var(--accent-text);
+}
+
+.ai-labelled:has([aria-invalid="true"]) > .ai-field-label {
+  color: var(--danger-text);
+}
+
+.ai-labelled:has(:disabled, .is-disabled) > .ai-field-label {
+  color: var(--text);
+  opacity: var(--disabled-alpha);
+}
+
+.ai-labelled:not(:focus-within, :has(.is-focus)) .rp-bare-input::placeholder,
+.ai-labelled:not(:focus-within, :has(.is-focus)) .ai-field-placeholder {
+  opacity: 0;
 }

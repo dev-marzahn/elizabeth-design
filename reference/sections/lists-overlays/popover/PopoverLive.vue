@@ -92,7 +92,7 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", closeOutside))
       <div ref="host" class="anchor">
         <Button
           :id="triggerId"
-          tone="secondary"
+          tone="outlined"
           aria-haspopup="menu"
           :aria-expanded="open"
           @press="open ? close(false) : openMenu()"
@@ -104,7 +104,7 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", closeOutside))
           <div
             v-if="open"
             ref="panel"
-            class="lo-popover menu"
+            class="rp-menu menu"
             :class="{ above: placement.above, end: placement.end }"
             :style="{ transformOrigin: placement.origin }"
             role="menu"

@@ -14,7 +14,7 @@ const emit = defineEmits<{ dismiss: [] }>();
 </script>
 
 <template>
-  <div class="note" :class="`cf-tone-${tone}`" :role="tone === 'danger' ? 'alert' : 'status'">
+  <div class="note" :class="`rp-tone-${tone}`" :role="tone === 'danger' ? 'alert' : 'status'">
     <Icon :name="noteIcons[tone]" size="small" class="mark" />
     <p class="sentence type-body-medium"><slot /></p>
     <slot name="action" />
@@ -24,22 +24,29 @@ const emit = defineEmits<{ dismiss: [] }>();
 
 <style scoped>
 .note {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
   align-items: center;
-  gap: var(--space-8) var(--space-12);
-  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-16);
   border: var(--hairline) solid var(--border);
   border-radius: var(--radius-brand);
   background-color: var(--surface);
   color: var(--text-muted);
+  text-align: start;
   transition:
     background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     border-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
 }
 
-.cf-tone-danger.note {
+.note:has(> .rp-button:last-child) {
+  padding-inline-end: var(--space-8);
+}
+
+.rp-tone-danger.note {
   border-color: var(--danger-border);
   background-color: var(--danger-soft);
 }
@@ -50,7 +57,6 @@ const emit = defineEmits<{ dismiss: [] }>();
 }
 
 .sentence {
-  flex: 1 1 auto;
   margin: 0;
   padding-block: var(--space-6);
 }

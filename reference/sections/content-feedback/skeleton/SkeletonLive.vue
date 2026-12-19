@@ -21,13 +21,14 @@ function recover(): void {
   else start();
 }
 
-defineExpose({ replay: start });
+defineExpose({ replay: () => finish("loaded") });
 </script>
 
 <template>
   <div class="skeleton-live">
     <div class="stage" aria-live="polite" :aria-busy="loading">
       <FilmRows bones class="footprint" />
+      <EmptyState kind="failed" class="footprint" />
       <Transition name="rp-fade">
         <FilmRows v-if="placeholder" bones />
       </Transition>
@@ -45,12 +46,12 @@ defineExpose({ replay: start });
     </div>
     <div class="controls">
       <template v-if="loading">
-        <Button tone="ghost" icon="check" @press="finish('loaded')">Finish loading</Button>
-        <Button tone="ghost" icon="error" @press="finish('failed')">Fail loading</Button>
+        <Button tone="text" icon="check" @press="finish('loaded')">Finish loading</Button>
+        <Button tone="text" icon="error" @press="finish('failed')">Fail loading</Button>
       </template>
       <template v-else>
-        <Button tone="ghost" icon="retry" @press="start">Reload</Button>
-        <Button tone="ghost" v-if="outcome === 'loaded'" icon="filter" @press="outcome = 'filtered'">Filter to 8K</Button>
+        <Button tone="text" icon="retry" @press="start">Reload</Button>
+        <Button tone="text" v-if="outcome === 'loaded'" icon="filter" @press="outcome = 'filtered'">Filter to 8K</Button>
       </template>
     </div>
   </div>
@@ -60,6 +61,8 @@ defineExpose({ replay: start });
 .skeleton-live {
   display: grid;
   gap: var(--space-12);
+  inline-size: calc(var(--space-32) * 11);
+  max-inline-size: 100%;
 }
 
 .stage {

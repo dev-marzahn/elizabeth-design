@@ -1,54 +1,98 @@
-import type { ButtonSize, Tone } from "../../../parts/buttons.ts";
+import type { ButtonShape, ButtonSize, IconButtonWidth, Tone } from "../../../parts/buttons.ts";
 import type { IconName } from "../../../parts/icons.ts";
 import { controlState, extendStates, interactionStates, named, type ControlState, type StateTable } from "../../../parts/states.ts";
 
 export interface ToneSample {
   readonly tone: Tone;
-  readonly raised: boolean;
   readonly label: string;
   readonly icon: IconName;
 }
 
 export const buttonTones: StateTable<ToneSample> = {
-  "Primary, flat": { tone: "primary", raised: false, label: "Save", icon: "check" },
-  "Primary, raised": { tone: "primary", raised: true, label: "Save", icon: "check" },
-  Secondary: { tone: "secondary", raised: false, label: "Export", icon: "arrow" },
-  Ghost: { tone: "ghost", raised: false, label: "Skip", icon: "arrow" },
-  Inverse: { tone: "inverse", raised: false, label: "Open", icon: "arrow" },
-  Danger: { tone: "danger", raised: false, label: "Delete", icon: "trash" },
-};
-
-export const iconButtonTones: StateTable<Omit<ToneSample, "raised">> = {
-  Primary: { tone: "primary", label: "New chat", icon: "plus" },
-  Secondary: { tone: "secondary", label: "Search", icon: "search" },
-  Ghost: { tone: "ghost", label: "Close", icon: "close" },
+  Filled: { tone: "filled", label: "Save", icon: "check" },
+  Tonal: { tone: "tonal", label: "Duplicate", icon: "copy" },
+  Outlined: { tone: "outlined", label: "Export", icon: "arrow" },
+  Text: { tone: "text", label: "Skip", icon: "arrow" },
   Inverse: { tone: "inverse", label: "Open", icon: "arrow" },
   Danger: { tone: "danger", label: "Delete", icon: "trash" },
+  "Danger, tonal": { tone: "danger-tonal", label: "Discard", icon: "close" },
 };
 
-export const buttonSizes: StateTable<ButtonSize> = { Regular: "regular", Small: "small" };
+export interface IconButtonSampleProps extends ToneSample {
+  readonly size?: ButtonSize;
+  readonly on?: boolean;
+  readonly width?: IconButtonWidth;
+}
+
+const iconButtonTones: StateTable<ToneSample> = {
+  Filled: { tone: "filled", label: "New chat", icon: "plus" },
+  Tonal: { tone: "tonal", label: "Copy", icon: "copy" },
+  Outlined: { tone: "outlined", label: "Search", icon: "search" },
+  Text: { tone: "text", label: "Close", icon: "close" },
+  Inverse: { tone: "inverse", label: "Open", icon: "arrow" },
+  Danger: { tone: "danger", label: "Delete", icon: "trash" },
+  "Danger, tonal": { tone: "danger-tonal", label: "Discard", icon: "close" },
+};
+
+function iconButtonsAt(size: ButtonSize): StateTable<IconButtonSampleProps> {
+  return Object.fromEntries(Object.entries(iconButtonTones).map(([name, sample]) => [name, { ...sample, size }]));
+}
+
+const pin = { icon: "pin", label: "Pin" } as const;
+
+const toggles: StateTable<IconButtonSampleProps> = {
+  "Text, off": { ...pin, tone: "text", on: false },
+  "Text, on": { ...pin, tone: "text", on: true },
+  "Filled, off": { ...pin, tone: "filled", on: false },
+  "Filled, on": { ...pin, tone: "filled", on: true },
+  "Tonal, off": { ...pin, tone: "tonal", on: false },
+  "Tonal, on": { ...pin, tone: "tonal", on: true },
+  "Outlined, off": { ...pin, tone: "outlined", on: false },
+  "Outlined, on": { ...pin, tone: "outlined", on: true },
+};
+
+const copy = { tone: "tonal", icon: "copy", label: "Copy" } as const;
+
+const widths: StateTable<IconButtonSampleProps> = {
+  Narrow: { ...copy, width: "narrow" },
+  Uniform: { ...copy, width: "uniform" },
+  Wide: { ...copy, width: "wide" },
+};
+
+export interface ButtonForm {
+  readonly size: ButtonSize;
+  readonly shape: ButtonShape;
+}
+
+export const buttonForms: StateTable<ButtonForm> = {
+  XS: { size: "xs", shape: "round" },
+  S: { size: "s", shape: "round" },
+  M: { size: "m", shape: "round" },
+  "S, square": { size: "s", shape: "square" },
+};
+
+export const addButtonSizes: StateTable<ButtonSize> = { XS: "xs", S: "s", M: "m" };
 
 export type IconButtonGrid =
-  | { readonly kind: "tone"; readonly size: ButtonSize; readonly variants: typeof iconButtonTones }
-  | { readonly kind: "toggle"; readonly variants: StateTable<boolean> }
+  | { readonly kind: "icon"; readonly variants: StateTable<IconButtonSampleProps> }
   | { readonly kind: "back"; readonly variants: StateTable<{ readonly destination?: string }> };
 
 export const iconButtonGrids: StateTable<IconButtonGrid> = {
-  Regular: { kind: "tone", size: "regular", variants: iconButtonTones },
-  Small: { kind: "tone", size: "small", variants: iconButtonTones },
-  Toggle: { kind: "toggle", variants: { Off: false, On: true } },
+  XS: { kind: "icon", variants: iconButtonsAt("xs") },
+  S: { kind: "icon", variants: iconButtonsAt("s") },
+  M: { kind: "icon", variants: iconButtonsAt("m") },
+  Toggle: { kind: "icon", variants: toggles },
+  Width: { kind: "icon", variants: widths },
   BackButton: { kind: "back", variants: { Arrow: {}, "With destination": { destination: "Projects" } } },
 };
 
 export type IconButtonShape =
-  | { readonly kind: "tone"; readonly size: ButtonSize; readonly button: Omit<ToneSample, "raised"> }
-  | { readonly kind: "toggle"; readonly on: boolean }
+  | { readonly kind: "icon"; readonly button: IconButtonSampleProps }
   | { readonly kind: "back"; readonly destination: string | undefined };
 
 export function iconButtonShape(size: string, variant: string): IconButtonShape {
   const layout = named(iconButtonGrids, size);
-  if (layout.kind === "tone") return { kind: "tone", size: layout.size, button: named(layout.variants, variant) };
-  if (layout.kind === "toggle") return { kind: "toggle", on: named(layout.variants, variant) };
+  if (layout.kind === "icon") return { kind: "icon", button: named(layout.variants, variant) };
   return { kind: "back", destination: named(layout.variants, variant).destination };
 }
 

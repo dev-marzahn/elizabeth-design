@@ -304,33 +304,53 @@
   "switch": {
     "width": { "$type": "dimension", "$value": {"value": 40, "unit": "px"}, "$description": "Switch track width" },
     "height": { "$type": "dimension", "$value": {"value": 24, "unit": "px"}, "$description": "Switch track height" },
-    "thumb-off": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Switch thumb diameter when off" },
-    "thumb-on": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Switch thumb diameter when on" }
+    "thumb-off": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Switch thumb diameter when off without an icon" },
+    "thumb-on": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Switch thumb diameter when on, or off with an icon" },
+    "thumb-pressed": { "$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Switch thumb diameter while pressed, filling the track inside its outline" }
   },
   "choice": {
-    "size": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Checkbox square and Radio circle size" },
-    "dot": { "$type": "dimension", "$value": {"value": 8, "unit": "px"}, "$description": "Selected Radio dot diameter" }
+    "size": { "$type": "dimension", "$value": {"value": 18, "unit": "px"}, "$description": "Checkbox square size" },
+    "radio": { "$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Radio circle size" },
+    "dot": { "$type": "dimension", "$value": {"value": 10, "unit": "px"}, "$description": "Selected Radio dot diameter" }
   },
   "slider": {
-    "track": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Slider track thickness" },
-    "thumb": { "$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Slider thumb diameter" }
+    "groove": {
+      "touch": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Slider track thickness on touch" },
+      "dense": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Slider track thickness on dense layouts" }
+    },
+    "handle": {
+      "touch": { "$type": "dimension", "$value": {"value": 44, "unit": "px"}, "$description": "Slider bar handle height on touch" },
+      "dense": { "$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "Slider bar handle height on dense layouts" }
+    },
+    "handle-width": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Slider bar handle width at rest" },
+    "handle-pressed-width": { "$type": "dimension", "$value": {"value": 2, "unit": "px"}, "$description": "Slider bar handle width while pressed" },
+    "handle-gap": { "$type": "dimension", "$value": {"value": 6, "unit": "px"}, "$description": "Gap between the bar handle and the track on each side" },
+    "stop": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Stop dot diameter at the end of the inactive track" }
   },
   "radius": {
     "none": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
     "tag": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },
+    "small": { "$type": "dimension", "$value": {"value": 8, "unit": "px"}, "$description": "Pressed corners of a square button up to S" },
+    "medium": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Square buttons up to S at rest; round ones pressed" },
     "brand": { "$type": "dimension", "$value": {"value": 10, "unit": "px"}, "$description": "Inputs, rows, buttons" },
     "brand-lg": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Panels, modals, bubbles" },
     "pill": { "$type": "dimension", "$value": {"value": 9999, "unit": "px"}, "$description": "Half the shorter edge" }
   },
   "segment": {
-    "inset": { "$type": "dimension", "$value": {"value": 3, "unit": "px"} },
+    "inset": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },
     "radius": {
       "$type": "dimension",
-      "$value": { "value": 7, "unit": "px" },
-      "$description": "Inner radius: brand minus the segment inset"
+      "$value": { "value": 8, "unit": "px" },
+      "$description": "Inner radius: the medium track corner minus the segment inset, landing on small"
     }
   },
   "disabled-alpha": { "$type": "number", "$value": 0.38, "$description": "Disabled content; no shadow or interaction fills" },
+  "disabled-container-alpha": { "$type": "number", "$value": 0.12, "$description": "Disabled container, drawn in text over the surface" },
+  "state-layer": {
+    "hover": { "$type": "number", "$value": 0.08, "$description": "Opacity of the content colour laid over a hovered control" },
+    "focus": { "$type": "number", "$value": 0.1, "$description": "Opacity of the content colour laid over a focused control" },
+    "pressed": { "$type": "number", "$value": 0.1, "$description": "Opacity of the content colour laid over a pressed control" }
+  },
   "focus": {
     "width": {
       "$type": "dimension",
@@ -345,11 +365,6 @@
       "$value": { "value": 1, "unit": "px" },
       "$description": "Native elevation for shadow.soft"
     },
-    "elevated": {
-      "$type": "dimension",
-      "$value": { "value": 12, "unit": "px" },
-      "$description": "Native elevation for shadow.elevated"
-    },
     "elev": {
       "$type": "dimension",
       "$value": { "value": 12, "unit": "px" },
@@ -359,16 +374,12 @@
       "$type": "dimension",
       "$value": { "value": 6, "unit": "px" },
       "$description": "Native elevation for shadow.elev on a popup"
-    },
-    "warm-flat": {
-      "$type": "dimension",
-      "$value": { "value": 0, "unit": "px" },
-      "$description": "Native elevation for the flat variant of shadow.warm"
     }
   },
   "motion": {
     "skeleton-delay": { "$type": "duration", "$value": {"value": 300, "unit": "ms"} },
     "copy-feedback": { "$type": "duration", "$value": {"value": 1200, "unit": "ms"} },
+    "snackbar-timeout": { "$type": "duration", "$value": {"value": 4000, "unit": "ms"}, "$description": "A Snackbar without an action leaves after this, paused while hovered or focused" },
     "cursor-half-period": { "$type": "duration", "$value": {"value": 500, "unit": "ms"}, "$description": "A step, on first" },
     "spatial": {
       "fast": {

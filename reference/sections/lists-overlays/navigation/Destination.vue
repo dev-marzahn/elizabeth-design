@@ -1,29 +1,33 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import Icon from "../../../parts/Icon.vue";
 import type { IconName } from "../../../parts/icons.ts";
 import type { InteractionFlag } from "../../../parts/states.ts";
 
-export type DestinationKind = "rail" | "icon" | "bar";
+export type DestinationKind = "rail" | "collapsed-rail" | "bar";
 
-withDefaults(
-  defineProps<{ icon: IconName; label: string; kind: DestinationKind; current?: boolean; compact?: boolean; flags?: readonly InteractionFlag[] }>(),
-  { current: false, compact: false, flags: () => [] },
+const props = withDefaults(
+  defineProps<{ icon: IconName; label: string; kind: DestinationKind; current?: boolean; flags?: readonly InteractionFlag[] }>(),
+  { current: false, flags: () => [] },
 );
 defineEmits<{ choose: [] }>();
+const stacked = computed(() => props.kind !== "rail");
 </script>
 
 <template>
   <a
     href="#"
-    class="rp-control rp-fills destination"
-    :class="[kind, flags, { 'is-current': current, compact }]"
+    class="rp-control destination"
+    :class="[kind, flags, { 'is-current': current, stacked }]"
     :aria-current="current ? 'page' : undefined"
-    :aria-label="kind === 'icon' ? label : undefined"
     @click.prevent="$emit('choose')"
   >
-    <span class="indicator" aria-hidden="true" />
-    <Icon :name="icon" :filled="current" />
-    <span class="label" :class="kind === 'bar' ? 'type-label-medium' : 'type-label-large'" :aria-hidden="kind === 'icon' || undefined">{{ label }}</span>
+    <span class="pill">
+      <span class="indicator" aria-hidden="true" />
+      <span class="rp-state-layer nested layer" />
+      <Icon :name="icon" :filled="current" />
+    </span>
+    <span class="label" :class="stacked ? 'type-label-medium' : 'type-label-large'">{{ label }}</span>
   </a>
 </template>
 
@@ -40,12 +44,10 @@ defineEmits<{ choose: [] }>();
   text-align: start;
   text-decoration: none;
   isolation: isolate;
-  transition:
-    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    grid-template-columns var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
-    column-gap var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
+}
+
+.pill {
+  display: contents;
 }
 
 .indicator {
@@ -61,6 +63,10 @@ defineEmits<{ choose: [] }>();
     opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
+.layer {
+  border-radius: var(--radius-brand);
+}
+
 .is-current {
   color: var(--accent-text);
 }
@@ -74,54 +80,56 @@ defineEmits<{ choose: [] }>();
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  transition: opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
 }
 
-.compact {
-  grid-template-columns: auto minmax(0, 0fr);
-  column-gap: 0;
-}
-
-.compact .label {
-  opacity: 0;
-}
-
-.icon {
-  grid-template-columns: auto;
-  justify-content: center;
-  inline-size: var(--target);
-  padding-inline: 0;
-}
-
-.icon .label {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.bar {
-  grid-template-columns: auto;
+.stacked {
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: var(--space-4);
-  padding-block: var(--space-8);
-  padding-inline: var(--space-4);
+  padding-block: var(--space-4);
+  padding-inline: 0;
+  border-radius: 0;
 }
 
-.bar .indicator {
-  position: static;
-  z-index: auto;
-  grid-area: 1 / 1;
-  margin-block: calc(var(--space-4) * -1);
-  margin-inline: calc(var(--space-16) * -1);
+.stacked::before {
+  content: none;
+}
+
+.stacked > .pill {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--destination-pill);
+  block-size: var(--space-32);
+  border-radius: var(--radius-pill);
+  isolation: isolate;
+  outline: var(--focus-width) solid transparent;
+  outline-offset: var(--focus-offset);
+  transition: outline-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.stacked > .pill > .indicator {
   clip-path: inset(0 50% round var(--radius-pill));
 }
 
-.bar.is-current .indicator {
+.stacked.is-current > .pill > .indicator {
   clip-path: inset(0 0 round var(--radius-pill));
 }
 
-.bar .lo-icon {
-  position: relative;
-  grid-area: 1 / 1;
+.stacked > .pill > .layer {
+  border-radius: var(--radius-pill);
+}
+
+.stacked:is(:focus-visible, .is-focus) > .pill {
+  outline-color: var(--accent);
+  transition: none;
+}
+
+.collapsed-rail {
+  --destination-pill: calc(var(--space-32) * 2 - var(--space-8));
+}
+
+.bar {
+  --destination-pill: calc(var(--space-32) * 2);
 }
 </style>

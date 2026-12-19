@@ -1,7 +1,10 @@
 import { mount } from "@vue/test-utils";
 import { expect, test } from "vite-plus/test";
+import { nextTick } from "vue";
 import { isReplayable } from "../../src/entry.ts";
 import contentFeedback from "./index.ts";
+import { qualities, qualityRow } from "./settings/rows.ts";
+import SettingRow from "./settings/SettingRow.vue";
 const entries = contentFeedback.flatMap((group) => group.entries);
 
 const cells = entries.flatMap((entry) =>
@@ -61,4 +64,25 @@ test.each(replayableLives)("$id live copy can replay", ({ component }) => {
 
   expect(isReplayable(live.vm)).toBe(true);
   live.unmount();
+});
+
+test("a dropdown setting opens its menu from anywhere on the row and returns focus on pick", async () => {
+  const setting = mount(SettingRow, {
+    props: { ...qualityRow, options: qualities, choice: qualities[1] },
+    attachTo: document.body,
+  });
+  const row = setting.get("button");
+
+  await row.trigger("click");
+  await nextTick();
+  const menu = setting.get("[role='listbox']");
+  expect(row.attributes("aria-expanded")).toBe("true");
+  expect(document.activeElement).toBe(menu.element);
+
+  await menu.trigger("keydown", { key: "ArrowDown" });
+  await menu.trigger("keydown", { key: "Enter" });
+  expect(setting.emitted("update:choice")).toEqual([[qualities[2]]]);
+  expect(setting.find("[role='listbox']").exists()).toBe(false);
+  expect(document.activeElement).toBe(row.element);
+  setting.unmount();
 });

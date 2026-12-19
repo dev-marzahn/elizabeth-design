@@ -18,5 +18,3 @@ export const noteSentences: Readonly<Record<NoteTone, string>> = {
   info: "A new version is ready.",
   danger: "The server stopped responding.",
 };
-
-export type StatusTone = "success" | "warning" | "info" | "paused" | "danger";

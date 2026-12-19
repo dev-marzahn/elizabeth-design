@@ -5,16 +5,19 @@ export type ChoiceValue = "off" | "on" | "mixed";
 
 <script setup lang="ts">
 import type { PropType } from "vue";
-import Icon from "../../../parts/Icon.vue";
-import type { Look } from "../../../parts/states.ts";
-import SwitchMark from "../../../parts/SwitchMark.vue";
+import Icon from "./Icon.vue";
+import type { Look } from "./states.ts";
+import SwitchMark from "./SwitchMark.vue";
 
 defineProps({
   kind: { type: String as PropType<ChoiceKind>, required: true },
   value: { type: String as PropType<ChoiceValue>, required: true },
   label: { type: String, required: true },
   name: { type: String as PropType<string | undefined>, default: undefined },
+  icons: Boolean,
+  invalid: Boolean,
   disabled: Boolean,
+  flush: Boolean,
   look: { type: String as PropType<Look | undefined>, default: undefined },
 });
 const emit = defineEmits<{ change: [checked: boolean] }>();
@@ -25,7 +28,7 @@ function changed(event: Event): void {
 </script>
 
 <template>
-  <label class="rp-control rp-fills choice" :class="[kind, value, look]">
+  <label class="rp-control rp-self-drawn choice" :class="[kind, value, look, { invalid, flush }]">
     <span class="label type-body-large">{{ label }}</span>
     <input
       class="rp-visually-hidden"
@@ -34,11 +37,13 @@ function changed(event: Event): void {
       :name="name"
       :checked="value === 'on'"
       :indeterminate="value === 'mixed'"
+      :aria-invalid="invalid || undefined"
       :disabled="disabled"
       @change="changed"
     />
-    <SwitchMark v-if="kind === 'switch'" :on="value === 'on'" />
+    <SwitchMark v-if="kind === 'switch'" :on="value === 'on'" :icons="icons" standalone />
     <span v-else class="mark" aria-hidden="true">
+      <span class="rp-state-layer nested halo" />
       <Icon v-if="kind === 'checkbox'" class="tick" :name="value === 'mixed' ? 'dash' : 'check'" />
       <span v-else class="dot" />
     </span>
@@ -47,46 +52,75 @@ function changed(event: Event): void {
 
 <style scoped>
 .choice {
+  --mark-on: var(--accent);
+  --mark-off: var(--text-muted);
+  --mark-layer: var(--text);
+  --mark-content: var(--accent-fg);
+  --mark-rest: var(--surface-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
+  isolation: isolate;
   min-block-size: var(--target);
   padding-inline: var(--space-12);
-  border-radius: var(--radius-brand);
   color: var(--text);
 }
 
+.choice.flush {
+  gap: var(--space-24);
+  padding-inline: 0;
+}
+
+.choice.invalid {
+  --mark-on: var(--danger);
+  --mark-off: var(--danger-text);
+  --mark-layer: var(--danger-text);
+  --mark-content: var(--on-danger);
+}
+
 .mark {
+  --mark: var(--choice-size);
   position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--choice-size);
-  block-size: var(--choice-size);
-  border: var(--focus-width) solid var(--text-subtle);
-  background-color: var(--surface-2);
+  inline-size: var(--mark);
+  block-size: var(--mark);
+  border: var(--focus-width) solid var(--mark-off);
+  outline: var(--focus-width) solid transparent;
+  outline-offset: var(--focus-offset);
+  background-color: var(--mark-rest);
   transition:
     background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     border-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
-.on .mark,
-.mixed .mark {
-  border-color: var(--accent);
-  background-color: var(--accent);
+.choice:is(:has(:focus-visible), .is-focus) .mark {
+  outline-color: var(--accent);
 }
 
-.on:hover .mark,
-.on.is-hover .mark,
-.on:active .mark,
-.on.is-pressed .mark,
-.mixed:hover .mark,
-.mixed.is-hover .mark,
-.mixed:active .mark,
-.mixed.is-pressed .mark {
-  border-color: var(--accent-hover);
-  background-color: var(--accent-hover);
+.halo {
+  inset: auto;
+  inline-size: var(--target);
+  block-size: var(--target);
+  border-radius: var(--radius-pill);
+  background-color: var(--mark-layer);
+}
+
+.on .halo,
+.mixed .halo {
+  background-color: var(--mark-on);
+}
+
+.checkbox.on .mark,
+.mixed .mark {
+  border-color: var(--mark-on);
+  background-color: var(--mark-on);
+}
+
+.radio.on .mark {
+  border-color: var(--mark-on);
 }
 
 .checkbox .mark {
@@ -94,13 +128,14 @@ function changed(event: Event): void {
 }
 
 .radio .mark {
+  --mark: var(--choice-radio);
   border-radius: var(--radius-pill);
 }
 
 .mark .tick {
   inline-size: 100%;
   block-size: 100%;
-  color: var(--accent-fg);
+  color: var(--mark-content);
 }
 
 .mark .tick,
@@ -116,7 +151,7 @@ function changed(event: Event): void {
   inline-size: var(--choice-dot);
   block-size: var(--choice-dot);
   border-radius: var(--radius-pill);
-  background-color: var(--accent-fg);
+  background-color: var(--mark-on);
 }
 
 .on .tick,
@@ -124,5 +159,17 @@ function changed(event: Event): void {
 .on .dot {
   scale: 1;
   opacity: 1;
+}
+
+.choice:has(:disabled) > .label {
+  opacity: var(--disabled-alpha);
+}
+
+.choice:has(:disabled) .mark {
+  --mark-on: var(--text);
+  --mark-off: var(--text);
+  --mark-content: var(--surface);
+  --mark-rest: transparent;
+  opacity: var(--disabled-alpha);
 }
 </style>

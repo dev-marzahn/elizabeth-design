@@ -2,7 +2,7 @@ import { nextTick, ref } from "vue";
 
 export type SpringKind = "spatial" | "effects";
 export type SpringSpeed = "fast" | "default" | "slow";
-export type PlainDuration = "skeleton-delay" | "copy-feedback";
+export type PlainDuration = "skeleton-delay" | "copy-feedback" | "snackbar-timeout";
 
 const millisecondsPerSecond = 1000;
 
@@ -54,19 +54,6 @@ async function restartHeld(hold: MotionHold, from: () => void, to: () => void): 
 
 export function jump(element: HTMLElement, change: () => void): Promise<void> {
   return changeHeld(heldByClass(element), change);
-}
-
-export function restartTransition(element: HTMLElement, from: () => void, to: () => void): Promise<void> {
-  return restartHeld(heldByClass(element), from, to);
-}
-
-export async function moveFrom(element: HTMLElement, origin: DOMRect): Promise<void> {
-  const target = element.getBoundingClientRect();
-  await restartTransition(
-    element,
-    () => (element.style.translate = `${origin.left - target.left}px ${origin.top - target.top}px`),
-    () => element.style.removeProperty("translate"),
-  );
 }
 
 export function useShowAgain() {

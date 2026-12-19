@@ -8,6 +8,9 @@ const props = withDefaults(defineProps<{ header: boolean; sunken: boolean; copyF
 const code = "docker run --detach --name regent --publish 8080:8080 --volume /srv/films:/films regent/server:latest";
 const failed = ref(false);
 const showsFailure = computed(() => failed.value || props.copyFailed);
+const button = ref<InstanceType<typeof CopyButton>>();
+
+defineExpose({ showCopied: () => button.value?.showCopied() });
 </script>
 
 <template>
@@ -15,7 +18,7 @@ const showsFailure = computed(() => failed.value || props.copyFailed);
     <figure class="code-block" :class="sunken ? 'sunken' : 'cf-panel'">
       <figcaption v-if="header" class="header">
         <span class="cf-muted type-label-medium">Shell</span>
-        <CopyButton :text="code" @copied="failed = false" @failed="failed = true" />
+        <CopyButton ref="button" :text="code" @copied="failed = false" @failed="failed = true" />
       </figcaption>
       <pre class="body rp-scroll-x type-code" tabindex="0"><code>{{ code }}</code></pre>
     </figure>
@@ -49,7 +52,8 @@ const showsFailure = computed(() => failed.value || props.copyFailed);
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
-  padding-inline: var(--space-16) var(--space-4);
+  padding: var(--space-4);
+  padding-inline-start: var(--space-16);
   border-block-end: var(--hairline) solid var(--border-subtle);
 }
 
@@ -57,6 +61,8 @@ const showsFailure = computed(() => failed.value || props.copyFailed);
   margin: 0;
   padding: var(--space-12) var(--space-16);
   outline: none;
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
 }
 
 .body:focus-visible {

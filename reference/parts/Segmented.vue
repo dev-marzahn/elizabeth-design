@@ -6,6 +6,7 @@ import { motionReduced } from "./motion.ts";
 const props = withDefaults(
   defineProps<{
     caption: string;
+    captionHidden?: boolean;
     options: readonly Value[];
     labels?: Readonly<Record<Value, string>>;
     arrangement?: "scroll" | "beside" | "fill";
@@ -25,6 +26,7 @@ const indicator = ref<{ start: number; width: number } | null>(null);
 const placed = ref(false);
 const shift = ref(0);
 const jumping = ref(false);
+const travelling = ref(false);
 
 function activeButton(): HTMLButtonElement | undefined {
   return buttons.value[props.options.indexOf(selected.value)];
@@ -69,6 +71,7 @@ watch(selected, async () => {
   await nextTick();
   await revealActive();
   measure();
+  travelling.value = !motionReduced();
 });
 
 function choose(index: number): void {
@@ -99,7 +102,7 @@ function step(event: KeyboardEvent): void {
 
 <template>
   <div class="segmented" :class="arrangement">
-    <span :id="captionId" class="caption type-label-medium">{{ caption }}</span>
+    <span :id="captionId" class="caption type-label-medium" :class="{ 'rp-visually-hidden': captionHidden }">{{ caption }}</span>
     <div ref="scroller" class="scroller">
       <div
         ref="track"
@@ -114,9 +117,10 @@ function step(event: KeyboardEvent): void {
         <span
           v-if="indicator"
           class="indicator"
-          :class="{ placed }"
+          :class="{ placed, travelling }"
           aria-hidden="true"
           :style="{ translate: `${indicator.start}px 0`, inlineSize: `${indicator.width}px` }"
+          @animationend="travelling = false"
         />
         <button
           v-for="(option, index) in options"
@@ -131,6 +135,7 @@ function step(event: KeyboardEvent): void {
           :disabled="disabled"
           @click="choose(index)"
         >
+          <span class="rp-state-layer" />
           {{ labels?.[option] ?? option }}
         </button>
       </div>
@@ -188,9 +193,9 @@ function step(event: KeyboardEvent): void {
   display: inline-flex;
   flex: none;
   padding: var(--segment-inset);
-  border-radius: var(--radius-brand);
+  border-radius: var(--radius-medium);
   clip-path: inset(calc(-1 * var(--ring-room)));
-  background-color: var(--surface-2);
+  background-color: var(--container-high);
   transition: translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
 }
 
@@ -207,15 +212,18 @@ function step(event: KeyboardEvent): void {
   inset-block: var(--segment-inset);
   left: 0;
   border-radius: var(--segment-radius);
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
+  background-color: var(--container-bright);
 }
 
 .indicator.placed {
   transition:
     translate var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
     inline-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
-    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+    border-radius var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
+}
+
+.track:has([aria-checked="true"]:active, [aria-checked="true"].is-pressed) .indicator {
+  border-radius: var(--radius-tag);
 }
 
 .indicator::after {
@@ -230,7 +238,18 @@ function step(event: KeyboardEvent): void {
   background-color: var(--accent);
 }
 
+.indicator.travelling::after {
+  animation: stretch var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
+}
+
+@keyframes stretch {
+  50% {
+    inline-size: calc(2 * var(--icon-inline));
+  }
+}
+
 .option {
+  isolation: isolate;
   min-block-size: var(--target);
   padding-inline: var(--space-12);
   border: none;
@@ -240,26 +259,19 @@ function step(event: KeyboardEvent): void {
   white-space: nowrap;
 }
 
+.option > .rp-state-layer {
+  inset: calc(var(--hairline) * -1);
+}
+
+.option:is(:active, .is-pressed) {
+  border-radius: var(--radius-tag);
+}
+
 .option:disabled {
   opacity: 1;
 }
 
 .option[aria-checked="true"] {
   color: var(--text);
-}
-
-.option[aria-checked="false"]:hover,
-.option[aria-checked="false"].is-hover {
-  background-color: var(--surface);
-}
-
-.track:has([aria-checked="true"]:hover, [aria-checked="true"].is-hover) .indicator {
-  background-color: var(--surface-2);
-}
-
-.option[aria-checked="false"]:active,
-.option[aria-checked="false"].is-pressed,
-.track:has([aria-checked="true"]:active, [aria-checked="true"].is-pressed) .indicator {
-  background-color: var(--surface-3);
 }
 </style>

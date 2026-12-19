@@ -1,28 +1,59 @@
 <script setup lang="ts">
-import Icon from "../../../parts/Icon.vue";
-import type { InteractionFlag } from "../../../parts/states.ts";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import Button from "../../../parts/Button.vue";
+import IconButton from "../../../parts/IconButton.vue";
+import { plainDuration } from "../../../parts/motion.ts";
+import type { Look } from "../../../parts/states.ts";
 
-withDefaults(defineProps<{ message: string; action?: string | null; flags?: readonly InteractionFlag[] }>(), { action: null, flags: () => [] });
+const props = withDefaults(defineProps<{ message: string; action?: string | null; look?: Look | undefined; timed?: boolean }>(), {
+  action: null,
+  look: undefined,
+  timed: true,
+});
 const emit = defineEmits<{ act: []; dismiss: [] }>();
+const hovered = ref(false);
+const focused = ref(false);
+let timer: ReturnType<typeof setTimeout> | undefined;
+
+function stopTimer(): void {
+  clearTimeout(timer);
+  timer = undefined;
+}
+
+function restartTimer(): void {
+  stopTimer();
+  if (props.timed && props.action === null && !hovered.value && !focused.value) {
+    timer = setTimeout(() => emit("dismiss"), plainDuration("snackbar-timeout"));
+  }
+}
 
 function dismissOnEscape(event: KeyboardEvent): void {
   if (event.key === "Escape") emit("dismiss");
 }
+
+function leaveFocus(event: FocusEvent): void {
+  const target = event.currentTarget;
+  if (target instanceof Node && event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) return;
+  focused.value = false;
+}
+
+watch([hovered, focused, () => props.action, () => props.timed], restartTimer);
+onMounted(restartTimer);
+onBeforeUnmount(stopTimer);
 </script>
 
 <template>
-  <div class="snackbar" @keydown="dismissOnEscape">
+  <div
+    class="snackbar"
+    @keydown="dismissOnEscape"
+    @pointerenter="hovered = true"
+    @pointerleave="hovered = false"
+    @focusin="focused = true"
+    @focusout="leaveFocus"
+  >
     <p class="message type-body-medium">{{ message }}</p>
-    <button v-if="action" type="button" class="rp-control on-inverse snack-action type-label-large" :class="flags" @click="emit('act')">{{ action }}</button>
-    <button
-      type="button"
-      class="rp-control on-inverse dismiss"
-      :class="action ? [] : flags"
-      aria-label="Dismiss"
-      @click="emit('dismiss')"
-    >
-      <Icon name="close" size="small" />
-    </button>
+    <Button v-if="action" tone="text" class="on-inverse action" :look="look" @press="emit('act')">{{ action }}</Button>
+    <IconButton class="on-inverse dismiss" icon="close" label="Dismiss" :look="action ? undefined : look" @click="emit('dismiss')" />
   </div>
 </template>
 
@@ -45,37 +76,11 @@ function dismissOnEscape(event: KeyboardEvent): void {
   margin: 0;
 }
 
-.snack-action,
-.dismiss {
-  display: grid;
-  place-items: center;
-  min-inline-size: var(--target);
-  min-block-size: var(--target);
-  border: none;
-  border-radius: var(--radius-brand);
-  background: transparent;
-}
-
-.snack-action {
-  padding-inline: var(--space-12);
+.snackbar > .action {
   color: var(--inverse-accent);
-  text-decoration-line: underline;
-  text-decoration-thickness: var(--hairline);
-  text-underline-offset: var(--space-4);
-  text-decoration-color: transparent;
-  transition: text-decoration-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
-.snack-action:hover,
-.snack-action.is-hover,
-.snack-action:active,
-.snack-action.is-pressed,
-.snack-action:focus-visible,
-.snack-action.is-focus {
-  text-decoration-color: currentColor;
-}
-
-.dismiss {
+.snackbar > .dismiss {
   color: var(--inverse-fg);
 }
 </style>

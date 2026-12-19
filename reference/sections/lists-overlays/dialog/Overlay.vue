@@ -26,7 +26,7 @@ onMounted(() => sync(props.open));
   <dialog
     ref="dialog"
     class="lo-overlay"
-    :class="[placement, { 'lo-sheet': placement === 'bottom', 'lo-raised': raised }]"
+    :class="[placement, { 'lo-sheet': placement === 'bottom', 'lo-drawer': placement === 'end', 'lo-raised': raised }]"
     :aria-labelledby="labelledby"
     @close="emit('dismiss')"
     @click="dismissOnScrim"
@@ -39,7 +39,6 @@ onMounted(() => sync(props.open));
 .lo-overlay {
   padding: 0;
   border: none;
-  background: var(--surface);
   color: var(--text);
   text-align: start;
   transition:
@@ -48,6 +47,10 @@ onMounted(() => sync(props.open));
     opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing),
     overlay var(--motion-spatial-default-duration) var(--motion-spatial-default-easing) allow-discrete,
     display var(--motion-spatial-default-duration) var(--motion-spatial-default-easing) allow-discrete;
+}
+
+.lo-overlay:not(.lo-drawer) {
+  background: var(--surface);
 }
 
 .center {
@@ -73,7 +76,7 @@ onMounted(() => sync(props.open));
 .bottom {
   margin-block-end: 0;
   inline-size: 100%;
-  max-inline-size: 100%;
+  max-inline-size: min(100%, var(--lo-stage-sheet-max-inline));
   translate: 0 100%;
 }
 
@@ -83,9 +86,8 @@ onMounted(() => sync(props.open));
   margin-inline-end: 0;
   block-size: 100%;
   max-block-size: none;
-  inline-size: fit-content;
+  inline-size: var(--lo-stage-drawer-inline);
   max-inline-size: 100%;
-  background: var(--bg-alt);
   translate: var(--offscreen) 0;
 }
 

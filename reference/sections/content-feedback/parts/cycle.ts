@@ -5,12 +5,17 @@ function* endlessly<Item>(items: readonly [Item, ...Item[]]): Generator<Item, ne
 }
 
 export function useCycle<Item>(items: readonly [Item, ...Item[]]) {
-  const sequence = endlessly(items);
+  let sequence = endlessly(items);
   const current = shallowRef(sequence.next().value);
 
   function advance(): void {
     current.value = sequence.next().value;
   }
 
-  return { current: readonly(current), advance };
+  function restart(): void {
+    sequence = endlessly(items);
+    current.value = sequence.next().value;
+  }
+
+  return { current: readonly(current), advance, restart };
 }

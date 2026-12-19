@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import ListRow from "../lists/ListRow.vue";
 import type { Scope } from "../../../parts/search.ts";
 import SearchInput from "../../../parts/SearchInput.vue";
@@ -7,7 +7,7 @@ import Segmented from "../../../parts/Segmented.vue";
 import { inScope, type WorkbenchItem, type WorkbenchScope, workbenchScopeLabels, workbenchScopes } from "./items.ts";
 
 const props = defineProps<{ items: readonly WorkbenchItem[]; selectedId: number | null }>();
-const emit = defineEmits<{ select: [id: number, nameFrom: DOMRect] }>();
+const emit = defineEmits<{ select: [id: number] }>();
 const query = ref("");
 const scope = ref<WorkbenchScope>("all");
 const scroller = ref<HTMLElement | null>(null);
@@ -26,21 +26,22 @@ function revealSelection(): void {
 }
 
 watch(() => props.selectedId, () => nextTick(revealSelection));
+onMounted(revealSelection);
 </script>
 
 <template>
   <div class="pane">
     <SearchInput v-model="query" :scope="sources" />
-    <Segmented v-model="scope" caption="Scope" :options="workbenchScopes" :labels="workbenchScopeLabels" />
+    <Segmented v-model="scope" caption="Scope" caption-hidden :options="workbenchScopes" :labels="workbenchScopeLabels" />
     <div ref="scroller" class="scroller">
       <ul class="rows">
         <li v-for="item in shown" :key="item.id" :data-item="item.id">
-          <ListRow :row="item" :selected="item.id === selectedId" @select="emit('select', item.id, $event)" />
+          <ListRow :row="item" :selected="item.id === selectedId" @select="emit('select', item.id)" />
         </li>
       </ul>
-      <p v-if="!shown.length" class="none type-body-medium">No sources match.</p>
+      <p v-if="!shown.length" class="none type-body-medium">Nothing matches “{{ query }}”.</p>
     </div>
-    <p class="hint type-label-small">{{ shown.length }} of {{ items.length }} sources · pick one to open it</p>
+    <p class="hint type-label-small">{{ shown.length }} of {{ items.length }} sources</p>
   </div>
 </template>
 
@@ -58,6 +59,8 @@ watch(() => props.selectedId, () => nextTick(revealSelection));
   position: relative;
   overflow-y: auto;
   min-block-size: 0;
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
   padding: var(--space-4);
   scroll-behavior: smooth;
 }

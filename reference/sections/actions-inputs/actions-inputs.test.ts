@@ -1,8 +1,9 @@
-import { mount } from "@vue/test-utils";
+import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { afterEach, expect, test, vi } from "vite-plus/test";
 import { nextTick } from "vue";
 import ButtonLive from "./button/ButtonLive.vue";
 import Select from "./field/Select.vue";
+import { ariaShortcut, pressesShortcut, spokenKey } from "../../parts/keys.ts";
 import { placementFacing, type Box } from "../../parts/placement.ts";
 import SearchInput from "../../parts/SearchInput.vue";
 import { projects } from "./search/scope.ts";
@@ -11,6 +12,8 @@ import { read, snap, spoken, type Range } from "./slider/range.ts";
 import Slider from "./slider/Slider.vue";
 
 const budget: Range = { min: 0, max: 500, step: 25, unit: "€" };
+
+enableAutoUnmount(afterEach);
 
 afterEach(() => {
   vi.useRealTimers();
@@ -50,6 +53,22 @@ test("pressing either end of the visible track picks the minimum or the maximum"
   expect(slider.emitted("update:modelValue")).toEqual([[0], [500]]);
 });
 
+test("the clear button beside a set amount clears the slider and is gone once unset", async () => {
+  const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue: 250 } });
+  await slider.get("button[aria-label='Clear Budget']").trigger("click");
+  expect(slider.emitted("update:modelValue")).toEqual([[undefined]]);
+  await slider.setProps({ modelValue: undefined });
+  expect(slider.find("button[aria-label='Clear Budget']").exists()).toBe(false);
+});
+
+test("Delete or Backspace on a focused slider clears its value", async () => {
+  for (const key of ["Delete", "Backspace"]) {
+    const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue: 250 } });
+    await slider.get("[role='slider']").trigger("keydown", { key });
+    expect(slider.emitted("update:modelValue")).toEqual([[undefined]]);
+  }
+});
+
 test("the owner picker opens above its chip when the room below is too short, growing from the chip", async () => {
   vi.stubGlobal("innerHeight", 400);
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(800);
@@ -61,30 +80,35 @@ test("the owner picker opens above its chip when the room below is too short, gr
   await live.get("[aria-haspopup]").trigger("click");
   await nextTick();
 
-  const menu = live.get("[role='menu']");
+  const menu = live.get("[role='listbox']");
   expect(menu.classes()).toContain("above");
   expect(menu.attributes("style")).toContain("transform-origin: 31.25% 100%");
 });
 
-test("a menu that would overflow its inline edge aligns to the anchor's end and grows from a point on the anchor", () => {
+test("a menu aligns to the edge it asks for unless that overflows the viewport, and grows from a point on the anchor", () => {
   const menu = { width: 160, height: 120 };
   const viewport = { width: 800, height: 600 };
   const nearStart: Box = { top: 20, bottom: 60, left: 20, right: 100 };
   const nearEnd: Box = { top: 20, bottom: 60, left: 700, right: 780 };
+  const fullWidth: Box = { top: 20, bottom: 60, left: 20, right: 780 };
   const cases = [
-    { anchor: nearEnd, rightToLeft: false, end: true },
-    { anchor: nearStart, rightToLeft: false, end: false },
-    { anchor: nearStart, rightToLeft: true, end: true },
-    { anchor: nearEnd, rightToLeft: true, end: false },
-  ];
+    { anchor: nearEnd, rightToLeft: false, align: "start", end: true },
+    { anchor: nearStart, rightToLeft: false, align: "start", end: false },
+    { anchor: nearStart, rightToLeft: true, align: "start", end: true },
+    { anchor: nearEnd, rightToLeft: true, align: "start", end: false },
+    { anchor: fullWidth, rightToLeft: false, align: "end", end: true },
+    { anchor: fullWidth, rightToLeft: true, align: "end", end: true },
+    { anchor: nearStart, rightToLeft: false, align: "end", end: false },
+    { anchor: nearEnd, rightToLeft: true, align: "end", end: false },
+  ] as const;
 
-  for (const { anchor, rightToLeft, end } of cases) {
-    const placement = placementFacing(anchor, menu, viewport, rightToLeft);
+  for (const { anchor, rightToLeft, align, end } of cases) {
+    const placement = placementFacing(anchor, menu, viewport, rightToLeft, align);
     const hugsRight = end !== rightToLeft;
     const menuLeft = hugsRight ? anchor.right - menu.width : anchor.left;
     const originX = menuLeft + (Number.parseFloat(placement.origin) / 100) * menu.width;
 
-    expect({ rightToLeft, end: placement.end }).toEqual({ rightToLeft, end });
+    expect({ rightToLeft, align, end: placement.end }).toEqual({ rightToLeft, align, end });
     expect(menuLeft).toBeGreaterThanOrEqual(0);
     expect(menuLeft + menu.width).toBeLessThanOrEqual(viewport.width);
     expect(originX).toBeGreaterThanOrEqual(anchor.left);
@@ -104,6 +128,36 @@ test("Escape clears the search first and leaves it on the second press", async (
 
   await field.trigger("keydown", { key: "Escape" });
   expect(document.activeElement).not.toBe(field.element);
+});
+
+test("a search shortcut focuses the search from the page but types normally inside another field", async () => {
+  const search = mount(SearchInput, { props: { scope: projects, shortcut: ["/"] }, attachTo: document.body });
+  const field = search.get("input").element;
+  expect(field.getAttribute("aria-keyshortcuts")).toBe("/");
+
+  const other = document.body.appendChild(document.createElement("textarea"));
+  other.focus();
+  other.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true, cancelable: true }));
+  expect(document.activeElement).toBe(other);
+
+  other.blur();
+  const press = new KeyboardEvent("keydown", { key: "/", bubbles: true, cancelable: true });
+  document.body.dispatchEvent(press);
+  expect(document.activeElement).toBe(field);
+  expect(press.defaultPrevented).toBe(true);
+  await nextTick();
+  expect(search.find("kbd").exists()).toBe(false);
+});
+
+test("a chord shortcut needs its modifiers and names them for assistive technology", () => {
+  const chord = ["⌘", "K"];
+  expect(pressesShortcut(new KeyboardEvent("keydown", { key: "k", metaKey: true }), chord)).toBe(true);
+  expect(pressesShortcut(new KeyboardEvent("keydown", { key: "k" }), chord)).toBe(false);
+  expect(pressesShortcut(new KeyboardEvent("keydown", { key: "k", metaKey: true, ctrlKey: true }), chord)).toBe(false);
+  expect(pressesShortcut(new KeyboardEvent("keydown", { key: "/", shiftKey: true }), ["/"])).toBe(true);
+  expect(ariaShortcut(chord)).toBe("Meta+K");
+  expect(spokenKey("⌘")).toBe("Command");
+  expect(spokenKey("K")).toBeUndefined();
 });
 
 test("Select opens from the keyboard, moves with the arrows and returns focus on pick", async () => {

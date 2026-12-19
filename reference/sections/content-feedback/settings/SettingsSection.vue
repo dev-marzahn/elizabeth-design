@@ -22,7 +22,7 @@ const quality = ref<string>(qualities[1]);
 
 <template>
   <section class="settings">
-    <ExpandHeader :open="open" :state="headerState" @toggle="emit('toggle')">
+    <ExpandHeader over="rows" :open="open" :state="headerState" @toggle="emit('toggle')">
       <span class="type-title-large">Downloads</span>
     </ExpandHeader>
     <Reveal :open="open" :instant="instant">

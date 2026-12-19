@@ -6,7 +6,7 @@ import ProviderLogoFrame from "./ProviderLogoFrame.vue";
 
 const props = defineProps(sampleProps);
 
-const shapes = { "Row · 48": "row-48", "Row · 36": "row-36", "Detail · 56": "tile-56" } as const;
+const shapes = { "Row · 48": "row-touch", "Row · 36": "row-dense", "Detail · 56": "tile" } as const;
 const pictures = {
   Image: { content: "image", label: "" },
   Labelled: { content: "image", label: "4K" },

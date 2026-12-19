@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
-withDefaults(defineProps<{ text: string; side?: "below" | "end"; shown?: boolean; enabled?: boolean }>(), {
+withDefaults(defineProps<{ text: string; side?: "below" | "end"; shown?: boolean }>(), {
   side: "below",
   shown: false,
-  enabled: true,
 });
 const dismissed = ref(false);
 
@@ -22,7 +21,7 @@ function dismiss(event: KeyboardEvent): void {
     @focusout="dismissed = false"
   >
     <slot />
-    <span v-if="enabled" class="lo-tooltip type-label-medium" :class="side" role="tooltip">{{ text }}</span>
+    <span class="lo-tooltip type-body-small" :class="side" role="tooltip">{{ text }}</span>
   </span>
 </template>
 

@@ -25,6 +25,7 @@ const section: Section = [
     entries: [
       {
         id: "chip",
+        label: "Chips",
         name: "Chip",
         rule: "A chip shows one choice.",
         sample: Sample,
@@ -163,17 +164,19 @@ test("a touch tablet wide enough for the rail keeps it with touch density", asyn
 
 test("a malformed fragment falls back and grouped links still navigate and focus the destination", async () => {
   const first = section[0]!.entries[0]!;
-  const grouped = { ...first, id: "choices", name: "Switch, Checkbox, Radio" };
+  const grouped = { ...first, id: "choices", label: "Selection controls", name: "Switch, Checkbox, Radio" };
   history.replaceState(null, "", "#%");
   const page = mount(ReferencePage, { props: { groups: [{ title: "Actions", entries: [first, grouped] }] }, attachTo: document.body });
   expect(page.get("h2#chip").text()).toBe("Chip");
-  for (const [hash, id] of [["#choices", "choices"], ["#%", "chip"]] as const) {
+  expect(page.get('a[href="#choices"]').text()).toBe("Selection controls");
+  for (const [hash, entry] of [["#choices", grouped], ["#%", first]] as const) {
     history.replaceState(null, "", hash);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     await nextTick();
     await nextTick();
-    expect(page.get('a[aria-current="page"]').attributes("href")).toBe(`#${id}`);
-    expect(document.activeElement).toBe(page.get(`h2#${id}`).element);
+    expect(page.get('a[aria-current="page"]').attributes("href")).toBe(`#${entry.id}`);
+    expect(page.get(`h2#${entry.id}`).text()).toBe(entry.name);
+    expect(document.activeElement).toBe(page.get(`h2#${entry.id}`).element);
   }
   page.unmount();
 });

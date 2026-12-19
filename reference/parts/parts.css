@@ -1,7 +1,8 @@
 :root {
   --overlay-from-scale: 0.8;
-  --button-regular: calc(var(--target-dense) + var(--space-8));
-  --button-small: var(--target-dense);
+  --button-xs: var(--target-dense);
+  --button-s: calc(var(--target-dense) + var(--space-8));
+  --button-m: calc(var(--target-dense) + var(--space-24));
   --button-chip: calc(var(--icon-small) + var(--space-8));
   --ring-room: calc(var(--focus-width) + var(--focus-offset));
 }
@@ -10,8 +11,43 @@
   overflow-x: auto;
 }
 
+.rp-tone-neutral {
+  --tone-text: var(--text-muted);
+}
+
+.rp-tone-success {
+  --tone-soft: var(--success-soft);
+  --tone-text: var(--success-text);
+}
+
+.rp-tone-warning {
+  --tone-soft: var(--warning-soft);
+  --tone-text: var(--warning-text);
+}
+
+.rp-tone-info {
+  --tone-soft: var(--info-soft);
+  --tone-text: var(--info-text);
+}
+
+.rp-tone-paused {
+  --tone-soft: var(--paused-soft);
+  --tone-text: var(--paused-text);
+}
+
+.rp-tone-danger {
+  --tone-soft: var(--danger-soft);
+  --tone-text: var(--danger-text);
+}
+
+.rp-tone-pending {
+  --tone-soft: var(--accent-soft);
+  --tone-text: var(--accent-text);
+}
+
 .rp-control {
   --control-visual: var(--target);
+  --control-inline: var(--control-visual);
   position: relative;
   cursor: pointer;
   outline: none;
@@ -57,10 +93,21 @@
   pointer-events: none;
 }
 
+.rp-self-drawn::before,
+.rp-field-box::before {
+  content: none;
+}
+
+.rp-self-drawn:is(:disabled, :has(:disabled), .is-disabled),
+.rp-field-box:is(:disabled, :has(:disabled), .is-disabled) {
+  opacity: 1;
+}
+
 .rp-reach::after {
   content: "";
   position: absolute;
-  inset: calc((var(--control-visual) - max(var(--control-visual), var(--target))) / 2);
+  inset-block: calc((var(--control-visual) - max(var(--control-visual), var(--target))) / 2);
+  inset-inline: calc((var(--control-inline) - max(var(--control-inline), var(--target))) / 2);
 }
 
 .rp-bare {
@@ -70,28 +117,71 @@
 }
 
 .rp-button {
-  --control-visual: var(--button-regular);
-  --rest-radius: var(--radius-brand);
-  --press-radius: var(--radius-tag);
+  --control-visual: var(--button-s);
+  --pad: var(--space-16);
+  --chip: var(--button-chip);
+  --rest-radius: calc(var(--control-visual) / 2);
+  --press-radius: var(--radius-medium);
+  --narrow-trim: var(--space-8);
+  --wide-room: var(--space-12);
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
   gap: var(--space-8);
+  isolation: isolate;
   block-size: var(--control-visual);
-  padding-inline: var(--space-12);
+  padding-inline: var(--pad);
   border: var(--hairline) solid transparent;
   border-radius: var(--rest-radius);
+  background-color: transparent;
   white-space: nowrap;
 }
 
-.rp-button.small {
-  --control-visual: var(--button-small);
+.rp-button.xs {
+  --control-visual: var(--button-xs);
+  --pad: var(--space-12);
+  --chip: var(--space-24);
+  --narrow-trim: var(--space-4);
+  --wide-room: var(--space-8);
+  gap: var(--space-4);
+}
+
+.rp-button.m {
+  --control-visual: var(--button-m);
+  --pad: var(--space-24);
+  --chip: calc(var(--icon-default) + var(--space-16));
+  --press-radius: var(--radius-brand-lg);
+  --wide-room: var(--space-16);
+}
+
+.rp-button.square,
+.rp-button[aria-pressed="true"]:not(.text) {
+  --rest-radius: var(--radius-medium);
+  --press-radius: var(--radius-small);
+}
+
+.rp-button.square.m,
+.rp-button.m[aria-pressed="true"]:not(.text) {
+  --rest-radius: var(--radius-brand-lg);
+  --press-radius: var(--radius-medium);
+}
+
+.rp-button.with-chip {
+  padding-inline-end: calc((var(--control-visual) - var(--chip)) / 2);
 }
 
 .rp-button.icon-only {
-  inline-size: var(--control-visual);
+  inline-size: var(--control-inline);
   padding-inline: 0;
+}
+
+.rp-button.icon-only.narrow {
+  --control-inline: calc(var(--control-visual) - var(--narrow-trim));
+}
+
+.rp-button.icon-only.wide {
+  --control-inline: calc(var(--control-visual) + var(--wide-room));
 }
 
 .rp-button:active:not([aria-disabled="true"]),
@@ -99,38 +189,58 @@
   border-radius: var(--press-radius);
 }
 
-.rp-button.primary {
-  --rest-radius: calc(var(--control-visual) / 2);
-  --press-radius: var(--radius-brand);
+.rp-state-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.rp-control:has(> .rp-state-layer) {
+  isolation: isolate;
+}
+
+.rp-button > .rp-state-layer,
+.rp-edged > .rp-state-layer {
+  inset: calc(var(--hairline) * -1);
+}
+
+.rp-control:is(:hover, .is-hover) > .rp-state-layer,
+.rp-control:is(:hover, .is-hover) .rp-state-layer.nested {
+  opacity: var(--state-layer-hover);
+}
+
+.rp-control:is(:focus-visible, .is-focus) > .rp-state-layer,
+.rp-control:is(:focus-visible, :has(:focus-visible), .is-focus) .rp-state-layer.nested {
+  opacity: var(--state-layer-focus);
+}
+
+.rp-control:is(:active, .is-pressed) > .rp-state-layer,
+.rp-control:is(:active, .is-pressed) .rp-state-layer.nested {
+  opacity: var(--state-layer-pressed);
+}
+
+.rp-button.filled {
   background-color: var(--accent);
   color: var(--accent-fg);
 }
 
-.rp-button.primary.with-chip {
-  padding-inline: var(--space-16) var(--space-6);
+.rp-button.tonal {
+  background-color: var(--accent-container);
+  color: var(--on-accent-container);
 }
 
-.rp-button.primary.raised {
-  box-shadow: var(--shadow-warm);
-}
-
-.rp-button.primary:hover,
-.rp-button.primary.is-hover,
-.rp-button.primary:active,
-.rp-button.primary.is-pressed {
-  background-color: var(--accent-hover);
-}
-
-.rp-button.secondary {
+.rp-button.outlined {
   border-color: var(--border-strong);
-  background-color: var(--surface);
   color: var(--text);
-  box-shadow: var(--shadow-soft);
 }
 
-.rp-button.ghost {
-  background-color: transparent;
-  color: var(--text-muted);
+.rp-button.text {
+  color: var(--text);
 }
 
 .rp-button.inverse {
@@ -143,37 +253,100 @@
   color: var(--on-danger);
 }
 
-.rp-button.danger:hover,
-.rp-button.danger.is-hover,
-.rp-button.danger:active,
-.rp-button.danger.is-pressed {
-  background-color: var(--danger-text);
+.rp-button.danger-tonal {
+  background-color: var(--danger-container);
+  color: var(--on-danger-container);
 }
 
-.rp-fills:hover,
-.rp-fills.is-hover {
+.rp-button.contained[aria-pressed="false"]:enabled {
   background-color: var(--surface-2);
+  color: var(--text);
 }
 
-.rp-fills:active,
-.rp-fills.is-pressed {
-  background-color: var(--surface-3);
-}
-
-.rp-button[aria-pressed="true"] {
-  border-color: var(--accent-ring);
-  background-color: var(--accent-soft);
+.rp-button.text[aria-pressed="true"]:enabled {
   color: var(--accent-text);
 }
 
-.rp-button[aria-pressed="true"]:hover,
-.rp-button[aria-pressed="true"].is-hover {
-  background-color: var(--surface-2);
+.rp-button.outlined[aria-pressed="true"]:enabled {
+  border-color: transparent;
+  background-color: var(--inverse);
+  color: var(--inverse-fg);
 }
 
-.rp-button[aria-pressed="true"]:active,
-.rp-button[aria-pressed="true"].is-pressed {
-  background-color: var(--surface-3);
+.rp-button:disabled,
+.rp-control.rp-edged:disabled {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--text);
+  opacity: 1;
+}
+
+.rp-button:disabled > :not(.rp-state-layer),
+.rp-control.rp-edged:disabled > :not(.rp-state-layer) {
+  opacity: var(--disabled-alpha);
+}
+
+.rp-button.outlined:disabled {
+  border-color: var(--border);
+}
+
+.rp-control.rp-edged:disabled::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--hairline) * -1);
+  border: var(--hairline) currentColor;
+  border-style: inherit;
+  border-radius: inherit;
+  opacity: var(--disabled-container-alpha);
+  pointer-events: none;
+}
+
+.rp-control.rp-edged:disabled > .rp-state-layer {
+  opacity: 0;
+}
+
+.rp-button.contained:disabled > .rp-state-layer {
+  opacity: var(--disabled-container-alpha);
+}
+
+.rp-button:not(.contained):disabled > .rp-state-layer {
+  opacity: 0;
+}
+
+.rp-menu {
+  display: grid;
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-brand-lg);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-elev);
+  list-style: none;
+  outline: none;
+}
+
+.rp-menu-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-block-size: var(--target);
+  padding-inline: var(--space-12);
+  border: none;
+  border-radius: var(--radius-medium);
+  background-color: transparent;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.rp-menu-row:is([aria-selected="true"], [aria-checked="true"]) {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .rp-visually-hidden {
@@ -261,22 +434,64 @@
   transition: transform var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
 }
 
+.rp-reveal.fast.rp-reveal-move {
+  transition: transform var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
+}
+
 .rp-field-box {
   display: flex;
   align-items: center;
   gap: var(--space-8);
   min-block-size: var(--target);
   padding-inline: var(--space-12);
-  border: var(--hairline) solid var(--border-strong);
+  --field-fill: var(--surface-3);
+  --field-ink: var(--text);
+  --field-focus-edge: var(--accent);
+  border: none;
   border-radius: var(--radius-brand);
-  background-color: var(--surface);
-  color: var(--text);
+  background-color: var(--field-fill);
+  color: var(--field-ink);
   cursor: text;
 }
 
-.rp-field-box:hover,
-.rp-field-box.is-hover {
-  background-color: var(--surface-2);
+.rp-field-box:is([aria-invalid="true"], :has([aria-invalid="true"])) {
+  --field-fill: var(--danger-container);
+  --field-ink: var(--on-danger-container);
+  --field-focus-edge: var(--danger);
+}
+
+.rp-field-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--field-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.rp-field-box:is(:hover, .is-hover)::after {
+  opacity: var(--state-layer-hover);
+}
+
+.rp-field-box:is(:focus-visible, :focus-within, .is-focus, [aria-expanded="true"]) {
+  --field-fill: var(--surface);
+  --field-ink: var(--text);
+  box-shadow: inset 0 0 0 var(--focus-width) var(--field-focus-edge);
+}
+
+.rp-field-box:is(:focus-visible, :focus-within, .is-focus, [aria-expanded="true"])::after {
+  opacity: 0;
+}
+
+.rp-field-box:is(:disabled, :has(:disabled), .is-disabled) {
+  --field-fill: var(--surface-2);
+  --field-ink: var(--text);
+}
+
+.rp-field-box:is(:disabled, :has(:disabled), .is-disabled) > * {
+  opacity: var(--disabled-alpha);
 }
 
 .rp-bare-input {

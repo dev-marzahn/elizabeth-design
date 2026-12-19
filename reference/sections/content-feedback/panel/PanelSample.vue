@@ -34,6 +34,7 @@ const staticPart = computed(() => oneOf(staticParts, props.variant));
 <style scoped>
 .still {
   margin: 0;
+  text-align: start;
 }
 
 .title {

@@ -40,32 +40,3 @@
   box-decoration-break: clone;
   user-select: none;
 }
-
-.cf-tone-neutral {
-  --tone-text: var(--text-muted);
-}
-
-.cf-tone-success {
-  --tone-core: var(--success);
-  --tone-text: var(--success-text);
-}
-
-.cf-tone-warning {
-  --tone-core: var(--warning);
-  --tone-text: var(--warning-text);
-}
-
-.cf-tone-info {
-  --tone-core: var(--info);
-  --tone-text: var(--info-text);
-}
-
-.cf-tone-paused {
-  --tone-core: var(--paused);
-  --tone-text: var(--paused-text);
-}
-
-.cf-tone-danger {
-  --tone-core: var(--danger);
-  --tone-text: var(--danger-text);
-}

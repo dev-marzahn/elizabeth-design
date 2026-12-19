@@ -24,7 +24,7 @@ const shown = computed(() => named(interactionStates, props.state));
   </div>
   <FilterChip
     v-else
-    icon="star"
+    :icon="sample.chip.icon"
     :label="sample.chip.label"
     :on="sample.chip.on"
     :picker="sample.chip.picker"

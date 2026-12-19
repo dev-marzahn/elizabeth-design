@@ -12,7 +12,7 @@ const topBars: Readonly<Record<string, { title: string; trail: string | null }>>
   Title: { title: "Margaret", trail: null },
   Breadcrumb: { title: "Margaret", trail: "Library" },
 };
-const kinds: Readonly<Record<string, DestinationKind>> = { "Rail, labelled": "rail", "Rail, icon": "icon", NavigationBar: "bar" };
+const kinds: Readonly<Record<string, DestinationKind>> = { "Rail, expanded": "rail", "Rail, collapsed": "collapsed-rail", NavigationBar: "bar" };
 const topBar = computed(() => (props.size === navigationTables.topBar.title ? named(topBars, props.variant) : null));
 const kind = computed(() => (topBar.value ? null : named(kinds, props.variant)));
 const sample = destinations[1];

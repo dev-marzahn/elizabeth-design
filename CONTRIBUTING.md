@@ -112,22 +112,22 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 
 | File | What it gives |
 | --- | --- |
-| `Button.vue` | A text button: a `tone` and a `size` from `buttons.ts`, an optional trailing `icon`, `raised`, `busy`, `disabled`, a `lead` slot before the label, and a `press` event |
-| `IconButton.vue` | A button with only an icon: `icon` and `label` (its accessible name and tooltip), `tone`, `size`, `on` for a toggle drawn filled, `disabled`, and a slot that replaces the icon |
-| `BackButton.vue` | A ghost Button showing a back icon and its `destination`, with "Back to" the destination as its accessible name, or a back IconButton without one |
-| `SwitchMark.vue` | The switch's track and thumb, drawn from `on` |
+| `Button.vue` | A text button: a `tone` and a `size` from `buttons.ts`, a `shape`, an optional trailing `icon`, `busy`, `disabled`, a `lead` slot before the label, and a `press` event |
+| `IconButton.vue` | A button with only an icon: `icon` and `label` (its accessible name and tooltip), `tone`, `size`, `shape`, a `width` of `narrow`, `uniform` or `wide`, `on` for a toggle drawn filled, `disabled`, and a slot that replaces the icon |
+| `BackButton.vue` | A text-tone Button showing a back icon and its `destination`, with "Back to" the destination as its accessible name, or a back IconButton without one |
+| `SwitchMark.vue` | The switch's track and thumb, drawn from `on`, with optional `icons`, and with `standalone` its own state layer and focus ring for a row that does not react itself; the thumb grows while its `rp-control` is pressed and greys while it is disabled |
 | `Icon.vue`, `icons.ts` | One icon by `name` from the glyph table `iconPaths` in `icons.ts`, at `default`, `small` or `inline` size, `filled` where the glyph has a closed shape; to add a glyph, add its paths to the table |
 | `ProgressArc.vue` | The open ring a busy control shows in place of its icon |
 | `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` shown above it that names the group, optional `labels`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
 | `TextInput.vue` | A field box with its input: a `kind` of `single`, `search`, `multiline`, `masked` or `read-only`; its class and style go on the box, every other attribute on the input |
 | `SearchInput.vue`, `search.ts`, `Kbd.vue` | The search field with its scope hint ("Search 12 notes"), clear button and keyboard shortcut |
 | `Reveal.vue` | Opens and closes its slot from zero height, by `open`; `instant` skips the transition |
-| `buttons.ts` | The button tones and sizes, and `toneRules`: which tones fill under the pointer and which carry the icon chip |
+| `buttons.ts` | The button tones, sizes and shapes, `hasContainer` and `carriesChip` for each tone, and `sizeRules`: the label type and icon sizes at each size |
 | `states.ts` | The state names and their `is-` classes: `controlState` and `interactionStates` turn a state into the `look` and `disabled` a part takes, `interactionFlags` and `hasFlag` read its classes, `named` looks up a sample's variant or state, and `comparison` and `grid` build a size for an entry's `sizes`, taking the samples' width last |
 | `press.ts` | `usePressDemo`: presses and releases a control for an entry's Replay |
 | `placement.ts` | `placementOf`: whether a menu opens below or above its anchor, and whether it lines up with the anchor's start or end edge, so it stays in the viewport in either text direction |
-| `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump`, `restartTransition`, `moveFrom` and `useShowAgain` to replay or skip a transition |
-| `parts.css` | The global `rp-` classes, loaded once by the page: `rp-control`, `rp-reach`, `rp-bare`, `rp-button`, `rp-fills`, `rp-field-box`, `rp-bare-input`, `rp-scroll-x`, `rp-visually-hidden`, `rp-jump`, `rp-reveal`, and the `rp-overlay`, `rp-fade` and `rp-fade-default` transitions |
+| `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump` and `useShowAgain` to replay or skip a transition |
+| `parts.css` | The global `rp-` classes, loaded once by the page: `rp-control`, `rp-reach`, `rp-bare`, `rp-button`, `rp-state-layer`, `rp-fills`, `rp-field-box`, `rp-bare-input`, `rp-scroll-x`, `rp-visually-hidden`, `rp-jump`, `rp-reveal`, and the `rp-overlay`, `rp-fade` and `rp-fade-default` transitions |
 
 A part takes the state a sample freezes through its `look` prop (`is-hover`, `is-focus` or `is-pressed`) and its `disabled` prop, so a sample turns its `state` into both with `controlState` or a table built from `interactionStates`. Only the parts declare `rp-` classes; a section uses them and names its own classes without the prefix.
 

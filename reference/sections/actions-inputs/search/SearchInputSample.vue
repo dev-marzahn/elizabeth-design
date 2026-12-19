@@ -10,11 +10,24 @@ const shown = computed(() => named(typingStates, props.state));
 </script>
 
 <template>
-  <SearchInput
-    :model-value="search.query"
-    :scope="search.scope"
-    :shortcut="searchShortcut"
-    :look="shown.look"
-    :disabled="shown.disabled"
-  />
+  <div class="frame">
+    <SearchInput
+      class="whole-hint"
+      :model-value="search.query"
+      :scope="search.scope"
+      :shortcut="searchShortcut"
+      :look="shown.look"
+      :disabled="shown.disabled"
+    />
+  </div>
 </template>
+
+<style scoped>
+.frame {
+  display: grid;
+}
+
+.whole-hint {
+  min-inline-size: calc(var(--space-32) * 8);
+}
+</style>

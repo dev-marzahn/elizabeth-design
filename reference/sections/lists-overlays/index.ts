@@ -28,19 +28,21 @@ export default [
     entries: [
       {
         id: "list-group",
+        label: "Lists",
         name: "ListGroup, ListRow, ListAddRow",
         rule: "Label groups, allow a danger tone and omit empty groups. Rows keep a leading image and name, an optional excerpt and status, then a time or one independent action. Selection is tint, ring and a start mark; a live change highlights once.",
         sample: ListsSample,
         sizes: Object.values(listTables),
         live: {
           prompt: "Pick, add and remove rows",
-          instruction: "Select a row, add a source, or remove the failing row and its group goes. Replay highlights a live change.",
+          instruction: "Select a row, add a source, or remove the failing row and its group goes. Search to hide the add row. Replay restores the list and highlights a live change.",
           component: ListsLive,
           replayable: true,
         },
       },
       {
         id: "workbench-list",
+        label: "List and detail",
         name: "WorkbenchList, WorkbenchDetail",
         rule: "The shared list and detail frame only: a pane beside a flexible canvas on wide layouts, list or detail on narrow ones with Back to the list. Each app keeps its own workflow inside it.",
         sample: WorkbenchSample,
@@ -55,8 +57,9 @@ export default [
       },
       {
         id: "top-bar",
+        label: "Navigation",
         name: "TopBar, Rail, NavigationBar",
-        rule: "A top bar carries the title or a breadcrumb and a few actions. A rail lists destinations on wide layouts and collapses to icons with tooltips; a navigation bar takes its place on narrow ones. The current destination is tint, accent text and a filled icon.",
+        rule: "A top bar carries the title or a breadcrumb and a few actions. A rail lists destinations on wide layouts and collapses to icons with their labels beneath; a navigation bar takes its place on narrow ones. The current destination is tint, accent text and a filled icon.",
         sample: NavigationSample,
         sizes: Object.values(navigationTables),
         live: {
@@ -73,6 +76,7 @@ export default [
     entries: [
       {
         id: "popover",
+        label: "Menus and tooltips",
         name: "Popover, MenuItem, Tooltip",
         rule: "Popovers anchor to their trigger and expand from it. Menu rows carry a leading icon and verb, an optional check or the danger tone. Arrows move, Enter picks, Escape dismisses and returns focus. Tooltips are inverse, show on hover or focus and hold no actions.",
         sample: PopoverSample,
@@ -86,6 +90,7 @@ export default [
       },
       {
         id: "dialog",
+        label: "Dialogs and sheets",
         name: "Dialog, ConfirmDialog, Sheet, Drawer",
         rule: "A centred prompt, a bottom sheet, an end drawer or a standing panel. Overlays rise above a scrim with elevation, except scrim-only sheets. Dialogs and standing panels scale in; sheets and drawers slide from their edge; scrims fade.",
         sample: DialogSample,
@@ -99,8 +104,9 @@ export default [
       },
       {
         id: "choice-sheet",
+        label: "Choice sheets",
         name: "ChoiceSheet, ModelPicker",
-        rule: "Sheets of choices follow Sheet focus, slide and scrim. A check marks the current choice; long lists are grouped and searchable. Loading, no results and retry show in place. A pick commits; Cancel leaves the choice as it was.",
+        rule: "A Sheet of Select option rows: a tinted row and a check mark the current choice; long lists take ListGroup labels and a SearchInput. Loading, no results and retry show in place. A pick commits; Cancel leaves the choice as it was.",
         sample: ChoiceSample,
         sizes: Object.values(choiceTables),
         live: {
@@ -112,10 +118,11 @@ export default [
       },
       {
         id: "snackbar",
+        label: "Snackbar",
         name: "Snackbar",
-        rule: "An inverse surface for a transient result, with an optional inverse-accent action whose underline fades in on interaction. It slides in and out, is announced once without taking focus, and leaves on its action, its close button or Escape.",
+        rule: "An inverse surface for a transient result, with an optional inverse-accent text Button and a close IconButton. It slides in and out and is announced once without taking focus. Without an action it leaves on its own after a pause that hover and focus hold; with one it stays until its action, its close button or Escape.",
         sample: SnackbarSample,
-        sizes: [comparison("Snackbar", ["Message", "With action"], ["Rest", "Hover", "Focus", "Pressed"], "own")],
+        sizes: [comparison("Snackbar", ["Message", "With action"], ["Rest", "Hover", "Focus", "Pressed"], "fixed")],
         live: {
           prompt: "Archive and undo",
           instruction: "Archive Margaret, then Undo or close the snackbar. Replay shows it again.",

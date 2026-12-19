@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
-import type { StatusTone } from "../parts/tones.ts";
+import type { StatusTone } from "../../../parts/statuses.ts";
 
 defineProps({
   tone: { type: String as PropType<StatusTone | undefined>, default: undefined },
@@ -9,7 +9,7 @@ defineProps({
 </script>
 
 <template>
-  <span class="tag type-label-medium" :class="[tone ? ['toned', `cf-tone-${tone}`] : [], { 'cf-mono': mono }]">
+  <span class="tag type-label-medium" :class="[tone ? ['toned', `rp-tone-${tone}`] : [], { 'cf-mono': mono }]">
     <slot />
   </span>
 </template>
