@@ -127,7 +127,7 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 | `press.ts` | `usePressDemo`: presses and releases a control for an entry's Replay |
 | `placement.ts` | `placementOf`: whether a menu opens below or above its anchor, and whether it lines up with the anchor's start or end edge, so it stays in the viewport in either text direction |
 | `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump`, `restartTransition`, `moveFrom` and `useShowAgain` to replay or skip a transition |
-| `parts.css` | The global `rp-` classes, loaded once by the page: `rp-control`, `rp-reach`, `rp-bare`, `rp-button`, `rp-fills`, `rp-field-box`, `rp-bare-input`, `rp-visually-hidden`, `rp-jump`, `rp-reveal`, and the `rp-overlay`, `rp-fade` and `rp-fade-default` transitions |
+| `parts.css` | The global `rp-` classes, loaded once by the page: `rp-control`, `rp-reach`, `rp-bare`, `rp-button`, `rp-fills`, `rp-field-box`, `rp-bare-input`, `rp-scroll-x`, `rp-visually-hidden`, `rp-jump`, `rp-reveal`, and the `rp-overlay`, `rp-fade` and `rp-fade-default` transitions |
 
 A part takes the state a sample freezes through its `look` prop (`is-hover`, `is-focus` or `is-pressed`) and its `disabled` prop, so a sample turns its `state` into both with `controlState` or a table built from `interactionStates`. Only the parts declare `rp-` classes; a section uses them and names its own classes without the prefix.
 
@@ -144,7 +144,12 @@ An entry (`Entry` in `reference/src/entry.ts`) is what the frame needs to show o
 | `sizes` | One comparison grid per size: a `title`, its `variants` (rows), `states` (columns) and the samples' `width`. `sharedStates` in `entry.ts` holds the catalogue's six: Rest, Hover, Focus, Pressed, Disabled, Loading. `width` is required: `"fixed"` keeps each sample at its own size, centred in its cell, and `"own"` stretches it to fill its column, no narrower than `space-32` × 5 |
 | `live` | Optional: a working copy, with a `prompt` (its heading), an `instruction`, the `component` and `replayable` (`true` or `false`). With `replayable: true` the frame shows a Replay button, and the component must expose `replay()` (`defineExpose({ replay })`); without it, pressing Replay throws an error naming the entry. The optional `containsPanel: true` drops the frame's own panel for a component that draws one |
 
-Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A sample stops fitting when it reaches past the grid's edge or the component it draws reaches past the sample.
+Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A sample stops fitting when it reaches past its cell or the grid's edge, when the component it draws reaches past the sample, or when it cuts off content: an element inside it whose horizontal overflow is not `visible`, such as an ellipsised name, holds content wider than itself. Two classes from `reference/parts/parts.css` exempt an element and everything inside it from counting as cut off:
+
+- `rp-scroll-x`, for content that scrolls sideways by design, such as a CodeBlock's line;
+- `rp-visually-hidden`, for text only a screen reader reads.
+
+A scroller without `rp-scroll-x` counts as cutting off its content.
 
 ### Values on the page
 
