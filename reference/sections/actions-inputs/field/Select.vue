@@ -89,6 +89,7 @@ function leave(event: FocusEvent): void {
       type="button"
       class="rp-control rp-field-box trigger type-body-large"
       :class="[look, { unset: !chosen || !pickable }]"
+      :data-empty="(pickable && !chosen) || undefined"
       aria-haspopup="listbox"
       :aria-expanded="open"
       :aria-controls="listId"
@@ -100,7 +101,7 @@ function leave(event: FocusEvent): void {
       @click="open ? hide(true) : show()"
       @keydown="triggerKey"
     >
-      <span class="value">{{ shown }}</span>
+      <span class="value rp-field-value" :class="{ 'rp-field-placeholder': pickable && !chosen }">{{ shown }}</span>
       <Transition name="rp-fade">
         <span v-if="invalid" class="invalid-mark"><Icon name="error" size="small" /></span>
       </Transition>

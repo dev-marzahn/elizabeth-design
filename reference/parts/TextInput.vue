@@ -36,7 +36,7 @@ const inputAttrs = computed(() => {
 </script>
 
 <template>
-  <div class="rp-control rp-field-box text-input" :class="[kind, look]" v-bind="boxAttrs">
+  <div class="rp-control rp-field-box text-input" :class="[kind, look]" :data-empty="value === '' || undefined" v-bind="boxAttrs">
     <textarea
       v-if="kind === 'multiline'"
       v-bind="inputAttrs"

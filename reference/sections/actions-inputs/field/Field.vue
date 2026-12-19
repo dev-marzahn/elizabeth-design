@@ -14,9 +14,11 @@ const support = computed(() => props.error ?? props.hint);
 </script>
 
 <template>
-  <div class="ai-field" :class="{ invalid: error }">
-    <label :for="controlId" class="label type-label-medium">{{ label }}</label>
-    <slot :id="controlId" :described-by="support && supportId" :invalid="Boolean(error)" />
+  <div class="ai-field">
+    <div class="rp-field">
+      <label :for="controlId" class="rp-field-label">{{ label }}</label>
+      <slot :id="controlId" :described-by="support && supportId" :invalid="Boolean(error)" />
+    </div>
     <Transition name="rp-reveal">
       <div v-if="support" class="rp-reveal fast">
         <div>
@@ -37,21 +39,12 @@ const support = computed(() => props.error ?? props.hint);
 .ai-field {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   min-inline-size: 0;
   text-align: start;
 }
 
-.label {
-  margin-block-end: var(--space-4);
-  color: var(--text);
-  transition: color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.invalid .label {
-  color: var(--danger-text);
-}
-
-.ai-field:has(:disabled, .is-disabled) :is(.label, .support) {
+.ai-field:has(:disabled, .is-disabled) .support {
   opacity: var(--disabled-alpha);
 }
 
@@ -61,7 +54,7 @@ const support = computed(() => props.error ?? props.hint);
   gap: var(--space-4);
   margin: 0;
   padding-block-start: var(--space-4);
-  padding-inline: var(--space-12);
+  padding-inline: var(--space-16);
   color: var(--text-subtle);
 }
 

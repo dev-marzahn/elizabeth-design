@@ -68,7 +68,7 @@ export default [
       {
         id: "field-input-select",
         name: "Field, Input, Select",
-        rule: "An outlined field: a persistent label above, a text-subtle outline that darkens on hover and thickens to accent on focus, and a hint below that an error replaces. Invalid turns the outline, label and message danger. Select follows the field, shows its value and arrow, and opens with Popover motion.",
+        rule: "A filled, rounded field with the label inside: it rests in the middle when empty and rises above the value on focus or input. Hover adds a state layer; focus turns the fill to surface with an accent edge. A hint sits below and an error replaces it. Invalid fills the field with danger-container. Select follows the field, shows its value and arrow, and opens with Popover motion.",
         sample: FieldSample,
         sizes: Object.entries(fieldGrids).map(([title, table]) => grid(title, table.variants, table.states, "own")),
         live: {

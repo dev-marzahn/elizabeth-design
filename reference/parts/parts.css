@@ -344,19 +344,19 @@
   gap: var(--space-8);
   min-block-size: var(--target);
   padding-inline: var(--space-12);
-  --field-edge: var(--text-subtle);
-  --field-hover-edge: var(--text);
+  --field-fill: var(--surface-3);
+  --field-ink: var(--text);
   --field-focus-edge: var(--accent);
-  border: var(--hairline) solid var(--field-edge);
+  border: none;
   border-radius: var(--radius-brand);
-  background-color: var(--surface);
-  color: var(--text);
+  background-color: var(--field-fill);
+  color: var(--field-ink);
   cursor: text;
 }
 
 .rp-field-box:is([aria-invalid="true"], :has([aria-invalid="true"])) {
-  --field-edge: var(--danger);
-  --field-hover-edge: var(--danger-text);
+  --field-fill: var(--danger-container);
+  --field-ink: var(--on-danger-container);
   --field-focus-edge: var(--danger);
 }
 
@@ -364,33 +364,99 @@
   content: none;
 }
 
-.rp-field-box:is(:hover, .is-hover) {
-  border-color: var(--field-hover-edge);
+.rp-field-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--field-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
-.rp-field-box:is(:focus-visible, :has(:focus-visible), .is-focus) {
-  border-color: var(--field-focus-edge);
-  box-shadow: inset 0 0 0 var(--hairline) var(--field-focus-edge);
+.rp-field-box:is(:hover, .is-hover)::after {
+  opacity: var(--state-layer-hover);
+}
+
+.rp-field-box:is(:focus-visible, :focus-within, .is-focus, [aria-expanded="true"]) {
+  --field-fill: var(--surface);
+  --field-ink: var(--text);
+  box-shadow: inset 0 0 0 var(--focus-width) var(--field-focus-edge);
+}
+
+.rp-field-box:is(:focus-visible, :focus-within, .is-focus, [aria-expanded="true"])::after {
+  opacity: 0;
 }
 
 .rp-field-box:is(:disabled, :has(:disabled), .is-disabled) {
-  border-color: transparent;
-  background-color: transparent;
+  --field-fill: var(--surface-2);
+  --field-ink: var(--text);
   opacity: 1;
-}
-
-.rp-field-box:is(:disabled, :has(:disabled), .is-disabled)::after {
-  content: "";
-  position: absolute;
-  inset: calc(var(--hairline) * -1);
-  border: var(--hairline) solid var(--text);
-  border-radius: inherit;
-  opacity: var(--disabled-container-alpha);
-  pointer-events: none;
 }
 
 .rp-field-box:is(:disabled, :has(:disabled), .is-disabled) > * {
   opacity: var(--disabled-alpha);
+}
+
+.rp-field {
+  --field-labelled: calc(var(--target-touch) + var(--space-4));
+  --field-label-room: var(--type-body-small-line-height);
+  position: relative;
+  display: grid;
+}
+
+.rp-field .rp-field-box {
+  min-block-size: var(--field-labelled);
+  padding-inline: var(--space-16);
+}
+
+.rp-field .rp-field-box :is(.rp-bare-input, .rp-field-value) {
+  padding-block-start: var(--field-label-room);
+}
+
+.rp-field-label {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc((var(--field-labelled) - var(--type-body-large-line-height)) / 2);
+  inset-inline-start: var(--space-16);
+  max-inline-size: calc(100% - var(--space-32));
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: var(--type-body-large-size);
+  line-height: var(--type-body-large-line-height);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition:
+    inset-block-start var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    font-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    line-height var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.rp-field:is(:focus-within, :has(.is-focus), :has(.rp-field-box:not([data-empty]))) > .rp-field-label {
+  inset-block-start: calc((var(--field-labelled) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line-height);
+}
+
+.rp-field:is(:focus-within, :has(.is-focus)) > .rp-field-label {
+  color: var(--accent-text);
+}
+
+.rp-field:has([aria-invalid="true"]) > .rp-field-label {
+  color: var(--danger-text);
+}
+
+.rp-field:has(:disabled, .is-disabled) > .rp-field-label {
+  color: var(--text);
+  opacity: var(--disabled-alpha);
+}
+
+.rp-field:not(:focus-within, :has(.is-focus)) .rp-bare-input::placeholder,
+.rp-field:not(:focus-within, :has(.is-focus)) .rp-field-placeholder {
+  opacity: 0;
 }
 
 .rp-bare-input {
