@@ -22,8 +22,12 @@ bun run check
 | `dist/regent.css` | Regent's custom properties: `:root` for light, `.dark` for the values that change, and a Tailwind `@theme inline` block |
 | `dist/ElizabethTokens.kt` | Gloriana's Compose values: `ElizabethTokens` for shared tokens, `ElizabethLight` and `ElizabethDark` schemes |
 | `dist/swatches.html` | Every token in the four themes, with motion played on request; open it from a checkout so the fonts load |
-| `scripts/` | The `generate` and `check` commands: reading and validating tokens, contrast, comparing outputs |
-| `test/` | Tests of the check, on fixtures in `test/fixtures/` |
+| `scripts/` | The `generate` and `check` commands: reading and validating tokens, contrast, comparing outputs, and the reference page's token guard |
+| `test/` | The Bun tests, some on fixtures in `test/fixtures/` |
+| `reference/` | The component reference page, a Vue app served by Vite+ |
+| `reference/src/` | The page shell: layout, accent and mode switches, catalogue links, the entry frame, and its component tests |
+| `reference/sections/` | One folder per catalogue section, holding its entries and their components |
+| `reference/build/` | The page's stylesheet, built from the tokens in memory, and the Vue type-check |
 
 Each app's theme is `shared.json`, its mode's file and its own accent file for that mode, merged. A token path may appear in only one of them.
 
@@ -78,17 +82,90 @@ Each app's theme is `shared.json`, its mode's file and its own accent file for t
 
 A token may also hold `$description` (string), `$extensions` (object) and `$deprecated` (boolean or string). A group may hold those but not `$type`. Any other type fails the check; supporting one means adding it to `scripts/values.ts` and to every generator.
 
+## The component reference page
+
+`bun run reference` serves the page and prints its address. It builds all four themes from the token files in memory, so a token change shows on save without `bun run generate`. The accent and mode switches set `data-app` and `data-mode` on `<html>`, and every colour, size and motion on the page follows them.
+
+The page swaps its side rail for a drawer when the top bar or an entry's full comparison table no longer fits beside the rail, not at a fixed width. It then sets `data-density` on `<html>` from `dense` to `touch`.
+
+### Sections
+
+Each section is a folder whose `index.ts` default export is a `Section`: a list of groups, each with a `title` and its `entries`. The groups are the catalogue's component sections, in this order:
+
+| Folder | Groups |
+| --- | --- |
+| `reference/sections/actions-inputs/` | Actions and inputs |
+| `reference/sections/content-feedback/` | Content and feedback |
+| `reference/sections/lists-overlays/` | Lists and navigation, Overlays |
+
+Every group's `entries` list is empty in the repo, so the page shows its top bar and the group names, and no component until an entry is added.
+
+To add a component, add one entry to its group in the folder's `index.ts`, one per `###` heading in [the catalogue](docs/catalogue.md), and put its `.vue` files in the same folder. Nothing outside the folder changes. The catalogue links list the entries in the order the groups give them; when the address has no fragment, or one that matches no entry, the page shows the first.
+
+### The entry frame
+
+An entry (`Entry` in `reference/src/entry.ts`) is what the frame needs to show one component:
+
+| Field | What it is |
+| --- | --- |
+| `id` | The heading's id and the link target in the address (`#button`); unique across the page |
+| `name` | The heading |
+| `rule` | The catalogue rule, in one or two sentences |
+| `sample` | A component that draws one cell. It gets `size`, `variant` and `state` as string props and must show that state without being touched |
+| `sizes` | One comparison grid per size: a `title`, its `variants` (rows) and `states` (columns). `sharedStates` in `entry.ts` holds the catalogue's six: Rest, Hover, Focus, Pressed, Disabled, Loading |
+| `live` | Optional: a working copy, with a `prompt` (its heading), an `instruction`, the `component` and `replayable` (`true` or `false`). With `replayable: true` the frame shows a Replay button, and the component must expose `replay()` (`defineExpose({ replay })`); without it, pressing Replay throws an error naming the entry. The optional `containsPanel: true` drops the frame's own panel for a component that draws one |
+
+Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. Beside the rail each grid is a full table. In the drawer layout a grid shows the table while it fits, then each variant's states two to a row, then one to a row.
+
+### Values on the page
+
+Write every colour, size and motion as a token's custom property, named from its path in kebab case: `var(--space-16)`, `var(--accent)`, `var(--type-label-large-touch-size)`. On top of the tokens the page has:
+
+- a duration and an easing for each spring: `var(--motion-spatial-fast-duration)` and `var(--motion-spatial-fast-easing)`, for `spatial` or `effects` and `fast`, `default` or `slow`;
+- one alias for each token with a `dense` and a `touch` form, without that segment, which follows the page's density: `var(--target)`, `var(--type-label-large-size)`;
+- a class per type role that sets its family, weight, size, line height and tracking: `type-label-large`, `type-body-medium`.
+
+A custom property the page declares itself, such as `--inset: var(--space-8)`, can be used anywhere on the page. Write no `@media`, `@container` or `@supports` rule: a condition cannot read a token, so a size in one fails the guard, and the shell fits its layout by measuring instead.
+
 ## The check
 
 `bun run check` runs on every pull request to `main` as the GitHub Actions job `check`, and a pull request cannot merge without it. It:
 
-1. type-checks the TypeScript;
-2. runs the tests;
+1. type-checks the TypeScript, and the reference page's Vue files;
+2. runs the Bun tests, and the reference page's component tests;
 3. reads every token file and fails on invalid JSON, an unsupported type or value, a broken or circular alias, a path set in two files, or a token one theme has and another lacks;
 4. measures every contrast pair in each of the four themes and prints the ratio; a pair below its role's minimum fails;
-5. runs the generator in memory and fails when a file in `dist/` differs from what it makes, is missing, or is no longer made.
+5. runs the generator in memory and fails when a file in `dist/` differs from what it makes, is missing, or is no longer made;
+6. reads every `.vue`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`, `.css`, `.html`, `.htm` and `.svg` file under `reference/`, except `reference/build/` and `node_modules/`, and fails on any value on the page that is not a token (the token guard).
 
 Each failure names the file, the token path or the pair and its ratio. To fix drift, run `bun run generate`; never edit `dist/` by hand. `bun scripts/check.ts <directory>` and `bun scripts/generate.ts <directory>` run against another directory laid out the same way, such as a test fixture.
+
+### The token guard
+
+The guard reads `<style>` blocks and CSS files, `style` attributes, size and colour attributes such as `width` and `fill`, bound attributes such as `:style`, and the strings and numbers in scripts. Each failure is one line, `file:line: message`, under the check's heading:
+
+```text
+The check failed:
+  reference/sections/actions-inputs/Chip.vue:9: transition needs a motion.spatial.* or motion.effects.* easing in every layer
+  reference/sections/actions-inputs/Chip.vue:9: duration 150ms is not a token
+  reference/sections/actions-inputs/Chip.vue:9: curve ease-out is not a spring; use motion.spatial.* or motion.effects.*
+```
+
+| Message | Rejects | Fix |
+| --- | --- | --- |
+| `colour … is not a token` | A hex colour, a colour function such as `rgb()` or `color-mix()`, or a named colour such as `red` | A colour token: `var(--text)` |
+| `size … is not a token` | A length in `px`, `rem`, `em` or another absolute or font-relative unit, or a bare number in a size attribute; zero, `%`, `fr` and viewport units pass | A size token: `var(--space-12)` |
+| `duration … is not a token` | A time in `ms` or `s` | A spring's or a duration token's property: `var(--motion-effects-fast-duration)` |
+| `curve … is not a spring` | `cubic-bezier()`, `steps()`, `linear()`, or a keyword such as `ease-out` | A spring easing: `var(--motion-effects-fast-easing)` |
+| `transition needs a … easing in every layer` (or `animation`, `easing`, `transition-timing-function`, `animation-timing-function`) | A layer of that property with no spring easing; in CSS, a `transition-duration` or `animation-duration` whose value holds a `var()` and whose rule has no timing function is checked the same way (a literal time there is a `duration … is not a token`) | Give every layer a spring easing |
+| `transition duration needs an explicit spring timing function` (or `animation duration`) | A script style object with `transitionDuration` or `animationDuration`, or their kebab-case keys, and no `transitionTimingFunction` or `animationTimingFunction` (or its kebab-case key) beside it | Add the timing function with a spring easing |
+| `… with a literal delay` or `… with a literal time` | A number as the time argument of `setTimeout` or `setInterval`, as the options argument of `animate()`, or as a `duration`, `delay` or `endDelay` | Read the duration from a token |
+| `animate needs an explicit spring easing` | An `animate()` call whose options have no `easing` | Pass a spring easing |
+| `--… is neither a token nor declared in the page` | A `var()` of a name that is neither a token nor declared on the page, often a typo | The token's name, or declare the property |
+| `--motion-… cannot replace generated motion` | A page property named like a motion token | Use the generated one |
+| `invalid CSS` | CSS that does not parse | Fix the syntax at that line |
+
+`bun scripts/check.ts` runs steps 3 to 6 alone.
 
 ## Breaking changes and versions
 
