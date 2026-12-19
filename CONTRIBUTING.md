@@ -27,6 +27,7 @@ bun run check
 | `reference/` | The component reference page, a Vue app served by Vite+ |
 | `reference/src/` | The page shell: layout, accent and mode switches, catalogue links, the entry frame, and its component tests |
 | `reference/sections/` | One folder per catalogue section, holding its entries and their components |
+| `reference/parts/` | The components and helpers shared across sections and the shell: see [Shared parts](#shared-parts) |
 | `reference/build/` | The page's stylesheet, built from the tokens in memory, and the Vue type-check |
 
 Each app's theme is `shared.json`, its mode's file and its own accent file for that mode, merged. A token path may appear in only one of them.
@@ -98,9 +99,32 @@ Each section is a folder whose `index.ts` default export is a `Section`: a list 
 | `reference/sections/content-feedback/` | Content and feedback |
 | `reference/sections/lists-overlays/` | Lists and navigation, Overlays |
 
-Every group's `entries` list is empty in the repo, so the page shows its top bar and the group names, and no component until an entry is added.
+To add a component, add one entry to its group in the folder's `index.ts`, one per `###` heading in [the catalogue](docs/catalogue.md), and put its files in a folder inside the section, such as `reference/sections/actions-inputs/button/`. Put its component tests beside them or in the section's own test file, such as `reference/sections/actions-inputs/actions-inputs.test.ts`. Build it from the [shared parts](#shared-parts) wherever one fits. The catalogue links list the entries in the order the groups give them; when the address has no fragment, or one that matches no entry, the page shows the first.
 
-To add a component, add one entry to its group in the folder's `index.ts`, one per `###` heading in [the catalogue](docs/catalogue.md), and put its `.vue` files in the same folder. Nothing outside the folder changes. The catalogue links list the entries in the order the groups give them; when the address has no fragment, or one that matches no entry, the page shows the first.
+### Shared parts
+
+`reference/parts/` holds the components and helpers that more than one section, or the shell, draws. Those that only one section's entries share go in a `parts/` folder inside that section, such as `reference/sections/content-feedback/parts/`. An entry imports a part and never copies it. When a section needs a component another section built, move that component into `reference/parts/` and import it from both.
+
+| File | What it gives |
+| --- | --- |
+| `Button.vue` | A text button: a `tone` and a `size` from `buttons.ts`, an optional trailing `icon`, `raised`, `busy`, `disabled`, a `lead` slot before the label, and a `press` event |
+| `IconButton.vue` | A button with only an icon: `icon` and `label` (its accessible name and tooltip), `tone`, `size`, `on` for a toggle drawn filled, `disabled`, and a slot that replaces the icon |
+| `BackButton.vue` | A ghost Button showing a back icon and its `destination`, with "Back to" the destination as its accessible name, or a back IconButton without one |
+| `SwitchMark.vue` | The switch's track and thumb, drawn from `on` |
+| `Icon.vue`, `icons.ts` | One icon by `name` from the glyph table `iconPaths` in `icons.ts`, at `default`, `small` or `inline` size, `filled` where the glyph has a closed shape; to add a glyph, add its paths to the table |
+| `ProgressArc.vue` | The open ring a busy control shows in place of its icon |
+| `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` shown above it that names the group, optional `labels`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
+| `TextInput.vue` | A field box with its input: a `kind` of `single`, `search`, `multiline`, `masked` or `read-only`; its class and style go on the box, every other attribute on the input |
+| `SearchInput.vue`, `search.ts`, `Kbd.vue` | The search field with its scope hint ("Search 12 notes"), clear button and keyboard shortcut |
+| `Reveal.vue` | Opens and closes its slot from zero height, by `open`; `instant` skips the transition |
+| `buttons.ts` | The button tones and sizes, and `toneRules`: which tones fill under the pointer and which carry the icon chip |
+| `states.ts` | The state names and their `is-` classes: `controlState` and `interactionStates` turn a state into the `look` and `disabled` a part takes, `interactionFlags` and `hasFlag` read its classes, and `named` and `grid` look up and lay out a sample's variants and states |
+| `press.ts` | `usePressDemo`: presses and releases a control for an entry's Replay |
+| `placement.ts` | `placementOf`: whether a menu opens below or above its anchor, and whether it lines up with the anchor's start or end edge, so it stays in the viewport in either text direction |
+| `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump`, `restartTransition`, `moveFrom` and `useShowAgain` to replay or skip a transition |
+| `parts.css` | The global `rp-` classes, loaded once by the page: `rp-control`, `rp-reach`, `rp-bare`, `rp-button`, `rp-fills`, `rp-field-box`, `rp-bare-input`, `rp-visually-hidden`, `rp-jump`, `rp-reveal`, and the `rp-overlay`, `rp-fade` and `rp-fade-default` transitions |
+
+A part takes the state a sample freezes through its `look` prop (`is-hover`, `is-focus` or `is-pressed`) and its `disabled` prop, so a sample turns its `state` into both with `controlState` or a table built from `interactionStates`. Only the parts declare `rp-` classes; a section uses them and names its own classes without the prefix.
 
 ### The entry frame
 
@@ -125,7 +149,7 @@ Write every colour, size and motion as a token's custom property, named from its
 - one alias for each token with a `dense` and a `touch` form, without that segment, which follows the page's density: `var(--target)`, `var(--type-label-large-size)`;
 - a class per type role that sets its family, weight, size, line height and tracking: `type-label-large`, `type-body-medium`.
 
-A custom property the page declares itself, such as `--inset: var(--space-8)`, can be used anywhere on the page. Write no `@media`, `@container` or `@supports` rule: a condition cannot read a token, so a size in one fails the guard, and the shell fits its layout by measuring instead.
+A custom property the page declares itself, such as `--inset: var(--space-8)`, can be used anywhere on the page. An `@media`, `@container` or `@supports` condition cannot read a token, so the guard fails a size in one; a section's condition names a feature, such as `prefers-reduced-motion`, never a width. The shell fits its layout by measuring, and its own reduced-motion rule turns off every CSS transition and animation on the page. A section adds a reduced-motion rule only for motion the shell's rule does not cover, such as `scroll-behavior: smooth`; a script asks `motionReduced()` from `reference/parts/motion.ts`.
 
 ## The check
 
@@ -136,7 +160,7 @@ A custom property the page declares itself, such as `--inset: var(--space-8)`, c
 3. reads every token file and fails on invalid JSON, an unsupported type or value, a broken or circular alias, a path set in two files, or a token one theme has and another lacks;
 4. measures every contrast pair in each of the four themes and prints the ratio; a pair below its role's minimum fails;
 5. runs the generator in memory and fails when a file in `dist/` differs from what it makes, is missing, or is no longer made;
-6. reads every `.vue`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`, `.css`, `.html`, `.htm` and `.svg` file under `reference/`, except `reference/build/` and `node_modules/`, and fails on any value on the page that is not a token (the token guard).
+6. reads every `.vue`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`, `.css`, `.html`, `.htm` and `.svg` file under `reference/`, except `reference/build/`, `node_modules/` and component tests (`*.test.ts` and the other script extensions), and fails on any value on the page that is not a token (the token guard). A component test never draws on the page, so it may use raw sizes and colours as fixtures.
 
 Each failure names the file, the token path or the pair and its ratio. To fix drift, run `bun run generate`; never edit `dist/` by hand. `bun scripts/check.ts <directory>` and `bun scripts/generate.ts <directory>` run against another directory laid out the same way, such as a test fixture.
 
@@ -146,9 +170,9 @@ The guard reads `<style>` blocks and CSS files, `style` attributes, size and col
 
 ```text
 The check failed:
-  reference/sections/actions-inputs/Chip.vue:9: transition needs a motion.spatial.* or motion.effects.* easing in every layer
-  reference/sections/actions-inputs/Chip.vue:9: duration 150ms is not a token
-  reference/sections/actions-inputs/Chip.vue:9: curve ease-out is not a spring; use motion.spatial.* or motion.effects.*
+  reference/sections/actions-inputs/chip/Chip.vue:9: transition needs a motion.spatial.* or motion.effects.* easing in every layer
+  reference/sections/actions-inputs/chip/Chip.vue:9: duration 150ms is not a token
+  reference/sections/actions-inputs/chip/Chip.vue:9: curve ease-out is not a spring; use motion.spatial.* or motion.effects.*
 ```
 
 | Message | Rejects | Fix |
