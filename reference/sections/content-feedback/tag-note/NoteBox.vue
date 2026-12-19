@@ -24,10 +24,12 @@ const emit = defineEmits<{ dismiss: [] }>();
 
 <style scoped>
 .note {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
   align-items: center;
-  gap: var(--space-8) var(--space-12);
+  gap: var(--space-12);
   padding: var(--space-8) var(--space-16);
   border: var(--hairline) solid var(--border);
   border-radius: var(--radius-brand);
@@ -55,8 +57,6 @@ const emit = defineEmits<{ dismiss: [] }>();
 }
 
 .sentence {
-  flex: 1 1 0;
-  min-inline-size: calc(var(--space-32) * 4);
   margin: 0;
   padding-block: var(--space-6);
 }

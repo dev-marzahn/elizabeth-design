@@ -115,7 +115,7 @@ Wait 300 ms before showing static placeholders matching the content footprint. F
 
 ### CopyButton, CodeBlock
 
-Place Copy after a mono value. Use Button press shape (`spatial.fast`) and interaction colours (`effects.fast`). On success crossfade to a check with `effects.fast`, hold for 1200 ms, then crossfade back. Show a Note on failure. Give CodeBlock a horizontally scrollable body and optional language and copy header. Use a panel on its own or a sunken body inside an existing panel.
+Place Copy after a mono value as an XS text IconButton, keeping its full touch target. Use Button press shape (`spatial.fast`) and interaction colours (`effects.fast`). On success crossfade to a `success-text` check with `effects.fast`, hold for 1200 ms, then crossfade back. Show a dismissible danger Note on failure. Give CodeBlock a horizontally scrollable body with a thin `border-strong` scrollbar and an optional language and copy header, its S copy button inset 4 from the edges. Use a panel on its own or a sunken body inside an existing panel.
 
 ## Lists and navigation
 

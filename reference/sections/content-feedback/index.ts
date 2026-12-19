@@ -155,7 +155,7 @@ export default [
         ],
         live: {
           prompt: "Copy a value",
-          instruction: "Copy the pairing code or the command and watch the check hold, then fade back.",
+          instruction: "Copy the pairing code or the command and watch the check hold, then fade back. Refuse the clipboard to see the failure note.",
           component: CopyLive,
           replayable: true,
           containsPanel: true,

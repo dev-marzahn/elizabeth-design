@@ -29,7 +29,7 @@ const codeBlock = computed(() => ({
 </script>
 
 <template>
-  <CopyValue v-if="size === 'CopyButton'" v-bind="copyValue" />
+  <CopyValue v-if="size === 'CopyButton'" class="centred" v-bind="copyValue" />
   <CodeBlock v-else-if="!codeBlock.sunken" v-bind="codeBlock" />
   <section v-else class="host cf-panel cf-inset">
     <h3 class="title type-title-medium">Connect a server</h3>
