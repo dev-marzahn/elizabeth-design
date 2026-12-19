@@ -24,7 +24,9 @@ export function springSamples(ratio: number, stiffness: number, threshold: numbe
   const frames = [];
   for (let i = 0; i <= samplesPerSecond * maxSeconds; i++) {
     const { remaining, bound } = response(ratio, i * step);
-    frames.push([1 - remaining, bound] as const);
+    const position = Number((1 - remaining).toFixed(9));
+    const sampleBound = Number(bound.toFixed(9));
+    frames.push([position, sampleBound] as const);
     if (i > 0 && bound * distance < threshold) return { frames, interval: 1000 / samplesPerSecond };
   }
   throw new Error(`Spring ${ratio}/${stiffness} does not settle within ${maxSeconds} seconds`);
