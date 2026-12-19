@@ -1,4 +1,4 @@
-import { comparison, interactionStates } from "../parts/states.ts";
+import { comparison, pressableStates } from "../../../parts/states.ts";
 
 export interface Choice {
   readonly key: string;
@@ -57,7 +57,7 @@ export function labelOf(groups: readonly ChoiceGroup[], key: string): string {
 }
 
 export const choiceTables = {
-  choiceRow: comparison("Choice row", ["Plain", "Current"], interactionStates),
+  choiceRow: comparison("Choice row", ["Plain", "Current"], pressableStates),
   choiceSheet: comparison("ChoiceSheet", ["Sort order"], ["Choices"]),
   modelPicker: comparison("ModelPicker", ["Grouped with search"], ["Choices", "Loading", "No results", "Retry"]),
 };

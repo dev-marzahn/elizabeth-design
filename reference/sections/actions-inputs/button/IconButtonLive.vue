@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { usePressDemo } from "../parts/press.ts";
-import BackButton from "./BackButton.vue";
-import IconButton from "./IconButton.vue";
+import { usePressDemo } from "../../../parts/press.ts";
+import BackButton from "../../../parts/BackButton.vue";
+import IconButton from "../../../parts/IconButton.vue";
 
 const live = ref<HTMLElement | null>(null);
 const demo = usePressDemo(live);

@@ -7,8 +7,8 @@ import type { CatalogueGroup } from "./entry.ts";
 import EntryFrame from "./EntryFrame.vue";
 import { overflows, useFallbackLayout } from "./fallback.ts";
 import { useCurrentEntry } from "./navigation.ts";
-import SegmentedSwitch from "./SegmentedSwitch.vue";
-import { accents, modes, useDensity, useTheme } from "./theme.ts";
+import Segmented from "../parts/Segmented.vue";
+import { accentLabels, accents, modeLabels, modes, useDensity, useTheme } from "./theme.ts";
 
 const props = defineProps<{ groups: readonly CatalogueGroup[] }>();
 
@@ -25,6 +25,7 @@ const layout = useFallbackLayout(
   currentId,
 );
 useDensity(root, () => (layout.value === "wide" ? "dense" : "touch"));
+const switchArrangement = computed(() => (layout.value === "wide" ? "beside" : "fill"));
 </script>
 
 <template>
@@ -35,8 +36,8 @@ useDensity(root, () => (layout.value === "wide" ? "dense" : "touch"));
         <CatalogueDrawer v-if="layout === 'narrow'" :groups="groups" :current-id="currentId" />
       </div>
       <div class="switches">
-        <SegmentedSwitch v-model="accent" caption="Accent" :options="accents" :caption-above="layout === 'narrow'" />
-        <SegmentedSwitch v-model="mode" caption="Mode" :options="modes" :caption-above="layout === 'narrow'" />
+        <Segmented v-model="accent" caption="Accent" :options="accents" :labels="accentLabels" :arrangement="switchArrangement" />
+        <Segmented v-model="mode" caption="Mode" :options="modes" :labels="modeLabels" :arrangement="switchArrangement" />
       </div>
     </header>
     <div class="body">

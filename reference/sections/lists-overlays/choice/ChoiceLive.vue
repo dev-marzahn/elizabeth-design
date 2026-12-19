@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 import Overlay from "../dialog/Overlay.vue";
-import ActionButton from "../parts/ActionButton.vue";
+import Button from "../../../parts/Button.vue";
 import ChoicePanel from "./ChoicePanel.vue";
 import { labelOf, matching, models, sortOrders } from "./choices.ts";
 
@@ -31,8 +31,8 @@ function pickModel(key: string): void {
 
 <template>
   <div class="live-choices" data-density="dense">
-    <ActionButton aria-haspopup="dialog" @click="opened = 'sort'">Sort: {{ labelOf(sortOrders, sort) }}</ActionButton>
-    <ActionButton aria-haspopup="dialog" @click="openModels">Model: {{ labelOf(models, model) }}</ActionButton>
+    <Button tone="secondary" aria-haspopup="dialog" @press="opened = 'sort'">Sort: {{ labelOf(sortOrders, sort) }}</Button>
+    <Button tone="secondary" aria-haspopup="dialog" @press="openModels">Model: {{ labelOf(models, model) }}</Button>
 
     <Overlay :open="opened === 'sort'" placement="bottom" :labelledby="sortTitle" @dismiss="opened = null">
       <ChoicePanel :title-id="sortTitle" title="Sort sources" :groups="sortOrders" :current="sort" @pick="pickSort" @cancel="opened = null" />

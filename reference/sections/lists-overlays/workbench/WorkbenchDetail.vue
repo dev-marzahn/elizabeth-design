@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import ActionButton from "../parts/ActionButton.vue";
-import Icon from "../parts/Icon.vue";
-import { moveFrom, restartTransition } from "../parts/motion.ts";
+import BackButton from "../../../parts/BackButton.vue";
+import Button from "../../../parts/Button.vue";
+import Icon from "../../../parts/Icon.vue";
+import { moveFrom, restartTransition } from "../../../parts/motion.ts";
 import type { WorkbenchItem } from "./items.ts";
 import { injectNameHandOff } from "./nameHandOff.ts";
 
@@ -13,7 +14,7 @@ const name = ref<HTMLElement | null>(null);
 const body = ref<HTMLElement | null>(null);
 
 function raise(content: HTMLElement): void {
-  restartTransition(
+  void restartTransition(
     content,
     () => content.classList.add("lowered"),
     () => content.classList.remove("lowered"),
@@ -23,17 +24,14 @@ function raise(content: HTMLElement): void {
 onMounted(() => {
   const nameFrom = takeNameFrom();
   if (!nameFrom) return;
-  if (name.value) moveFrom(name.value, nameFrom);
+  if (name.value) void moveFrom(name.value, nameFrom);
   if (body.value) raise(body.value);
 });
 </script>
 
 <template>
   <div class="detail">
-    <button v-if="withBack" type="button" class="lo-control shared-fills back type-label-large" @click="$emit('back')">
-      <Icon name="back" />
-      Sources
-    </button>
+    <BackButton v-if="withBack" class="back" destination="Sources" @click="$emit('back')" />
     <template v-if="item">
       <header class="header">
         <span class="tile type-title-large" aria-hidden="true">{{ item.name.charAt(0) }}</span>
@@ -42,7 +40,7 @@ onMounted(() => {
           <p class="meta type-body-medium">{{ item.meta }}</p>
         </div>
         <div class="actions">
-          <ActionButton tone="secondary">Edit</ActionButton>
+          <Button tone="secondary">Edit</Button>
         </div>
       </header>
       <p ref="body" class="body type-body-large">{{ item.body }}</p>
@@ -64,16 +62,7 @@ onMounted(() => {
 }
 
 .back {
-  display: inline-flex;
-  align-items: center;
   justify-self: start;
-  gap: var(--space-8);
-  min-block-size: var(--target);
-  padding-inline: var(--space-8) var(--space-12);
-  border: none;
-  border-radius: var(--radius-brand);
-  background: transparent;
-  color: var(--text-muted);
 }
 
 .header {

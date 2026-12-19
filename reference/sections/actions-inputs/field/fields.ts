@@ -1,5 +1,5 @@
-import { controlState, extendStates, interactionStates, typingStates, type ControlState, type StateTable } from "../parts/look.ts";
-import type { InputKind } from "./TextInput.vue";
+import { controlState, extendStates, interactionStates, typingStates, type ControlState, type StateTable } from "../../../parts/states.ts";
+import type { InputKind } from "../../../parts/TextInput.vue";
 
 export interface FieldState extends ControlState {
   readonly invalid: boolean;
@@ -10,7 +10,7 @@ export interface FieldState extends ControlState {
 const fieldAtRest = { invalid: false, loading: false, empty: false };
 
 function fieldState(changes: Partial<FieldState>): FieldState {
-  return { ...controlState(), ...fieldAtRest, ...changes };
+  return { ...controlState("Rest"), ...fieldAtRest, ...changes };
 }
 
 export interface InputSample {

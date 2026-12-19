@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
-import Glyph from "../parts/Glyph.vue";
-import { frozenStateClass, type PressableState } from "../parts/sampleState.ts";
+import Icon from "../../../parts/Icon.vue";
+import { hasFlag, interactionFlags, type PressableState } from "../../../parts/states.ts";
 import ScenePicture from "../parts/ScenePicture.vue";
 
 defineProps({
@@ -17,21 +17,21 @@ const selected = defineModel<boolean>("selected", { default: false });
 <template>
   <button
     type="button"
-    class="target cf-control"
-    :class="[shape, frozenStateClass(state), { selected }]"
-    :disabled="state === 'Disabled'"
+    class="target rp-control rp-fills rp-bare"
+    :class="[shape, interactionFlags(state), { selected }]"
+    :disabled="hasFlag(state, 'is-disabled')"
     :aria-pressed="selected"
     aria-label="Lena Marsh"
     @click="selected = !selected"
   >
     <span class="picture">
       <template v-if="content === 'image'">
-        <Transition name="cf-fade-fast">
+        <Transition name="rp-fade">
           <ScenePicture :key="scene" :scene="scene" />
         </Transition>
       </template>
       <span v-else-if="content === 'initial'" class="fallback type-title-medium">L</span>
-      <span v-else class="fallback"><Glyph name="person" size="small" /></span>
+      <span v-else class="fallback"><Icon name="person" size="small" /></span>
       <span v-if="label" class="caption type-label-small">{{ label }}</span>
     </span>
   </button>

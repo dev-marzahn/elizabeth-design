@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { type PropType, ref } from "vue";
 import ExpandHeader from "../parts/ExpandHeader.vue";
-import Reveal from "../parts/Reveal.vue";
-import type { PressableState } from "../parts/sampleState.ts";
+import Reveal from "../../../parts/Reveal.vue";
+import type { PressableState } from "../../../parts/states.ts";
 import { qualities, qualityRow, storageRow, wifiRow } from "./rows.ts";
 import SettingRow from "./SettingRow.vue";
 import SettingRowSkeleton from "./SettingRowSkeleton.vue";

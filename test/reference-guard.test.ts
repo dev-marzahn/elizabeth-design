@@ -132,7 +132,7 @@ test("mentioning a custom property does not declare it", () => {
   expect(guard("a.ts", 'el.style.setProperty("--ink", "var(--surface)"); el.style.color="var(--ink)"')).toEqual([]);
 });
 
-test("the walker finds nested script and SVG violations without following links", async () => {
+test("the walker finds nested script and SVG violations without following links or reading component tests", async () => {
   const themes = await loadThemes(".");
   if (!themes.ok) throw new Error(themes.problems.join("\n"));
   const root = await mkdtemp(join(tmpdir(), "reference-"));
@@ -141,16 +141,17 @@ test("the walker finds nested script and SVG violations without following links"
     await mkdir(folder, { recursive: true });
     await writeFile(join(folder, "paint.js"), 'el.style.color="red"');
     await writeFile(join(folder, "icon.svg"), '<svg fill="#fff"/>');
+    await writeFile(join(folder, "demo.test.ts"), "const viewport = { width: 800, height: 600 }");
     await symlink(folder, join(root, "reference/src"));
     for (const dir of ["assets", "build", "node_modules"]) {
       const directory = join(root, "reference", dir);
       await mkdir(directory);
-      await writeFile(join(directory, "badge.test.js"), 'const width = "4px"');
+      await writeFile(join(directory, "badge.js"), 'const width = "4px"');
       await writeFile(join(directory, "badge.config.ts"), 'const colour = "#fff"');
     }
     expect(await hardCodedReferenceValues(root, themes.value)).toEqual([
       "reference/assets/badge.config.ts:1: colour #fff is not a token",
-      "reference/assets/badge.test.js:1: size 4px is not a token",
+      "reference/assets/badge.js:1: size 4px is not a token",
       "reference/sections/demo/icon.svg:1: colour #fff is not a token",
       "reference/sections/demo/paint.js:1: colour red is not a token",
     ]);

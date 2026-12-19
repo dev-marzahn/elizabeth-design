@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
 import ListRow from "../lists/ListRow.vue";
-import ChoiceToggle from "../parts/ChoiceToggle.vue";
-import Icon from "../parts/Icon.vue";
-import { inScope, type WorkbenchItem, type WorkbenchScope, workbenchScopes } from "./items.ts";
+import type { Scope } from "../../../parts/search.ts";
+import SearchInput from "../../../parts/SearchInput.vue";
+import Segmented from "../../../parts/Segmented.vue";
+import { inScope, type WorkbenchItem, type WorkbenchScope, workbenchScopeLabels, workbenchScopes } from "./items.ts";
 
 const props = defineProps<{ items: readonly WorkbenchItem[]; selectedId: number | null }>();
 const emit = defineEmits<{ select: [id: number, nameFrom: DOMRect] }>();
@@ -11,6 +12,7 @@ const query = ref("");
 const scope = ref<WorkbenchScope>("all");
 const scroller = ref<HTMLElement | null>(null);
 
+const sources = computed<Scope>(() => ({ count: props.items.length, one: "source", other: "sources" }));
 const shown = computed(() => props.items.filter((item) => inScope(item, scope.value, query.value)));
 
 function revealSelection(): void {
@@ -28,11 +30,8 @@ watch(() => props.selectedId, () => nextTick(revealSelection));
 
 <template>
   <div class="pane">
-    <label class="search lo-control">
-      <Icon name="search" small />
-      <input v-model="query" type="search" class="type-body-medium" :placeholder="`Search ${items.length} sources`" aria-label="Search sources" />
-    </label>
-    <ChoiceToggle v-model="scope" label="Scope" :options="workbenchScopes" />
+    <SearchInput v-model="query" :scope="sources" />
+    <Segmented v-model="scope" caption="Scope" :options="workbenchScopes" :labels="workbenchScopeLabels" />
     <div ref="scroller" class="scroller">
       <ul class="rows">
         <li v-for="item in shown" :key="item.id" :data-item="item.id">
@@ -53,37 +52,6 @@ watch(() => props.selectedId, () => nextTick(revealSelection));
   min-block-size: 0;
   padding: var(--space-8);
   background: var(--pane);
-}
-
-.search {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  min-block-size: var(--target);
-  padding-inline: var(--space-12);
-  border: var(--hairline) solid var(--border-strong);
-  border-radius: var(--radius-brand);
-  background: var(--surface);
-  color: var(--text-muted);
-  cursor: text;
-}
-
-.search:focus-within::before {
-  opacity: 1;
-  transition: none;
-}
-
-input {
-  flex: 1;
-  min-inline-size: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--text);
-}
-
-input::placeholder {
-  color: var(--text-muted);
 }
 
 .scroller {

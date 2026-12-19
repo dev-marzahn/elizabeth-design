@@ -5,7 +5,9 @@ export type ChoiceValue = "off" | "on" | "mixed";
 
 <script setup lang="ts">
 import type { PropType } from "vue";
-import { lookClass, type Look } from "../parts/look.ts";
+import Icon from "../../../parts/Icon.vue";
+import type { Look } from "../../../parts/states.ts";
+import SwitchMark from "../../../parts/SwitchMark.vue";
 
 defineProps({
   kind: { type: String as PropType<ChoiceKind>, required: true },
@@ -23,10 +25,10 @@ function changed(event: Event): void {
 </script>
 
 <template>
-  <label class="ai-control ai-fills choice" :class="[kind, value, lookClass(look)]">
+  <label class="rp-control rp-fills choice" :class="[kind, value, look]">
     <span class="label type-body-large">{{ label }}</span>
     <input
-      class="ai-visually-hidden"
+      class="rp-visually-hidden"
       :type="kind === 'radio' ? 'radio' : 'checkbox'"
       :role="kind === 'switch' ? 'switch' : undefined"
       :name="name"
@@ -35,11 +37,9 @@ function changed(event: Event): void {
       :disabled="disabled"
       @change="changed"
     />
-    <span class="mark" aria-hidden="true">
-      <span v-if="kind === 'switch'" class="knob"><span class="thumb" /></span>
-      <svg v-else-if="kind === 'checkbox'" class="tick" viewBox="0 0 24 24">
-        <path :d="value === 'mixed' ? 'M6 12h12' : 'm5 12.5 4.5 4.5L19 7.5'" />
-      </svg>
+    <SwitchMark v-if="kind === 'switch'" :on="value === 'on'" />
+    <span v-else class="mark" aria-hidden="true">
+      <Icon v-if="kind === 'checkbox'" class="tick" :name="value === 'mixed' ? 'dash' : 'check'" />
       <span v-else class="dot" />
     </span>
   </label>
@@ -47,7 +47,6 @@ function changed(event: Event): void {
 
 <style scoped>
 .choice {
-  --ai-direction: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -56,10 +55,6 @@ function changed(event: Event): void {
   padding-inline: var(--space-12);
   border-radius: var(--radius-brand);
   color: var(--text);
-}
-
-.choice:dir(rtl) {
-  --ai-direction: -1;
 }
 
 .mark {
@@ -102,54 +97,13 @@ function changed(event: Event): void {
   border-radius: var(--radius-pill);
 }
 
-.switch .mark {
-  inline-size: var(--switch-width);
-  block-size: var(--switch-height);
-  border-radius: var(--radius-pill);
-}
-
-.knob {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  transition: translate var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
-}
-
-.on .knob {
-  translate: calc((var(--switch-width) - var(--switch-height)) * var(--ai-direction)) 0;
-}
-
-.thumb {
-  inline-size: var(--switch-thumb-off);
-  block-size: var(--switch-thumb-off);
-  border-radius: var(--radius-pill);
-  background-color: var(--text-subtle);
-  transition:
-    inline-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
-    block-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
-    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.on .thumb {
-  inline-size: var(--switch-thumb-on);
-  block-size: var(--switch-thumb-on);
-  background-color: var(--accent-fg);
-}
-
-.tick {
+.mark .tick {
   inline-size: 100%;
   block-size: 100%;
-  fill: none;
-  stroke: var(--accent-fg);
-  stroke-width: var(--focus-width);
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: var(--accent-fg);
 }
 
-.tick,
+.mark .tick,
 .dot {
   scale: 0;
   opacity: 0;

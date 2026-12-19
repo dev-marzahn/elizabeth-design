@@ -1,4 +1,4 @@
-import { pick, type StateTable } from "../parts/look.ts";
+import { named, type StateTable } from "../../../parts/states.ts";
 import type { ChipSize } from "./FilterChip.vue";
 
 export const periods: readonly string[] = ["Day", "Week", "Month", "Quarter", "Year"];
@@ -42,7 +42,7 @@ export type SegmentShape =
   | { readonly kind: "chip"; readonly size: ChipSize; readonly chip: ChipSample };
 
 export function segmentShape(size: string, variant: string): SegmentShape {
-  const layout = pick(segmentGrids, size);
-  if (layout.kind === "segmented") return { kind: "segmented", lookOn: pick(layout.variants, variant).lookOn };
-  return { kind: "chip", size: layout.size, chip: pick(layout.variants, variant) };
+  const layout = named(segmentGrids, size);
+  if (layout.kind === "segmented") return { kind: "segmented", lookOn: named(layout.variants, variant).lookOn };
+  return { kind: "chip", size: layout.size, chip: named(layout.variants, variant) };
 }

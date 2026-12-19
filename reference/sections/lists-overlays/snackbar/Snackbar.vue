@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Icon from "../parts/Icon.vue";
-import type { InteractionFlag } from "../parts/states.ts";
+import Icon from "../../../parts/Icon.vue";
+import type { InteractionFlag } from "../../../parts/states.ts";
 
 withDefaults(defineProps<{ message: string; action?: string | null; flags?: readonly InteractionFlag[] }>(), { action: null, flags: () => [] });
 const emit = defineEmits<{ act: []; dismiss: [] }>();
@@ -13,15 +13,15 @@ function dismissOnEscape(event: KeyboardEvent): void {
 <template>
   <div class="snackbar" @keydown="dismissOnEscape">
     <p class="message type-body-medium">{{ message }}</p>
-    <button v-if="action" type="button" class="lo-control on-inverse snack-action type-label-large" :class="flags" @click="emit('act')">{{ action }}</button>
+    <button v-if="action" type="button" class="rp-control on-inverse snack-action type-label-large" :class="flags" @click="emit('act')">{{ action }}</button>
     <button
       type="button"
-      class="lo-control on-inverse dismiss"
+      class="rp-control on-inverse dismiss"
       :class="action ? [] : flags"
       aria-label="Dismiss"
       @click="emit('dismiss')"
     >
-      <Icon name="close" small />
+      <Icon name="close" size="small" />
     </button>
   </div>
 </template>

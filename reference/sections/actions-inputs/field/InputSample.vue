@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { pick } from "../parts/look.ts";
+import { named } from "../../../parts/states.ts";
 import Field from "./Field.vue";
 import { inputStates, inputVariants } from "./fields.ts";
-import TextInput from "./TextInput.vue";
+import TextInput from "../../../parts/TextInput.vue";
 
 const props = defineProps<{ variant: string; state: string }>();
-const input = computed(() => pick(inputVariants, props.variant));
-const shown = computed(() => pick(inputStates, props.state));
+const input = computed(() => named(inputVariants, props.variant));
+const shown = computed(() => named(inputStates, props.state));
 </script>
 
 <template>

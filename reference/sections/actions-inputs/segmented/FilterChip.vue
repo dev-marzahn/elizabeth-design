@@ -4,8 +4,9 @@ export type ChipSize = "regular" | "dense";
 
 <script setup lang="ts">
 import type { PropType } from "vue";
-import Icon, { type IconName } from "../parts/Icon.vue";
-import { lookClass, type Look } from "../parts/look.ts";
+import Icon from "../../../parts/Icon.vue";
+import type { IconName } from "../../../parts/icons.ts";
+import type { Look } from "../../../parts/states.ts";
 
 defineProps({
   label: { type: String, required: true },
@@ -22,8 +23,8 @@ defineProps({
 <template>
   <button
     type="button"
-    class="ai-control ai-filter-chip type-label-large"
-    :class="[size, lookClass(look), { on }]"
+    class="rp-control rp-reach ai-filter-chip type-label-large"
+    :class="[size, look, { on }]"
     :aria-pressed="picker ? undefined : on"
     :aria-haspopup="picker ? 'menu' : undefined"
     :aria-expanded="picker ? expanded : undefined"
@@ -31,18 +32,18 @@ defineProps({
   >
     <Icon :name="icon" size="inline" :filled="on" />
     <span>{{ label }}</span>
-    <Icon v-if="picker" name="chevron" size="inline" />
+    <Icon v-if="picker" name="expand" size="inline" />
   </button>
 </template>
 
 <style scoped>
 .ai-filter-chip {
-  --ai-visual: var(--ai-filter-chip);
+  --control-visual: var(--ai-filter-chip);
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: var(--space-6);
-  block-size: var(--ai-visual);
+  block-size: var(--control-visual);
   padding-inline: var(--space-12);
   border: var(--hairline) solid var(--border-strong);
   border-radius: var(--radius-brand);
@@ -52,7 +53,7 @@ defineProps({
 }
 
 .ai-filter-chip.dense {
-  --ai-visual: var(--ai-filter-chip-dense);
+  --control-visual: var(--ai-filter-chip-dense);
   padding-inline: var(--space-8);
 }
 

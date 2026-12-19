@@ -6,7 +6,7 @@ import CopySample from "./copy/CopySample.vue";
 import NoteLive from "./tag-note/NoteLive.vue";
 import PanelLive from "./panel/PanelLive.vue";
 import PanelSample from "./panel/PanelSample.vue";
-import { pressableStates } from "./parts/sampleState.ts";
+import { pressableStates } from "../../parts/states.ts";
 import SettingsLive from "./settings/SettingsLive.vue";
 import SettingsSample from "./settings/SettingsSample.vue";
 import SkeletonLive from "./skeleton/SkeletonLive.vue";

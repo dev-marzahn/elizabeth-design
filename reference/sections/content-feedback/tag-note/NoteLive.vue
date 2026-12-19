@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import ActionButton from "../parts/ActionButton.vue";
+import Button from "../../../parts/Button.vue";
 import { useCycle } from "../parts/cycle.ts";
-import { useShowAgain } from "../parts/showAgain.ts";
+import { useShowAgain } from "../../../parts/motion.ts";
 import { noteSentences, noteTones } from "../parts/tones.ts";
 import NoteBox from "./NoteBox.vue";
 
@@ -14,13 +14,13 @@ defineExpose({ replay: showAgain });
 <template>
   <div class="note-live">
     <div class="slot">
-      <Transition name="cf-fade-default" :css="!instant">
+      <Transition name="rp-fade-default" :css="!instant">
         <NoteBox v-if="shown" :tone="tone" dismissible @dismiss="shown = false">{{ noteSentences[tone] }}</NoteBox>
       </Transition>
     </div>
     <div class="actions">
-      <ActionButton label="Change tone" icon="filter" @press="changeTone" />
-      <ActionButton v-if="!shown" label="Show note" icon="note" @press="shown = true" />
+      <Button tone="ghost" icon="filter" @press="changeTone">Change tone</Button>
+      <Button tone="ghost" v-if="!shown" icon="note" @press="shown = true">Show note</Button>
     </div>
   </div>
 </template>

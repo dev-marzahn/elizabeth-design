@@ -8,7 +8,7 @@ const labelId = useId();
 <template>
   <section class="list-group" :aria-labelledby="labelId">
     <h3 :id="labelId" class="label type-label-medium" :class="{ danger }">{{ label }}</h3>
-    <TransitionGroup tag="ul" name="lo-collapse" class="rows">
+    <TransitionGroup tag="ul" name="rp-reveal" class="rows">
       <slot />
     </TransitionGroup>
   </section>

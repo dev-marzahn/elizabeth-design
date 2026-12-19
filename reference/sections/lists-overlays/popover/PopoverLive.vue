@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, ref, useId, watch } from "vue";
-import ActionButton from "../parts/ActionButton.vue";
-import IconButton from "../parts/IconButton.vue";
+import Button from "../../../parts/Button.vue";
+import IconButton from "../../../parts/IconButton.vue";
+import { belowFromStart, placementOf, type MenuPlacement } from "../../../parts/placement.ts";
 import MenuItem from "./MenuItem.vue";
 import { nextIndex, sourceMenu } from "./menu.ts";
 import WithTooltip from "./WithTooltip.vue";
@@ -30,33 +31,13 @@ function trigger(): HTMLElement | null {
   return document.getElementById(triggerId);
 }
 
-interface MenuPlacement {
-  readonly above: boolean;
-  readonly end: boolean;
-  readonly origin: string;
-}
-
-const belowFromStart: MenuPlacement = { above: false, end: false, origin: "0% 0%" };
 const placement = ref<MenuPlacement>(belowFromStart);
-
-function placementFacing(anchor: HTMLElement, menu: HTMLElement, box: HTMLElement): MenuPlacement {
-  const room = anchor.getBoundingClientRect();
-  const roomBelow = window.innerHeight - room.bottom;
-  const above = menu.offsetHeight > roomBelow && room.top > roomBelow;
-  const rightToLeft = getComputedStyle(menu).direction === "rtl";
-  const end = rightToLeft ? room.right - menu.offsetWidth < 0 : room.left + menu.offsetWidth > document.documentElement.clientWidth;
-  const alignedRight = end !== rightToLeft;
-  const menuLeft = alignedRight ? box.offsetWidth - menu.offsetWidth : 0;
-  const anchorCentre = anchor.offsetLeft + anchor.offsetWidth / 2 - menuLeft;
-  const nearest = Math.min(Math.max(anchorCentre, 0), menu.offsetWidth);
-  return { above, end, origin: `${(nearest / menu.offsetWidth) * 100}% ${above ? "100%" : "0%"}` };
-}
 
 async function openMenu(focusLast = false): Promise<void> {
   open.value = true;
   await nextTick();
   const anchor = trigger();
-  if (anchor && panel.value && host.value) placement.value = placementFacing(anchor, panel.value, host.value);
+  if (anchor && panel.value) placement.value = placementOf(anchor, panel.value);
   const items = menuItems();
   items[focusLast ? items.length - 1 : 0]?.focus();
 }
@@ -109,16 +90,17 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", closeOutside))
   <div class="live-popover" data-density="dense">
     <div class="toolbar">
       <div ref="host" class="anchor">
-        <ActionButton
+        <Button
           :id="triggerId"
+          tone="secondary"
           aria-haspopup="menu"
           :aria-expanded="open"
-          @click="open ? close(false) : openMenu()"
+          @press="open ? close(false) : openMenu()"
           @keydown="onTriggerKey"
         >
           Actions
-        </ActionButton>
-        <Transition name="lo-expand">
+        </Button>
+        <Transition name="rp-overlay">
           <div
             v-if="open"
             ref="panel"
@@ -142,7 +124,7 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", closeOutside))
         </Transition>
       </div>
       <WithTooltip text="Pin to top">
-        <IconButton icon="pin" label="Pin to top" :pressed="pinned" @click="pinned = !pinned" />
+        <IconButton icon="pin" label="Pin to top" :on="pinned" @click="pinned = !pinned" />
       </WithTooltip>
     </div>
     <p class="outcome type-body-medium" role="status">{{ outcome }}</p>

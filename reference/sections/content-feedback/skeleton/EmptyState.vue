@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
-import ActionButton from "../parts/ActionButton.vue";
-import Glyph from "../parts/Glyph.vue";
-import type { PressableState } from "../parts/sampleState.ts";
+import Button from "../../../parts/Button.vue";
+import Icon from "../../../parts/Icon.vue";
+import { controlState, type PressableState } from "../../../parts/states.ts";
 
 defineProps({
   kind: { type: String as PropType<"empty" | "filtered" | "failed">, required: true },
@@ -14,20 +14,20 @@ const emit = defineEmits<{ act: [] }>();
 <template>
   <div class="empty-state" :class="kind">
     <template v-if="kind === 'empty'">
-      <Glyph name="inbox" size="default" class="mark" />
+      <Icon name="inbox" size="default" class="mark" />
       <h3 class="heading type-title-medium">No films yet</h3>
       <p class="next cf-muted type-body-medium">Add a folder to start your library.</p>
-      <ActionButton label="Add folder" icon="folder" :state="state" @press="emit('act')" />
+      <Button tone="ghost" icon="folder" v-bind="controlState(state)" @press="emit('act')">Add folder</Button>
     </template>
     <template v-else-if="kind === 'filtered'">
       <p class="next cf-muted type-body-medium">No films match 8K.</p>
-      <ActionButton label="Clear" icon="close" :state="state" @press="emit('act')" />
+      <Button tone="ghost" icon="close" v-bind="controlState(state)" @press="emit('act')">Clear</Button>
     </template>
     <template v-else>
-      <Glyph name="danger" size="default" class="mark failed-mark" />
+      <Icon name="error" size="default" class="mark failed-mark" />
       <h3 class="heading type-title-medium">Couldn’t load films</h3>
       <p class="next cf-muted type-body-medium">The server didn’t answer.</p>
-      <ActionButton label="Retry" icon="retry" :state="state" @press="emit('act')" />
+      <Button tone="ghost" icon="retry" v-bind="controlState(state)" @press="emit('act')">Retry</Button>
     </template>
   </div>
 </template>

@@ -55,7 +55,7 @@ onMounted(() => sync(props.open));
   max-inline-size: calc(100% - var(--space-32));
   border-radius: var(--radius-brand-lg);
   opacity: 0;
-  scale: var(--lo-overlay-from-scale);
+  scale: var(--overlay-from-scale);
 }
 
 .center[open] {
@@ -66,7 +66,7 @@ onMounted(() => sync(props.open));
 @starting-style {
   .center[open] {
     opacity: 0;
-    scale: var(--lo-overlay-from-scale);
+    scale: var(--overlay-from-scale);
   }
 }
 

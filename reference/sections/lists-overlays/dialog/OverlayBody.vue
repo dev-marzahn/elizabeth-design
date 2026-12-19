@@ -5,7 +5,10 @@ defineProps<{ titleId: string; title: string; text: string }>();
 <template>
   <div class="overlay-body">
     <h4 :id="titleId" class="title type-title-large">{{ title }}</h4>
-    <p class="text type-body-medium">{{ text }}</p>
+    <div>
+      <p class="text type-body-medium">{{ text }}</p>
+      <slot name="more" />
+    </div>
     <slot />
     <div v-if="$slots.actions" class="actions">
       <slot name="actions" />

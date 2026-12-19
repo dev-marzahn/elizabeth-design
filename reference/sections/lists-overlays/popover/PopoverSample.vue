@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { SampleProps } from "../../../src/entry.ts";
-import ActionButton from "../parts/ActionButton.vue";
-import IconButton from "../parts/IconButton.vue";
-import { byVariant, interactionFlags } from "../parts/states.ts";
+import Button from "../../../parts/Button.vue";
+import IconButton from "../../../parts/IconButton.vue";
+import { named, interactionFlags, stateNamed } from "../../../parts/states.ts";
 import MenuItem from "./MenuItem.vue";
 import { type MenuEntry, popoverTables, sourceMenu } from "./menu.ts";
 import WithTooltip from "./WithTooltip.vue";
@@ -11,6 +11,7 @@ import WithTooltip from "./WithTooltip.vue";
 type TooltipSide = "below" | "end";
 
 const props = defineProps<{ size: string; variant: string; state: string }>() satisfies SampleProps;
+const frozen = computed(() => stateNamed(props.state));
 const [rename, pin, remove] = sourceMenu;
 const menuItems: Readonly<Record<string, { entry: MenuEntry; checked: boolean | null }>> = {
   Plain: { entry: rename, checked: null },
@@ -18,8 +19,8 @@ const menuItems: Readonly<Record<string, { entry: MenuEntry; checked: boolean | 
   Danger: { entry: remove, checked: null },
 };
 const tooltipSides: Readonly<Record<string, TooltipSide>> = { Below: "below", End: "end" };
-const menuItem = computed(() => (props.size === popoverTables.menuItem.title ? byVariant(menuItems, props.variant) : null));
-const tooltipSide = computed(() => (props.size === popoverTables.tooltip.title ? byVariant(tooltipSides, props.variant) : null));
+const menuItem = computed(() => (props.size === popoverTables.menuItem.title ? named(menuItems, props.variant) : null));
+const tooltipSide = computed(() => (props.size === popoverTables.tooltip.title ? named(tooltipSides, props.variant) : null));
 </script>
 
 <template>
@@ -29,7 +30,7 @@ const tooltipSide = computed(() => (props.size === popoverTables.tooltip.title ?
       :label="menuItem.entry.label"
       :checked="menuItem.checked"
       :danger="menuItem.entry.danger === true"
-      :flags="interactionFlags(state)"
+      :flags="interactionFlags(frozen)"
     />
   </div>
   <div v-else-if="tooltipSide" class="tooltip-sample" :class="`${tooltipSide}-room`" data-density="dense">
@@ -38,7 +39,7 @@ const tooltipSide = computed(() => (props.size === popoverTables.tooltip.title ?
     </WithTooltip>
   </div>
   <div v-else class="anchor-sample" data-density="dense">
-    <ActionButton>Actions</ActionButton>
+    <Button tone="secondary">Actions</Button>
     <div class="lo-popover" role="menu" aria-label="Actions">
       <MenuItem v-for="entry in sourceMenu" :key="entry.key" :icon="entry.icon" :label="entry.label" :danger="'danger' in entry" :checked="entry.key === 'pin' ? true : null" />
     </div>

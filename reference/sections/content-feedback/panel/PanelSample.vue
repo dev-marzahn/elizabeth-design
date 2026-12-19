@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import Glyph from "../parts/Glyph.vue";
-import { named, oneOf, pressableStates, sampleProps } from "../parts/sampleState.ts";
+import Icon from "../../../parts/Icon.vue";
+import { named, oneOf, pressableStates, sampleProps } from "../../../parts/states.ts";
 import ExpandablePanel from "./ExpandablePanel.vue";
 import LiftPanel from "./LiftPanel.vue";
 
@@ -22,7 +22,7 @@ const staticPart = computed(() => oneOf(staticParts, props.variant));
   </div>
   <h3 v-else-if="staticPart === 'SectionTitle'" class="title type-title-large">Storage</h3>
   <h3 v-else-if="staticPart === 'SectionTitle with icon'" class="title type-title-large">
-    <Glyph name="folder" size="default" />
+    <Icon name="folder" size="default" />
     Storage
   </h3>
   <div v-else class="eyebrowed">

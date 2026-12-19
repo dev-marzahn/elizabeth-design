@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
-import Glyph from "../parts/Glyph.vue";
-import SettingSwitch from "./SettingSwitch.vue";
+import Icon from "../../../parts/Icon.vue";
+import SwitchMark from "../../../parts/SwitchMark.vue";
 import "./setting-row.css";
 
 defineProps({
@@ -20,12 +20,12 @@ defineProps({
       <span class="cf-setting-explanation type-body-medium"><span class="cf-bone">{{ explanation }}</span></span>
     </span>
     <span class="cf-setting-trailing control">
-      <Glyph v-if="kind === 'chevron'" name="chevron" />
+      <Icon size="inline" v-if="kind === 'chevron'" name="chevron" />
       <span v-else-if="kind === 'dropdown'" class="cf-setting-dropdown type-label-large">
         {{ choice }}
-        <Glyph name="expand" />
+        <Icon size="inline" name="expand" />
       </span>
-      <SettingSwitch v-else :on="false" />
+      <SwitchMark v-else :on="false" />
     </span>
   </div>
 </template>

@@ -1,5 +1,5 @@
 import { onBeforeUnmount, readonly, ref } from "vue";
-import { plainDuration } from "./plainDuration.ts";
+import { plainDuration } from "../../../parts/motion.ts";
 
 export function useDelayedPlaceholder() {
   const loading = ref(false);

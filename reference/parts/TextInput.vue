@@ -1,11 +1,20 @@
 <script lang="ts">
-export type InputKind = "single" | "multiline" | "masked" | "read-only";
+export type InputKind = "single" | "search" | "multiline" | "masked" | "read-only";
+
+const inputTypes: Readonly<Record<Exclude<InputKind, "multiline">, string>> = {
+  single: "text",
+  search: "search",
+  masked: "password",
+  "read-only": "text",
+};
 </script>
 
 <script setup lang="ts">
-import type { PropType } from "vue";
-import Icon from "../parts/Icon.vue";
-import { lookClass, type Look } from "../parts/look.ts";
+import { computed, useAttrs, type PropType } from "vue";
+import Icon from "./Icon.vue";
+import type { Look } from "./states.ts";
+
+defineOptions({ inheritAttrs: false });
 
 defineProps({
   kind: { type: String as PropType<InputKind>, default: "single" },
@@ -17,15 +26,23 @@ defineProps({
   look: { type: String as PropType<Look | undefined>, default: undefined },
 });
 const value = defineModel<string>({ default: "" });
+
+const attrs = useAttrs();
+const boxAttrs = computed(() => ({ class: attrs.class, style: attrs.style }));
+const inputAttrs = computed(() => {
+  const { class: _class, style: _style, ...rest } = attrs;
+  return rest;
+});
 </script>
 
 <template>
-  <div class="ai-control ai-field-box text-input" :class="[kind, lookClass(look)]">
+  <div class="rp-control rp-field-box text-input" :class="[kind, look]" v-bind="boxAttrs">
     <textarea
       v-if="kind === 'multiline'"
+      v-bind="inputAttrs"
       :id="id"
       v-model="value"
-      class="ai-bare-input type-body-large"
+      class="rp-bare-input type-body-large"
       :placeholder="placeholder"
       :aria-invalid="invalid || undefined"
       :aria-describedby="describedBy"
@@ -33,17 +50,18 @@ const value = defineModel<string>({ default: "" });
     />
     <input
       v-else
+      v-bind="inputAttrs"
       :id="id"
       v-model="value"
-      class="ai-bare-input type-body-large"
-      :type="kind === 'masked' ? 'password' : 'text'"
+      class="rp-bare-input type-body-large"
+      :type="inputTypes[kind]"
       :readonly="kind === 'read-only'"
       :placeholder="placeholder"
       :aria-invalid="invalid || undefined"
       :aria-describedby="describedBy"
       :disabled="disabled"
     />
-    <Transition name="ai-fade">
+    <Transition name="rp-fade">
       <span v-if="invalid" class="invalid-mark"><Icon name="error" size="small" /></span>
     </Transition>
   </div>

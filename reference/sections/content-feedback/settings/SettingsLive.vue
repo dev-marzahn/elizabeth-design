@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import ActionButton from "../parts/ActionButton.vue";
+import Button from "../../../parts/Button.vue";
 import { useDelayedPlaceholder } from "../parts/delayedPlaceholder.ts";
 import SettingsSection from "./SettingsSection.vue";
-import { useShowAgain } from "../parts/showAgain.ts";
+import { useShowAgain } from "../../../parts/motion.ts";
 
 const { shown, instant, showAgain } = useShowAgain();
 const { loading, placeholder, start, stop } = useDelayedPlaceholder();
@@ -13,8 +13,8 @@ defineExpose({ replay: showAgain });
 <template>
   <div class="settings-live">
     <SettingsSection :open="shown" :instant="instant" :placeholder="placeholder" @toggle="shown = !shown" />
-    <ActionButton v-if="loading" label="Finish loading" icon="check" @press="stop" />
-    <ActionButton v-else label="Reload" icon="retry" @press="start" />
+    <Button tone="ghost" v-if="loading" icon="check" @press="stop">Finish loading</Button>
+    <Button tone="ghost" v-else icon="retry" @press="start">Reload</Button>
   </div>
 </template>
 

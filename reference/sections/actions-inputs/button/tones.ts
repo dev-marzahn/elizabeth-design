@@ -1,21 +1,6 @@
-import type { IconName } from "../parts/Icon.vue";
-import { controlState, extendStates, interactionStates, pick, type ControlState, type StateTable } from "../parts/look.ts";
-
-export type Tone = "primary" | "secondary" | "ghost" | "inverse" | "danger";
-export type ButtonSize = "regular" | "small";
-
-interface ToneRules {
-  readonly fillsUnderPointer: boolean;
-  readonly carriesChip: boolean;
-}
-
-export const toneRules: Readonly<Record<Tone, ToneRules>> = {
-  primary: { fillsUnderPointer: false, carriesChip: true },
-  secondary: { fillsUnderPointer: true, carriesChip: false },
-  ghost: { fillsUnderPointer: true, carriesChip: false },
-  inverse: { fillsUnderPointer: false, carriesChip: false },
-  danger: { fillsUnderPointer: false, carriesChip: false },
-};
+import type { ButtonSize, Tone } from "../../../parts/buttons.ts";
+import type { IconName } from "../../../parts/icons.ts";
+import { controlState, extendStates, interactionStates, named, type ControlState, type StateTable } from "../../../parts/states.ts";
 
 export interface ToneSample {
   readonly tone: Tone;
@@ -61,10 +46,10 @@ export type IconButtonShape =
   | { readonly kind: "back"; readonly destination: string | undefined };
 
 export function iconButtonShape(size: string, variant: string): IconButtonShape {
-  const layout = pick(iconButtonGrids, size);
-  if (layout.kind === "tone") return { kind: "tone", size: layout.size, button: pick(layout.variants, variant) };
-  if (layout.kind === "toggle") return { kind: "toggle", on: pick(layout.variants, variant) };
-  return { kind: "back", destination: pick(layout.variants, variant).destination };
+  const layout = named(iconButtonGrids, size);
+  if (layout.kind === "tone") return { kind: "tone", size: layout.size, button: named(layout.variants, variant) };
+  if (layout.kind === "toggle") return { kind: "toggle", on: named(layout.variants, variant) };
+  return { kind: "back", destination: named(layout.variants, variant).destination };
 }
 
 export interface ButtonState extends ControlState {
@@ -73,5 +58,5 @@ export interface ButtonState extends ControlState {
 
 export const buttonStates: StateTable<ButtonState> = {
   ...extendStates(interactionStates, { busy: false }),
-  Loading: { ...controlState(), busy: true },
+  Loading: { ...controlState("Rest"), busy: true },
 };

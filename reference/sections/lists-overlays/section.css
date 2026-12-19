@@ -1,5 +1,4 @@
 :root {
-  --lo-overlay-from-scale: 0.8;
   --lo-stage-phone-inline: calc(var(--space-32) * 8);
   --lo-stage-phone-block: calc(var(--space-32) * 9);
   --lo-stage-tall-phone-block: calc(var(--space-32) * 14);
@@ -15,91 +14,6 @@
   --lo-stage-popover-end-room: calc(var(--space-32) * 3);
 }
 
-.lo-jump,
-.lo-jump * {
-  transition: none !important;
-}
-
-.lo-control {
-  position: relative;
-  cursor: pointer;
-  outline: none;
-  transition:
-    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.lo-control::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  outline: var(--focus-width) solid var(--accent);
-  outline-offset: var(--focus-offset);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.lo-control.on-inverse::before {
-  outline-color: var(--inverse-accent);
-}
-
-.lo-control:focus-visible::before,
-.lo-control.is-focus::before {
-  opacity: 1;
-  transition: none;
-}
-
-.lo-control.shared-fills:hover,
-.lo-control.shared-fills.is-hover {
-  background-color: var(--surface-2);
-}
-
-.lo-control.shared-fills:active,
-.lo-control.shared-fills.is-pressed {
-  background-color: var(--surface-3);
-}
-
-.lo-control:disabled,
-.lo-control.is-disabled {
-  opacity: var(--disabled-alpha);
-  box-shadow: none;
-  pointer-events: none;
-}
-
-.lo-collapsible {
-  display: grid;
-  grid-template-rows: 1fr;
-}
-
-.lo-collapsible > * {
-  min-block-size: 0;
-}
-
-.lo-collapse-enter-active,
-.lo-collapse-leave-active {
-  transition:
-    grid-template-rows var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
-    opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
-}
-
-.lo-collapse-move {
-  transition: transform var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
-}
-
-.lo-collapse-enter-active > *,
-.lo-collapse-leave-active > * {
-  overflow: hidden;
-}
-
-.lo-collapse-enter-from,
-.lo-collapse-leave-to {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-
 .lo-popover {
   display: grid;
   inline-size: max-content;
@@ -108,35 +22,6 @@
   border-radius: var(--radius-brand-lg);
   background: var(--surface);
   box-shadow: var(--shadow-elev);
-}
-
-.lo-expand-enter-active,
-.lo-expand-leave-active {
-  transition:
-    scale var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
-    opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
-}
-
-.lo-expand-enter-from,
-.lo-expand-leave-to {
-  scale: var(--lo-overlay-from-scale);
-  opacity: 0;
-}
-
-.lo-field {
-  min-block-size: var(--target);
-  padding-inline: var(--space-12);
-  border: var(--hairline) solid var(--border-strong);
-  border-radius: var(--radius-brand);
-  background: var(--surface);
-  color: var(--text);
-  font-family: var(--font-ui);
-  outline: none;
-}
-
-.lo-field:focus-visible {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 var(--hairline) var(--accent);
 }
 
 .lo-screen {

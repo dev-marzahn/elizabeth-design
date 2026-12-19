@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import ChoiceToggle from "../parts/ChoiceToggle.vue";
-import IconButton from "../parts/IconButton.vue";
+import IconButton from "../../../parts/IconButton.vue";
+import Segmented from "../../../parts/Segmented.vue";
 import WithTooltip from "../popover/WithTooltip.vue";
 import Destination from "./Destination.vue";
 import { destinations, type NavigationDestination } from "./destinations.ts";
 import TopBar from "./TopBar.vue";
 
-const navigations = [
-  { value: "rail", label: "Rail" },
-  { value: "bar", label: "Bar" },
-] as const;
-const navigation = ref<(typeof navigations)[number]["value"]>("rail");
+const navigations = ["rail", "bar"] as const;
+type Navigation = (typeof navigations)[number];
+const navigationLabels: Readonly<Record<Navigation, string>> = { rail: "Rail", bar: "Bar" };
+const navigation = ref<Navigation>("rail");
 const railExpanded = ref(true);
 const current = ref<NavigationDestination>(destinations[0]);
 const counts: Record<NavigationDestination["key"], string> = { home: "4 recent sources", library: "12 sources", people: "3 people" };
@@ -20,7 +19,7 @@ const summary = computed(() => counts[current.value.key]);
 
 <template>
   <div class="live-navigation">
-    <ChoiceToggle v-model="navigation" label="Navigation" :options="navigations" />
+    <Segmented v-model="navigation" caption="Navigation" :options="navigations" :labels="navigationLabels" />
     <div class="frame">
       <TopBar :title="current.label">
         <template v-if="navigation === 'rail'" #leading>

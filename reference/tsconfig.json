@@ -15,5 +15,5 @@
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": ["vite-plus/client", "bun"]
   },
-  "include": ["env.d.ts", "vite.config.ts", "build", "src", "sections"]
+  "include": ["env.d.ts", "vite.config.ts", "build", "src", "parts", "sections"]
 }

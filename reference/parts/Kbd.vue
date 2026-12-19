@@ -3,13 +3,13 @@ defineProps<{ keys: readonly string[] }>();
 </script>
 
 <template>
-  <span class="ai-kbd">
+  <span class="keys">
     <kbd v-for="key in keys" :key="key" class="key type-label-medium">{{ key }}</kbd>
   </span>
 </template>
 
 <style scoped>
-.ai-kbd {
+.keys {
   display: inline-flex;
   gap: var(--space-4);
 }

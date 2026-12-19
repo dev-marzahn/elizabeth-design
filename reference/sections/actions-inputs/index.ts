@@ -11,7 +11,7 @@ import { choiceVariants } from "./choices/choices.ts";
 import FieldLive from "./field/FieldLive.vue";
 import FieldSample from "./field/FieldSample.vue";
 import { fieldGrids } from "./field/fields.ts";
-import { grid, interactionStates, typingStates } from "./parts/look.ts";
+import { grid, interactionStates, typingStates } from "../../parts/states.ts";
 import { kbdStates, kbdVariants, searchVariants } from "./search/scope.ts";
 import SearchLive from "./search/SearchLive.vue";
 import SearchSample from "./search/SearchSample.vue";

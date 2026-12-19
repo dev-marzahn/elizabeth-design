@@ -176,6 +176,7 @@ object ElizabethTokens {
   val iconDefault: Dp = 24.dp
   val iconSmall: Dp = 20.dp
   val iconInline: Dp = 16.dp
+  val iconStroke: Dp = 2.dp
   val targetTouch: Dp = 48.dp
   val targetDense: Dp = 32.dp
   val listRowTouch: Dp = 72.dp

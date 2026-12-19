@@ -21,7 +21,7 @@ defineProps({
   padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-tag);
   background-color: var(--surface-2);
-  color: var(--text);
+  color: var(--text-muted);
   white-space: nowrap;
   transition: color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
 import ExpandHeader from "../parts/ExpandHeader.vue";
-import Reveal from "../parts/Reveal.vue";
-import type { PressableState } from "../parts/sampleState.ts";
+import Reveal from "../../../parts/Reveal.vue";
+import type { PressableState } from "../../../parts/states.ts";
 
 defineProps({
   open: { type: Boolean, required: true },

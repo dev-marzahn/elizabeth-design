@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { named, oneOf, pressableStates, sampleProps } from "../parts/sampleState.ts";
+import { named, oneOf, pressableStates, sampleProps } from "../../../parts/states.ts";
 import NoteBox from "../tag-note/NoteBox.vue";
 import EmptyState from "./EmptyState.vue";
 import FilmRows from "./FilmRows.vue";

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import Icon, { type IconName } from "../parts/Icon.vue";
-import type { InteractionFlag } from "../parts/states.ts";
+import Icon from "../../../parts/Icon.vue";
+import type { IconName } from "../../../parts/icons.ts";
+import type { InteractionFlag } from "../../../parts/states.ts";
 
 const props = withDefaults(defineProps<{ icon: IconName; label: string; checked?: boolean | null; danger?: boolean; flags?: readonly InteractionFlag[] }>(), {
   checked: null,
@@ -15,7 +16,7 @@ const checkable = computed(() => props.checked !== null);
 <template>
   <button
     type="button"
-    class="lo-control shared-fills menu-item type-label-large"
+    class="rp-control rp-fills menu-item type-label-large"
     :class="[flags, { danger }]"
     :role="checkable ? 'menuitemcheckbox' : 'menuitem'"
     :aria-checked="checkable ? checked === true : undefined"

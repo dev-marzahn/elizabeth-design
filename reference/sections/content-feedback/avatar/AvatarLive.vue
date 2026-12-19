@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import ActionButton from "../parts/ActionButton.vue";
+import Button from "../../../parts/Button.vue";
 import AvatarPicture from "./AvatarPicture.vue";
 
 const detailed = ref(false);
@@ -17,7 +17,7 @@ defineExpose({ replay: () => (detailed.value = !detailed.value) });
 <template>
   <div class="avatar-live">
     <AvatarPicture v-model:selected="selected" :shape="detailed ? 'tile-56' : 'row-36'" content="image" :scene="scene" />
-    <ActionButton label="Replace picture" icon="retry" @press="replacePicture" />
+    <Button tone="ghost" icon="retry" @press="replacePicture">Replace picture</Button>
   </div>
 </template>
 

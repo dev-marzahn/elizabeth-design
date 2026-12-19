@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, type PropType, ref } from "vue";
-import Glyph from "../parts/Glyph.vue";
-import { fadeDuration, plainDuration } from "../parts/plainDuration.ts";
-import { frozenStateClass, type PressableState } from "../parts/sampleState.ts";
+import Icon from "../../../parts/Icon.vue";
+import IconButton from "../../../parts/IconButton.vue";
+import { effectDuration, plainDuration } from "../../../parts/motion.ts";
+import { controlState, type PressableState } from "../../../parts/states.ts";
 
 const props = defineProps({
   text: { type: String, required: true },
@@ -11,6 +12,7 @@ const props = defineProps({
 });
 const emit = defineEmits<{ copied: []; failed: [] }>();
 
+const shown = computed(() => controlState(props.state));
 const confirming = ref(false);
 const showsCheck = computed(() => confirming.value || props.copied);
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -18,7 +20,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 function showCopied(): void {
   clearTimeout(timer);
   confirming.value = true;
-  timer = setTimeout(() => (confirming.value = false), fadeDuration("effects-fast") + plainDuration("copy-feedback"));
+  timer = setTimeout(() => (confirming.value = false), effectDuration("fast") + plainDuration("copy-feedback"));
 }
 
 async function copy(): Promise<void> {
@@ -38,18 +40,11 @@ defineExpose({ showCopied });
 
 <template>
   <span class="copy-control">
-    <button
-      type="button"
-      class="copy cf-control cf-button icon-only"
-      :class="frozenStateClass(state)"
-      :disabled="state === 'Disabled'"
-      aria-label="Copy"
-      @click="copy"
-    >
-      <Glyph name="copy" class="icon" :class="{ hidden: showsCheck }" />
-      <Glyph name="check" class="icon check" :class="{ hidden: !showsCheck }" />
-    </button>
-    <span class="cf-announce" aria-live="polite">{{ showsCheck ? "Copied" : "" }}</span>
+    <IconButton class="copy" label="Copy" :look="shown.look" :disabled="shown.disabled" @click="copy">
+      <Icon size="inline" name="copy" class="icon" :class="{ hidden: showsCheck }" />
+      <Icon size="inline" name="check" class="icon check" :class="{ hidden: !showsCheck }" />
+    </IconButton>
+    <span class="rp-visually-hidden" aria-live="polite">{{ showsCheck ? "Copied" : "" }}</span>
   </span>
 </template>
 

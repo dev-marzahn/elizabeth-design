@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { SampleProps } from "../../../src/entry.ts";
-import { interactionStates, pick } from "../parts/look.ts";
+import { interactionStates, named } from "../../../parts/states.ts";
 import Slider from "./Slider.vue";
 import { budget, sliderVariants } from "./sliders.ts";
 
 const props = defineProps<{ size: string; variant: string; state: string }>() satisfies SampleProps;
-const sample = computed(() => pick(sliderVariants, props.variant));
-const shown = computed(() => pick(interactionStates, props.state));
+const sample = computed(() => named(sliderVariants, props.variant));
+const shown = computed(() => named(interactionStates, props.state));
 </script>
 
 <template>

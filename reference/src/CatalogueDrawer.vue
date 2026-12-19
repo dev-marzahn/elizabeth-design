@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import CatalogueLinks from "./CatalogueLinks.vue";
 import type { CatalogueGroup } from "./entry.ts";
-import ShellIcon from "./ShellIcon.vue";
+import Button from "../parts/Button.vue";
 
 defineProps<{
   groups: readonly CatalogueGroup[];
@@ -25,15 +25,12 @@ function closeOnScrim(event: MouseEvent): void {
 </script>
 
 <template>
-  <button type="button" class="trigger shell-control shell-button type-label-large" aria-haspopup="dialog" @click="open">
-    Components
-    <ShellIcon name="expand" />
-  </button>
+  <Button tone="ghost" icon="expand" class="trigger" aria-haspopup="dialog" @press="open">Components</Button>
   <dialog ref="dialog" class="drawer" aria-labelledby="drawer-title" @click="closeOnScrim">
     <nav class="sheet" aria-label="Components" @click="closeOnLink">
       <header>
         <h2 id="drawer-title" class="title type-title-large">Components</h2>
-        <button type="button" class="shell-control shell-button type-label-large" @click="dialog?.close()">Close</button>
+        <Button tone="ghost" @press="dialog?.close()">Close</Button>
       </header>
       <CatalogueLinks :groups="groups" :current-id="currentId" />
     </nav>

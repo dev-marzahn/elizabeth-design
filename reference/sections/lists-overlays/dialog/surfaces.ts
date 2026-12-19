@@ -1,4 +1,4 @@
-import { comparison } from "../parts/states.ts";
+import { comparison } from "../../../parts/states.ts";
 import type { Placement } from "./Overlay.vue";
 
 export const dialogTables = {

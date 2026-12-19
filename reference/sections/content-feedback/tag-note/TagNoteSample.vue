@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import ActionButton from "../parts/ActionButton.vue";
-import { named, oneOf, pressableStates, sampleProps } from "../parts/sampleState.ts";
+import Button from "../../../parts/Button.vue";
+import { named, oneOf, controlState, pressableStates, sampleProps } from "../../../parts/states.ts";
 import { noteSentences } from "../parts/tones.ts";
 import NoteBox from "./NoteBox.vue";
 import TagChip from "./TagChip.vue";
@@ -33,10 +33,10 @@ const interaction = computed(() => oneOf(pressableStates, props.state));
     <NoteBox :tone="noteTone">
       {{ noteSentences[noteTone] }}
       <template v-if="offersRetry && noteTone !== 'danger'" #action>
-        <ActionButton label="Retry" icon="retry" />
+        <Button tone="ghost" icon="retry">Retry</Button>
       </template>
     </NoteBox>
-    <ActionButton v-if="offersRetry && noteTone === 'danger'" label="Retry" icon="retry" />
+    <Button tone="ghost" v-if="offersRetry && noteTone === 'danger'" icon="retry">Retry</Button>
   </div>
   <NoteBox v-else-if="size === 'Dismiss'" :tone="noteTone" dismissible :dismiss-state="interaction">
     {{ noteSentences[noteTone] }}
@@ -44,12 +44,12 @@ const interaction = computed(() => oneOf(pressableStates, props.state));
   <NoteBox v-else-if="named(retryPlaces, variant) === 'inside'" tone="warning">
     Offline, showing saved films.
     <template #action>
-      <ActionButton label="Retry" icon="retry" :state="interaction" />
+      <Button tone="ghost" icon="retry" v-bind="controlState(interaction)">Retry</Button>
     </template>
   </NoteBox>
   <div v-else class="outside">
     <NoteBox tone="danger">{{ noteSentences.danger }}</NoteBox>
-    <ActionButton label="Retry" icon="retry" :state="interaction" />
+    <Button tone="ghost" icon="retry" v-bind="controlState(interaction)">Retry</Button>
   </div>
 </template>
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { SampleProps } from "../../../src/entry.ts";
-import { pick } from "../parts/look.ts";
+import { named } from "../../../parts/states.ts";
 import InputSample from "./InputSample.vue";
 import SelectSample from "./SelectSample.vue";
 
@@ -9,5 +9,5 @@ const sampleBySize = { Input: InputSample, Select: SelectSample };
 </script>
 
 <template>
-  <component :is="pick(sampleBySize, size)" :variant="variant" :state="state" />
+  <component :is="named(sampleBySize, size)" :variant="variant" :state="state" />
 </template>

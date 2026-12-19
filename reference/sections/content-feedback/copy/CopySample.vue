@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { named, sampleProps } from "../parts/sampleState.ts";
+import { named, sampleProps } from "../../../parts/states.ts";
 import CodeBlock from "./CodeBlock.vue";
 import CopyValue from "./CopyValue.vue";
 

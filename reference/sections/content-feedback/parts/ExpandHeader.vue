@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
-import Glyph from "./Glyph.vue";
-import { frozenStateClass, type PressableState } from "./sampleState.ts";
+import Icon from "../../../parts/Icon.vue";
+import { hasFlag, interactionFlags, type PressableState } from "../../../parts/states.ts";
 
 defineProps({
   open: { type: Boolean, required: true },
@@ -13,14 +13,14 @@ const emit = defineEmits<{ toggle: [] }>();
 <template>
   <button
     type="button"
-    class="header cf-control"
-    :class="[frozenStateClass(state), { open }]"
-    :disabled="state === 'Disabled'"
+    class="header rp-control rp-fills rp-bare"
+    :class="[interactionFlags(state), { open }]"
+    :disabled="hasFlag(state, 'is-disabled')"
     :aria-expanded="open"
     @click="emit('toggle')"
   >
     <slot />
-    <Glyph name="expand" class="turn cf-muted" />
+    <Icon size="inline" name="expand" class="turn cf-muted" />
   </button>
 </template>
 

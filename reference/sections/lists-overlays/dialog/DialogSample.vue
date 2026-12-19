@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { computed, useId } from "vue";
 import type { SampleProps } from "../../../src/entry.ts";
-import ActionButton from "../parts/ActionButton.vue";
-import { byVariant, hasFlag } from "../parts/states.ts";
+import Button from "../../../parts/Button.vue";
+import TextInput from "../../../parts/TextInput.vue";
+import { named, hasFlag, stateNamed } from "../../../parts/states.ts";
 import OverlayBody from "./OverlayBody.vue";
 import { confirmations, dialogTables, prompt, surfaces } from "./surfaces.ts";
 
 const props = defineProps<{ size: string; variant: string; state: string }>() satisfies SampleProps;
+const frozen = computed(() => stateNamed(props.state));
 const titleId = useId();
-const working = computed(() => hasFlag(props.state, "is-working"));
-const confirmation = computed(() => (props.size === dialogTables.confirm.title ? byVariant(confirmations, props.variant) : null));
-const surface = computed(() => (props.size === dialogTables.surfaces.title ? byVariant(surfaces, props.variant) : null));
+const working = computed(() => hasFlag(frozen.value, "is-working"));
+const confirmation = computed(() => (props.size === dialogTables.confirm.title ? named(confirmations, props.variant) : null));
+const surface = computed(() => (props.size === dialogTables.surfaces.title ? named(surfaces, props.variant) : null));
 </script>
 
 <template>
@@ -35,15 +37,15 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? byV
       <div class="panel center lo-raised" :role="confirmation ? 'alertdialog' : 'dialog'" :aria-labelledby="titleId">
         <OverlayBody v-if="confirmation" :title-id="titleId" :title="confirmation.title" :text="confirmation.text">
           <template #actions>
-            <ActionButton :class="{ 'is-disabled': working }">Cancel</ActionButton>
-            <ActionButton :tone="confirmation.tone" :busy="working">{{ confirmation.commit }}</ActionButton>
+            <Button tone="secondary" :disabled="working">Cancel</Button>
+            <Button :tone="confirmation.tone" :busy="working">{{ confirmation.commit }}</Button>
           </template>
         </OverlayBody>
         <OverlayBody v-else :title-id="titleId" :title="prompt.title" :text="prompt.text">
-          <input class="lo-field type-body-medium" :value="prompt.value" aria-label="Name" />
+          <TextInput :model-value="prompt.value" aria-label="Name" />
           <template #actions>
-            <ActionButton tone="ghost">Cancel</ActionButton>
-            <ActionButton tone="primary">Save</ActionButton>
+            <Button tone="ghost">Cancel</Button>
+            <Button tone="primary">Save</Button>
           </template>
         </OverlayBody>
       </div>

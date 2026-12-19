@@ -54,6 +54,22 @@ test("an entry placed in a section shows its variant-by-state grid, a live copy 
   page.unmount();
 });
 
+test("the top bar's Accent and Mode switches name each theme and apply the one chosen", async () => {
+  const page = mount(ReferencePage, { props: { groups: section }, attachTo: document.body });
+  const [accent, mode] = page.findAll("[role='radiogroup']").map((group) => group.findAll("[role='radio']"));
+
+  expect([accent, mode].map((radios) => radios?.map((radio) => radio.text()))).toEqual([
+    ["Regent", "Gloriana"],
+    ["Light", "Dark"],
+  ]);
+  await accent?.[1]?.trigger("click");
+  await mode?.[1]?.trigger("click");
+  await nextTick();
+
+  expect(document.documentElement.dataset).toMatchObject({ app: "gloriana", mode: "dark" });
+  page.unmount();
+});
+
 test("only the table overflows beside the rail, so the drawer replaces the rail before stacking", async () => {
   const width = vi.spyOn(Element.prototype, "scrollWidth", "get").mockImplementation(function (this: Element) {
     return this.matches(".wide .table-box") ? this.clientWidth + 1 : this.clientWidth;

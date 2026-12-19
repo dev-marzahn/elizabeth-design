@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import ActionButton from "../parts/ActionButton.vue";
+import Button from "../../../parts/Button.vue";
 import { useDelayedPlaceholder } from "../parts/delayedPlaceholder.ts";
 import EmptyState from "./EmptyState.vue";
 import FilmRows from "./FilmRows.vue";
@@ -28,13 +28,13 @@ defineExpose({ replay: start });
   <div class="skeleton-live">
     <div class="stage" aria-live="polite" :aria-busy="loading">
       <FilmRows bones class="footprint" />
-      <Transition name="cf-fade-fast">
+      <Transition name="rp-fade">
         <FilmRows v-if="placeholder" bones />
       </Transition>
-      <Transition name="cf-fade-fast">
+      <Transition name="rp-fade">
         <FilmRows v-if="!loading && outcome === 'loaded'" />
       </Transition>
-      <Transition name="cf-fade-default">
+      <Transition name="rp-fade-default">
         <EmptyState
           v-if="!loading && emptyKind"
           :key="emptyKind"
@@ -45,12 +45,12 @@ defineExpose({ replay: start });
     </div>
     <div class="controls">
       <template v-if="loading">
-        <ActionButton label="Finish loading" icon="check" @press="finish('loaded')" />
-        <ActionButton label="Fail loading" icon="danger" @press="finish('failed')" />
+        <Button tone="ghost" icon="check" @press="finish('loaded')">Finish loading</Button>
+        <Button tone="ghost" icon="error" @press="finish('failed')">Fail loading</Button>
       </template>
       <template v-else>
-        <ActionButton label="Reload" icon="retry" @press="start" />
-        <ActionButton v-if="outcome === 'loaded'" label="Filter to 8K" icon="filter" @press="outcome = 'filtered'" />
+        <Button tone="ghost" icon="retry" @press="start">Reload</Button>
+        <Button tone="ghost" v-if="outcome === 'loaded'" icon="filter" @press="outcome = 'filtered'">Filter to 8K</Button>
       </template>
     </div>
   </div>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, type PropType } from "vue";
-import Icon from "../parts/Icon.vue";
-import { lookClass, type Look } from "../parts/look.ts";
-import ProgressArc from "../parts/ProgressArc.vue";
+import Icon from "../../../parts/Icon.vue";
+import type { Look } from "../../../parts/states.ts";
+import ProgressArc from "../../../parts/ProgressArc.vue";
 
 const props = defineProps({
   options: { type: Array as PropType<readonly string[]>, required: true },
@@ -87,8 +87,8 @@ function leave(event: FocusEvent): void {
       :id="id"
       ref="trigger"
       type="button"
-      class="ai-control ai-field-box ai-fills trigger type-body-large"
-      :class="[lookClass(look), { unset: !chosen || !pickable }]"
+      class="rp-control rp-field-box rp-fills trigger type-body-large"
+      :class="[look, { unset: !chosen || !pickable }]"
       aria-haspopup="listbox"
       :aria-expanded="open"
       :aria-controls="listId"
@@ -101,13 +101,13 @@ function leave(event: FocusEvent): void {
       @keydown="triggerKey"
     >
       <span class="value">{{ shown }}</span>
-      <Transition name="ai-fade">
+      <Transition name="rp-fade">
         <span v-if="invalid" class="invalid-mark"><Icon name="error" size="small" /></span>
       </Transition>
       <ProgressArc v-if="loading" />
-      <Icon v-else name="chevron" size="small" />
+      <Icon v-else name="expand" size="small" />
     </button>
-    <Transition name="ai-overlay">
+    <Transition name="rp-overlay">
       <ul
         v-if="open"
         :id="listId"

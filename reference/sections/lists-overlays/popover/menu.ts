@@ -1,5 +1,5 @@
-import type { IconName } from "../parts/Icon.vue";
-import { comparison, interactionStates } from "../parts/states.ts";
+import type { IconName } from "../../../parts/icons.ts";
+import { comparison, pressableStates } from "../../../parts/states.ts";
 
 export interface MenuEntry {
   readonly key: string;
@@ -15,7 +15,7 @@ export const sourceMenu = [
 ] as const satisfies readonly MenuEntry[];
 
 export const popoverTables = {
-  menuItem: comparison("MenuItem", ["Plain", "Checked", "Danger"], interactionStates),
+  menuItem: comparison("MenuItem", ["Plain", "Checked", "Danger"], pressableStates),
   popover: comparison("Popover", ["Menu"], ["Open"]),
   tooltip: comparison("Tooltip", ["Below", "End"], ["Shown"]),
 };

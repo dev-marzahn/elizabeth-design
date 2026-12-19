@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 import Field from "./Field.vue";
 import { regionOptions } from "./fields.ts";
 import Select from "./Select.vue";
-import TextInput from "./TextInput.vue";
+import TextInput from "../../../parts/TextInput.vue";
 
 const name = ref("Quarterly report");
 const region = ref<string>();

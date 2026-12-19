@@ -1,16 +1,21 @@
-<script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch, type PropType } from "vue";
-import { lookClass, type Look } from "../parts/look.ts";
-import { motionReduced } from "../parts/press.ts";
+<script setup lang="ts" generic="Value extends string">
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
+import type { Look } from "./states.ts";
+import { motionReduced } from "./motion.ts";
 
-const props = defineProps({
-  caption: { type: String, required: true },
-  options: { type: Array as PropType<readonly string[]>, required: true },
-  lookOn: { type: String as PropType<string | undefined>, default: undefined },
-  look: { type: String as PropType<Look | undefined>, default: undefined },
-  disabled: Boolean,
-});
-const selected = defineModel<string>({ required: true });
+const props = withDefaults(
+  defineProps<{
+    caption: string;
+    options: readonly Value[];
+    labels?: Readonly<Record<Value, string>>;
+    arrangement?: "scroll" | "beside" | "fill";
+    lookOn?: Value;
+    look?: Look | undefined;
+    disabled?: boolean;
+  }>(),
+  { arrangement: "scroll" },
+);
+const selected = defineModel<Value>({ required: true });
 
 const captionId = useId();
 const scroller = ref<HTMLElement | null>(null);
@@ -93,7 +98,7 @@ function step(event: KeyboardEvent): void {
 </script>
 
 <template>
-  <div class="ai-segmented">
+  <div class="segmented" :class="arrangement">
     <span :id="captionId" class="caption type-label-medium">{{ caption }}</span>
     <div ref="scroller" class="scroller">
       <div
@@ -119,14 +124,14 @@ function step(event: KeyboardEvent): void {
           ref="buttons"
           type="button"
           role="radio"
-          class="ai-control option type-label-large"
-          :class="option === lookOn && lookClass(look)"
+          class="rp-control option type-label-large"
+          :class="option === lookOn && look"
           :aria-checked="option === selected"
           :tabindex="option === selected ? 0 : -1"
           :disabled="disabled"
           @click="choose(index)"
         >
-          {{ option }}
+          {{ labels?.[option] ?? option }}
         </button>
       </div>
     </div>
@@ -134,23 +139,47 @@ function step(event: KeyboardEvent): void {
 </template>
 
 <style scoped>
-.ai-segmented {
+.segmented {
   display: grid;
   gap: var(--space-4);
   min-inline-size: 0;
+}
+
+.segmented.beside {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
 }
 
 .caption {
   color: var(--text-muted);
 }
 
+.beside .scroller,
+.fill .scroller {
+  overflow: visible;
+}
+
+.fill .track {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.fill .option {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  padding-inline: var(--space-8);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .scroller {
-  --ai-ring-room: calc(var(--focus-width) + var(--focus-offset));
+  --ring-room: calc(var(--focus-width) + var(--focus-offset));
   display: flex;
   min-inline-size: 0;
-  max-inline-size: calc(100% + 2 * var(--ai-ring-room));
-  margin: calc(-1 * var(--ai-ring-room));
-  padding: var(--ai-ring-room);
+  max-inline-size: calc(100% + 2 * var(--ring-room));
+  margin: calc(-1 * var(--ring-room));
+  padding: var(--ring-room);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -161,6 +190,8 @@ function step(event: KeyboardEvent): void {
   flex: none;
   padding: var(--segment-inset);
   border-radius: var(--radius-brand);
+  overflow: clip;
+  overflow-clip-margin: var(--ring-room);
   background-color: var(--surface-2);
   transition: translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, useId } from "vue";
-import ActionButton from "../parts/ActionButton.vue";
+import Button from "../../../parts/Button.vue";
 import Snackbar from "./Snackbar.vue";
 
 const archived = ref(false);
@@ -39,7 +39,7 @@ defineExpose({ replay: archive });
 <template>
   <div class="live-snackbar" data-density="dense">
     <div class="controls">
-      <ActionButton :id="toggleId" @click="archived ? restore() : archive()">{{ archived ? "Restore Margaret" : "Archive Margaret" }}</ActionButton>
+      <Button tone="secondary" :id="toggleId" @press="archived ? restore() : archive()">{{ archived ? "Restore Margaret" : "Archive Margaret" }}</Button>
       <p class="outcome type-body-medium">{{ archived ? "Margaret is archived" : "Margaret is in Today" }}</p>
     </div>
     <div class="stage" role="status">

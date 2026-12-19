@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import ChoiceToggle from "../parts/ChoiceToggle.vue";
+import Segmented from "../../../parts/Segmented.vue";
 import { workbenchItems } from "./items.ts";
 import WorkbenchFrame, { type WorkbenchLayout } from "./WorkbenchFrame.vue";
 
-const layouts = [
-  { value: "wide", label: "Wide" },
-  { value: "narrow", label: "Narrow" },
-] as const satisfies readonly { value: WorkbenchLayout; label: string }[];
+const layouts = ["wide", "narrow"] as const satisfies readonly WorkbenchLayout[];
+const layoutLabels: Readonly<Record<WorkbenchLayout, string>> = { wide: "Wide", narrow: "Narrow" };
 const layout = ref<WorkbenchLayout>("wide");
 const selectedId = ref<number | null>(null);
 const showDetail = ref(false);
@@ -28,7 +26,7 @@ defineExpose({ replay });
 
 <template>
   <div class="live-workbench">
-    <ChoiceToggle v-model="layout" label="Layout" :options="layouts" />
+    <Segmented v-model="layout" caption="Layout" :options="layouts" :labels="layoutLabels" />
     <div class="viewport">
       <WorkbenchFrame :layout="layout" :selected-id="selectedId" :show-detail="showDetail" @pick="pick" @back="showDetail = false" />
     </div>

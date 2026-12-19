@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import ActionButton from "../parts/ActionButton.vue";
-import ProgressRing from "../parts/ProgressRing.vue";
+import Button from "../../../parts/Button.vue";
+import ProgressArc from "../../../parts/ProgressArc.vue";
+import TextInput from "../../../parts/TextInput.vue";
 import ChoiceRow from "./ChoiceRow.vue";
 import type { ChoiceGroup, ChoiceStatus } from "./choices.ts";
 
@@ -22,12 +23,12 @@ const query = defineModel<string>("query", { default: "" });
 <template>
   <div class="choice-panel">
     <h4 :id="titleId" class="title type-title-large">{{ title }}</h4>
-    <input v-if="searchLabel" v-model="query" type="search" class="lo-field type-body-medium" :placeholder="searchLabel" :aria-label="searchLabel" />
+    <TextInput v-if="searchLabel" v-model="query" kind="search" :placeholder="searchLabel" :aria-label="searchLabel" />
     <div class="content">
-      <p v-if="status === 'loading'" class="in-place type-body-medium" role="status"><ProgressRing /> Loading choices</p>
+      <p v-if="status === 'loading'" class="in-place type-body-medium" role="status"><ProgressArc /> Loading choices</p>
       <div v-else-if="status === 'failed'" class="in-place" role="status">
         <p class="type-body-medium">Couldn't load the choices.</p>
-        <ActionButton @click="$emit('retry')">Retry</ActionButton>
+        <Button tone="secondary" @press="$emit('retry')">Retry</Button>
       </div>
       <p v-else-if="status === 'empty'" class="in-place type-body-medium" role="status">Nothing matches “{{ query }}”.</p>
       <div v-else class="groups" role="radiogroup" :aria-labelledby="titleId">
@@ -44,7 +45,7 @@ const query = defineModel<string>("query", { default: "" });
       </div>
     </div>
     <div class="actions">
-      <ActionButton tone="ghost" @click="$emit('cancel')">Cancel</ActionButton>
+      <Button tone="ghost" @press="$emit('cancel')">Cancel</Button>
     </div>
   </div>
 </template>

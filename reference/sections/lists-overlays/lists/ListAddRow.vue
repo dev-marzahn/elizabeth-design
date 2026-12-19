@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import Icon from "../parts/Icon.vue";
-import type { InteractionFlag } from "../parts/states.ts";
+import Icon from "../../../parts/Icon.vue";
+import type { InteractionFlag } from "../../../parts/states.ts";
 
 withDefaults(defineProps<{ verb: string; flags?: readonly InteractionFlag[] }>(), { flags: () => [] });
 defineEmits<{ add: [] }>();
 </script>
 
 <template>
-  <button type="button" class="lo-control shared-fills add-row type-title-medium" :class="flags" @click="$emit('add')">
+  <button type="button" class="rp-control rp-fills add-row type-title-medium" :class="flags" @click="$emit('add')">
     <Icon name="plus" />
     {{ verb }}
   </button>

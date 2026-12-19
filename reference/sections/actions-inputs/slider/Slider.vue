@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch, type PropType } from "vue";
-import { lookClass, type Look } from "../parts/look.ts";
+import type { Look } from "../../../parts/states.ts";
 import { fraction, placement, read, snap, spoken, valueAt, withUnit, type Range } from "./range.ts";
 
 const props = defineProps({
@@ -87,10 +87,10 @@ function drag(event: PointerEvent): void {
   <div class="ai-slider">
     <div class="header">
       <span :id="labelId" class="type-label-medium">{{ label }}</span>
-      <label class="ai-control ai-field-box amount type-label-large" :class="{ 'is-disabled': disabled }">
+      <label class="rp-control rp-field-box amount type-label-large" :class="{ 'is-disabled': disabled }">
         <input
           v-model="draft"
-          class="ai-bare-input"
+          class="rp-bare-input"
           inputmode="decimal"
           :aria-label="`${label} in ${range.unit}`"
           :aria-invalid="unreadable || undefined"
@@ -103,8 +103,8 @@ function drag(event: PointerEvent): void {
     </div>
     <div
       ref="rail"
-      class="ai-control rail"
-      :class="[lookClass(look), { unset: value === undefined, dragging, 'is-disabled': disabled }]"
+      class="rp-control rail"
+      :class="[look, { unset: value === undefined, dragging, 'is-disabled': disabled }]"
       :style="{ '--ai-fraction': fraction(value, range) }"
       role="slider"
       :tabindex="disabled ? -1 : 0"

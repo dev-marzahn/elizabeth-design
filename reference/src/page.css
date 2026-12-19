@@ -20,61 +20,6 @@ button {
   font: inherit;
 }
 
-.changing-theme *,
-.changing-theme *::before,
-.changing-theme *::after,
-.changing-theme *::backdrop {
-  transition: none !important;
-}
-
-.shell-control {
-  position: relative;
-  cursor: pointer;
-  outline: none;
-  transition:
-    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    border-radius var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
-}
-
-.shell-control::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  outline: var(--focus-width) solid var(--accent);
-  outline-offset: var(--focus-offset);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.shell-control:focus-visible::before {
-  opacity: 1;
-  transition: none;
-}
-
-.shell-button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  min-block-size: var(--target);
-  padding-inline: var(--space-12);
-  border: none;
-  border-radius: var(--radius-brand);
-  background: transparent;
-  color: var(--text);
-}
-
-.shell-button:hover {
-  background: var(--surface-2);
-}
-
-.shell-button:active {
-  background: var(--surface-3);
-  border-radius: var(--radius-tag);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::backdrop,

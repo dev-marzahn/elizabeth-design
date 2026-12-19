@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useId, type PropType } from "vue";
-import Icon from "../parts/Icon.vue";
+import Icon from "../../../parts/Icon.vue";
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -19,12 +19,14 @@ const describedBy = computed(() => [props.error && errorId, props.hint && hintId
     <label :for="controlId" class="label type-label-medium">{{ label }}</label>
     <p v-if="hint" :id="hintId" class="hint type-body-small">{{ hint }}</p>
     <slot :id="controlId" :described-by="describedBy" :invalid="Boolean(error)" />
-    <Transition name="ai-reveal">
-      <div v-if="error" class="ai-reveal">
-        <p :id="errorId" class="error type-body-small">
-          <Icon name="error" size="inline" />
-          {{ error }}
-        </p>
+    <Transition name="rp-reveal">
+      <div v-if="error" class="rp-reveal fast">
+        <div>
+          <p :id="errorId" class="error type-body-small">
+            <Icon name="error" size="inline" />
+            {{ error }}
+          </p>
+        </div>
       </div>
     </Transition>
   </div>

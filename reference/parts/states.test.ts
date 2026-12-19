@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { named, oneOf } from "./sampleState.ts";
+import { named, oneOf } from "./states.ts";
 
 test("a sample name that is not in the list is refused, not drawn as the first one", () => {
   expect(oneOf(["Rest", "Hover"], "Hover")).toBe("Hover");

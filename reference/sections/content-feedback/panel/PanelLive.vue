@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ExpandablePanel from "./ExpandablePanel.vue";
 import LiftPanel from "./LiftPanel.vue";
-import { useShowAgain } from "../parts/showAgain.ts";
+import { useShowAgain } from "../../../parts/motion.ts";
 
 const { shown, instant, showAgain } = useShowAgain();
 

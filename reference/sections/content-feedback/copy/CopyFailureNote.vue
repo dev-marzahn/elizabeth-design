@@ -6,7 +6,7 @@ const emit = defineEmits<{ dismiss: [] }>();
 </script>
 
 <template>
-  <Transition name="cf-fade-default">
+  <Transition name="rp-fade-default">
     <NoteBox v-if="shown" tone="danger" dismissible @dismiss="emit('dismiss')"><slot /></NoteBox>
   </Transition>
 </template>

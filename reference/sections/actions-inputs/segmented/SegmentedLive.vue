@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
-import Icon from "../parts/Icon.vue";
-import { belowFromStart, placementOf, type MenuPlacement } from "../parts/placement.ts";
+import Icon from "../../../parts/Icon.vue";
+import { belowFromStart, placementOf, type MenuPlacement } from "../../../parts/placement.ts";
 import FilterChip from "./FilterChip.vue";
-import Segmented from "./Segmented.vue";
+import Segmented from "../../../parts/Segmented.vue";
 import { following, periods } from "./segments.ts";
 
 const period = ref("Week");
@@ -75,7 +75,7 @@ defineExpose({ replay });
       <FilterChip icon="star" label="Starred" :on="starred" @click="starred = !starred" />
       <div ref="anchor" class="anchor" @focusout="leave">
         <FilterChip icon="pin" :label="ownerLabel" :on="owner !== 'Anyone'" picker :expanded="picking" @click="togglePicker" />
-        <Transition name="ai-overlay">
+        <Transition name="rp-overlay">
           <div
             v-if="picking"
             ref="menu"
@@ -91,13 +91,13 @@ defineExpose({ replay });
               v-for="choice in owners"
               :key="choice"
               type="button"
-              class="ai-control item type-body-large"
+              class="rp-control item type-body-large"
               role="menuitemradio"
               :aria-checked="choice === owner"
               @click="pickOwner(choice)"
             >
               {{ choice }}
-              <Transition name="ai-fade">
+              <Transition name="rp-fade">
                 <span v-if="choice === owner" class="check"><Icon name="check" size="small" /></span>
               </Transition>
             </button>

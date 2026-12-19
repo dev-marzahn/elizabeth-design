@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
-import Glyph from "../parts/Glyph.vue";
-import { frozenStateClass, type PressableState } from "../parts/sampleState.ts";
+import Icon from "../../../parts/Icon.vue";
+import { hasFlag, interactionFlags, type PressableState } from "../../../parts/states.ts";
 
 defineProps({ state: { type: String as PropType<PressableState>, default: "Rest" } });
 </script>
 
 <template>
-  <button type="button" class="lift cf-control cf-panel cf-inset" :class="frozenStateClass(state)" :disabled="state === 'Disabled'">
+  <button type="button" class="lift rp-control rp-fills rp-bare cf-panel cf-inset" :class="interactionFlags(state)" :disabled="hasFlag(state, 'is-disabled')">
     <span class="copy">
       <span class="cf-eyebrow type-label-medium">Library</span>
       <span class="type-title-medium">Films</span>
       <span class="cf-muted cf-figures type-body-medium">1284 titles</span>
     </span>
-    <Glyph name="chevron" class="cf-muted" />
+    <Icon size="inline" name="chevron" class="cf-muted" />
   </button>
 </template>
 

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { pick } from "../parts/look.ts";
+import { named } from "../../../parts/states.ts";
 import Field from "./Field.vue";
 import { regionOptions, selectError, selectStates, selectVariants } from "./fields.ts";
 import Select from "./Select.vue";
 
 const props = defineProps<{ variant: string; state: string }>();
-const select = computed(() => pick(selectVariants, props.variant));
-const shown = computed(() => pick(selectStates, props.state));
+const select = computed(() => named(selectVariants, props.variant));
+const shown = computed(() => named(selectStates, props.state));
 </script>
 
 <template>

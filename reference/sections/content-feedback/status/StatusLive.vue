@@ -12,7 +12,7 @@ defineExpose({ replay: advance });
 <template>
   <div class="status-live" aria-live="polite">
     <StatusLabel :status="status" />
-    <Transition name="cf-fade-fast">
+    <Transition name="rp-fade">
       <RunningLine v-if="status === 'Working'" />
     </Transition>
   </div>

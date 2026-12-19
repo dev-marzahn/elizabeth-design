@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { CatalogueGroup } from "./entry.ts";
-import ShellIcon from "./ShellIcon.vue";
+import Icon from "../parts/Icon.vue";
 
 defineProps<{
   groups: readonly CatalogueGroup[];
@@ -15,11 +15,11 @@ defineProps<{
       <ul class="links">
         <li v-for="entry in group.entries" :key="entry.id">
           <a
-            class="link shell-control type-label-large"
+            class="link rp-control type-label-large"
             :href="`#${entry.id}`"
             :aria-current="entry.id === currentId ? 'page' : undefined"
           >
-            <ShellIcon v-if="entry.id === currentId" name="current" />
+            <Icon v-if="entry.id === currentId" name="current" size="inline" />
             {{ entry.name }}
           </a>
         </li>

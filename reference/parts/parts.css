@@ -1,0 +1,293 @@
+:root {
+  --overlay-from-scale: 0.8;
+  --button-regular: calc(var(--target-dense) + var(--space-8));
+  --button-small: var(--target-dense);
+  --button-chip: calc(var(--icon-small) + var(--space-8));
+}
+
+.rp-control {
+  --control-visual: var(--target);
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    border-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    box-shadow var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    border-radius var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
+}
+
+.rp-control::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--hairline) * -1);
+  border-radius: inherit;
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.rp-control.on-inverse::before {
+  outline-color: var(--inverse-accent);
+}
+
+.rp-control:focus-visible::before,
+.rp-control:has(:focus-visible)::before,
+.rp-control.is-focus::before {
+  opacity: 1;
+  transition: none;
+}
+
+.rp-control:disabled,
+.rp-control:has(:disabled),
+.rp-control.is-disabled {
+  opacity: var(--disabled-alpha);
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.rp-reach::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--control-visual) - max(var(--control-visual), var(--target))) / 2);
+}
+
+.rp-bare {
+  border: none;
+  background-color: transparent;
+  color: inherit;
+}
+
+.rp-button {
+  --control-visual: var(--button-regular);
+  --rest-radius: var(--radius-brand);
+  --press-radius: var(--radius-tag);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  block-size: var(--control-visual);
+  padding-inline: var(--space-12);
+  border: var(--hairline) solid transparent;
+  border-radius: var(--rest-radius);
+  white-space: nowrap;
+}
+
+.rp-button.small {
+  --control-visual: var(--button-small);
+}
+
+.rp-button.icon-only {
+  inline-size: var(--control-visual);
+  padding-inline: 0;
+}
+
+.rp-button:active:not([aria-disabled="true"]),
+.rp-button.is-pressed {
+  border-radius: var(--press-radius);
+}
+
+.rp-button.primary {
+  --rest-radius: calc(var(--control-visual) / 2);
+  --press-radius: var(--radius-brand);
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.rp-button.primary.with-chip {
+  padding-inline: var(--space-16) var(--space-6);
+}
+
+.rp-button.primary.raised {
+  box-shadow: var(--shadow-warm);
+}
+
+.rp-button.primary:hover,
+.rp-button.primary.is-hover,
+.rp-button.primary:active,
+.rp-button.primary.is-pressed {
+  background-color: var(--accent-hover);
+}
+
+.rp-button.secondary {
+  border-color: var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+}
+
+.rp-button.ghost {
+  background-color: transparent;
+  color: var(--text-muted);
+}
+
+.rp-button.inverse {
+  background-color: var(--inverse);
+  color: var(--inverse-fg);
+}
+
+.rp-button.danger {
+  background-color: var(--danger);
+  color: var(--on-danger);
+}
+
+.rp-button.danger:hover,
+.rp-button.danger.is-hover,
+.rp-button.danger:active,
+.rp-button.danger.is-pressed {
+  background-color: var(--danger-text);
+}
+
+.rp-fills:hover,
+.rp-fills.is-hover {
+  background-color: var(--surface-2);
+}
+
+.rp-fills:active,
+.rp-fills.is-pressed {
+  background-color: var(--surface-3);
+}
+
+.rp-button[aria-pressed="true"] {
+  border-color: var(--accent-ring);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.rp-button[aria-pressed="true"]:hover,
+.rp-button[aria-pressed="true"].is-hover {
+  background-color: var(--surface-2);
+}
+
+.rp-button[aria-pressed="true"]:active,
+.rp-button[aria-pressed="true"].is-pressed {
+  background-color: var(--surface-3);
+}
+
+.rp-visually-hidden {
+  position: absolute;
+  inline-size: var(--hairline);
+  block-size: var(--hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rp-jump,
+.rp-jump *,
+.rp-jump *::before,
+.rp-jump *::after,
+.rp-jump *::backdrop {
+  transition: none !important;
+}
+
+.rp-overlay-enter-active,
+.rp-overlay-leave-active {
+  transition:
+    scale var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
+    opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
+}
+
+.rp-overlay-enter-from,
+.rp-overlay-leave-to {
+  scale: var(--overlay-from-scale);
+  opacity: 0;
+}
+
+.rp-fade-enter-active,
+.rp-fade-leave-active {
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.rp-fade-default-enter-active,
+.rp-fade-default-leave-active {
+  transition: opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
+}
+
+.rp-fade-enter-from,
+.rp-fade-leave-to,
+.rp-fade-default-enter-from,
+.rp-fade-default-leave-to {
+  opacity: 0;
+}
+
+.rp-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.rp-reveal > * {
+  min-block-size: 0;
+}
+
+.rp-reveal-enter-active,
+.rp-reveal-leave-active {
+  transition:
+    grid-template-rows var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
+    opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
+}
+
+.rp-reveal.fast.rp-reveal-enter-active,
+.rp-reveal.fast.rp-reveal-leave-active {
+  transition:
+    grid-template-rows var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.rp-reveal-enter-active > *,
+.rp-reveal-leave-active > * {
+  overflow: clip;
+  overflow-clip-margin: calc(var(--focus-width) + var(--focus-offset));
+}
+
+.rp-reveal-enter-from,
+.rp-reveal-leave-to {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.rp-reveal-move {
+  transition: transform var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
+}
+
+.rp-field-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-block-size: var(--target);
+  padding-inline: var(--space-12);
+  border: var(--hairline) solid var(--border-strong);
+  border-radius: var(--radius-brand);
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: text;
+}
+
+.rp-field-box:hover,
+.rp-field-box.is-hover {
+  background-color: var(--surface-2);
+}
+
+.rp-bare-input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  outline: none;
+}
+
+.rp-bare-input::placeholder {
+  color: var(--text-subtle);
+  opacity: 1;
+}

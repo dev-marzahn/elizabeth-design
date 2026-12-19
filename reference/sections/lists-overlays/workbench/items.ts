@@ -1,4 +1,4 @@
-import { comparison } from "../parts/states.ts";
+import { comparison } from "../../../parts/states.ts";
 
 export interface WorkbenchItem {
   readonly id: number;
@@ -18,12 +18,11 @@ export const workbenchItems = [
   { id: 6, name: "Eleanor", excerpt: "Finished the index", meta: "Added in August · 9 notes", body: "The pane keeps search, a scope and a hint footer.", pinned: true },
 ] as const satisfies readonly [WorkbenchItem, ...WorkbenchItem[]];
 
-export const workbenchScopes = [
-  { value: "all", label: "All" },
-  { value: "pinned", label: "Pinned" },
-] as const;
+export const workbenchScopes = ["all", "pinned"] as const;
 
-export type WorkbenchScope = (typeof workbenchScopes)[number]["value"];
+export type WorkbenchScope = (typeof workbenchScopes)[number];
+
+export const workbenchScopeLabels: Readonly<Record<WorkbenchScope, string>> = { all: "All", pinned: "Pinned" };
 
 export function inScope(item: WorkbenchItem, scope: WorkbenchScope, query: string): boolean {
   return (scope === "all" || item.pinned) && item.name.toLowerCase().includes(query.trim().toLowerCase());

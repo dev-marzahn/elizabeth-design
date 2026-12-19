@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { named, oneOf, pressableStates, sampleProps } from "../parts/sampleState.ts";
+import { named, oneOf, pressableStates, sampleProps } from "../../../parts/states.ts";
 import { qualities, qualityRow, storageRow, wifiRow } from "./rows.ts";
 import SettingRow from "./SettingRow.vue";
 import SettingRowSkeleton from "./SettingRowSkeleton.vue";

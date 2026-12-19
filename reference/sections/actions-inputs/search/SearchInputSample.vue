@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { pick, typingStates } from "../parts/look.ts";
+import { named, typingStates } from "../../../parts/states.ts";
 import { searchShortcut, searchVariants } from "./scope.ts";
-import SearchInput from "./SearchInput.vue";
+import SearchInput from "../../../parts/SearchInput.vue";
 
 const props = defineProps<{ variant: string; state: string }>();
-const search = computed(() => pick(searchVariants, props.variant));
-const shown = computed(() => pick(typingStates, props.state));
+const search = computed(() => named(searchVariants, props.variant));
+const shown = computed(() => named(typingStates, props.state));
 </script>
 
 <template>

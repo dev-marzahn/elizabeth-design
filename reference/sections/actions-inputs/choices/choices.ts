@@ -1,4 +1,4 @@
-import type { StateTable } from "../parts/look.ts";
+import type { StateTable } from "../../../parts/states.ts";
 import type { ChoiceKind, ChoiceValue } from "./Choice.vue";
 
 export interface ChoiceSample {

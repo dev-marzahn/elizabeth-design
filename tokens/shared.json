@@ -284,7 +284,8 @@
   "icon": {
     "default": { "$type": "dimension", "$value": {"value": 24, "unit": "px"} },
     "small": { "$type": "dimension", "$value": {"value": 20, "unit": "px"} },
-    "inline": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} }
+    "inline": { "$type": "dimension", "$value": {"value": 16, "unit": "px"} },
+    "stroke": { "$type": "dimension", "$value": {"value": 2, "unit": "px"}, "$description": "Line icon stroke width at every icon size" }
   },
   "target": {
     "touch": { "$type": "dimension", "$value": {"value": 48, "unit": "px"}, "$description": "Touch target minimum" },

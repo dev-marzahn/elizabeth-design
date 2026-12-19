@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import ComparisonGrid from "./ComparisonGrid.vue";
 import { isReplayable, type Entry } from "./entry.ts";
-import ShellIcon from "./ShellIcon.vue";
+import Button from "../parts/Button.vue";
 
 const props = defineProps<{
   entry: Entry;
@@ -32,10 +32,7 @@ function replay(): void {
       </div>
       <div class="controls">
         <component :is="entry.live.component" ref="live" />
-        <button v-if="entry.live.replayable" type="button" class="replay shell-control shell-button type-label-large" @click="replay">
-          Replay
-          <ShellIcon name="replay" />
-        </button>
+        <Button v-if="entry.live.replayable" tone="ghost" icon="retry" class="replay" @press="replay">Replay</Button>
       </div>
     </section>
     <div class="comparison">

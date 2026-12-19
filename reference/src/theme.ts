@@ -1,28 +1,22 @@
 import { ref, watchEffect } from "vue";
+import { jump } from "../parts/motion.ts";
 
-export const accents = [
-  { value: "regent", label: "Regent" },
-  { value: "gloriana", label: "Gloriana" },
-] as const;
+export const accents = ["regent", "gloriana"] as const;
+export const modes = ["light", "dark"] as const;
 
-export const modes = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-] as const;
+export type Accent = (typeof accents)[number];
+export type Mode = (typeof modes)[number];
 
-export type Accent = (typeof accents)[number]["value"];
-export type Mode = (typeof modes)[number]["value"];
+export const accentLabels: Readonly<Record<Accent, string>> = { regent: "Regent", gloriana: "Gloriana" };
+export const modeLabels: Readonly<Record<Mode, string>> = { light: "Light", dark: "Dark" };
 export type Density = "dense" | "touch";
 
 export function useTheme(root: HTMLElement) {
   const accent = ref<Accent>("regent");
   const mode = ref<Mode>("light");
   watchEffect(() => {
-    root.classList.add("changing-theme");
-    root.dataset["app"] = accent.value;
-    root.dataset["mode"] = mode.value;
-    void root.offsetWidth;
-    root.classList.remove("changing-theme");
+    const theme = { app: accent.value, mode: mode.value };
+    void jump(root, () => Object.assign(root.dataset, theme));
   }, { flush: "post" });
   return { accent, mode };
 }

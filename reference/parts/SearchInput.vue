@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, type PropType } from "vue";
-import IconButton from "../button/IconButton.vue";
-import Icon from "../parts/Icon.vue";
-import { lookClass, type Look } from "../parts/look.ts";
+import IconButton from "./IconButton.vue";
+import Icon from "./Icon.vue";
+import type { Look } from "./states.ts";
 import Kbd from "./Kbd.vue";
-import { scopeHint, type Scope } from "./scope.ts";
+import { scopeHint, type Scope } from "./search.ts";
 
 const props = defineProps({
   scope: { type: Object as PropType<Scope>, required: true },
@@ -28,19 +28,19 @@ function escape(): void {
 </script>
 
 <template>
-  <div class="ai-control ai-field-box ai-search" :class="[lookClass(look), { 'is-disabled': disabled }]">
+  <div class="rp-control rp-field-box search-box" :class="[look, { 'is-disabled': disabled }]">
     <Icon name="search" size="small" class="glass" />
     <input
       ref="field"
       v-model="query"
-      class="ai-bare-input type-body-large"
+      class="rp-bare-input type-body-large"
       type="search"
       :aria-label="hint"
       :placeholder="hint"
       :disabled="disabled"
       @keydown.esc.prevent="escape"
     />
-    <Transition name="ai-fade" mode="out-in">
+    <Transition name="rp-fade" mode="out-in">
       <span v-if="query" key="clear" class="end">
         <IconButton icon="close" label="Clear search" size="small" :disabled="disabled" @click="clear" />
       </span>
@@ -50,7 +50,7 @@ function escape(): void {
 </template>
 
 <style scoped>
-.ai-search {
+.search-box {
   padding-inline-end: var(--space-4);
 }
 
@@ -66,5 +66,9 @@ input::-webkit-search-cancel-button {
 .end {
   display: grid;
   flex: none;
+}
+
+.end :deep(.rp-button) {
+  --control-visual: min(var(--button-small), calc(var(--target) - 2 * var(--hairline)));
 }
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Icon from "../parts/Icon.vue";
-import IconButton from "../parts/IconButton.vue";
+import Icon from "../../../parts/Icon.vue";
+import IconButton from "../../../parts/IconButton.vue";
 
 withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: null });
 </script>
@@ -9,8 +9,8 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
   <header class="top-bar">
     <slot name="leading" />
     <nav v-if="trail" class="crumbs type-title-medium" aria-label="Breadcrumb">
-      <a href="#" class="lo-control crumb" @click.prevent>{{ trail }}</a>
-      <Icon name="chevron" small class="separator" />
+      <a href="#" class="rp-control crumb" @click.prevent>{{ trail }}</a>
+      <Icon name="chevron" size="small" class="separator" />
       <span aria-current="page">{{ title }}</span>
     </nav>
     <div v-else class="titles">
@@ -66,12 +66,7 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
 }
 
 .separator {
-  rotate: -90deg;
   color: var(--text-subtle);
-}
-
-.separator:dir(rtl) {
-  rotate: 90deg;
 }
 
 .actions {

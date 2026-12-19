@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { named, sampleProps } from "../parts/sampleState.ts";
+import { named, sampleProps } from "../../../parts/states.ts";
 import StatBlock from "./StatBlock.vue";
 
 defineProps(sampleProps);

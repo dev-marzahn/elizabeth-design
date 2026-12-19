@@ -4,6 +4,13 @@ import { tokenPropertyNames } from "../reference/build/theme-sheet.ts";
 import { findHardCodedValues } from "./reference-guard.ts";
 import type { Theme } from "./tokens.ts";
 
+const pageSource = /\.(vue|[cm]?[jt]sx?|css|html?|svg)$/i;
+const componentTest = /\.test\.[cm]?[jt]sx?$/i;
+
+function drawsOnThePage(path: string): boolean {
+  return pageSource.test(path) && !componentTest.test(path);
+}
+
 async function sources(root: string, folder = "reference"): Promise<string[]> {
   const entries = await readdir(join(root, folder), { withFileTypes: true }).catch((error: unknown) => {
     if (folder === "reference" && error instanceof Error && "code" in error && error.code === "ENOENT") return [];
@@ -14,7 +21,7 @@ async function sources(root: string, folder = "reference"): Promise<string[]> {
     if (entry.isDirectory()) {
       if (path === "reference/build" || entry.name === "node_modules") return [];
       return sources(root, path);
-    } else if (entry.isFile() && /\.(vue|[cm]?[jt]sx?|css|html?|svg)$/i.test(path)) {
+    } else if (entry.isFile() && drawsOnThePage(path)) {
       return [path];
     }
     return [];

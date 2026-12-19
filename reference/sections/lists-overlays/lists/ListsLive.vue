@@ -52,10 +52,10 @@ defineExpose({ replay });
 
 <template>
   <div class="live-list">
-    <TransitionGroup name="lo-collapse">
-      <div v-for="group in groups" :key="group.key" class="lo-collapsible">
+    <TransitionGroup name="rp-reveal">
+      <div v-for="group in groups" :key="group.key" class="rp-reveal">
         <ListGroup :label="group.label" :danger="group.danger">
-          <li v-for="row in group.rows" :key="row.id" class="lo-collapsible">
+          <li v-for="row in group.rows" :key="row.id" class="rp-reveal">
             <ListRow
               :row="row"
               :selected="selected === row.id"

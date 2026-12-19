@@ -1,17 +1,5 @@
-import { controlState, type ControlState, type StateTable } from "../parts/look.ts";
-
-export interface Scope {
-  readonly count: number;
-  readonly one: string;
-  readonly other: string;
-}
-
-const plural = new Intl.PluralRules("en");
-
-export function scopeHint(scope: Scope): string {
-  const noun = plural.select(scope.count) === "one" ? scope.one : scope.other;
-  return `Search ${scope.count} ${noun}`;
-}
+import type { Scope } from "../../../parts/search.ts";
+import { controlState, type ControlState, type StateTable } from "../../../parts/states.ts";
 
 export const projects: Scope = { count: 3, one: "project", other: "projects" };
 
@@ -33,4 +21,4 @@ export const kbdVariants: StateTable<readonly string[]> = {
   Chord: ["⌘", "K"],
 };
 
-export const kbdStates: StateTable<ControlState> = { Static: controlState() };
+export const kbdStates: StateTable<ControlState> = { Static: controlState("Rest") };

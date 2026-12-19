@@ -15,7 +15,7 @@ import { dialogTables } from "./dialog/surfaces.ts";
 import { popoverTables } from "./popover/menu.ts";
 import PopoverLive from "./popover/PopoverLive.vue";
 import PopoverSample from "./popover/PopoverSample.vue";
-import { comparison } from "./parts/states.ts";
+import { comparison } from "../../parts/states.ts";
 import SnackbarLive from "./snackbar/SnackbarLive.vue";
 import SnackbarSample from "./snackbar/SnackbarSample.vue";
 import { workbenchTables } from "./workbench/items.ts";

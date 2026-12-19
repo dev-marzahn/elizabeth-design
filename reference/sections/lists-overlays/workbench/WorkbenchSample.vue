@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { SampleProps } from "../../../src/entry.ts";
-import { byVariant } from "../parts/states.ts";
+import { named } from "../../../parts/states.ts";
 import { workbenchTables } from "./items.ts";
 import WorkbenchFrame, { type WorkbenchLayout } from "./WorkbenchFrame.vue";
 
@@ -30,8 +30,8 @@ const layouts: Readonly<Record<string, LayoutSample>> = {
   },
 };
 const sample = computed(() => {
-  const layout = byVariant(layouts, props.size);
-  return { ...layout, frame: byVariant(layout.variants, props.variant) };
+  const layout = named(layouts, props.size);
+  return { ...layout, frame: named(layout.variants, props.variant) };
 });
 </script>
 

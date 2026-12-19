@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type PropType, ref } from "vue";
-import type { PressableState } from "../parts/sampleState.ts";
+import type { PressableState } from "../../../parts/states.ts";
 import CopyButton from "./CopyButton.vue";
 import CopyFailureNote from "./CopyFailureNote.vue";
 

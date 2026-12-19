@@ -1,14 +1,14 @@
-import type { GlyphName } from "./glyphs.ts";
+import type { IconName } from "../../../parts/icons.ts";
 
 export const noteTones = ["neutral", "success", "warning", "info", "danger"] as const;
 export type NoteTone = (typeof noteTones)[number];
 
-export const noteGlyphs: Readonly<Record<NoteTone, GlyphName>> = {
+export const noteIcons: Readonly<Record<NoteTone, IconName>> = {
   neutral: "note",
   success: "success",
   warning: "warning",
   info: "info",
-  danger: "danger",
+  danger: "error",
 };
 
 export const noteSentences: Readonly<Record<NoteTone, string>> = {

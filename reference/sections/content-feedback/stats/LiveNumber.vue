@@ -5,7 +5,7 @@ defineProps<{ value: number }>();
 <template>
   <span class="live-number">
     <span class="count" :style="{ '--live-number': value }" aria-hidden="true" />
-    <span class="cf-announce" aria-live="polite">{{ value }}</span>
+    <span class="rp-visually-hidden" aria-live="polite">{{ value }}</span>
   </span>
 </template>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import Icon, { type IconName } from "../parts/Icon.vue";
-import type { InteractionFlag } from "../parts/states.ts";
+import Icon from "../../../parts/Icon.vue";
+import type { IconName } from "../../../parts/icons.ts";
+import type { InteractionFlag } from "../../../parts/states.ts";
 
 export type DestinationKind = "rail" | "icon" | "bar";
 
@@ -14,7 +15,7 @@ defineEmits<{ choose: [] }>();
 <template>
   <a
     href="#"
-    class="lo-control shared-fills destination"
+    class="rp-control rp-fills destination"
     :class="[kind, flags, { 'is-current': current, compact }]"
     :aria-current="current ? 'page' : undefined"
     :aria-label="kind === 'icon' ? label : undefined"

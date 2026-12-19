@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { projects, searchShortcut } from "./scope.ts";
-import SearchInput from "./SearchInput.vue";
+import SearchInput from "../../../parts/SearchInput.vue";
 
 const names = ["Launch plan", "Quarterly report", "Studio site"];
 const query = ref("");

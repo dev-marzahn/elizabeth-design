@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, useId } from "vue";
-import ActionButton from "../parts/ActionButton.vue";
+import Button from "../../../parts/Button.vue";
+import TextInput from "../../../parts/TextInput.vue";
 import Overlay from "./Overlay.vue";
 import OverlayBody from "./OverlayBody.vue";
 import { confirmations, prompt, surfaces } from "./surfaces.ts";
@@ -36,20 +37,20 @@ defineExpose({ replay });
 <template>
   <div class="live-dialogs" data-density="dense">
     <div class="triggers">
-      <ActionButton aria-haspopup="dialog" @click="opened = 'prompt'">Rename</ActionButton>
-      <ActionButton aria-haspopup="dialog" @click="opened = 'confirm'">Delete</ActionButton>
-      <ActionButton aria-haspopup="dialog" @click="openSheet">{{ sheet.label }}</ActionButton>
-      <ActionButton aria-haspopup="dialog" @click="opened = 'flat-sheet'">{{ flatSheet.label }}</ActionButton>
-      <ActionButton aria-haspopup="dialog" @click="opened = 'drawer'">{{ drawer.label }}</ActionButton>
-      <ActionButton :aria-expanded="standing" :aria-controls="ids.standing" @click="standing = !standing">{{ panel.label }}</ActionButton>
+      <Button tone="secondary" aria-haspopup="dialog" @press="opened = 'prompt'">Rename</Button>
+      <Button tone="secondary" aria-haspopup="dialog" @press="opened = 'confirm'">Delete</Button>
+      <Button tone="secondary" aria-haspopup="dialog" @press="openSheet">{{ sheet.label }}</Button>
+      <Button tone="secondary" aria-haspopup="dialog" @press="opened = 'flat-sheet'">{{ flatSheet.label }}</Button>
+      <Button tone="secondary" aria-haspopup="dialog" @press="opened = 'drawer'">{{ drawer.label }}</Button>
+      <Button tone="secondary" :aria-expanded="standing" :aria-controls="ids.standing" @press="standing = !standing">{{ panel.label }}</Button>
     </div>
     <div class="stage">
       <p class="outcome type-body-medium" role="status">{{ outcome }}</p>
-      <Transition name="lo-expand">
+      <Transition name="rp-overlay">
         <aside v-if="standing" :id="ids.standing" class="standing" :aria-labelledby="`${ids.standing}-title`">
           <OverlayBody :title-id="`${ids.standing}-title`" :title="panel.title" :text="panel.text">
             <template #actions>
-              <ActionButton tone="ghost" @click="standing = false">Close</ActionButton>
+              <Button tone="ghost" @press="standing = false">Close</Button>
             </template>
           </OverlayBody>
         </aside>
@@ -59,10 +60,10 @@ defineExpose({ replay });
     <Overlay :open="opened === 'prompt'" placement="center" :labelledby="ids.prompt" @dismiss="opened = null">
       <form @submit.prevent="finish(`Renamed to ${name}`)">
         <OverlayBody :title-id="ids.prompt" :title="prompt.title" :text="prompt.text">
-          <input v-model="name" class="lo-field type-body-medium" aria-label="Name" autofocus />
+          <TextInput v-model="name" aria-label="Name" autofocus />
           <template #actions>
-            <ActionButton tone="ghost" @click="opened = null">Cancel</ActionButton>
-            <ActionButton tone="primary" type="submit">Save</ActionButton>
+            <Button tone="ghost" @press="opened = null">Cancel</Button>
+            <Button tone="primary" type="submit">Save</Button>
           </template>
         </OverlayBody>
       </form>
@@ -71,24 +72,28 @@ defineExpose({ replay });
     <Overlay :open="opened === 'confirm'" placement="center" :labelledby="ids.confirm" role="alertdialog" @dismiss="opened = null">
       <OverlayBody :title-id="ids.confirm" :title="confirmation.title" :text="confirmation.text">
         <template #actions>
-          <ActionButton autofocus @click="opened = null">Cancel</ActionButton>
-          <ActionButton :tone="confirmation.tone" @click="finish('Deleted Margaret')">{{ confirmation.commit }}</ActionButton>
+          <Button tone="secondary" autofocus @press="opened = null">Cancel</Button>
+          <Button :tone="confirmation.tone" @press="finish('Deleted Margaret')">{{ confirmation.commit }}</Button>
         </template>
       </OverlayBody>
     </Overlay>
 
     <Overlay :open="opened === 'sheet'" placement="bottom" :labelledby="ids.sheet" @dismiss="opened = null">
       <OverlayBody :title-id="ids.sheet" :title="sheet.title" :text="sheet.text">
-        <Transition name="lo-collapse">
-          <div v-if="sheetExpanded" class="lo-collapsible">
-            <p class="more type-body-medium">Newest first keeps today's drafts on top. Name order groups sources by person.</p>
-          </div>
-        </Transition>
+        <template #more>
+          <Transition name="rp-reveal">
+            <div v-if="sheetExpanded" class="rp-reveal">
+              <div>
+                <p class="more type-body-medium">Newest first keeps today's drafts on top. Name order groups sources by person.</p>
+              </div>
+            </div>
+          </Transition>
+        </template>
         <template #actions>
-          <ActionButton tone="ghost" :aria-expanded="sheetExpanded" @click="sheetExpanded = !sheetExpanded">
+          <Button tone="ghost" :aria-expanded="sheetExpanded" @press="sheetExpanded = !sheetExpanded">
             {{ sheetExpanded ? "Show less" : "Show more" }}
-          </ActionButton>
-          <ActionButton tone="primary" @click="finish('Sorted newest first')">Newest first</ActionButton>
+          </Button>
+          <Button tone="primary" @press="finish('Sorted newest first')">Newest first</Button>
         </template>
       </OverlayBody>
     </Overlay>
@@ -96,8 +101,8 @@ defineExpose({ replay });
     <Overlay :open="opened === 'flat-sheet'" placement="bottom" :raised="false" :labelledby="ids.flatSheet" @dismiss="opened = null">
       <OverlayBody :title-id="ids.flatSheet" :title="flatSheet.title" :text="flatSheet.text">
         <template #actions>
-          <ActionButton tone="ghost" @click="opened = null">Cancel</ActionButton>
-          <ActionButton tone="primary" @click="finish('Link copied')">Copy link</ActionButton>
+          <Button tone="ghost" @press="opened = null">Cancel</Button>
+          <Button tone="primary" @press="finish('Link copied')">Copy link</Button>
         </template>
       </OverlayBody>
     </Overlay>
@@ -105,7 +110,7 @@ defineExpose({ replay });
     <Overlay :open="opened === 'drawer'" placement="end" :labelledby="ids.drawer" @dismiss="opened = null">
       <OverlayBody :title-id="ids.drawer" :title="drawer.title" :text="drawer.text">
         <template #actions>
-          <ActionButton tone="ghost" @click="opened = null">Close</ActionButton>
+          <Button tone="ghost" @press="opened = null">Close</Button>
         </template>
       </OverlayBody>
     </Overlay>
@@ -153,6 +158,7 @@ defineExpose({ replay });
 
 .more {
   margin: 0;
+  padding-block-start: var(--space-12);
   color: var(--text-muted);
 }
 </style>

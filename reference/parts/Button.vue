@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, type PropType } from "vue";
-import Icon, { type IconName } from "../parts/Icon.vue";
-import { lookClass, type Look } from "../parts/look.ts";
-import ProgressArc from "../parts/ProgressArc.vue";
-import { toneRules, type ButtonSize, type Tone } from "./tones.ts";
+import { toneRules, type ButtonSize, type Tone } from "./buttons.ts";
+import Icon from "./Icon.vue";
+import type { IconName } from "./icons.ts";
+import ProgressArc from "./ProgressArc.vue";
+import type { Look } from "./states.ts";
 
 const props = defineProps({
   tone: { type: String as PropType<Tone>, required: true },
   size: { type: String as PropType<ButtonSize>, default: "regular" },
-  icon: { type: String as PropType<IconName>, required: true },
+  icon: { type: String as PropType<IconName | undefined>, default: undefined },
   raised: Boolean,
   busy: Boolean,
   disabled: Boolean,
@@ -17,26 +18,27 @@ const props = defineProps({
 
 const emit = defineEmits<{ press: [] }>();
 const rules = computed(() => toneRules[props.tone]);
-const chip = computed(() => rules.value.carriesChip);
+const chip = computed(() => rules.value.carriesChip && props.icon !== undefined);
 </script>
 
 <template>
   <button
     type="button"
-    class="ai-control ai-button type-label-large"
-    :class="[tone, size, lookClass(look), { raised, 'with-chip': chip, 'ai-fills': rules.fillsUnderPointer }]"
+    class="rp-control rp-reach rp-button type-label-large"
+    :class="[tone, size, look, { raised, 'with-chip': chip, 'rp-fills': rules.fillsUnderPointer }]"
     :disabled="disabled"
     :aria-busy="busy || undefined"
     :aria-disabled="busy || undefined"
     @click="busy || emit('press')"
   >
+    <slot name="lead" />
     <span class="label"><slot /></span>
     <span v-if="chip" class="chip">
       <ProgressArc v-if="busy" />
-      <Icon v-else :name="icon" size="inline" />
+      <Icon v-else-if="icon" :name="icon" size="inline" />
     </span>
     <ProgressArc v-else-if="busy" />
-    <Icon v-else :name="icon" size="inline" />
+    <Icon v-else-if="icon" :name="icon" size="inline" />
   </button>
 </template>
 
@@ -59,8 +61,8 @@ const chip = computed(() => rules.value.carriesChip);
 .chip {
   display: grid;
   place-items: center;
-  inline-size: var(--ai-chip);
-  block-size: var(--ai-chip);
+  inline-size: var(--button-chip);
+  block-size: var(--button-chip);
   border-radius: var(--radius-pill);
   background-color: var(--accent-chip);
 }

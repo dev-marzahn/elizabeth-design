@@ -4,10 +4,10 @@ defineProps<{ placeholder: boolean }>();
 
 <template>
   <li class="item">
-    <Transition name="cf-fade-fast">
+    <Transition name="rp-fade">
       <div v-show="!placeholder" class="layer"><slot /></div>
     </Transition>
-    <Transition name="cf-fade-fast">
+    <Transition name="rp-fade">
       <div v-show="placeholder" class="layer"><slot name="skeleton" /></div>
     </Transition>
   </li>
