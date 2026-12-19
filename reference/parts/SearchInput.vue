@@ -42,7 +42,7 @@ function escape(): void {
     />
     <Transition name="rp-fade" mode="out-in">
       <span v-if="query" key="clear" class="end">
-        <IconButton icon="close" label="Clear search" size="small" :disabled="disabled" @click="clear" />
+        <IconButton icon="close" label="Clear search" size="xs" :disabled="disabled" @click="clear" />
       </span>
       <span v-else-if="shortcut" key="shortcut" class="end"><Kbd :keys="shortcut" /></span>
     </Transition>
@@ -69,6 +69,6 @@ input::-webkit-search-cancel-button {
 }
 
 .end :deep(.rp-button) {
-  --control-visual: min(var(--button-small), calc(var(--target) - 2 * var(--hairline)));
+  --control-visual: min(var(--button-xs), calc(var(--target) - 2 * var(--hairline)));
 }
 </style>

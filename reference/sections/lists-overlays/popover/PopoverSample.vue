@@ -39,7 +39,7 @@ const tooltipSide = computed(() => (props.size === popoverTables.tooltip.title ?
     </WithTooltip>
   </div>
   <div v-else class="anchor-sample" data-density="dense">
-    <Button tone="secondary">Actions</Button>
+    <Button tone="outlined">Actions</Button>
     <div class="lo-popover" role="menu" aria-label="Actions">
       <MenuItem v-for="entry in sourceMenu" :key="entry.key" :icon="entry.icon" :label="entry.label" :danger="'danger' in entry" :checked="entry.key === 'pin' ? true : null" />
     </div>

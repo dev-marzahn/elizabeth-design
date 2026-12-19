@@ -13,7 +13,7 @@ defineProps({
 </script>
 
 <template>
-  <Button v-if="destination" tone="ghost" :look="look" :disabled="disabled" :aria-label="`Back to ${destination}`">
+  <Button v-if="destination" tone="text" :look="look" :disabled="disabled" :aria-label="`Back to ${destination}`">
     <template #lead><Icon name="back" size="inline" /></template>
     {{ destination }}
   </Button>

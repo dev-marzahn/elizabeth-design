@@ -39,7 +39,7 @@ defineExpose({ replay: archive });
 <template>
   <div class="live-snackbar" data-density="dense">
     <div class="controls">
-      <Button tone="secondary" :id="toggleId" @press="archived ? restore() : archive()">{{ archived ? "Restore Margaret" : "Archive Margaret" }}</Button>
+      <Button tone="outlined" :id="toggleId" @press="archived ? restore() : archive()">{{ archived ? "Restore Margaret" : "Archive Margaret" }}</Button>
       <p class="outcome type-body-medium">{{ archived ? "Margaret is archived" : "Margaret is in Today" }}</p>
     </div>
     <div class="stage" role="status">

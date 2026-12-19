@@ -28,7 +28,7 @@ const query = defineModel<string>("query", { default: "" });
       <p v-if="status === 'loading'" class="in-place type-body-medium" role="status"><ProgressArc /> Loading choices</p>
       <div v-else-if="status === 'failed'" class="in-place" role="status">
         <p class="type-body-medium">Couldn't load the choices.</p>
-        <Button tone="secondary" @press="$emit('retry')">Retry</Button>
+        <Button tone="outlined" @press="$emit('retry')">Retry</Button>
       </div>
       <p v-else-if="status === 'empty'" class="in-place type-body-medium" role="status">Nothing matches “{{ query }}”.</p>
       <div v-else class="groups" role="radiogroup" :aria-labelledby="titleId">
@@ -45,7 +45,7 @@ const query = defineModel<string>("query", { default: "" });
       </div>
     </div>
     <div class="actions">
-      <Button tone="ghost" @press="$emit('cancel')">Cancel</Button>
+      <Button tone="text" @press="$emit('cancel')">Cancel</Button>
     </div>
   </div>
 </template>

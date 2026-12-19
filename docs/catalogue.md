@@ -18,17 +18,19 @@ Apply these rules to every interactive variant, including actions inside a stati
 
 ### Button
 
-Place the label before the trailing action icon. Use regular height 40 or small 32. Offer one primary commit per view.
+Place the label before the trailing action icon. Use XS 32, S 40 or M 56 high. Every variant shares one shape: round (`pill`) unless a layout asks for square (`radius.medium`, `brand-lg` at M). Offer one filled commit per view.
 
-On press, tighten the corners with `spatial.fast` and restore them on release or cancellation. Keep the target fixed. Use `effects.fast` for hover and press colours or underline opacity.
+On press, step the corners down one step (round to `radius.medium`, square to `radius.small`) with `spatial.fast` and restore them on release or cancellation. Keep the target fixed. Hover, focus and press lay the content colour over the fill at `state-layer.hover`, `state-layer.focus` and `state-layer.pressed`, with `effects.fast`. Disabled draws the container in `text` at `disabled-container-alpha` and the content at `disabled-alpha`.
 
-| Variant | Rest | Hover and press |
-| --- | --- | --- |
-| Primary | `pill`, `accent` with `accent-fg`, 28-unit round `accent-chip` behind the icon. Flat or raised with `warm`. | `accent-hover` with `accent-fg` |
-| Secondary | `surface`, `border-strong`, `soft` shadow | Shared fills |
-| Ghost | Transparent, `text-muted` | Shared fills |
-| Inverse | `inverse` with `inverse-fg` | Keep colours and underline on interaction |
-| Danger | `danger` with `on-danger`, only to confirm destruction | `danger-text` with `on-danger` |
+| Variant | Rest |
+| --- | --- |
+| Filled | `accent` with `accent-fg`, a round `accent-chip` behind the icon |
+| Tonal | `accent-container` with `on-accent-container` |
+| Outlined | Transparent, `border-strong` edge, `text` |
+| Text | Transparent, `text` |
+| Inverse | `inverse` with `inverse-fg` |
+| Danger | `danger` with `on-danger`, only to confirm destruction |
+| Danger, tonal | `danger-container` with `on-danger-container`, for a reversible destructive step |
 
 ### IconButton, BackButton
 

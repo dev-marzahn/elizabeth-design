@@ -10,7 +10,7 @@ export const dialogTables = {
 export const prompt = { title: "Rename source", text: "Give Margaret a name the team will recognise.", value: "Margaret" };
 
 export const confirmations = {
-  "Primary commit": { title: "Archive Margaret?", text: "It leaves the list; you can restore it from the archive.", commit: "Archive", tone: "primary" },
+  "Primary commit": { title: "Archive Margaret?", text: "It leaves the list; you can restore it from the archive.", commit: "Archive", tone: "filled" },
   "Danger commit": { title: "Delete Margaret?", text: "Its drafts go too. This can't be undone.", commit: "Delete", tone: "danger" },
 } as const;
 

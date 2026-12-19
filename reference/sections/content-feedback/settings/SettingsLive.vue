@@ -13,8 +13,8 @@ defineExpose({ replay: showAgain });
 <template>
   <div class="settings-live">
     <SettingsSection :open="shown" :instant="instant" :placeholder="placeholder" @toggle="shown = !shown" />
-    <Button tone="ghost" v-if="loading" icon="check" @press="stop">Finish loading</Button>
-    <Button tone="ghost" v-else icon="retry" @press="start">Reload</Button>
+    <Button tone="text" v-if="loading" icon="check" @press="stop">Finish loading</Button>
+    <Button tone="text" v-else icon="retry" @press="start">Reload</Button>
   </div>
 </template>
 

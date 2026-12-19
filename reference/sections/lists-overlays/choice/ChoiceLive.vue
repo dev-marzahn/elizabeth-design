@@ -31,8 +31,8 @@ function pickModel(key: string): void {
 
 <template>
   <div class="live-choices" data-density="dense">
-    <Button tone="secondary" aria-haspopup="dialog" @press="opened = 'sort'">Sort: {{ labelOf(sortOrders, sort) }}</Button>
-    <Button tone="secondary" aria-haspopup="dialog" @press="openModels">Model: {{ labelOf(models, model) }}</Button>
+    <Button tone="outlined" aria-haspopup="dialog" @press="opened = 'sort'">Sort: {{ labelOf(sortOrders, sort) }}</Button>
+    <Button tone="outlined" aria-haspopup="dialog" @press="openModels">Model: {{ labelOf(models, model) }}</Button>
 
     <Overlay :open="opened === 'sort'" placement="bottom" :labelledby="sortTitle" @dismiss="opened = null">
       <ChoicePanel :title-id="sortTitle" title="Sort sources" :groups="sortOrders" :current="sort" @pick="pickSort" @cancel="opened = null" />

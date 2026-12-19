@@ -4,7 +4,7 @@ import ButtonLive from "./button/ButtonLive.vue";
 import ButtonSample from "./button/ButtonSample.vue";
 import IconButtonLive from "./button/IconButtonLive.vue";
 import IconButtonSample from "./button/IconButtonSample.vue";
-import { buttonSizes, buttonStates, buttonTones, iconButtonGrids } from "./button/tones.ts";
+import { buttonForms, buttonStates, buttonTones, iconButtonGrids } from "./button/tones.ts";
 import ChoiceSample from "./choices/ChoiceSample.vue";
 import ChoicesLive from "./choices/ChoicesLive.vue";
 import { choiceVariants } from "./choices/choices.ts";
@@ -29,9 +29,9 @@ export default [
       {
         id: "button",
         name: "Button",
-        rule: "The label comes before the trailing action icon, at 40 or 32 high, with one primary commit per view. A press tightens the corners and never moves the target.",
+        rule: "Every variant shares one shape, round unless a layout asks for square, at XS 32, S 40 or M 56, with one filled commit per view. Hover, focus and press lay the content colour over the fill; a press steps the corners down one step and never moves the target.",
         sample: ButtonSample,
-        sizes: Object.keys(buttonSizes).map((size) => grid(size, buttonTones, buttonStates, "fixed")),
+        sizes: Object.keys(buttonForms).map((form) => grid(form, buttonTones, buttonStates, "fixed")),
         live: {
           prompt: "Hold Save",
           instruction: "Hold it with the pointer or Space to see the pressed shape and fill; release to let them spring back. Replay presses and releases it without saving.",

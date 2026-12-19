@@ -92,7 +92,7 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", closeOutside))
       <div ref="host" class="anchor">
         <Button
           :id="triggerId"
-          tone="secondary"
+          tone="outlined"
           aria-haspopup="menu"
           :aria-expanded="open"
           @press="open ? close(false) : openMenu()"

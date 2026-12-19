@@ -37,15 +37,15 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
       <div class="panel center lo-raised" :role="confirmation ? 'alertdialog' : 'dialog'" :aria-labelledby="titleId">
         <OverlayBody v-if="confirmation" :title-id="titleId" :title="confirmation.title" :text="confirmation.text">
           <template #actions>
-            <Button tone="secondary" :disabled="working">Cancel</Button>
+            <Button tone="outlined" :disabled="working">Cancel</Button>
             <Button :tone="confirmation.tone" :busy="working">{{ confirmation.commit }}</Button>
           </template>
         </OverlayBody>
         <OverlayBody v-else :title-id="titleId" :title="prompt.title" :text="prompt.text">
           <TextInput :model-value="prompt.value" aria-label="Name" />
           <template #actions>
-            <Button tone="ghost">Cancel</Button>
-            <Button tone="primary">Save</Button>
+            <Button tone="text">Cancel</Button>
+            <Button tone="filled">Save</Button>
           </template>
         </OverlayBody>
       </div>

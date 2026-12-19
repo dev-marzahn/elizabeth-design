@@ -19,8 +19,8 @@ defineExpose({ replay: showAgain });
       </Transition>
     </div>
     <div class="actions">
-      <Button tone="ghost" icon="filter" @press="changeTone">Change tone</Button>
-      <Button tone="ghost" v-if="!shown" icon="note" @press="shown = true">Show note</Button>
+      <Button tone="text" icon="filter" @press="changeTone">Change tone</Button>
+      <Button tone="text" v-if="!shown" icon="note" @press="shown = true">Show note</Button>
     </div>
   </div>
 </template>

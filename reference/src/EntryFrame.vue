@@ -31,7 +31,7 @@ function replay(): void {
       </div>
       <div class="controls">
         <component :is="entry.live.component" ref="live" />
-        <Button v-if="entry.live.replayable" tone="ghost" icon="retry" class="replay" @press="replay">Replay</Button>
+        <Button v-if="entry.live.replayable" tone="text" icon="retry" class="replay" @press="replay">Replay</Button>
       </div>
     </section>
     <div class="comparison">

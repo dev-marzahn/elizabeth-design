@@ -45,12 +45,12 @@ defineExpose({ replay: start });
     </div>
     <div class="controls">
       <template v-if="loading">
-        <Button tone="ghost" icon="check" @press="finish('loaded')">Finish loading</Button>
-        <Button tone="ghost" icon="error" @press="finish('failed')">Fail loading</Button>
+        <Button tone="text" icon="check" @press="finish('loaded')">Finish loading</Button>
+        <Button tone="text" icon="error" @press="finish('failed')">Fail loading</Button>
       </template>
       <template v-else>
-        <Button tone="ghost" icon="retry" @press="start">Reload</Button>
-        <Button tone="ghost" v-if="outcome === 'loaded'" icon="filter" @press="outcome = 'filtered'">Filter to 8K</Button>
+        <Button tone="text" icon="retry" @press="start">Reload</Button>
+        <Button tone="text" v-if="outcome === 'loaded'" icon="filter" @press="outcome = 'filtered'">Filter to 8K</Button>
       </template>
     </div>
   </div>

@@ -40,7 +40,7 @@ onMounted(() => {
           <p class="meta type-body-medium">{{ item.meta }}</p>
         </div>
         <div class="actions">
-          <Button tone="secondary">Edit</Button>
+          <Button tone="outlined">Edit</Button>
         </div>
       </header>
       <p ref="body" class="body type-body-large">{{ item.body }}</p>

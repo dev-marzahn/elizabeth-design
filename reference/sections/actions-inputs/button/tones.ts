@@ -1,32 +1,43 @@
-import type { ButtonSize, Tone } from "../../../parts/buttons.ts";
+import type { ButtonShape, ButtonSize, Tone } from "../../../parts/buttons.ts";
 import type { IconName } from "../../../parts/icons.ts";
 import { controlState, extendStates, interactionStates, named, type ControlState, type StateTable } from "../../../parts/states.ts";
 
 export interface ToneSample {
   readonly tone: Tone;
-  readonly raised: boolean;
   readonly label: string;
   readonly icon: IconName;
 }
 
 export const buttonTones: StateTable<ToneSample> = {
-  "Primary, flat": { tone: "primary", raised: false, label: "Save", icon: "check" },
-  "Primary, raised": { tone: "primary", raised: true, label: "Save", icon: "check" },
-  Secondary: { tone: "secondary", raised: false, label: "Export", icon: "arrow" },
-  Ghost: { tone: "ghost", raised: false, label: "Skip", icon: "arrow" },
-  Inverse: { tone: "inverse", raised: false, label: "Open", icon: "arrow" },
-  Danger: { tone: "danger", raised: false, label: "Delete", icon: "trash" },
+  Filled: { tone: "filled", label: "Save", icon: "check" },
+  Tonal: { tone: "tonal", label: "Duplicate", icon: "copy" },
+  Outlined: { tone: "outlined", label: "Export", icon: "arrow" },
+  Text: { tone: "text", label: "Skip", icon: "arrow" },
+  Inverse: { tone: "inverse", label: "Open", icon: "arrow" },
+  Danger: { tone: "danger", label: "Delete", icon: "trash" },
+  "Danger, tonal": { tone: "danger-tonal", label: "Discard", icon: "close" },
 };
 
-export const iconButtonTones: StateTable<Omit<ToneSample, "raised">> = {
-  Primary: { tone: "primary", label: "New chat", icon: "plus" },
-  Secondary: { tone: "secondary", label: "Search", icon: "search" },
-  Ghost: { tone: "ghost", label: "Close", icon: "close" },
+export const iconButtonTones: StateTable<ToneSample> = {
+  Filled: { tone: "filled", label: "New chat", icon: "plus" },
+  Tonal: { tone: "tonal", label: "Copy", icon: "copy" },
+  Outlined: { tone: "outlined", label: "Search", icon: "search" },
+  Text: { tone: "text", label: "Close", icon: "close" },
   Inverse: { tone: "inverse", label: "Open", icon: "arrow" },
   Danger: { tone: "danger", label: "Delete", icon: "trash" },
 };
 
-export const buttonSizes: StateTable<ButtonSize> = { Regular: "regular", Small: "small" };
+export interface ButtonForm {
+  readonly size: ButtonSize;
+  readonly shape: ButtonShape;
+}
+
+export const buttonForms: StateTable<ButtonForm> = {
+  XS: { size: "xs", shape: "round" },
+  S: { size: "s", shape: "round" },
+  M: { size: "m", shape: "round" },
+  "S, square": { size: "s", shape: "square" },
+};
 
 export type IconButtonGrid =
   | { readonly kind: "tone"; readonly size: ButtonSize; readonly variants: typeof iconButtonTones }
@@ -34,14 +45,14 @@ export type IconButtonGrid =
   | { readonly kind: "back"; readonly variants: StateTable<{ readonly destination?: string }> };
 
 export const iconButtonGrids: StateTable<IconButtonGrid> = {
-  Regular: { kind: "tone", size: "regular", variants: iconButtonTones },
-  Small: { kind: "tone", size: "small", variants: iconButtonTones },
+  S: { kind: "tone", size: "s", variants: iconButtonTones },
+  XS: { kind: "tone", size: "xs", variants: iconButtonTones },
   Toggle: { kind: "toggle", variants: { Off: false, On: true } },
   BackButton: { kind: "back", variants: { Arrow: {}, "With destination": { destination: "Projects" } } },
 };
 
 export type IconButtonShape =
-  | { readonly kind: "tone"; readonly size: ButtonSize; readonly button: Omit<ToneSample, "raised"> }
+  | { readonly kind: "tone"; readonly size: ButtonSize; readonly button: ToneSample }
   | { readonly kind: "toggle"; readonly on: boolean }
   | { readonly kind: "back"; readonly destination: string | undefined };
 

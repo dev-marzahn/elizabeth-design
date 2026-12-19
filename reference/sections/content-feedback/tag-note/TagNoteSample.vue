@@ -33,10 +33,10 @@ const interaction = computed(() => oneOf(pressableStates, props.state));
     <NoteBox :tone="noteTone">
       {{ noteSentences[noteTone] }}
       <template v-if="offersRetry && noteTone !== 'danger'" #action>
-        <Button tone="ghost" icon="retry">Retry</Button>
+        <Button tone="text" icon="retry">Retry</Button>
       </template>
     </NoteBox>
-    <Button tone="ghost" v-if="offersRetry && noteTone === 'danger'" icon="retry">Retry</Button>
+    <Button tone="text" v-if="offersRetry && noteTone === 'danger'" icon="retry">Retry</Button>
   </div>
   <NoteBox v-else-if="size === 'Dismiss'" :tone="noteTone" dismissible :dismiss-state="interaction">
     {{ noteSentences[noteTone] }}
@@ -44,12 +44,12 @@ const interaction = computed(() => oneOf(pressableStates, props.state));
   <NoteBox v-else-if="named(retryPlaces, variant) === 'inside'" tone="warning">
     Offline, showing saved films.
     <template #action>
-      <Button tone="ghost" icon="retry" v-bind="controlState(interaction)">Retry</Button>
+      <Button tone="text" icon="retry" v-bind="controlState(interaction)">Retry</Button>
     </template>
   </NoteBox>
   <div v-else class="outside">
     <NoteBox tone="danger">{{ noteSentences.danger }}</NoteBox>
-    <Button tone="ghost" icon="retry" v-bind="controlState(interaction)">Retry</Button>
+    <Button tone="text" icon="retry" v-bind="controlState(interaction)">Retry</Button>
   </div>
 </template>
 

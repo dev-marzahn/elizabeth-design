@@ -17,17 +17,17 @@ const emit = defineEmits<{ act: [] }>();
       <Icon name="inbox" size="default" class="mark" />
       <h3 class="heading type-title-medium">No films yet</h3>
       <p class="next cf-muted type-body-medium">Add a folder to start your library.</p>
-      <Button tone="ghost" icon="folder" v-bind="controlState(state)" @press="emit('act')">Add folder</Button>
+      <Button tone="text" icon="folder" v-bind="controlState(state)" @press="emit('act')">Add folder</Button>
     </template>
     <template v-else-if="kind === 'filtered'">
       <p class="next cf-muted type-body-medium">No films match 8K.</p>
-      <Button tone="ghost" icon="close" v-bind="controlState(state)" @press="emit('act')">Clear</Button>
+      <Button tone="text" icon="close" v-bind="controlState(state)" @press="emit('act')">Clear</Button>
     </template>
     <template v-else>
       <Icon name="error" size="default" class="mark failed-mark" />
       <h3 class="heading type-title-medium">Couldn’t load films</h3>
       <p class="next cf-muted type-body-medium">The server didn’t answer.</p>
-      <Button tone="ghost" icon="retry" v-bind="controlState(state)" @press="emit('act')">Retry</Button>
+      <Button tone="text" icon="retry" v-bind="controlState(state)" @press="emit('act')">Retry</Button>
     </template>
   </div>
 </template>

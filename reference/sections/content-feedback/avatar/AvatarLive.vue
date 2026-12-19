@@ -17,7 +17,7 @@ defineExpose({ replay: () => (detailed.value = !detailed.value) });
 <template>
   <div class="avatar-live">
     <AvatarPicture v-model:selected="selected" :shape="detailed ? 'tile-56' : 'row-36'" content="image" :scene="scene" />
-    <Button tone="ghost" icon="retry" @press="replacePicture">Replace picture</Button>
+    <Button tone="text" icon="retry" @press="replacePicture">Replace picture</Button>
   </div>
 </template>
 

@@ -13,7 +13,7 @@ defineExpose({ replay: demo.replay });
 
 <template>
   <div ref="live" class="ai-live-button" @pointerdown="demo.takeOver" @keydown="demo.takeOver">
-    <Button tone="primary" icon="check" raised :look="demo.look.value" @press="saves += 1">Save</Button>
+    <Button tone="filled" icon="check" :look="demo.look.value" @press="saves += 1">Save</Button>
     <p class="outcome type-body-medium" role="status">{{ outcome }}</p>
   </div>
 </template>
