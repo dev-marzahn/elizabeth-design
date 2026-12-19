@@ -28,15 +28,20 @@ const emit = defineEmits<{ dismiss: [] }>();
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-8) var(--space-12);
-  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+  padding: var(--space-8) var(--space-16);
   border: var(--hairline) solid var(--border);
   border-radius: var(--radius-brand);
   background-color: var(--surface);
   color: var(--text-muted);
+  text-align: start;
   transition:
     background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     border-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
+}
+
+.note:has(> .rp-button:last-child) {
+  padding-inline-end: var(--space-8);
 }
 
 .cf-tone-danger.note {
@@ -50,7 +55,8 @@ const emit = defineEmits<{ dismiss: [] }>();
 }
 
 .sentence {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  min-inline-size: calc(var(--space-32) * 4);
   margin: 0;
   padding-block: var(--space-6);
 }
