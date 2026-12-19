@@ -194,6 +194,18 @@ A custom property the page declares itself, such as `--inset: var(--space-8)`, c
 
 Each failure names the file, the token path or the pair and its ratio. To fix drift, run `bun run generate`; never edit `dist/` by hand. `bun scripts/check.ts <directory>` and `bun scripts/generate.ts <directory>` run against another directory laid out the same way, such as a test fixture.
 
+### Browser layout check
+
+`bun run check` does not measure browser layout. Use a mouse or trackpad as the primary pointer. With a coarse pointer the browser check skips the dense layout and tests the touch layout instead.
+
+Run `bun run reference`, open the address it prints and run this in the browser console:
+
+```js
+await (await import("/src/layout.test.js")).checkLayout()
+```
+
+The check looks for horizontal page scroll across the catalogue. It selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. In both left-to-right and right-to-left text, it checks that each slider sample fits the width of its cell and that the pressed value bubble stays between the sample's left and right edges and below the amount row.
+
 ### The token guard
 
 The guard reads `<style>` blocks and CSS files, `style` attributes, size and colour attributes such as `width` and `fill`, bound attributes such as `:style`, and the strings and numbers in scripts. Each failure is one line, `file:line: message`, under the check's heading:
