@@ -39,7 +39,7 @@ onMounted(revealSelection);
           <ListRow :row="item" :selected="item.id === selectedId" @select="emit('select', item.id)" />
         </li>
       </ul>
-      <p v-if="!shown.length" class="none type-body-medium">No sources match.</p>
+      <p v-if="!shown.length" class="none type-body-medium">Nothing matches “{{ query }}”.</p>
     </div>
     <p class="hint type-label-small">{{ shown.length }} of {{ items.length }} sources</p>
   </div>

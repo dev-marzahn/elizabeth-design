@@ -111,7 +111,7 @@ Use circles of 48 or 36 in rows and a rounded 56-unit tile in detail. For missin
 
 ### Skeleton, ListSkeleton, EmptyState
 
-Wait 300 ms before showing static placeholders matching the content footprint. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
+Wait 300 ms before showing static placeholders matching the content footprint. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Inside a list, sheet or pane, show the line `Nothing matches “query”.` in place of the rows instead. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry carrying the retry icon; a Note offers the text Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
 
 ### CopyButton, CodeBlock
 

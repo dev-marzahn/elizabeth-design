@@ -29,8 +29,8 @@ const query = defineModel<string>("query", { default: "" });
     <SearchInput v-if="scope" v-model="query" class="bleed" :scope="scope" />
     <p v-if="status === 'loading'" class="in-place type-body-medium" role="status"><ProgressArc /> Loading choices</p>
     <div v-else-if="status === 'failed'" class="in-place" role="status">
-      <p class="type-body-medium">Couldn't load the choices.</p>
-      <Button tone="tonal" @press="$emit('retry')">Retry</Button>
+      <p class="type-body-medium">Couldn’t load the choices.</p>
+      <Button tone="tonal" icon="retry" @press="$emit('retry')">Retry</Button>
     </div>
     <div v-else class="results">
       <Reveal class="fast" :open="status === 'empty'">
