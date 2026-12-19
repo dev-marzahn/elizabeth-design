@@ -30,9 +30,10 @@ defineProps({
     :aria-expanded="picker ? expanded : undefined"
     :disabled="disabled"
   >
+    <span class="rp-state-layer" />
     <Icon :name="icon" size="inline" :filled="on" />
     <span>{{ label }}</span>
-    <Icon v-if="picker" name="expand" size="inline" />
+    <Icon v-if="picker" name="expand" size="inline" class="arrow" :class="{ turned: expanded }" />
   </button>
 </template>
 
@@ -43,6 +44,7 @@ defineProps({
   flex: none;
   align-items: center;
   gap: var(--space-6);
+  isolation: isolate;
   block-size: var(--control-visual);
   padding-inline: var(--space-12);
   border: var(--hairline) solid var(--border-strong);
@@ -58,18 +60,16 @@ defineProps({
 }
 
 .ai-filter-chip.on {
-  border-color: var(--accent-ring);
+  border-color: transparent;
   background-color: var(--accent-soft);
   color: var(--accent-text);
 }
 
-.ai-filter-chip:hover,
-.ai-filter-chip.is-hover {
-  background-color: var(--surface-2);
+.arrow {
+  transition: rotate var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
 }
 
-.ai-filter-chip:active,
-.ai-filter-chip.is-pressed {
-  background-color: var(--surface-3);
+.arrow.turned {
+  rotate: 0.5turn;
 }
 </style>

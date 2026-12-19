@@ -115,15 +115,9 @@ function replay(): void {
 }
 
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  justify-items: start;
   gap: var(--space-16);
-}
-
-[data-density="touch"] .controls {
-  justify-content: space-between;
-  gap: var(--space-8);
 }
 
 .heading, .copy, .controls {
