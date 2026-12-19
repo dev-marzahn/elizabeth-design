@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { springDuration } from "../../../parts/motion.ts";
 import Segmented from "../../../parts/Segmented.vue";
 import { workbenchItems } from "./items.ts";
 import WorkbenchFrame, { type WorkbenchLayout } from "./WorkbenchFrame.vue";
@@ -17,8 +18,17 @@ function pick(id: number): void {
   showDetail.value = true;
 }
 
-function replay(): void {
+function moveSelectionOutOfSight(): void {
   selectedId.value = selectedId.value === last.id ? first.id : last.id;
+}
+
+function replay(): void {
+  if (layout.value === "wide" || !showDetail.value) {
+    moveSelectionOutOfSight();
+    return;
+  }
+  showDetail.value = false;
+  setTimeout(moveSelectionOutOfSight, springDuration("spatial", "slow"));
 }
 
 defineExpose({ replay });
@@ -37,6 +47,7 @@ defineExpose({ replay });
 .live-workbench {
   display: grid;
   gap: var(--space-12);
+  inline-size: calc(var(--space-32) * 24);
   min-inline-size: 0;
   max-inline-size: 100%;
 }

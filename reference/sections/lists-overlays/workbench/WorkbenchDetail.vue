@@ -3,11 +3,12 @@ import { onMounted, ref } from "vue";
 import BackButton from "../../../parts/BackButton.vue";
 import Button from "../../../parts/Button.vue";
 import Icon from "../../../parts/Icon.vue";
+import IconButton from "../../../parts/IconButton.vue";
 import { moveFrom, restartTransition } from "../../../parts/motion.ts";
 import type { WorkbenchItem } from "./items.ts";
 import { injectNameHandOff } from "./nameHandOff.ts";
 
-defineProps<{ item: WorkbenchItem | null; withBack: boolean }>();
+defineProps<{ item: WorkbenchItem | null; narrow: boolean }>();
 defineEmits<{ back: [] }>();
 const takeNameFrom = injectNameHandOff();
 const name = ref<HTMLElement | null>(null);
@@ -30,8 +31,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="detail">
-    <BackButton v-if="withBack" class="back" destination="Sources" @click="$emit('back')" />
+  <div class="detail" :class="{ empty: !item }">
+    <BackButton v-if="narrow" class="back" destination="Sources" @click="$emit('back')" />
     <template v-if="item">
       <header class="header">
         <span class="tile type-title-large" aria-hidden="true">{{ item.name.charAt(0) }}</span>
@@ -39,15 +40,14 @@ onMounted(() => {
           <h4 ref="name" class="name type-headline-small">{{ item.name }}</h4>
           <p class="meta type-body-medium">{{ item.meta }}</p>
         </div>
-        <div class="actions">
-          <Button tone="outlined">Edit</Button>
-        </div>
+        <IconButton v-if="narrow" icon="edit" label="Edit" />
+        <Button v-else tone="outlined">Edit</Button>
       </header>
       <p ref="body" class="body type-body-large">{{ item.body }}</p>
     </template>
     <div v-else class="overview">
-      <Icon name="folder" />
-      <p class="type-title-medium">Pick a source</p>
+      <Icon name="folder" class="mark" />
+      <h4 class="heading type-title-medium">Pick a source</h4>
       <p class="hint type-body-medium">Its details open here.</p>
     </div>
   </div>
@@ -110,20 +110,23 @@ onMounted(() => {
   translate: 0 var(--space-16);
 }
 
+.detail.empty {
+  align-content: center;
+}
+
 .overview {
   display: grid;
   justify-items: center;
-  gap: var(--space-4);
-  padding-block: var(--space-32);
-  color: var(--text-muted);
+  gap: var(--space-8);
   text-align: center;
 }
 
-.overview p {
-  margin: 0;
+.mark {
+  color: var(--text-muted);
 }
 
-.overview .type-title-medium {
+.heading {
+  margin: 0;
   color: var(--text);
 }
 </style>

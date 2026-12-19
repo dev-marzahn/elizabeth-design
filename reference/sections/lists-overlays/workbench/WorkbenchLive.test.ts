@@ -11,7 +11,7 @@ test("arrow keys in the pane neither move the selection nor open a source", asyn
   for (const row of live.findAll(".rows button").slice(0, 2)) await row.trigger("keydown", { key: "ArrowDown" });
 
   expect(live.findAll(".rows [aria-pressed='true']")).toHaveLength(0);
-  expect(live.find(".detail h4").exists()).toBe(false);
+  expect(live.find(".detail header").exists()).toBe(false);
   expect(document.activeElement).toBe(search.element);
   live.unmount();
 });

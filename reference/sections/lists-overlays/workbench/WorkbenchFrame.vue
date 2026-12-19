@@ -29,13 +29,13 @@ function pick(id: number, nameFrom: DOMRect): void {
       <WorkbenchPane class="side" :items="workbenchItems" :selected-id="selectedId" @select="pick" />
       <div class="canvas">
         <Transition name="lo-swap">
-          <WorkbenchDetail :key="selectedId ?? 'overview'" class="layer" :item="selected" :with-back="false" />
+          <WorkbenchDetail :key="selectedId ?? 'overview'" class="layer" :item="selected" :narrow="false" />
         </Transition>
       </div>
     </template>
     <div v-else class="canvas">
       <Transition :name="direction">
-        <WorkbenchDetail v-if="showDetail" key="detail" class="layer" :item="selected" with-back @back="emit('back')" />
+        <WorkbenchDetail v-if="showDetail" key="detail" class="layer" :item="selected" narrow @back="emit('back')" />
         <WorkbenchPane v-else key="list" class="layer" :items="workbenchItems" :selected-id="selectedId" @select="pick" />
       </Transition>
     </div>
@@ -55,6 +55,7 @@ function pick(id: number, nameFrom: DOMRect): void {
 }
 
 .wide {
+  inline-size: 100%;
   grid-template-columns: var(--list-pane) minmax(0, 1fr);
 }
 

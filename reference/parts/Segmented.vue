@@ -6,6 +6,7 @@ import { motionReduced } from "./motion.ts";
 const props = withDefaults(
   defineProps<{
     caption: string;
+    captionHidden?: boolean;
     options: readonly Value[];
     labels?: Readonly<Record<Value, string>>;
     arrangement?: "scroll" | "beside" | "fill";
@@ -101,7 +102,7 @@ function step(event: KeyboardEvent): void {
 
 <template>
   <div class="segmented" :class="arrangement">
-    <span :id="captionId" class="caption type-label-medium">{{ caption }}</span>
+    <span :id="captionId" class="caption type-label-medium" :class="{ 'rp-visually-hidden': captionHidden }">{{ caption }}</span>
     <div ref="scroller" class="scroller">
       <div
         ref="track"
