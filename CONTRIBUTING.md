@@ -34,7 +34,7 @@ Each app's theme is `shared.json`, its mode's file and its own accent file for t
 
 ## Add or change a token
 
-1. Pick the file from the layout above. A colour that is the same for both apps goes in `light.json` and `dark.json`, with a value in each. An accent colour goes in all four accent files. An app's file holds only the `accent` group of colours and shadows. Its group prefix belongs to the source, not the public names: `accent.accent` becomes `accent`, `accent.shadow.warm` becomes `shadow.warm`. Use source paths in aliases and public names in contrast pairs. All themes must have the same paths and types.
+1. Pick the file from the layout above. A colour that is the same for both apps goes in `light.json` and `dark.json`, with a value in each. An accent colour goes in all four accent files. An app's file holds only the `accent` group of colours and shadows. Its group prefix belongs to the source, not the public names: `accent.accent` becomes `accent`, `accent.accent-chip` becomes `accent-chip`. Use source paths in aliases and public names in contrast pairs. All themes must have the same paths and types.
 2. Give every token a `$type`. Start paths with a letter and use ASCII letters, digits and hyphens within each segment. For example, add this property alongside `text` in **both** `tokens/light.json` and `tokens/dark.json`, keeping the existing tokens:
 
    ```json
@@ -43,7 +43,7 @@ Each app's theme is `shared.json`, its mode's file and its own accent file for t
    }
    ```
 
-   To reuse another token's value, write its path in braces as the value: `"$value": "{text.primary}"`. Both tokens must have the same `$type`. Shared aliases can only reference shared tokens. Mode aliases can reference shared tokens or tokens in the same mode file. Only accent files can reference accent colours.
+   To reuse another token's value, write its path in braces as the value: `"$value": "{radius.brand}"`. Both tokens must have the same `$type`. Shared aliases can only reference shared tokens. Mode aliases can reference shared tokens or tokens in the same mode file. Only accent files can reference accent colours.
 
    A neutral colour or shadow is written once, with Regent's value, and marked `"$extensions": { "elizabeth-design": { "neutral": true } }`. Every other app gets it with its chroma scaled to that app's accent: warmth is the cosine of the accent's OKLCH hue minus 75°, and the share kept is 1 − (Regent's warmth − the app's warmth) / 2 for that mode. Lightness and hue stay; a colour with chroma under 0.0005 passes through. Neutrals in `shared.json` use the light share. Mark the original token in a shared or mode file, never an alias.
 3. If the token is a text or control colour, add every background it appears on to `tokens/contrast.json`:
@@ -115,19 +115,43 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 | `Button.vue` | A text button: a `tone` and a `size` from `buttons.ts`, a `shape`, an optional trailing `icon`, `busy`, `disabled`, a `lead` slot before the label, and a `press` event |
 | `IconButton.vue` | A button with only an icon: `icon` and `label` (its accessible name and tooltip), `tone`, `size`, `shape`, a `width` of `narrow`, `uniform` or `wide`, `on` for a toggle drawn filled, `disabled`, and a slot that replaces the icon |
 | `BackButton.vue` | A text-tone Button showing a back icon and its `destination`, with "Back to" the destination as its accessible name, or a back IconButton without one |
+| `AddButton.vue` | The full-width row with a dashed edge, a plus icon and its slot as the label, for adding an item to a list: a `size` from `buttons.ts`, `disabled`, and a `press` event |
+| `Avatar.vue` | The avatar circle with an optional `initial`, or a picture in its slot. Its `shape` is `row`, which follows the page's density; `row-touch` or `row-dense`, which keep one density's size; or `tile`, the larger square image tile with rounded corners |
+| `Choice.vue` | A switch, checkbox or radio with its label: a `kind`, a `value` of `off`, `on` or `mixed`, `label`, `name`, `icons` for the switch, `invalid`, `disabled`, and a `change` event with the new checked state. `flush` drops its own inline padding, for a choice that lines up with the content beside it |
 | `SwitchMark.vue` | The switch's track and thumb, drawn from `on`, with optional `icons`, and with `standalone` its own state layer and focus ring for a row that does not react itself; the thumb grows while its `rp-control` is pressed and greys while it is disabled |
 | `Icon.vue`, `icons.ts` | One icon by `name` from the glyph table `iconPaths` in `icons.ts`, at `default`, `small` or `inline` size, `filled` where the glyph has a closed shape; to add a glyph, add its paths to the table |
 | `ProgressArc.vue` | The open ring a busy control shows in place of its icon |
-| `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` shown above it that names the group, optional `labels`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
+| `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` shown above it that names the group (`captionHidden` keeps it for screen readers only, where the options' labels already make the group plain), optional `labels`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
 | `TextInput.vue` | A field box with its input: a `kind` of `single`, `search`, `multiline`, `masked` or `read-only`; its class and style go on the box, every other attribute on the input |
-| `SearchInput.vue`, `search.ts`, `Kbd.vue` | The search field with its scope hint ("Search 12 notes"), clear button and keyboard shortcut |
+| `SearchInput.vue`, `search.ts`, `Kbd.vue`, `keys.ts` | The search field with its scope hint ("Search 12 notes"), clear button and keyboard shortcut. `Kbd.vue` shows a shortcut's `keys`; `keys.ts` names modifier keys for screen readers and `aria-keyshortcuts`, and tells whether a key press matches a shortcut |
+| `OptionMenu.vue`, `OptionRow.vue` | A menu that picks one of its `options`, opening against its `anchor`, below or above as `placementOf` decides: `id`, `anchor`, `align` (`start` or `end`, passed to `placementOf`), `v-model:open` and `v-model:chosen`, and a `settle` event when the menu closes itself, on a pick or Escape, which callers wire to `returnFocus` from `useMenuTrigger`. Closing it through `open`, as the trigger does, fires no `settle`. Arrow keys, Home and End move, Enter or Space picks, and Escape closes. `OptionRow.vue` is one row of it, a `label` with an optional `detail` and a check while selected, also used on its own as a `button` through `tag` |
+| `menuTrigger.ts` | `useMenuTrigger`, for the control that opens an OptionMenu: the menu id, the trigger's `aria-haspopup`, `aria-expanded` and `aria-controls`, a toggle that returns focus to the trigger on close, the arrow keys that open it, and closing when focus leaves the `holder`. It takes whether there is anything to pick, and opens nothing while there isn't |
+| `StatusLabel.vue`, `StatusDot.vue`, `statuses.ts` | A status's dot and word, for its one prop, `status` (a `Status` from `statuses.ts`). `statuses.ts` lists the statuses and the tone each takes; `StatusDot.vue` is the dot alone on its tonal halo, `hollow` for a status with no tone, and reads its colours from an `rp-tone-*` class around it |
 | `Reveal.vue` | Opens and closes its slot from zero height, by `open`; `instant` skips the transition |
 | `buttons.ts` | The button tones, sizes and shapes, `hasContainer` and `carriesChip` for each tone, and `sizeRules`: the label type and icon sizes at each size |
 | `states.ts` | The state names and their `is-` classes: `controlState` and `interactionStates` turn a state into the `look` and `disabled` a part takes, `interactionFlags` and `hasFlag` read its classes, `named` looks up a sample's variant or state, and `comparison` and `grid` build a size for an entry's `sizes`, taking the samples' width last |
 | `press.ts` | `usePressDemo`: presses and releases a control for an entry's Replay |
-| `placement.ts` | `placementOf`: whether a menu opens below or above its anchor, and whether it lines up with the anchor's start or end edge, so it stays in the viewport in either text direction |
+| `placement.ts` | `placementOf`: whether a menu opens below or above its anchor, and whether it lines up with the anchor's start or end edge, so it stays in the viewport in either text direction. Its `align`, `start` by default, is the edge the menu prefers while it fits |
 | `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump` and `useShowAgain` to replay or skip a transition |
-| `parts.css` | The global `rp-` classes, loaded once by the page: `rp-control`, `rp-reach`, `rp-bare`, `rp-button`, `rp-state-layer`, `rp-fills`, `rp-field-box`, `rp-bare-input`, `rp-scroll-x`, `rp-visually-hidden`, `rp-jump`, `rp-reveal`, and the `rp-overlay`, `rp-fade` and `rp-fade-default` transitions |
+| `parts.css` | The global `rp-` classes, loaded once by the page, in the table below |
+
+| Class | Use it for |
+| --- | --- |
+| `rp-control` | Anything that reacts to the pointer or keyboard. It draws the focus ring on `:focus-visible` or `is-focus`, and dims and stops reacting while disabled. Add `on-inverse` for a control on an inverse surface, so the ring stays visible |
+| `rp-reach` | A control drawn smaller than the touch target: its hit area grows to the target |
+| `rp-bare` | A button or row that draws no border or background of its own |
+| `rp-button` | The shape of Button and IconButton; use those parts rather than the class |
+| `rp-state-layer` | An empty `span`, first inside an `rp-control`, that lays the content colour over the control on hover, focus and press. Use it for every hover, focus and pressed look. Add `nested` for a layer deeper inside the control, such as a checkbox's halo, that follows the control's state |
+| `rp-edged` | A control with its own border, such as AddButton or a filter chip: its state layer covers the border, and while disabled it keeps a faint edge and no fill |
+| `rp-self-drawn` | A control that draws its own focus ring and disabled look, such as Choice or a slider's rail: it drops the ring and dimming of `rp-control` |
+| `rp-field-box`, `rp-bare-input` | A field's filled box, with its hover layer, focus edge and invalid colours from `aria-invalid`, and the borderless input inside it |
+| `rp-menu`, `rp-menu-row` | A menu's surface, and one row in it, which shows as selected while `aria-selected` or `aria-checked` is true. OptionMenu and OptionRow draw both |
+| `rp-tone-*` | The colours of a status tone: `success`, `warning`, `info`, `paused`, `danger` and `pending` set `--tone-soft` and `--tone-text`, `neutral` only `--tone-text`. StatusDot, StatusLabel, the status section's running line, tags and notes read them |
+| `rp-scroll-x` | Content that scrolls sideways by design, such as a CodeBlock's line |
+| `rp-visually-hidden` | Text only a screen reader reads |
+| `rp-jump` | Turns off every transition inside it; `jump` in `motion.ts` sets it |
+| `rp-reveal` | Content that opens and closes from zero height: the `Transition` or `TransitionGroup` name and the class on each item, which `Reveal.vue` sets for one slot. Add `fast` for the fast springs |
+| `rp-overlay`, `rp-fade`, `rp-fade-default` | `Transition` names: an overlay that grows in and fades, and a fade on the fast or the default spring |
 
 A part takes the state a sample freezes through its `look` prop (`is-hover`, `is-focus` or `is-pressed`) and its `disabled` prop, so a sample turns its `state` into both with `controlState` or a table built from `interactionStates`. Only the parts declare `rp-` classes; a section uses them and names its own classes without the prefix.
 
@@ -138,18 +162,14 @@ An entry (`Entry` in `reference/src/entry.ts`) is what the frame needs to show o
 | Field | What it is |
 | --- | --- |
 | `id` | The heading's id and the link target in the address (`#button`); unique across the page |
-| `name` | The heading |
+| `label` | The entry's link in the catalogue links, such as "Buttons" |
+| `name` | The heading, such as "Button" |
 | `rule` | The catalogue rule, in one or two sentences |
 | `sample` | A component that draws one cell. It gets `size`, `variant` and `state` as string props and must show that state without being touched |
 | `sizes` | One comparison grid per size: a `title`, its `variants` (rows), `states` (columns) and the samples' `width`. `sharedStates` in `entry.ts` holds the catalogue's six: Rest, Hover, Focus, Pressed, Disabled, Loading. `width` is required: `"fixed"` keeps each sample at its own size, centred in its cell, and `"own"` stretches it to fill its column, no narrower than `space-32` × 5 |
 | `live` | Optional: a working copy, with a `prompt` (its heading), an `instruction`, the `component` and `replayable` (`true` or `false`). With `replayable: true` the frame shows a Replay button, and the component must expose `replay()` (`defineExpose({ replay })`); without it, pressing Replay throws an error naming the entry. The optional `containsPanel: true` drops the frame's own panel for a component that draws one |
 
-Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A sample stops fitting when it reaches past its cell or the grid's edge, when the component it draws reaches past the sample, or when it cuts off content: an element inside it whose horizontal overflow is not `visible`, such as an ellipsised name, holds content wider than itself. Two classes from `reference/parts/parts.css` exempt an element and everything inside it from counting as cut off:
-
-- `rp-scroll-x`, for content that scrolls sideways by design, such as a CodeBlock's line;
-- `rp-visually-hidden`, for text only a screen reader reads.
-
-A scroller without `rp-scroll-x` counts as cutting off its content.
+Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A sample stops fitting when it reaches past its cell or the grid's edge, when the component it draws reaches past the sample, or when it cuts off content: an element inside it whose horizontal overflow is not `visible`, such as an ellipsised name, holds content wider than itself. An element with `rp-scroll-x` or `rp-visually-hidden` (in the class table above), and everything inside it, never counts as cut off. A scroller without `rp-scroll-x` counts as cutting off its content.
 
 ### Values on the page
 
