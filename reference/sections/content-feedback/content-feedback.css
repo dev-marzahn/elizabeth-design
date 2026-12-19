@@ -46,26 +46,31 @@
 }
 
 .cf-tone-success {
-  --tone-core: var(--success);
+  --tone-soft: var(--success-soft);
   --tone-text: var(--success-text);
 }
 
 .cf-tone-warning {
-  --tone-core: var(--warning);
+  --tone-soft: var(--warning-soft);
   --tone-text: var(--warning-text);
 }
 
 .cf-tone-info {
-  --tone-core: var(--info);
+  --tone-soft: var(--info-soft);
   --tone-text: var(--info-text);
 }
 
 .cf-tone-paused {
-  --tone-core: var(--paused);
+  --tone-soft: var(--paused-soft);
   --tone-text: var(--paused-text);
 }
 
 .cf-tone-danger {
-  --tone-core: var(--danger);
+  --tone-soft: var(--danger-soft);
   --tone-text: var(--danger-text);
+}
+
+.cf-tone-pending {
+  --tone-soft: var(--accent-soft);
+  --tone-text: var(--accent-text);
 }

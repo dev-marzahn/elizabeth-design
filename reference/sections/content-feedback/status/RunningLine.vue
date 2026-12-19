@@ -20,13 +20,15 @@
   place-items: center;
   inline-size: var(--space-14);
   block-size: var(--space-14);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
 }
 
 .dot {
   inline-size: var(--space-8);
   block-size: var(--space-8);
   border-radius: var(--radius-pill);
-  background-color: var(--accent);
+  background-color: var(--accent-text);
 }
 
 .verb {

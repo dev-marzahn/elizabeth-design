@@ -83,7 +83,7 @@ export default [
       {
         id: "status-label",
         name: "StatusDot, StatusLabel, RunningLine",
-        rule: "Every dot comes with words in the matching -text colour. Unconfigured is a hollow ring, pending a static accent dot with a halo, and nothing pulses.",
+        rule: "Every dot is solid in its -text colour on a halo in its -soft colour and comes with words in the same -text colour. Unconfigured is a hollow ring without a halo, and nothing pulses.",
         sample: StatusSample,
         sizes: [
           { title: "StatusLabel", variants: statuses, states: rest, width: "own" },

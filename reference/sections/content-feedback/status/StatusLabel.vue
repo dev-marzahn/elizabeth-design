@@ -25,6 +25,7 @@ defineProps({ status: { type: String as PropType<Status>, required: true } });
   inline-size: var(--space-14);
   block-size: var(--space-14);
   border-radius: var(--radius-pill);
+  background-color: var(--tone-soft);
   transition: background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
@@ -32,7 +33,7 @@ defineProps({ status: { type: String as PropType<Status>, required: true } });
   inline-size: var(--space-8);
   block-size: var(--space-8);
   border-radius: var(--radius-pill);
-  background-color: var(--tone-core);
+  background-color: var(--tone-text);
   box-shadow: inset 0 0 0 var(--space-2) var(--tone-text);
   transition:
     background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
@@ -44,6 +45,10 @@ defineProps({ status: { type: String as PropType<Status>, required: true } });
   transition: color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
+.cf-tone-unconfigured .slot {
+  background-color: transparent;
+}
+
 .cf-tone-unconfigured .dot {
   background-color: transparent;
   box-shadow: inset 0 0 0 var(--space-2) var(--text-subtle);
@@ -51,18 +56,5 @@ defineProps({ status: { type: String as PropType<Status>, required: true } });
 
 .cf-tone-unconfigured .word {
   color: var(--text-muted);
-}
-
-.cf-tone-pending .slot {
-  background-color: var(--accent-soft);
-}
-
-.cf-tone-pending .dot {
-  background-color: var(--accent);
-  box-shadow: none;
-}
-
-.cf-tone-pending .word {
-  color: var(--accent-text);
 }
 </style>

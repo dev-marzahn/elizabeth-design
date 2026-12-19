@@ -120,7 +120,7 @@
   "success": {
     "$type": "color",
     "$value": { "colorSpace": "srgb", "components": [0.0627, 0.7255, 0.5059], "hex": "#10b981" },
-    "$description": "Working: a decorative core inside a success-text perimeter"
+    "$description": "Working, as decorative fills"
   },
   "success-text": {
     "$type": "color",
@@ -130,7 +130,7 @@
   "warning": {
     "$type": "color",
     "$value": { "colorSpace": "srgb", "components": [0.9608, 0.6196, 0.0431], "hex": "#f59e0b" },
-    "$description": "Degraded: a decorative core inside a warning-text perimeter"
+    "$description": "Degraded, as decorative fills"
   },
   "warning-text": {
     "$type": "color",
@@ -140,7 +140,7 @@
   "info": {
     "$type": "color",
     "$value": { "colorSpace": "srgb", "components": [0.0549, 0.6471, 0.9137], "hex": "#0ea5e9" },
-    "$description": "Ready: a decorative core inside an info-text perimeter"
+    "$description": "Ready, as decorative fills"
   },
   "info-text": {
     "$type": "color",
@@ -148,6 +148,22 @@
     "$description": "Ready, as words and meaningful symbols"
   },
   "paused-text": { "$type": "color", "$value": "{text-muted}", "$description": "Turned off, as words and meaningful symbols" },
+  "success-soft": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.0824, 0.1608, 0.1216], "hex": "#15291f" },
+    "$description": "Working halo behind a status mark"
+  },
+  "warning-soft": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.1804, 0.1412, 0.0706], "hex": "#2e2412" },
+    "$description": "Degraded halo behind a status mark"
+  },
+  "info-soft": {
+    "$type": "color",
+    "$value": { "colorSpace": "srgb", "components": [0.0745, 0.1451, 0.1843], "hex": "#13252f" },
+    "$description": "Ready halo behind a status mark"
+  },
+  "paused-soft": { "$type": "color", "$value": "{surface-3}", "$description": "Turned-off halo behind a status mark" },
   "danger": {
     "$type": "color",
     "$value": { "colorSpace": "srgb", "components": [0.949, 0.6549, 0.6314], "hex": "#f2a7a1" },

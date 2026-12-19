@@ -95,7 +95,7 @@ Use Tag for a compact fact on `surface-2`, with optional mono text or a named st
 
 ### StatusDot, StatusLabel, RunningLine
 
-Pair each dot with words. Map working to success, degraded to warning, failure to danger, paused to paused and ready to info. Use the matching `-text` colour for meaningful marks and labels. Draw unconfigured as a hollow `text-subtle` ring and pending as a static `accent` dot with halo. RunningLine uses an 8-unit dot in a 14-unit slot and an `accent-text` verb. Change status colours and fade marks with `effects.fast`. No decorative pulse.
+Pair each dot with words. Map working to success, degraded to warning, failure to danger, paused to paused, ready to info and pending to the accent. Draw each mark as a solid 8-unit dot in the matching `-text` colour on a 14-unit halo in the matching `-soft` colour, and set the label in the same `-text` colour. Draw unconfigured as a hollow `text-subtle` ring without a halo. RunningLine uses the pending mark and an `accent-text` verb. Change status colours and fade marks with `effects.fast`. No decorative pulse.
 
 ### StatGrid, InlineStat, LiveNumber
 

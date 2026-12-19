@@ -40,7 +40,7 @@ Keep `fixed`, `fixed-dim`, `on-fixed` and `on-fixed-variant` unchanged across mo
 
 ### Status and contrast
 
-Use `success`, `warning`, `info` and `paused` as decorative cores with a 2-unit perimeter in the matching `-text` colour. Use `success-text`, `warning-text`, `info-text` and `paused-text` for meaningful symbols and words. Use `danger-text` for errors, `danger-soft` and `danger-border` for failure panels, `on-danger` on `danger`, and `on-danger-container` on `danger-container` for tonal destructive actions. Use `on-accent-container` on `accent-container` for tonal actions. For picture labels use `on-avatar` over `picture-shade` at 55–72%.
+Use `success`, `warning`, `info` and `paused` only as decorative fills. Use `success-text`, `warning-text`, `info-text` and `paused-text` for meaningful symbols and words, and `success-soft`, `warning-soft`, `info-soft` and `paused-soft` for the halo behind a status mark. Use `danger-text` for errors, `danger-soft` and `danger-border` for failure panels, `on-danger` on `danger`, and `on-danger-container` on `danger-container` for tonal destructive actions. Use `on-accent-container` on `accent-container` for tonal actions. For picture labels use `on-avatar` over `picture-shade` at 55–72%.
 
 Check every new pair in all four themes, including intermediate states. Require 4.5:1 for text and 3:1 for controls, graphics and focus before rounding ratios. For chip icons, composite the chip over the actual button fill in sRGB and round channels to 8 bits before computing luminance. Apply alpha to the named colour, not the whole control. Decorative borders, shadows, halos, scrims and disabled content carry no contrast guarantee. Give controls and states a visible cue that does.
 
