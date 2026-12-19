@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import ExpandablePanel from "./ExpandablePanel.vue";
 import LiftPanel from "./LiftPanel.vue";
 import { useShowAgain } from "../../../parts/motion.ts";
 
 const { shown, instant, showAgain } = useShowAgain();
+const fillsRow = ref(shown.value);
 
 defineExpose({ replay: showAgain });
 </script>
@@ -11,7 +13,14 @@ defineExpose({ replay: showAgain });
 <template>
   <div class="panels">
     <LiftPanel />
-    <ExpandablePanel :class="{ 'row-height': shown }" :open="shown" :instant="instant" @toggle="shown = !shown" />
+    <ExpandablePanel
+      :class="{ 'fills-row': fillsRow }"
+      :open="shown"
+      :instant="instant"
+      @toggle="shown = !shown"
+      @opened="fillsRow = true"
+      @closing="fillsRow = false"
+    />
   </div>
 </template>
 
@@ -25,7 +34,7 @@ defineExpose({ replay: showAgain });
   max-inline-size: 100%;
 }
 
-.row-height {
+.fills-row {
   align-self: stretch;
 }
 </style>

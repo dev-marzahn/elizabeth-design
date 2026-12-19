@@ -9,7 +9,7 @@ defineProps({
   instant: { type: Boolean, default: false },
   headerState: { type: String as PropType<PressableState>, default: "Rest" },
 });
-const emit = defineEmits<{ toggle: [] }>();
+const emit = defineEmits<{ toggle: []; opened: []; closing: [] }>();
 </script>
 
 <template>
@@ -17,7 +17,7 @@ const emit = defineEmits<{ toggle: [] }>();
     <ExpandHeader :open="open" :state="headerState" @toggle="emit('toggle')">
       <span class="type-title-medium">Downloads</span>
     </ExpandHeader>
-    <Reveal :open="open" :instant="instant">
+    <Reveal :open="open" :instant="instant" @opened="emit('opened')" @closing="emit('closing')">
       <p class="body type-body-medium">Three films wait for Wi-Fi. The next starts when this one ends.</p>
     </Reveal>
   </section>
