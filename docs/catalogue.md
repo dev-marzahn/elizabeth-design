@@ -69,7 +69,9 @@ Show the label, minimum, maximum and editable actual value with units. Keep out-
 
 ### SearchInput, Kbd
 
-Show a search icon and pluralised scope hint. Follow Input for focus. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. Set Kbd as a static mono shortcut hint on sunken fill.
+Follow the Material 3 search bar: a `pill`-shaped Input without a label, the same height, fill, hover and focus as the Field, a `text` search icon and a pluralised scope hint as the placeholder. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. A shown shortcut works: pressing it outside a text field focuses the search, and the field names it in `aria-keyshortcuts`. The shortcut hint fades out while the field has focus.
+
+Set Kbd as a static mono shortcut hint on sunken fill, each key at least as wide as it is tall. Modifier symbols use the UI font and carry their spoken name (Command, Control, Option, Shift).
 
 ### Segmented, FilterChip
 

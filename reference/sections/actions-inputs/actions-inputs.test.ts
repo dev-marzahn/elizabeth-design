@@ -3,6 +3,7 @@ import { afterEach, expect, test, vi } from "vite-plus/test";
 import { nextTick } from "vue";
 import ButtonLive from "./button/ButtonLive.vue";
 import Select from "./field/Select.vue";
+import { ariaShortcut, pressesShortcut, spokenKey } from "../../parts/keys.ts";
 import { placementFacing, type Box } from "../../parts/placement.ts";
 import SearchInput from "../../parts/SearchInput.vue";
 import { projects } from "./search/scope.ts";
@@ -120,6 +121,36 @@ test("Escape clears the search first and leaves it on the second press", async (
 
   await field.trigger("keydown", { key: "Escape" });
   expect(document.activeElement).not.toBe(field.element);
+});
+
+test("a search shortcut focuses the search from the page but types normally inside another field", async () => {
+  const search = mount(SearchInput, { props: { scope: projects, shortcut: ["/"] }, attachTo: document.body });
+  const field = search.get("input").element;
+  expect(field.getAttribute("aria-keyshortcuts")).toBe("/");
+
+  const other = document.body.appendChild(document.createElement("textarea"));
+  other.focus();
+  other.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true, cancelable: true }));
+  expect(document.activeElement).toBe(other);
+
+  other.blur();
+  const press = new KeyboardEvent("keydown", { key: "/", bubbles: true, cancelable: true });
+  document.body.dispatchEvent(press);
+  expect(document.activeElement).toBe(field);
+  expect(press.defaultPrevented).toBe(true);
+  await nextTick();
+  expect(search.find("kbd").exists()).toBe(false);
+});
+
+test("a chord shortcut needs its modifiers and names them for assistive technology", () => {
+  const chord = ["⌘", "K"];
+  expect(pressesShortcut(new KeyboardEvent("keydown", { key: "k", metaKey: true }), chord)).toBe(true);
+  expect(pressesShortcut(new KeyboardEvent("keydown", { key: "k" }), chord)).toBe(false);
+  expect(pressesShortcut(new KeyboardEvent("keydown", { key: "k", metaKey: true, ctrlKey: true }), chord)).toBe(false);
+  expect(pressesShortcut(new KeyboardEvent("keydown", { key: "/", shiftKey: true }), ["/"])).toBe(true);
+  expect(ariaShortcut(chord)).toBe("Meta+K");
+  expect(spokenKey("⌘")).toBe("Command");
+  expect(spokenKey("K")).toBeUndefined();
 });
 
 test("Select opens from the keyboard, moves with the arrows and returns focus on pick", async () => {

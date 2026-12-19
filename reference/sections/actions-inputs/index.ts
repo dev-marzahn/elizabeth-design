@@ -94,12 +94,12 @@ export default [
       {
         id: "search",
         name: "SearchInput, Kbd",
-        rule: "A search icon and a pluralised scope hint name what is searched. Clear fades in once there is text; Escape clears first, then leaves. Kbd is a static mono hint on the sunken fill.",
+        rule: "A pill-shaped field without a label: a search icon and a pluralised scope hint name what is searched. Clear fades in once there is text; Escape clears first, then leaves. The shortcut hint works from anywhere outside a text field and fades out while the field has focus. Kbd is a static mono hint on the sunken fill, with modifier symbols named for screen readers.",
         sample: SearchSample,
         sizes: [grid("SearchInput", searchVariants, typingStates, "own"), grid("Kbd", kbdVariants, kbdStates, "fixed")],
         live: {
           prompt: "Search projects",
-          instruction: "Type to filter and watch Clear fade in. Press Escape once to clear, again to leave the field.",
+          instruction: "Press / to jump into the search, type to filter and watch Clear fade in. Press Escape once to clear, again to leave the field.",
           component: SearchLive,
           replayable: false,
         },

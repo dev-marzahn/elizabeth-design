@@ -20,6 +20,8 @@ const scope = { ...projects, count: names.length };
 .ai-live-search {
   display: grid;
   gap: var(--space-8);
+  inline-size: calc(var(--space-32) * 10);
+  max-inline-size: 100%;
   min-inline-size: 0;
 }
 
