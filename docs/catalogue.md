@@ -53,7 +53,7 @@ Use AddButton to create the first or next item of a collection, such as an empty
 
 ### Switch, Checkbox, Radio
 
-Make the labelled row one target or label the standalone control. Only the control reacts to hover, focus and press: a round, `target`-sized state layer behind the mark or switch thumb, in `text` when off and the mark colour when on, and the focus ring around the mark or track. The row takes no fill and no ring. Off, use `text-subtle` outline and thumb on `surface-2`. On, use `accent` with an `accent-fg` mark or thumb. On selection move the thumb or scale the mark with `spatial.fast`. Use `effects.fast` for colour and mark opacity.
+Make the labelled row one target or label the standalone control. Only the control reacts to hover, focus and press: a round, `target`-sized state layer behind the mark or switch thumb, in `text` when off and the mark colour when on, and the focus ring around the mark or track. The row takes no fill and no ring. Off, draw the checkbox and radio outline in `text-muted` and the switch outline and thumb in `text-subtle`, on `surface-2`. On, use `accent` with an `accent-fg` mark or thumb. On selection move the thumb or scale the mark with `spatial.fast`. Use `effects.fast` for colour and mark opacity.
 
 | Control | Size | Detail |
 | --- | --- | --- |
@@ -139,7 +139,7 @@ Anchor to the trigger within the viewport. Expand and collapse Popover from its 
 
 ### Dialog, ConfirmDialog, Sheet, Drawer
 
-Use a centred prompt, bottom sheet, end drawer or standing panel. Pad each 24 and set its title in `headlineSmall`. A bottom sheet carries a 32 × 4 `text-subtle` handle and stays at most 640 wide, centred. An end drawer is 320 wide with `brand-lg` start corners; it and the standing panel close from a header close IconButton. Dismissive actions are text Buttons. Raise overlays above a `scrim` with `elev` except scrim-only sheets. On open and close, scale dialogs and standing panels with `spatial.default` and fade them with `effects.default`. Fade all scrims with `effects.default`. Slide sheets and drawers from their edge with `spatial.default`, including expansion and collapse. Actions use Button feedback.
+Use a centred prompt, bottom sheet, end drawer or standing panel. Pad each 24 and set its title in `headlineSmall`. A bottom sheet carries a 32 × 4 `text-subtle` handle and stays at most 640 wide, centred. Dialogs, sheets and the standing panel sit on `surface`. An end drawer is 320 wide on `bg-alt`, the standing-panel look, with `brand-lg` start corners; it and the standing panel close from a header IconButton labelled Close. Messages such as Note and Snackbar label theirs Dismiss. Dismissive actions are text Buttons. Raise overlays above a `scrim` with `elev` except scrim-only sheets. On open and close, scale dialogs and standing panels with `spatial.default` and fade them with `effects.default`. Fade all scrims with `effects.default`. Slide sheets and drawers from their edge with `spatial.default`, including expansion and collapse. Actions use Button feedback.
 
 Label by title. Trap focus in the top modal and restore it on close. Let Escape, Back or a scrim press dismiss only when safe. In ConfirmDialog focus Cancel first, use a primary or danger commit and lock dismissal during irreversible work.
 

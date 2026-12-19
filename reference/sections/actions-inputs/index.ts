@@ -74,7 +74,7 @@ export default [
         id: "choices",
         label: "Selection controls",
         name: "Switch, Checkbox, Radio",
-        rule: "The labelled row is one target, but only the control reacts: a round state layer behind the mark or thumb, and the focus ring around it. Off is a text-subtle outline on surface-2; on is accent with an accent-fg thumb or mark that moves or scales into place, and a pressed thumb grows. An invalid checkbox turns danger; disabled greys the mark rather than fading the accent.",
+        rule: "The labelled row is one target, but only the control reacts: a round state layer behind the mark or thumb, and the focus ring around it. Off is a text-muted outline on surface-2, text-subtle for the switch; on is accent with an accent-fg thumb or mark that moves or scales into place, and a pressed thumb grows. An invalid checkbox turns danger; disabled greys the mark rather than fading the accent.",
         sample: ChoiceSample,
         sizes: [grid("Choices", choiceVariants, interactionStates, "fixed")],
         live: {

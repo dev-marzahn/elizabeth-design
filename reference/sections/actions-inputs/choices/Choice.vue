@@ -52,7 +52,8 @@ function changed(event: Event): void {
 <style scoped>
 .choice {
   --mark-on: var(--accent);
-  --mark-off: var(--text-subtle);
+  --mark-off: var(--text-muted);
+  --mark-layer: var(--text);
   --mark-content: var(--accent-fg);
   --mark-rest: var(--surface-2);
   display: flex;
@@ -72,6 +73,7 @@ function changed(event: Event): void {
 .choice.invalid {
   --mark-on: var(--danger);
   --mark-off: var(--danger-text);
+  --mark-layer: var(--danger-text);
   --mark-content: var(--on-danger);
 }
 
@@ -102,7 +104,7 @@ function changed(event: Event): void {
   inline-size: var(--target);
   block-size: var(--target);
   border-radius: var(--radius-pill);
-  background-color: var(--mark-off);
+  background-color: var(--mark-layer);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
