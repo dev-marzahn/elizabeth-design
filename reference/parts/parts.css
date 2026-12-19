@@ -400,8 +400,9 @@
 }
 
 .rp-field {
-  --field-labelled: calc(var(--target-touch) + var(--space-4));
+  --field-labelled: calc(var(--target) + var(--space-8));
   --field-label-room: var(--type-body-small-line-height);
+  --field-edge: calc((var(--field-labelled) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
   position: relative;
   display: grid;
 }
@@ -436,7 +437,7 @@
 }
 
 .rp-field:is(:focus-within, :has(.is-focus), :has(.rp-field-box:not([data-empty]))) > .rp-field-label {
-  inset-block-start: calc((var(--field-labelled) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
+  inset-block-start: var(--field-edge);
   font-size: var(--type-body-small-size);
   line-height: var(--type-body-small-line-height);
 }

@@ -70,7 +70,7 @@ const inputAttrs = computed(() => {
 <style scoped>
 .multiline {
   align-items: start;
-  padding-block: var(--space-12);
+  padding-block: var(--field-edge, var(--space-12));
 }
 
 textarea {
