@@ -11,7 +11,7 @@ defineExpose({ replay: showAgain });
 <template>
   <div class="panels">
     <LiftPanel />
-    <ExpandablePanel :open="shown" :instant="instant" @toggle="shown = !shown" />
+    <ExpandablePanel :class="{ 'row-height': shown }" :open="shown" :instant="instant" @toggle="shown = !shown" />
   </div>
 </template>
 
@@ -19,8 +19,13 @@ defineExpose({ replay: showAgain });
 .panels {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-32) * 8), 1fr));
+  align-items: start;
   gap: var(--space-16);
   inline-size: calc(var(--space-32) * 17);
   max-inline-size: 100%;
+}
+
+.row-height {
+  align-self: stretch;
 }
 </style>
