@@ -7,7 +7,7 @@ import Segmented from "../../../parts/Segmented.vue";
 import { inScope, type WorkbenchItem, type WorkbenchScope, workbenchScopeLabels, workbenchScopes } from "./items.ts";
 
 const props = defineProps<{ items: readonly WorkbenchItem[]; selectedId: number | null }>();
-const emit = defineEmits<{ select: [id: number, nameFrom: DOMRect] }>();
+const emit = defineEmits<{ select: [id: number] }>();
 const query = ref("");
 const scope = ref<WorkbenchScope>("all");
 const scroller = ref<HTMLElement | null>(null);
@@ -36,7 +36,7 @@ onMounted(revealSelection);
     <div ref="scroller" class="scroller">
       <ul class="rows">
         <li v-for="item in shown" :key="item.id" :data-item="item.id">
-          <ListRow :row="item" :selected="item.id === selectedId" @select="emit('select', item.id, $event)" />
+          <ListRow :row="item" :selected="item.id === selectedId" @select="emit('select', item.id)" />
         </li>
       </ul>
       <p v-if="!shown.length" class="none type-body-medium">No sources match.</p>

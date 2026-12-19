@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import { workbenchItems } from "./items.ts";
-import { provideNameHandOff } from "./nameHandOff.ts";
 import WorkbenchDetail from "./WorkbenchDetail.vue";
 import WorkbenchPane from "./WorkbenchPane.vue";
 
@@ -9,34 +8,34 @@ export type WorkbenchLayout = "wide" | "narrow";
 
 const props = defineProps<{ layout: WorkbenchLayout; selectedId: number | null; showDetail: boolean }>();
 const emit = defineEmits<{ pick: [id: number]; back: [] }>();
-const handOffName = provideNameHandOff();
 const selected = computed(() => workbenchItems.find((item) => item.id === props.selectedId) ?? null);
-const direction = computed(() => (props.showDetail ? "lo-forward" : "lo-backward"));
+const pageAxis = computed(() => (props.showDetail ? "lo-forward" : "lo-backward"));
+const listAxis = ref<"lo-later" | "lo-earlier">("lo-later");
 
-function opensNewDetail(id: number): boolean {
-  return props.layout === "narrow" || id !== props.selectedId;
+function listPosition(id: number | null): number {
+  return workbenchItems.findIndex((item) => item.id === id);
 }
 
-function pick(id: number, nameFrom: DOMRect): void {
-  if (opensNewDetail(id)) handOffName(nameFrom);
-  emit("pick", id);
-}
+watch(
+  () => props.selectedId,
+  (next, previous) => (listAxis.value = listPosition(next) < listPosition(previous) ? "lo-earlier" : "lo-later"),
+);
 </script>
 
 <template>
   <div class="frame" :class="layout">
     <template v-if="layout === 'wide'">
-      <WorkbenchPane class="side" :items="workbenchItems" :selected-id="selectedId" @select="pick" />
+      <WorkbenchPane class="side" :items="workbenchItems" :selected-id="selectedId" @select="emit('pick', $event)" />
       <div class="canvas">
-        <Transition name="lo-swap">
+        <Transition :name="listAxis">
           <WorkbenchDetail :key="selectedId ?? 'overview'" class="layer" :item="selected" :narrow="false" />
         </Transition>
       </div>
     </template>
     <div v-else class="canvas">
-      <Transition :name="direction">
+      <Transition :name="pageAxis">
         <WorkbenchDetail v-if="showDetail" key="detail" class="layer" :item="selected" narrow @back="emit('back')" />
-        <WorkbenchPane v-else key="list" class="layer" :items="workbenchItems" :selected-id="selectedId" @select="pick" />
+        <WorkbenchPane v-else key="list" class="layer" :items="workbenchItems" :selected-id="selectedId" @select="emit('pick', $event)" />
       </Transition>
     </div>
   </div>
@@ -44,7 +43,8 @@ function pick(id: number, nameFrom: DOMRect): void {
 
 <style scoped>
 .frame {
-  --lo-ahead: 100%;
+  --lo-ahead: var(--space-32);
+  --lo-below: var(--space-24);
   display: grid;
   overflow: hidden;
   block-size: var(--lo-stage-workbench-block);
@@ -52,6 +52,10 @@ function pick(id: number, nameFrom: DOMRect): void {
   border-radius: var(--radius-brand-lg);
   background: var(--bg);
   text-align: start;
+}
+
+.frame:dir(rtl) {
+  --lo-ahead: calc(var(--space-32) * -1);
 }
 
 .wide {
@@ -79,30 +83,34 @@ function pick(id: number, nameFrom: DOMRect): void {
   min-block-size: 0;
 }
 
-.lo-swap-enter-active {
-  transition: opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing);
+.lo-later-enter-active,
+.lo-earlier-enter-active,
+.lo-forward-enter-active,
+.lo-backward-enter-active {
+  transition:
+    translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
+    opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing) var(--motion-effects-fast-duration);
 }
 
-.lo-swap-leave-active {
-  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+.lo-later-leave-active,
+.lo-earlier-leave-active,
+.lo-forward-leave-active,
+.lo-backward-leave-active {
+  transition:
+    translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
+    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
-.lo-swap-enter-from,
-.lo-swap-leave-to {
+.lo-later-enter-from,
+.lo-earlier-leave-to {
+  translate: 0 var(--lo-below);
   opacity: 0;
 }
 
-.frame:dir(rtl) {
-  --lo-ahead: -100%;
-}
-
-.lo-forward-enter-active,
-.lo-forward-leave-active,
-.lo-backward-enter-active,
-.lo-backward-leave-active {
-  transition:
-    translate var(--motion-spatial-slow-duration) var(--motion-spatial-slow-easing),
-    opacity var(--motion-effects-slow-duration) var(--motion-effects-slow-easing);
+.lo-later-leave-to,
+.lo-earlier-enter-from {
+  translate: 0 calc(var(--lo-below) * -1);
+  opacity: 0;
 }
 
 .lo-forward-enter-from,

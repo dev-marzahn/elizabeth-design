@@ -126,7 +126,7 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 | `states.ts` | The state names and their `is-` classes: `controlState` and `interactionStates` turn a state into the `look` and `disabled` a part takes, `interactionFlags` and `hasFlag` read its classes, `named` looks up a sample's variant or state, and `comparison` and `grid` build a size for an entry's `sizes`, taking the samples' width last |
 | `press.ts` | `usePressDemo`: presses and releases a control for an entry's Replay |
 | `placement.ts` | `placementOf`: whether a menu opens below or above its anchor, and whether it lines up with the anchor's start or end edge, so it stays in the viewport in either text direction |
-| `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump`, `restartTransition`, `moveFrom` and `useShowAgain` to replay or skip a transition |
+| `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump` and `useShowAgain` to replay or skip a transition |
 | `parts.css` | The global `rp-` classes, loaded once by the page: `rp-control`, `rp-reach`, `rp-bare`, `rp-button`, `rp-state-layer`, `rp-fills`, `rp-field-box`, `rp-bare-input`, `rp-scroll-x`, `rp-visually-hidden`, `rp-jump`, `rp-reveal`, and the `rp-overlay`, `rp-fade` and `rp-fade-default` transitions |
 
 A part takes the state a sample freezes through its `look` prop (`is-hover`, `is-focus` or `is-pressed`) and its `disabled` prop, so a sample turns its `state` into both with `controlState` or a table built from `interactionStates`. Only the parts declare `rp-` classes; a section uses them and names its own classes without the prefix.

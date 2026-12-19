@@ -56,19 +56,6 @@ export function jump(element: HTMLElement, change: () => void): Promise<void> {
   return changeHeld(heldByClass(element), change);
 }
 
-export function restartTransition(element: HTMLElement, from: () => void, to: () => void): Promise<void> {
-  return restartHeld(heldByClass(element), from, to);
-}
-
-export async function moveFrom(element: HTMLElement, origin: DOMRect): Promise<void> {
-  const target = element.getBoundingClientRect();
-  await restartTransition(
-    element,
-    () => (element.style.translate = `${origin.left - target.left}px ${origin.top - target.top}px`),
-    () => element.style.removeProperty("translate"),
-  );
-}
-
 export function useShowAgain() {
   const shown = ref(true);
   const instant = ref(false);

@@ -125,7 +125,7 @@ Label groups, allow a danger tone and omit empty groups. Keep rows at least 72 h
 
 ### WorkbenchList, WorkbenchDetail
 
-On wide layouts keep a 330-unit `pane` beside the flexible canvas. Scroll the selection into view with `spatial.default`. On narrow layouts show list or detail; Back restores the list. Allow search, scope and a hint footer. Before selection show an overview or EmptyState. Scroll the detail header’s tile, name, metadata and actions with content. Use `effects.fast` for row feedback. For a full-page change slide with `spatial.slow` and fade with `effects.slow`. Move the shared name and raise detail content with `spatial.default`. Within a pane fade outgoing content with `effects.fast` and incoming content with `effects.default`.
+On wide layouts keep a 330-unit `pane` beside the flexible canvas. Scroll the selection into view with `spatial.default`. On narrow layouts show list or detail; Back restores the list. Allow search, scope and a hint footer. Before selection show an overview or EmptyState. Scroll the detail header’s tile, name, metadata and actions with content. Use `effects.fast` for row feedback. Change the detail along a shared axis: the outgoing content fades with `effects.fast`, then the incoming content fades in with `effects.default`, both travelling a short distance with `spatial.default`. Beside the pane the axis is vertical and follows list order; for the narrow full-page change it is horizontal, forward to the detail and back to the list.
 
 ### TopBar, Rail, NavigationBar
 

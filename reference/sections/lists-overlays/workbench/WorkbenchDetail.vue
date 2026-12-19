@@ -1,33 +1,12 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
 import BackButton from "../../../parts/BackButton.vue";
 import Button from "../../../parts/Button.vue";
 import Icon from "../../../parts/Icon.vue";
 import IconButton from "../../../parts/IconButton.vue";
-import { moveFrom, restartTransition } from "../../../parts/motion.ts";
 import type { WorkbenchItem } from "./items.ts";
-import { injectNameHandOff } from "./nameHandOff.ts";
 
 defineProps<{ item: WorkbenchItem | null; narrow: boolean }>();
 defineEmits<{ back: [] }>();
-const takeNameFrom = injectNameHandOff();
-const name = ref<HTMLElement | null>(null);
-const body = ref<HTMLElement | null>(null);
-
-function raise(content: HTMLElement): void {
-  void restartTransition(
-    content,
-    () => content.classList.add("lowered"),
-    () => content.classList.remove("lowered"),
-  );
-}
-
-onMounted(() => {
-  const nameFrom = takeNameFrom();
-  if (!nameFrom) return;
-  if (name.value) void moveFrom(name.value, nameFrom);
-  if (body.value) raise(body.value);
-});
 </script>
 
 <template>
@@ -37,13 +16,13 @@ onMounted(() => {
       <header class="header">
         <span class="tile type-title-large" aria-hidden="true">{{ item.name.charAt(0) }}</span>
         <div class="identity">
-          <h4 ref="name" class="name type-headline-small">{{ item.name }}</h4>
+          <h4 class="name type-headline-small">{{ item.name }}</h4>
           <p class="meta type-body-medium">{{ item.meta }}</p>
         </div>
         <IconButton v-if="narrow" icon="edit" label="Edit" />
         <Button v-else tone="outlined">Edit</Button>
       </header>
-      <p ref="body" class="body type-body-large">{{ item.body }}</p>
+      <p class="body type-body-large">{{ item.body }}</p>
     </template>
     <div v-else class="overview">
       <Icon name="folder" class="mark" />
@@ -91,7 +70,6 @@ onMounted(() => {
 .name {
   margin: 0;
   font-family: var(--font-display);
-  transition: translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
 }
 
 .meta,
@@ -103,11 +81,6 @@ onMounted(() => {
 .body {
   margin: 0;
   font-family: var(--font-display);
-  transition: translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
-}
-
-.body.lowered {
-  translate: 0 var(--space-16);
 }
 
 .detail.empty {

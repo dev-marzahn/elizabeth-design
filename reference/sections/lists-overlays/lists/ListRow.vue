@@ -24,19 +24,13 @@ const props = withDefaults(
   }>(),
   { flags: () => [], selected: false, highlight: null, removable: false },
 );
-const emit = defineEmits<{ select: [nameFrom: DOMRect]; remove: []; highlightSettled: [] }>();
-const name = ref<HTMLElement | null>(null);
+const emit = defineEmits<{ select: []; remove: []; highlightSettled: [] }>();
 const main = ref<HTMLButtonElement | null>(null);
 
 const classes = computed(() => [
   ...props.flags,
   { "is-selected": props.selected, "is-live": props.highlight === "on", "is-fading": props.highlight === "fading" },
 ]);
-
-function select(): void {
-  const nameFrom = name.value?.getBoundingClientRect();
-  if (nameFrom) emit("select", nameFrom);
-}
 
 function settleHighlight(event: TransitionEvent): void {
   if (props.highlight && event.target === event.currentTarget && event.propertyName === "background-color") emit("highlightSettled");
@@ -63,13 +57,13 @@ watch(
       class="rp-control rp-fills rp-bare main"
       :class="classes"
       :aria-pressed="selected"
-      @click="select"
+      @click="emit('select')"
       @transitionend="settleHighlight"
       @transitioncancel="settleHighlight"
     >
       <span class="avatar type-title-small" aria-hidden="true">{{ row.name.charAt(0) }}</span>
       <span class="text">
-        <span ref="name" class="name type-title-medium">{{ row.name }}</span>
+        <span class="name type-title-medium">{{ row.name }}</span>
         <span class="excerpt type-body-medium">{{ row.excerpt }}</span>
       </span>
       <StatusLabel v-if="row.status" :status="row.status" />
