@@ -25,6 +25,7 @@ watch(value, (current) => {
 
 const outside = computed(() => value.value !== undefined && placement(value.value, props.range) !== "within");
 const startingPoint = computed(() => snap(value.value ?? props.range.min, props.range));
+const atEnd = computed(() => fraction(value.value, props.range) === 1);
 
 function commitDraft(): void {
   const typed = read(draft.value, props.range);
@@ -120,8 +121,14 @@ function drag(event: PointerEvent): void {
       @pointerup="dragging = false"
       @pointercancel="dragging = false"
     >
-      <span ref="track" class="track"><span class="fill" /></span>
-      <span class="thumb" />
+      <span ref="track" class="track">
+        <span class="fill" />
+        <span class="rest" />
+        <span v-if="!atEnd" class="stop" />
+      </span>
+      <span class="handle" aria-hidden="true">
+        <span v-if="value !== undefined" class="bubble type-label-large">{{ withUnit(value, range) }}</span>
+      </span>
     </div>
     <div class="bounds type-body-small" aria-hidden="true">
       <span>{{ withUnit(range.min, range) }}</span>
@@ -173,67 +180,155 @@ function drag(event: PointerEvent): void {
 
 .rail {
   --ai-fraction: 0;
+  --handle-room: var(--slider-handle-width);
+  --handle-now: var(--slider-handle-width);
+  --clearance: calc(var(--handle-room) / 2 + var(--slider-handle-gap));
+  --inner-corner: calc(var(--slider-handle-width) / 2);
+  --active-ink: var(--accent);
+  --inactive-ink: var(--accent-container);
   display: block;
   block-size: var(--target);
-  border-radius: var(--radius-brand);
   touch-action: none;
+}
+
+.rail::before {
+  content: none;
+}
+
+.rail:active,
+.rail.is-pressed,
+.rail.dragging {
+  --handle-now: var(--slider-handle-pressed-width);
 }
 
 .track {
   position: absolute;
-  inset-block-start: calc((var(--target) - var(--slider-track)) / 2);
-  inset-inline: calc(var(--slider-thumb) / 2);
-  block-size: var(--slider-track);
+  inset-block-start: calc((var(--target) - var(--slider-groove)) / 2);
+  inset-inline: calc(var(--handle-room) / 2);
+  block-size: var(--slider-groove);
   border-radius: var(--radius-pill);
-  background-color: var(--text-subtle);
+  outline: var(--focus-width) solid transparent;
+  outline-offset: var(--focus-offset);
+}
+
+.fill,
+.rest {
+  position: absolute;
+  inset-block: 0;
+  background-color: var(--active-ink);
+  transition:
+    inline-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
 .fill {
-  position: absolute;
-  inset-block: 0;
   inset-inline-start: 0;
-  inline-size: calc(var(--ai-fraction) * 100%);
-  border-radius: inherit;
-  background-color: var(--accent);
-  transition:
-    inline-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
-    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+  inline-size: max(0%, calc(var(--ai-fraction) * 100% - var(--clearance)));
+  border-radius: var(--radius-pill);
+  border-start-end-radius: var(--inner-corner);
+  border-end-end-radius: var(--inner-corner);
 }
 
-.thumb {
-  position: absolute;
-  inset-block-start: calc((var(--target) - var(--slider-thumb)) / 2);
-  inset-inline-start: calc(var(--ai-fraction) * (100% - var(--slider-thumb)));
-  inline-size: var(--slider-thumb);
-  block-size: var(--slider-thumb);
+.rest {
+  inset-inline-end: 0;
+  inline-size: max(0%, calc((1 - var(--ai-fraction)) * 100% - var(--clearance)));
   border-radius: var(--radius-pill);
-  background-color: var(--accent);
-  box-shadow: 0 0 0 var(--focus-offset) var(--surface);
+  border-start-start-radius: var(--inner-corner);
+  border-end-start-radius: var(--inner-corner);
+  background-color: var(--inactive-ink);
+}
+
+.stop {
+  position: absolute;
+  inset-block-start: calc((var(--slider-groove) - var(--slider-stop)) / 2);
+  inset-inline-end: calc((var(--slider-groove) - var(--slider-stop)) / 2);
+  inline-size: var(--slider-stop);
+  block-size: var(--slider-stop);
+  border-radius: var(--radius-pill);
+  background-color: var(--active-ink);
+}
+
+.handle {
+  position: absolute;
+  inset-block-start: calc((var(--target) - var(--slider-handle)) / 2);
+  inset-inline-start: calc(var(--ai-fraction) * (100% - var(--handle-room)) + (var(--handle-room) - var(--handle-now)) / 2);
+  inline-size: var(--handle-now);
+  block-size: var(--slider-handle);
+  border-radius: var(--radius-pill);
+  background-color: var(--active-ink);
+  outline: var(--focus-width) solid transparent;
+  outline-offset: var(--focus-offset);
   transition:
     inset-inline-start var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
-    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+    inline-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
 }
 
-.rail:hover .thumb,
-.rail.is-hover .thumb,
-.rail:active .thumb,
-.rail.is-pressed .thumb {
-  background-color: var(--accent-hover);
+.rail:focus-visible .handle,
+.rail.is-focus .handle,
+.rail.unset:focus-visible .track,
+.rail.unset.is-focus .track {
+  outline-color: var(--accent);
 }
 
-.dragging .fill {
-  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.dragging .thumb {
-  transition:
-    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
-    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
-}
-
-.unset .fill,
-.unset .thumb {
+.bubble {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: calc(100% + var(--space-4));
+  left: 50%;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--inverse);
+  color: var(--inverse-fg);
+  white-space: nowrap;
   opacity: 0;
+  pointer-events: none;
+  translate: -50% 0;
+  scale: var(--overlay-from-scale);
+  transform-origin: bottom center;
+  transition:
+    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
+    scale var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
+}
+
+.rail:active .bubble,
+.rail.is-pressed .bubble,
+.rail.dragging .bubble {
+  opacity: 1;
+  scale: 1;
+}
+
+.dragging .handle {
+  transition:
+    inline-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.dragging :is(.fill, .rest) {
+  transition: background-color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.rail.is-disabled {
+  --active-ink: var(--text);
+  --inactive-ink: var(--text);
+  opacity: 1;
+}
+
+.rail.is-disabled :is(.fill, .handle, .stop) {
+  opacity: var(--disabled-alpha);
+}
+
+.rail.is-disabled .rest {
+  opacity: var(--disabled-container-alpha);
+}
+
+.rail.unset :is(.fill, .handle) {
+  opacity: 0;
+}
+
+.unset .rest {
+  inline-size: 100%;
+  border-start-start-radius: var(--radius-pill);
+  border-end-start-radius: var(--radius-pill);
 }
 </style>

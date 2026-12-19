@@ -66,7 +66,7 @@ test("fixed roles, segment corners and translucent layers follow their source to
   }
 });
 
-test("switch thumbs grow through off, on and pressed, and radio marks sit inside their tracks, and the slider thumb covers its track", async () => {
+test("switch thumbs grow through off, on and pressed, and radio marks sit inside their tracks, and the slider handle stands taller than its track and narrows when pressed", async () => {
   const themes = await loadThemes(`${import.meta.dir}/..`);
   if (!themes.ok) throw new Error(themes.problems.join());
   for (const theme of themes.value) {
@@ -76,6 +76,10 @@ test("switch thumbs grow through off, on and pressed, and radio marks sit inside
     expect(px("switch.thumb-pressed")).toBeLessThan(px("switch.height"));
     expect(px("switch.height")).toBeLessThan(px("switch.width"));
     expect(px("choice.dot")).toBeLessThan(px("choice.radio"));
-    expect(px("slider.track")).toBeLessThan(px("slider.thumb"));
+    for (const density of ["dense", "touch"]) {
+      expect(px(`slider.groove.${density}`)).toBeLessThan(px(`slider.handle.${density}`));
+      expect(px("slider.stop")).toBeLessThan(px(`slider.groove.${density}`));
+    }
+    expect(px("slider.handle-pressed-width")).toBeLessThan(px("slider.handle-width"));
   }
 });

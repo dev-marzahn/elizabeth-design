@@ -176,6 +176,14 @@
   --choice-dot: 10px;
   --slider-track: 4px;
   --slider-thumb: 20px;
+  --slider-groove-touch: 16px;
+  --slider-groove-dense: 12px;
+  --slider-handle-touch: 44px;
+  --slider-handle-dense: 32px;
+  --slider-handle-width: 4px;
+  --slider-handle-pressed-width: 2px;
+  --slider-handle-gap: 6px;
+  --slider-stop: 4px;
   --elizabeth-radius-none: 0px;
   --radius-none: var(--elizabeth-radius-none);
   --elizabeth-radius-tag: 4px;

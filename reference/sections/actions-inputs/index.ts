@@ -81,12 +81,12 @@ export default [
       {
         id: "slider",
         name: "Slider",
-        rule: "The label, bounds and an editable value with units frame an accent thumb ringed off its accent track. Unset draws the whole track text-subtle with no thumb; an out-of-range value stays readable until edited.",
+        rule: "The label, bounds and an editable value with units frame an accent bar handle held clear of a thick track: accent before it, accent-container after it with an accent stop dot. Pressing narrows the handle and shows the value in a bubble. Unset draws the whole track accent-container with no handle; an out-of-range value stays readable until edited.",
         sample: SliderSample,
         sizes: [grid("Slider", sliderVariants, interactionStates, "own")],
         live: {
           prompt: "Set a budget",
-          instruction: "Drag the thumb and it follows the pointer; press an arrow key or type an amount and it springs to the new value. The budget starts out of range, the alert unset.",
+          instruction: "Drag the handle and it follows the pointer; press an arrow key or type an amount and it springs to the new value. The budget starts out of range, the alert unset.",
           component: SliderLive,
           replayable: false,
         },

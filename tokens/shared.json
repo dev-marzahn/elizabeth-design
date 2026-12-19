@@ -314,8 +314,20 @@
     "dot": { "$type": "dimension", "$value": {"value": 10, "unit": "px"}, "$description": "Selected Radio dot diameter" }
   },
   "slider": {
-    "track": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Slider track thickness" },
-    "thumb": { "$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Slider thumb diameter" }
+    "track": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Slider track thickness", "$deprecated": "Use slider.groove, which scales with density" },
+    "thumb": { "$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Slider thumb diameter", "$deprecated": "The round thumb became a bar handle: use slider.handle and slider.handle-width" },
+    "groove": {
+      "touch": { "$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Slider track thickness on touch" },
+      "dense": { "$type": "dimension", "$value": {"value": 12, "unit": "px"}, "$description": "Slider track thickness on dense layouts" }
+    },
+    "handle": {
+      "touch": { "$type": "dimension", "$value": {"value": 44, "unit": "px"}, "$description": "Slider bar handle height on touch" },
+      "dense": { "$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "Slider bar handle height on dense layouts" }
+    },
+    "handle-width": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Slider bar handle width at rest" },
+    "handle-pressed-width": { "$type": "dimension", "$value": {"value": 2, "unit": "px"}, "$description": "Slider bar handle width while pressed" },
+    "handle-gap": { "$type": "dimension", "$value": {"value": 6, "unit": "px"}, "$description": "Gap between the bar handle and the track on each side" },
+    "stop": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Stop dot diameter at the end of the inactive track" }
   },
   "radius": {
     "none": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },

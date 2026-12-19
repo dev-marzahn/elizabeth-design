@@ -195,6 +195,14 @@ object ElizabethTokens {
   val choiceDot: Dp = 10.dp
   val sliderTrack: Dp = 4.dp
   val sliderThumb: Dp = 20.dp
+  val sliderGrooveTouch: Dp = 16.dp
+  val sliderGrooveDense: Dp = 12.dp
+  val sliderHandleTouch: Dp = 44.dp
+  val sliderHandleDense: Dp = 32.dp
+  val sliderHandleWidth: Dp = 4.dp
+  val sliderHandlePressedWidth: Dp = 2.dp
+  val sliderHandleGap: Dp = 6.dp
+  val sliderStop: Dp = 4.dp
   val radiusNone: Dp = 0.dp
   val radiusTag: Dp = 4.dp
   val radiusSmall: Dp = 8.dp
