@@ -1,7 +1,5 @@
 # Elizabeth Design
 
-The design system Regent and Gloriana share: one source for their colours, type, spacing, radius, shadow and motion, plus the rules for their components.
-
 ## Language
 
 ### Tokens
@@ -11,7 +9,7 @@ One named design value of one type, such as a colour, a dimension or a duration.
 _Avoid_: Variable, constant, style
 
 **Token path**:
-A token's name, written as its groups and its own name joined by dots (`text.primary`). It is the same in every output apart from casing and separators.
+A token's name including its groups, separated by dots (`radius.brand`). See [source paths and public names](CONTRIBUTING.md#add-or-change-a-token).
 _Avoid_: Key, token id
 
 **Group**:
@@ -19,7 +17,7 @@ A named set of tokens or further groups that gives their paths a shared prefix.
 _Avoid_: Category, namespace
 
 **Alias**:
-A token whose value is another token of the same type, written as `{that.path}`.
+A token that takes its value from another token.
 _Avoid_: Reference, link, semantic token
 
 ### Themes
@@ -33,7 +31,7 @@ The colours that differ between apps, led by `accent`. Each app has one, with th
 _Avoid_: Brand colours, primary palette
 
 **Neutral**:
-A shared colour or shadow written once with Regent's value, whose chroma every other app scales to its own accent's warmth.
+A shared colour or shadow [tinted to suit the app's accent](docs/design.md#neutrals).
 _Avoid_: Grey, base colour
 
 **Mode**:
@@ -51,10 +49,10 @@ A foreground and a background colour token that appear together on screen, with 
 _Avoid_: Colour combination
 
 **Role**:
-What a contrast pair's foreground is: text (needs 4.5:1) or a control (needs 3:1).
+What a contrast pair's foreground is, text or a control, which sets the [ratio it needs](docs/design.md#status-and-contrast).
 
 **Output**:
-A file the generator writes from the tokens, either for an app to check in or for people to view as a swatch page. Nobody edits one by hand.
+A [file generated from the tokens](README.md#what-a-release-holds).
 _Avoid_: Build, artifact, export
 
 **Drift**:
@@ -63,9 +61,11 @@ A committed output that differs from what the generator makes from the tokens.
 ### Components
 
 **Component catalogue**:
-The written rules for each shared component: its variants, states and the tokens it uses. Each app builds the component itself.
+The [rules for each component](docs/catalogue.md#component-catalogue): its variants, states and tokens.
 _Avoid_: Component library, UI kit
 
+### Releases
+
 **Release**:
-A semver tag of this repo whose outputs an app pins.
+A [tagged revision](CONTRIBUTING.md#commits-and-releases) of the design system.
 _Avoid_: Build, drop
