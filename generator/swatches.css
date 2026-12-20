@@ -95,8 +95,6 @@ code, .value { font-family: var(--font-mono); font-size: var(--type-code-dense-s
   display: grid;
   align-content: end;
 }
-.shadow-card.warm { background: var(--accent); color: var(--accent-fg); }
-.shadow-card.warm .value { color: var(--accent-fg); }
 .focus-sample {
   outline: var(--focus-width) solid var(--accent);
   outline-offset: var(--focus-offset);

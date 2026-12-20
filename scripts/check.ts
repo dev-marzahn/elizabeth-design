@@ -1,5 +1,6 @@
 import { describe, loadPairs, measure } from "./contrast.ts";
 import { render } from "./outputs.ts";
+import { hardCodedReferenceValues } from "./reference-sources.ts";
 import { fail, projectRoot } from "./report.ts";
 import { loadThemes } from "./tokens.ts";
 
@@ -22,6 +23,7 @@ if (!outputs.ok) fail(failed, outputs.problems);
 const problems = [
   ...measurements.value.filter((measurement) => !measurement.passes).map(describe),
   ...(await outputs.value.findDrift()),
+  ...(await hardCodedReferenceValues(root, themes.value)),
 ];
 if (problems.length > 0) fail(failed, problems);
 

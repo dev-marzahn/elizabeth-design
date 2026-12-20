@@ -35,6 +35,8 @@
       "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.18, "hex": "#ffffff" },
       "$description": "Chip on accent or accent-hover, with a graphical icon only"
     },
+    "accent-container": { "$type": "color", "$value": "{accent.primary-fixed}", "$description": "Tonal button fill" },
+    "on-accent-container": { "$type": "color", "$value": "{accent.on-primary-fixed}", "$description": "Content on accent-container" },
     "inverse-accent": {
       "$type": "color",
       "$value": { "colorSpace": "srgb", "components": [0.898, 0.5882, 0.6784], "hex": "#e596ad" },
@@ -59,19 +61,6 @@
       "$type": "color",
       "$value": { "colorSpace": "srgb", "components": [0.3608, 0.1529, 0.2157], "hex": "#5c2737" },
       "$description": "Fixed role, the same in both modes"
-    },
-    "shadow": {
-      "warm": {
-        "$type": "shadow",
-        "$value": {
-          "color": { "colorSpace": "srgb", "components": [0.6588, 0.302, 0.4078], "alpha": 0.7, "hex": "#a84d68" },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 4, "unit": "px" },
-          "blur": { "value": 14, "unit": "px" },
-          "spread": { "value": -4, "unit": "px" }
-        },
-        "$description": "Reserved for a raised primary action"
-      }
     }
   }
 }

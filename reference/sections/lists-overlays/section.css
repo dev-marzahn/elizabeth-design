@@ -1,0 +1,120 @@
+:root {
+  --lo-stage-phone-inline: calc(var(--space-32) * 10);
+  --lo-stage-phone-block: calc(var(--space-32) * 9);
+  --lo-stage-tall-phone-block: calc(var(--space-32) * 15);
+  --lo-stage-workbench-block: calc(var(--space-32) * 12);
+  --lo-stage-workbench-narrow-inline: calc(var(--space-32) * 10);
+  --lo-stage-top-bar-inline: calc(var(--space-32) * 10);
+  --lo-stage-navigation-inline: calc(var(--space-32) * 14);
+  --lo-stage-navigation-block: calc(var(--space-32) * 10);
+  --lo-stage-navigation-narrow-inline: calc(var(--space-32) * 10);
+  --lo-stage-snackbar-inline: calc(var(--space-32) * 9);
+  --lo-stage-snackbar-live-inline: calc(var(--space-32) * 12);
+  --lo-stage-snackbar-live-block: calc(var(--space-32) * 4);
+  --lo-stage-overlay-room-block: calc(var(--space-32) * 6);
+  --lo-stage-popover-end-room: calc(var(--space-32) * 3);
+  --lo-stage-rail-inline: calc(var(--space-32) * 4);
+  --lo-stage-rail-collapsed-inline: calc(var(--space-32) * 2 + var(--space-8));
+  --lo-stage-workbench-inline: calc(var(--space-32) * 24);
+  --lo-stage-list-block: calc(var(--space-32) * 9);
+  --lo-stage-sheet-max-inline: calc(var(--space-32) * 20);
+  --lo-stage-drawer-inline: calc(var(--space-32) * 10);
+}
+
+.lo-fit {
+  justify-self: start;
+  inline-size: max-content;
+}
+
+.lo-screen {
+  position: relative;
+  overflow: hidden;
+  inline-size: var(--lo-stage-phone-inline);
+  block-size: var(--lo-stage-phone-block);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-brand-lg);
+  background: var(--bg);
+  text-align: start;
+}
+
+.lo-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+
+.lo-raised {
+  box-shadow: var(--shadow-elev);
+}
+
+.lo-sheet {
+  border-start-start-radius: var(--radius-brand-lg);
+  border-start-end-radius: var(--radius-brand-lg);
+  background: var(--surface);
+}
+
+.lo-drawer {
+  border-start-start-radius: var(--radius-brand-lg);
+  border-end-start-radius: var(--radius-brand-lg);
+  background: var(--bg-alt);
+}
+
+.lo-sheet.frozen {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-block-size: calc(100% - var(--space-32));
+  overflow: auto;
+}
+
+.lo-later-enter-active,
+.lo-earlier-enter-active,
+.lo-forward-enter-active,
+.lo-backward-enter-active {
+  transition:
+    translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
+    opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing) var(--motion-effects-fast-duration);
+}
+
+.lo-later-leave-active,
+.lo-earlier-leave-active,
+.lo-forward-leave-active,
+.lo-backward-leave-active {
+  transition:
+    translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
+    opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
+}
+
+.lo-later-enter-from,
+.lo-earlier-leave-to {
+  translate: 0 var(--space-24);
+  opacity: 0;
+}
+
+.lo-later-leave-to,
+.lo-earlier-enter-from {
+  translate: 0 calc(var(--space-24) * -1);
+  opacity: 0;
+}
+
+.lo-forward-enter-from,
+.lo-backward-leave-to {
+  translate: var(--space-32) 0;
+  opacity: 0;
+}
+
+.lo-forward-leave-to,
+.lo-backward-enter-from {
+  translate: calc(var(--space-32) * -1) 0;
+  opacity: 0;
+}
+
+.lo-forward-enter-from:dir(rtl),
+.lo-backward-leave-to:dir(rtl) {
+  translate: calc(var(--space-32) * -1) 0;
+}
+
+.lo-forward-leave-to:dir(rtl),
+.lo-backward-enter-from:dir(rtl) {
+  translate: var(--space-32) 0;
+}

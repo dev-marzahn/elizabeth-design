@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromaShare, followAccent } from "./neutrals.ts";
 import { isRecord, isTokenType, parseToken, type Color, type Token, type TokenType } from "./values.ts";
@@ -61,13 +62,16 @@ const forbiddenNameCharacters = /[.{}]/;
 const aliasPattern = /^\{([^{}]+)\}$/;
 
 export async function readJson(root: string, file: string, problems: string[]): Promise<unknown> {
-  const source = Bun.file(join(root, file));
-  if (!(await source.exists())) {
+  const text = await readFile(join(root, file), "utf8").catch((error: unknown) => {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined;
+    throw error;
+  });
+  if (text === undefined) {
     problems.push(`${file}: missing`);
     return undefined;
   }
   try {
-    return await source.json();
+    return JSON.parse(text);
   } catch (error) {
     problems.push(`${file}: not valid JSON (${(error as Error).message})`);
     return undefined;

@@ -2,7 +2,7 @@
 
 The design system Regent and Gloriana share. It is the one source for their look: colours, type and fonts, spacing, radius, shadow, motion, and the rules for each component. The two apps differ only in their accent colours: Regent keeps its dusty rose, Gloriana uses the purple of its icon.
 
-The tokens are written once, as [W3C design-token JSON](https://www.designtokens.org/tr/2025.10/format/), and a generator turns them into the file each app reads. Nobody copies a value by hand. Component code is not shared: the component catalogue describes each component's variants, states and rules, and each app builds it.
+The tokens are written once, as [W3C design-token JSON](https://www.designtokens.org/tr/2025.10/format/), and a generator turns them into the file each app reads. Nobody copies a value by hand. Component code is not shared: the [component catalogue](docs/catalogue.md) describes each component's variants, states and rules, and each app builds it.
 
 ## What a release holds
 
@@ -42,6 +42,19 @@ An app checks in its output and the release it came from. It does not need Bun o
 5. In the app's CI, download the same file again to a temporary path and fail when it differs from the checked-in copy (`cmp`), so nobody can hand-edit the app's copy.
 
 To move to a new release, change the version file and repeat step 3. A new major version can rename or remove tokens: its notes list each one and what to use instead.
+
+## The component reference page
+
+`reference/` is a page that draws the catalogue's components from the tokens: each component in every variant and state side by side and, where it has one, a working copy to try with its motion to replay. Two switches show it in Regent's or Gloriana's accent, light or dark. A component appears on the page once its section lists it; [CONTRIBUTING.md](CONTRIBUTING.md#the-component-reference-page) says how.
+
+To open it, run this from a checkout and open the `Local` address it prints:
+
+```sh
+bun install
+bun run reference
+```
+
+The page is a picture to check each app's build of a component against, not code to share. No app imports from it, nothing in `dist/` comes from it, and it is not among the files a release asks an app to pin.
 
 ## Work on the tokens
 

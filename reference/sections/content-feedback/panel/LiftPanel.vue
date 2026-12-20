@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import type { PropType } from "vue";
+import Icon from "../../../parts/Icon.vue";
+import { hasFlag, interactionFlags, type PressableState } from "../../../parts/states.ts";
+
+defineProps({ state: { type: String as PropType<PressableState>, default: "Rest" } });
+</script>
+
+<template>
+  <button type="button" class="lift rp-control cf-panel cf-inset" :class="interactionFlags(state)" :disabled="hasFlag(state, 'is-disabled')">
+    <span class="rp-state-layer" />
+    <span class="copy">
+      <span class="cf-eyebrow type-label-medium">Library</span>
+      <span class="type-title-medium">Films</span>
+      <span class="cf-muted cf-figures type-body-medium">1284 titles</span>
+    </span>
+    <Icon size="inline" name="chevron" class="cf-muted" />
+  </button>
+</template>
+
+<style scoped>
+.lift {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  text-align: start;
+}
+
+.lift > .rp-state-layer {
+  inset: calc(var(--hairline) * -1);
+}
+
+.copy {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+}
+</style>
