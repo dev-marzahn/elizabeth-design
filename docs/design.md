@@ -8,7 +8,7 @@ Choose the app’s accent set separately from light or dark mode. Use the same t
 
 ### Accent sets
 
-Regent keeps its dusty rose. Gloriana takes its purple from its icon.
+Regent uses dusty rose (`#A44964` in [light mode](../tokens/regent/light.json)). Gloriana takes its purple from its icon.
 
 Use `accent` for fills, graphics and focus, and `accent-fg` for content on an accent fill. Follow the [state-layer rule](catalogue.md#shared-states) for interaction. Use `accent-text` for words on neutral surfaces or `accent-soft`. Keep soft fills opaque so nesting cannot change contrast. Edge them with `accent-ring`, never the focus indicator. Reserve `accent-chip` for an icon on an accent button: the icon can meet graphical contrast where text would fail. On `inverse`, use `inverse-fg` for content and `inverse-accent` for actions and their focus outlines.
 

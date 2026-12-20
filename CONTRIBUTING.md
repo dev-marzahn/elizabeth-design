@@ -52,6 +52,10 @@ Each app's theme is `shared.json`, its mode's file and its own accent file for t
    ]
    ```
 
+   For a filled control, keep the text pair at rest and add a copy for each [interaction state](docs/catalogue.md#shared-states). Keep the same fill in `background`. Set `stateLayer` to the opacity token path: `state-layer.hover`, `state-layer.focus` or `state-layer.pressed`. For example, the focus pair is `{ "foreground": "accent-fg", "background": "accent", "stateLayer": "state-layer.focus", "role": "text" }`.
+
+   Read `accent-fg on accent with state-layer.focus` as the contrast of the label against the fill after blending the label colour over it at focus opacity. For a text button, use the surface behind it as `background`.
+
    A translucent background needs `"over"`, the opaque token it lies on: `{ "foreground": "accent-fg", "background": "accent-chip", "over": "accent", "role": "control" }`. The one exception to a token path is `"over": "#ffffff"`: the fixed opaque white reference for the brightest possible picture, independent of the label colour. The check rounds only the inputs to emitted 8-bit sRGB channels with CSS decimal alpha or Kotlin byte alpha. It keeps fractional channels when blending layers and measuring luminance. Each role needs its [minimum ratio](docs/design.md#status-and-contrast) in every theme.
 4. Run `bun run generate`, then `bun run check`, and commit the token files and `dist/` together.
 
