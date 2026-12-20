@@ -232,7 +232,7 @@ The guard reads `<style>` blocks and CSS files, `style` attributes, size and col
 
 ## Breaking changes and versions
 
-Releases follow semver; the apps pin a tag.
+We use epoch semver: `{EPOCH × 100 + MAJOR}.MINOR.PATCH`. The first release is `100.0.0` (epoch 1, major 0). A breaking change raises the first number and resets the other two: `100.x.y` becomes `101.0.0`.
 
 - **Major**: a token renamed or removed, a token's `$type` changed, an output renamed, removed or moved. The apps' code must change to take it.
 - **Minor**: a token or output added.
@@ -244,4 +244,8 @@ Mark a breaking commit with `!` and a `BREAKING CHANGE:` footer that says what t
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), scoped to the area they change: `feat(tokens): ...`, `fix(generator): ...`, `docs(catalogue): ...`, `chore(fonts): ...`. Release notes include all breaking changes. For non-breaking changes, they include only `feat`, `fix`, `docs`, `perf` and `chore(fonts)` commits.
 
-The maintainer cuts a release by tagging `main` (`v1.2.0`) and writing its notes with [git-cliff](https://git-cliff.org): `git-cliff --tag v1.2.0 --latest`. The configuration is `cliff.toml`.
+The owner requests a release in a ticket. After merge, an agent pushes a `vX.Y.Z` tag on a commit in `main`’s history. Tags outside that format, such as `v100.0`, don’t start the [release workflow](.github/workflows/release.yml).
+
+GitHub Actions runs **Check release assets** first. If [the check](#the-check) fails, GitHub skips the release. Otherwise, the shared release workflow from Conventions rejects tags off `main` before publication. For a tag on `main`, it publishes a GitHub Release with [git-cliff](https://git-cliff.org) notes from [cliff.toml](cliff.toml) and attaches `regent.css`, `ElizabethTokens.kt` and `swatches.html`.
+
+Pull requests to `main` that change `.github/workflows/release.yml` or `cliff.toml` get a dry run without publication. Read the unreleased notes in the workflow summary and the asset list in the **Check the assets** step log.
