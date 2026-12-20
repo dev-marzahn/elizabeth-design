@@ -204,7 +204,7 @@ Run `bun run reference`, open the address it prints and run this in the browser 
 await (await import("/src/layout.test.js")).checkLayout()
 ```
 
-The check looks for horizontal page scroll across the catalogue. It selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. In both left-to-right and right-to-left text, it checks that each slider sample fits the width of its cell and that the pressed value bubble stays between the sample's left and right edges and below the amount row.
+The check looks for horizontal page scroll across the catalogue. It selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. It tests sliders in both left-to-right and right-to-left layouts. Each sample must fit the width of its cell, with only the grid gap between the slider's header and rail. The Pressed samples for “Set” and “Out of range” must each show a value bubble. Every pressed value bubble must stay between its sample's left and right edges.
 
 ### The token guard
 
