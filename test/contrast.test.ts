@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { contrastRatio, describe, loadPairs, measure } from "../scripts/contrast.ts";
+import { contrastRatio, describe, loadPairs, measure, type Measurement } from "../scripts/contrast.ts";
 import { loadThemes } from "../scripts/tokens.ts";
 import type { Token } from "../scripts/values.ts";
 
@@ -80,6 +80,12 @@ test("a state layer builds from the already-emitted foreground and emitted numbe
   expect(gloriana.value[0]?.ratio).toBeCloseTo(3.4314, 4);
 });
 
+function requireRow(byLayer: ReadonlyMap<string, Measurement>, layer: string, label: string): Measurement {
+  const row = byLayer.get(layer);
+  if (!row) throw new Error(`missing ${layer} measurement for ${label}`);
+  return row;
+}
+
 test("the loaded pairs and themes measure filled and Snackbar state layers and pass AA", async () => {
   const root = `${import.meta.dir}/..`;
   const [themes, pairs] = await Promise.all([loadThemes(root), loadPairs(root)]);
@@ -87,6 +93,8 @@ test("the loaded pairs and themes measure filled and Snackbar state layers and p
   if (!pairs.ok) throw new Error(pairs.problems.join());
   const measured = measure(themes.value, pairs.value);
   if (!measured.ok) throw new Error(measured.problems.join());
+  const themeNames = themes.value.map(({ brand, mode }) => `${brand} ${mode}`);
+  expect(themeNames.length).toBeGreaterThan(0);
 
   for (const [foreground, background] of [
     ["accent-fg", "accent"],
@@ -98,23 +106,20 @@ test("the loaded pairs and themes measure filled and Snackbar state layers and p
     const rows = measured.value.filter(
       ({ pair }) => pair.foreground === foreground && pair.background === background,
     );
-    for (const theme of ["regent light", "regent dark", "gloriana light", "gloriana dark"]) {
+    for (const theme of themeNames) {
       const byLayer = new Map(
         rows.filter((row) => row.theme === theme).map((row) => [row.pair.stateLayer ?? "rest", row]),
       );
-      const rest = byLayer.get("rest");
-      const hover = byLayer.get("state-layer.hover");
-      const focus = byLayer.get("state-layer.focus");
-      const pressed = byLayer.get("state-layer.pressed");
-      expect(rest).toBeDefined();
-      expect(hover).toBeDefined();
-      expect(focus).toBeDefined();
-      expect(pressed).toBeDefined();
-      expect(focus!.ratio).toBeLessThan(rest!.ratio);
-      expect(pressed!.ratio).toBeLessThan(rest!.ratio);
-      expect(hover!.passes).toBe(true);
-      expect(focus!.passes).toBe(true);
-      expect(pressed!.passes).toBe(true);
+      const label = `${foreground} on ${background} in ${theme}`;
+      const rest = requireRow(byLayer, "rest", label);
+      const hover = requireRow(byLayer, "state-layer.hover", label);
+      const focus = requireRow(byLayer, "state-layer.focus", label);
+      const pressed = requireRow(byLayer, "state-layer.pressed", label);
+      expect(focus.ratio).toBeLessThan(rest.ratio);
+      expect(pressed.ratio).toBeLessThan(rest.ratio);
+      expect(hover.passes).toBe(true);
+      expect(focus.passes).toBe(true);
+      expect(pressed.passes).toBe(true);
     }
   }
 });
