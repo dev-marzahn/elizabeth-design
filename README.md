@@ -1,6 +1,6 @@
 # Elizabeth Design
 
-Regent and Gloriana share a design system. Choose the app’s [accent set](docs/design.md#accent-sets), take its generated values from a checkout and follow the [component catalogue](docs/catalogue.md#component-catalogue).
+Regent and Gloriana share a design system. Choose the app’s [accent set](docs/design.md#accent-sets), [pin a release](#pin-a-release-in-an-app) and follow the [component catalogue](docs/catalogue.md#component-catalogue).
 
 ## What a release holds
 
@@ -15,9 +15,9 @@ See [the check](CONTRIBUTING.md#the-check) for WCAG AA coverage of the pairs in 
 
 ## Pin a release in an app
 
-1. Choose a commit from your checkout or a [release tag](https://github.com/dev-marzahn/elizabeth-design/tags). For an upgrade, read the [migration notes](CONTRIBUTING.md#breaking-changes-and-versions).
-2. Record the full commit ID or tag in the app’s version file. Copy the app’s [output](#what-a-release-holds) from that revision into Regent’s stylesheet directory or Gloriana’s theme package. Take the [fonts](fonts/README.md#layout) and their licences from the same revision.
-3. Commit the version file and the copied files together. In the app’s CI, compare the copies byte for byte with that revision and fail on any difference.
+1. Choose a tag such as `v100.0.0` on [GitHub Releases](https://github.com/dev-marzahn/elizabeth-design/releases). For an upgrade, check the release notes for [breaking changes](CONTRIBUTING.md#breaking-changes-and-versions).
+2. Record the tag in the app’s version file. From the release assets, download `regent.css` into Regent’s stylesheet directory or `ElizabethTokens.kt` into Gloriana’s theme package. Take the [fonts and licences](fonts/README.md#layout) from the source archive for the same tag.
+3. Commit the version file and the copied files together. In the app’s CI, compare the copies byte for byte with the tagged files and fail on any difference.
 
 ## The component reference page
 
