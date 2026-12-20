@@ -17,24 +17,22 @@ const rail = ref<HTMLElement | null>(null);
 const track = ref<HTMLElement | null>(null);
 const dragging = ref(false);
 const draft = ref("");
-const unreadable = ref(false);
+const typed = computed(() => read(draft.value, props.range));
 
-watch(value, (current) => {
-  draft.value = current === undefined ? "" : String(current);
-  unreadable.value = false;
-}, { immediate: true });
+function syncDraft(): void {
+  draft.value = String(value.value ?? "");
+}
+
+watch(value, syncDraft, { immediate: true });
 
 const outside = computed(() => value.value !== undefined && placement(value.value, props.range) !== "within");
 const startingPoint = computed(() => snap(value.value ?? props.range.min, props.range));
 const atEnd = computed(() => fraction(value.value, props.range) === 1);
 
 function commitDraft(): void {
-  const typed = read(draft.value, props.range);
-  if (typed.kind === "unreadable") {
-    unreadable.value = true;
-    return;
-  }
-  value.value = typed.kind === "number" ? typed.value : undefined;
+  const edit = typed.value;
+  if (edit.kind !== "unreadable") value.value = edit.kind === "number" ? edit.value : undefined;
+  syncDraft();
 }
 
 function clear(): void {
@@ -70,6 +68,7 @@ function key(event: KeyboardEvent): void {
   const handle = keys[event.key];
   if (!handle) return;
   event.preventDefault();
+  syncDraft();
   handle();
 }
 
@@ -84,6 +83,7 @@ function follow(event: PointerEvent): void {
 function grab(event: PointerEvent): void {
   if (props.disabled || event.button !== 0) return;
   rail.value?.setPointerCapture(event.pointerId);
+  syncDraft();
   dragging.value = true;
   follow(event);
 }
@@ -113,7 +113,7 @@ function drag(event: PointerEvent): void {
             class="rp-bare-input"
             inputmode="decimal"
             :aria-label="`${label} in ${range.unit}`"
-            :aria-invalid="unreadable || undefined"
+            :aria-invalid="typed.kind === 'unreadable' || undefined"
             placeholder="—"
             :disabled="disabled"
             @change="commitDraft"
@@ -228,7 +228,6 @@ function drag(event: PointerEvent): void {
   --inactive-ink: var(--accent-container);
   display: block;
   container-type: inline-size;
-  margin-block-start: calc(var(--type-label-large-line-height) + 3 * var(--space-4));
   block-size: var(--target);
   touch-action: none;
   user-select: none;

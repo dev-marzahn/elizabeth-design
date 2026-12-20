@@ -28,12 +28,38 @@ test("a slider names a value outside its range instead of clamping it", () => {
   expect(spoken(undefined, budget)).toBe("Not set");
 });
 
+test.each([[-25, 0], [650, 1]])("the slider pins the indicator to the nearest end without rewriting %i", (modelValue, end) => {
+  const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue } });
+  const rail = slider.get<HTMLElement>("[role='slider']");
+  expect(rail.element.style.getPropertyValue("--ai-fraction")).toBe(String(end));
+  expect(rail.get(".bubble").text()).toBe(`${modelValue} €`);
+});
+
 test("a typed slider value snaps to a step inside the range, and unreadable text is refused", () => {
   expect(read("130", budget)).toEqual({ kind: "number", value: 125 });
   expect(read("9000", budget)).toEqual({ kind: "number", value: 500 });
   expect(read(" ", budget)).toEqual({ kind: "unset" });
   expect(read("lots", budget)).toEqual({ kind: "unreadable" });
   expect(snap(0.3, { min: 0, max: 1, step: 0.1, unit: "" })).toBe(0.3);
+});
+
+test.each(["251", "lots"])("committing %s leaves the current slider amount visible", async (text) => {
+  const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue: 250 } });
+  const amount = slider.get("input");
+  await amount.setValue(text);
+  expect(amount.element.value).toBe("250");
+});
+
+test("pressing the current step discards a pending edit", async () => {
+  const slider = mount(Slider, { props: { label: "Budget", range: budget, modelValue: 250 } });
+  const amount = slider.get("input");
+  amount.element.value = "125";
+  await amount.trigger("input");
+  const rail = slider.get("[role='slider']");
+  rail.element.setPointerCapture = () => {};
+  slider.get(".track").element.getBoundingClientRect = boxAt(10, 280);
+  await rail.trigger("pointerdown", { button: 0, pointerId: 1, clientX: 150 });
+  expect(amount.element.value).toBe("250");
 });
 
 function boxAt(left: number, width: number): () => DOMRect {

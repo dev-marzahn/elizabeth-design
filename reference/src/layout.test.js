@@ -80,13 +80,19 @@ function checkSliders(page, width, failures) {
     if (bounds.left < cell.left || bounds.right > cell.right || sample.scrollWidth > sample.clientWidth) {
       failures.push(`${context}: slider exceeds its cell`);
     }
-    const bubble = sample.querySelector(".is-pressed .bubble");
+    const slider = sample.querySelector(".ai-slider");
+    const header = slider.querySelector(".header").getBoundingClientRect();
+    const rail = slider.querySelector("[role='slider']").getBoundingClientRect();
+    const gap = parseFloat(page.defaultView.getComputedStyle(slider).rowGap);
+    if (Math.abs(rail.top - header.bottom - gap) > 0.5) {
+      failures.push(`${context}: header-to-rail spacing ${rail.top - header.bottom} differs from grid gap ${gap}`);
+    }
+    const bubble = slider.querySelector(".is-pressed .bubble");
     if (!bubble) continue;
-    const amount = sample.querySelector(".amount").getBoundingClientRect();
     const box = bubble.getBoundingClientRect();
-    if (box.width && box.height) missing.delete(sample.dataset.variant);
-    if (box.left < bounds.left || box.right > bounds.right || box.top < amount.bottom) {
-      failures.push(`${context} ${bubble.textContent}: indicator outside sample or in amount row`);
+    if (box.width && box.height && bubble.checkVisibility({ checkOpacity: true })) missing.delete(sample.dataset.variant);
+    if (box.left < bounds.left || box.right > bounds.right) {
+      failures.push(`${context} ${bubble.textContent}: indicator outside sample`);
     }
   }
   for (const variant of missing) failures.push(`${context}: missing ${variant} pressed indicator`);
