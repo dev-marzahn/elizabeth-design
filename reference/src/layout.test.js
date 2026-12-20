@@ -40,6 +40,7 @@ export async function checkLayout() {
         const page = await show(frame, hash);
         const root = page.documentElement;
         if (root.scrollWidth > root.clientWidth) failures.push(`${width} ${hash}: horizontal page scroll`);
+        if (hash === "#button" || hash === "#icon-button") checkOutlinedEdges(page, hash, failures);
         if (hash === "#slider") {
           checkSliders(page, width, failures);
           root.dir = "rtl";
@@ -52,6 +53,24 @@ export async function checkLayout() {
     frame.remove();
   }
   if (failures.length) throw new Error(failures.join("\n"));
+}
+
+function checkOutlinedEdges(page, hash, failures) {
+  const buttons = page.querySelectorAll(".rp-button.outlined:disabled");
+  if (!buttons.length) throw new Error(`Missing disabled outlined samples in ${hash}`);
+  for (const button of buttons) {
+    const control = getComputedStyle(button);
+    if (control.borderColor !== "rgba(0, 0, 0, 0)") {
+      failures.push(`${hash}: visible button border beneath the disabled edge`);
+      return;
+    }
+    const edge = getComputedStyle(button, "::after");
+    if (edge.borderColor !== control.color || edge.opacity !== control.getPropertyValue("--disabled-container-alpha").trim()
+      || edge.borderWidth !== control.borderWidth || edge.borderRadius !== control.borderRadius) {
+      failures.push(`${hash}: disabled edge differs from the control shape or disabled colour`);
+      return;
+    }
+  }
 }
 
 async function checkDetail(page, width, failures) {
