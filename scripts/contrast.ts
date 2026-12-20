@@ -13,6 +13,7 @@ export type Pair = {
   readonly foreground: string;
   readonly background: string;
   readonly over?: string;
+  readonly stateLayer?: string;
   readonly role: Role;
 };
 
@@ -29,11 +30,17 @@ function isRole(value: unknown): value is Role {
 
 function parsePair(entry: unknown): Pair | undefined {
   if (!isRecord(entry)) return undefined;
-  const { foreground, background, over, role } = entry;
+  const { foreground, background, over, stateLayer, role } = entry;
   if (typeof foreground !== "string" || typeof background !== "string" || !isRole(role)) return undefined;
-  if (over === undefined) return { foreground, background, role };
-  if (typeof over !== "string") return undefined;
-  return { foreground, background, over, role };
+  if (over !== undefined && typeof over !== "string") return undefined;
+  if (stateLayer !== undefined && typeof stateLayer !== "string") return undefined;
+  return {
+    foreground,
+    background,
+    ...(over === undefined ? {} : { over }),
+    ...(stateLayer === undefined ? {} : { stateLayer }),
+    role,
+  };
 }
 
 export async function loadPairs(root: string): Promise<Checked<readonly Pair[]>> {
@@ -45,7 +52,8 @@ export async function loadPairs(root: string): Promise<Checked<readonly Pair[]>>
     if (pair) return [pair];
     problems.push(
       `${contrastFile}: pair ${index + 1} needs a foreground and background token path, ` +
-        `an optional "over" token path or ${brightestPicture.name}, and a role, "text" or "control"`,
+        `an optional "over" token path or ${brightestPicture.name}, ` +
+        `an optional "stateLayer" number token path, and a role, "text" or "control"`,
     );
     return [];
   });
@@ -56,10 +64,14 @@ function luminance([red, green, blue]: Color["components"]): number {
   return 0.2126 * toLinear(red) + 0.7152 * toLinear(green) + 0.0722 * toLinear(blue);
 }
 
+function emittedNumber(value: number): number {
+  return Number(value.toFixed(6));
+}
+
 function emitted({ components: [r, g, b], alpha }: Color, brand: Theme["brand"]): Color {
   return {
     components: [toEightBit(r), toEightBit(g), toEightBit(b)],
-    alpha: brand === "gloriana" ? toEightBit(alpha) : Number(alpha.toFixed(6)),
+    alpha: brand === "gloriana" ? toEightBit(alpha) : emittedNumber(alpha),
   };
 }
 
@@ -88,6 +100,14 @@ function colorAt(theme: Theme, path: string): Color | string {
   return token.value;
 }
 
+function opacityAt(theme: Theme, path: string): number | string {
+  const token = theme.tokens.get(path);
+  if (!token) return `${path} is not a token`;
+  if (token.type !== "number") return `${path} is a ${token.type}, not a number`;
+  if (token.value < 0 || token.value > 1) return `${path} must be between 0 and 1`;
+  return token.value;
+}
+
 function opaqueBackground(theme: Theme, pair: Pair): Color | string {
   const background = colorAt(theme, pair.background);
   if (typeof background === "string") return background;
@@ -109,15 +129,24 @@ export function measure(themes: readonly Theme[], pairs: readonly Pair[]): Check
     pairs.flatMap((pair): Measurement[] => {
       const foreground = colorAt(theme, pair.foreground);
       const background = opaqueBackground(theme, pair);
-      for (const problem of [foreground, background]) {
+      const stateLayer = pair.stateLayer === undefined ? undefined : opacityAt(theme, pair.stateLayer);
+      for (const problem of [foreground, background, stateLayer]) {
         if (typeof problem === "string") problems.push(`${contrastFile}: ${problem}`);
       }
-      if (typeof foreground === "string" || typeof background === "string") return [];
+      if (typeof foreground === "string" || typeof background === "string" || typeof stateLayer === "string") return [];
       if (background.alpha < 1) {
         problems.push(translucentProblem(pair));
         return [];
       }
-      const ratio = renderedRatio(emitted(foreground, theme.brand), background);
+      const renderedForeground = emitted(foreground, theme.brand);
+      const surface =
+        stateLayer === undefined
+          ? background
+          : over(
+              { components: renderedForeground.components, alpha: renderedForeground.alpha * emittedNumber(stateLayer) },
+              background,
+            );
+      const ratio = renderedRatio(renderedForeground, surface);
       return [{ theme: `${theme.brand} ${theme.mode}`, pair, ratio, passes: ratio >= minimumRatio[pair.role] }];
     }),
   );
@@ -129,8 +158,9 @@ function truncated(ratio: number): string {
   return (Math.floor(ratio * 100) / 100).toFixed(2);
 }
 
-function describePair({ foreground, background, over: layer }: Pair): string {
-  return `${foreground} on ${background}${layer === undefined ? "" : ` over ${layer}`}`;
+function describePair({ foreground, background, over: layer, stateLayer }: Pair): string {
+  const base = `${background}${layer === undefined ? "" : ` over ${layer}`}`;
+  return `${foreground} on ${base}${stateLayer === undefined ? "" : ` with ${stateLayer}`}`;
 }
 
 export function describe(measurement: Measurement): string {

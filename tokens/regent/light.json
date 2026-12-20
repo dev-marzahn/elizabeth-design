@@ -2,7 +2,7 @@
   "accent": {
     "accent": {
       "$type": "color",
-      "$value": { "colorSpace": "srgb", "components": [0.6588, 0.302, 0.4078], "hex": "#a84d68" },
+      "$value": { "colorSpace": "srgb", "components": [0.6431, 0.2863, 0.3922], "hex": "#a44964" },
       "$description": "Fill, focus outline or graphic; use accent-text for words"
     },
     "accent-hover": {
@@ -22,7 +22,7 @@
     },
     "accent-ring": {
       "$type": "color",
-      "$value": { "colorSpace": "srgb", "components": [0.6588, 0.302, 0.4078], "alpha": 0.35, "hex": "#a84d68" },
+      "$value": { "colorSpace": "srgb", "components": [0.6431, 0.2863, 0.3922], "alpha": 0.35, "hex": "#a44964" },
       "$description": "Edges soft fills; never indicates focus"
     },
     "accent-text": {
