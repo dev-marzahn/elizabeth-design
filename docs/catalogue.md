@@ -6,21 +6,27 @@ Build each component in the app’s own kit. Use the same component for the same
 
 Apply these rules to every interactive variant, including actions inside a static component. Each entry below adds to these defaults. Static content has no press, keyboard focus, disabled state or animation of its own unless specified.
 
-- Give each control an accessible name. Centre its visual in a distinct target of at least 48 touch or 32 dense. Mirror start and end in right-to-left layouts.
+- Give each control an accessible name. Centre its visual in a distinct [target](design.md#spacing). Mirror start and end in right-to-left layouts.
 - Lay a state layer in the content colour over the control’s fill: `state-layer.hover` on hover, `state-layer.focus` on focus and `state-layer.pressed` on press. Press takes precedence. A selected or current control keeps its tint and takes the layer in its own content colour. On release or cancellation return to the current hover or rest state. Use `effects.fast` for the layer, selection colours and mark opacity. Filled controls use the colours below.
-- Show keyboard focus with `focus`: a solid `accent` outline 2 units wide, offset 2 outside the clip. Use `inverse-accent` on inverse surfaces. Keep focus visible through press and selection.
+- Show keyboard focus with the [focus outline](design.md#shadow). Use `inverse-accent` on inverse surfaces. Keep focus visible through press and selection.
 - Preserve selection through input. Expose selected semantics and show a filled icon, mark, underline or solid leading stroke in addition to tint. Keep labels legible throughout.
-- Disable at 0.38 alpha without shadow, interaction fills or events. Buttons, chips, AddButton and fields split it: their container or edge turns `text` at `disabled-container-alpha` and their content `text` at 0.38. Rows and tracks fade whole. While busy, keep the action’s width, announce progress and reject repeats. Announce results without moving focus. Keep failed edits in place.
+- Disable at `disabled-alpha` without shadow, interaction fills or events. Buttons, chips and AddButton split it: their container or edge turns `text` at `disabled-container-alpha` and their content `text` at `disabled-alpha`. For fields see [Field](#field-input-select). Rows and tracks fade whole. While busy, keep the action’s width, announce progress and reject repeats. Announce results without moving focus. Keep failed edits in place.
 - Show the outline immediately on focus. Use `effects.fast` for focus fill changes, outline removal, disabled opacity and busy indicator appearance or removal.
-- Spring names omit `motion.`. Use the same spring in both directions unless specified. Start related changes together. With reduced motion or system scale zero show the final state without repeats; leave running indicators steady.
+- Spring names omit `motion.`. Use the same spring in both directions unless specified. Follow the [motion rules](design.md#motion) for related changes and reduced motion.
 
 ## Actions and inputs
 
 ### Button
 
-Place the label before the trailing action icon. Use XS 32, S 40 or M 56 high. Every variant shares one shape: round (`pill`) unless a layout asks for square (`radius.medium`, `brand-lg` at M). Offer one filled commit per view.
+Place the label before the trailing action icon. Offer one filled commit per view. Use round ends unless the layout calls for square corners. Keep the target fixed as the corners tighten on press and spring back on release or cancellation with `spatial.fast`.
 
-On press, step the corners down one step (round to `radius.medium`, square to `radius.small`) with `spatial.fast` and restore them on release or cancellation. Keep the target fixed. Hover, focus and press lay the content colour over the fill at `state-layer.hover`, `state-layer.focus` and `state-layer.pressed`, with `effects.fast`. Disabled draws the container in `text` at `disabled-container-alpha` and the content at `disabled-alpha`.
+Use the button heights defined in [parts.css](../reference/parts/parts.css):
+
+| Size | Height property | Round on press | Square at rest → pressed |
+| --- | --- | --- | --- |
+| XS | `--button-xs` | `radius.medium` | `radius.medium` → `radius.small` |
+| S | `--button-s` | `radius.medium` | `radius.medium` → `radius.small` |
+| M | `--button-m` | `radius.brand-lg` | `radius.brand-lg` → `radius.medium` |
 
 | Variant | Rest |
 | --- | --- |
@@ -34,7 +40,7 @@ On press, step the corners down one step (round to `radius.medium`, square to `r
 
 ### IconButton, BackButton
 
-Use Button tones at XS 32, S 40 or M 56 without a chip. Offer narrow, uniform and wide widths (XS 28, 32, 40; S 32, 40, 52; M 48, 56, 72), keeping the full touch target at every width. Follow Button for press shape (`spatial.fast`) and state layers (`effects.fast`). Supply a label and tooltip.
+Follow [Button](#button) for tones, heights and press shape, without a chip. Match uniform width to height. For narrow, subtract `space.4` at XS or `space.8` at S and M. For wide, add `space.8`, `space.12` or `space.16` at XS, S or M respectively. Keep the full touch target at every width. Supply a label and tooltip.
 
 A toggle fills its icon when on and never gains an outline:
 
@@ -49,7 +55,7 @@ BackButton has one text-tone target with the arrow before the optional destinati
 
 ### AddButton
 
-Use AddButton to create the first or next item of a collection, such as an empty list or the end of a library. It fills its container's width at the Button heights, XS 32, S 40 or M 56, keeping the full touch target at XS. Draw a transparent fill with a dashed `border-strong` edge, `radius.brand` corners (`brand-lg` at M), a leading plus and a `text` verb in the Button label type. Hover, focus and press take the shared state layer.
+Use AddButton to create the first or next item of a collection, such as an empty list or the end of a library. It fills its container's width at the [Button heights](#button), keeping the full touch target at XS. Draw a transparent fill with a dashed `border-strong` edge, `radius.brand` corners (`brand-lg` at M), a leading plus and a `text` verb in the Button label type. Hover, focus and press take the shared state layer.
 
 ### Switch, Checkbox, Radio
 
@@ -57,15 +63,15 @@ Make the labelled row one target or label the standalone control. Only the contr
 
 | Control | Size | Detail |
 | --- | --- | --- |
-| Switch | 40 × 24 track | Thumb 12 off, 16 on, 20 while pressed. With icons, a 12 close or check glyph sits in a 16 thumb in either state |
-| Checkbox | 18 square, `radius.tag` | Check when on, dash when mixed. Invalid swaps `accent` for `danger` and the off outline for `danger-text` |
-| Radio | 20 circle | A 10 accent dot inside the accent ring when on. Allow one per group |
+| Switch | `switch.width` × `switch.height` | Use `switch.thumb-off` or `switch.thumb-on`. With icons, use `switch.thumb-on` for both states and a `space.12` close or check glyph. Enlarge to `switch.thumb-pressed` on press. |
+| Checkbox | `choice.size` square, `radius.tag` | Check when on, dash when mixed. Invalid swaps `accent` for `danger` and the off outline for `danger-text` |
+| Radio | `choice.radio` circle | A `choice.dot` accent dot inside the accent ring when on. Allow one per group |
 
 Disabled keeps the label at `disabled-alpha` and greys the mark instead of fading the accent: outlines and marks take `text` at `disabled-alpha`, a checked mark's content takes `surface`, and a switch track takes `text` at `disabled-container-alpha` with a `surface` thumb when on.
 
 ### Field, Input, Select
 
-Follow the Material 3 filled text field for single-line, multiline, masked, read-only or picker content, with the brand radius in place of the underline. Fill with `surface-3`. The label sits inside: it rests in the middle while the field is empty and rises to body-small above the value when the field has a value or focus. A placeholder shows only under focus. An optional hint sits below the field, and an error replaces it in the same slot. Hover lays the text state layer over the fill; focus turns the fill `surface` with a 2-unit `accent` edge and an `accent-text` label, with no outer ring. Invalid fills with `danger-container` in `on-danger-container`, edges focus in `danger`, and turns the label, icon and message `danger-text`. Disabled fills with `surface-2` and draws the label, value and hint at `disabled-alpha`. Use `effects.fast` for interaction colours and error fades, `spatial.fast` for the label move and the extra error height. Select follows the field: it shows its value and dropdown arrow, opens and closes with Popover motion, and disables picking while loading or empty. Its options take the Button state layer, and the chosen option keeps `accent-soft`.
+Follow the Material 3 filled text field for single-line, multiline, masked, read-only or picker content, with the brand radius in place of the underline. Fill with `surface-3`. The label sits inside: it rests in the middle while the field is empty and rises to body-small above the value when the field has a value or focus. A placeholder shows only under focus. An optional hint sits below the field, and an error replaces it in the same slot. Hover lays the text state layer over the fill; focus turns the fill `surface` with an `accent` edge of `focus.width` and an `accent-text` label, with no outer ring. Invalid fills with `danger-container` in `on-danger-container`, edges focus in `danger`, and turns the label, icon and message `danger-text`. Disabled fills with `surface-2` and draws the label, value and hint at `disabled-alpha`. Use `effects.fast` for interaction colours and error fades, `spatial.fast` for the label move and the extra error height. Select follows the field: it shows its value and dropdown arrow, opens and closes with Popover motion, and disables picking while loading or empty. Its options take the Button state layer, and the chosen option keeps `accent-soft`.
 
 ### Slider
 
@@ -79,9 +85,9 @@ Set Kbd as a static mono shortcut hint on sunken fill, each key at least as wide
 
 ### Segmented, FilterChip
 
-Segmented has one active tab in `container-bright`, flat on a `container-high` track with `medium` corners; the tab takes `segment.radius`. Use `text` for the active label and `text-muted` elsewhere, and mark the active tab with a short `accent` notch under its label. Hover, focus and press lay the label colour over the track or the tab as state layers. Pressing a tab tightens its corners to `tag` with `spatial.fast`. Keep the visual at least 30 high, slide and resize the tab with `spatial.fast`, stretch the notch while it travels, and scroll the active tab into view with `spatial.default`.
+Segmented has one active tab in `container-bright`, flat on a `container-high` track with `medium` corners; the tab takes `segment.radius`. Use `text` for the active label and `text-muted` elsewhere, and mark the active tab with a short `accent` notch under its label. Hover, focus and press lay the label colour over the track or the tab as state layers. Pressing a tab tightens its corners to `tag` with `spatial.fast`. Inset the segments by `segment.inset`, slide and resize the tab with `spatial.fast`, stretch the notch while it travels, and scroll the active tab into view with `spatial.default`.
 
-Use FilterChip as an independent toggle or picker trigger, 32 high or 28 dense. Outline when off. When on, use `accent-soft` without an outline, a filled icon and `accent-text`. Hover, focus and press lay the content colour over either fill as state layers, so an on chip keeps its fill. A picker chip turns its arrow half a turn with `spatial.fast` while its menu is open. Use `effects.fast` for interaction and selection colours on both controls and for the chip icon fade. Follow the picker’s own motion on open and close.
+Use FilterChip as an independent toggle or picker trigger, `target.dense` high for regular chips or `icon.small` plus `space.8` for dense chips. Outline when off. When on, use `accent-soft` without an outline, a filled icon and `accent-text`. Hover, focus and press lay the content colour over either fill as state layers, so an on chip keeps its fill. A picker chip turns its arrow half a turn with `spatial.fast` while its menu is open. Use `effects.fast` for interaction and selection colours on both controls and for the chip icon fade. Follow the picker’s own motion on open and close.
 
 ## Content and feedback
 
@@ -99,7 +105,7 @@ Use Tag for a compact fact on `surface-2`, with optional mono text or a named st
 
 ### StatusDot, StatusLabel, RunningLine
 
-Pair each dot with words. Map working to success, degraded to warning, failure to danger, paused to paused, ready to info and pending to the accent. Draw each mark as a solid 8-unit dot in the matching `-text` colour on a 14-unit halo in the matching `-soft` colour, and set the label in the same `-text` colour. Draw unconfigured as a hollow `text-subtle` ring without a halo. RunningLine uses the pending mark and an `accent-text` verb. Change status colours and fade marks with `effects.fast`. No decorative pulse.
+Pair each dot with words. Map working to success, degraded to warning, failure to danger, paused to paused, ready to info and pending to the accent. Draw each mark as a solid dot of diameter `space.8` in the matching `-text` colour on a halo of diameter `space.14` in the matching `-soft` colour, and set the label in the same `-text` colour. Draw unconfigured as a hollow `text-subtle` ring without a halo. RunningLine uses the pending mark and an `accent-text` verb. Change status colours and fade marks with `effects.fast`. No decorative pulse.
 
 ### StatGrid, InlineStat, LiveNumber
 
@@ -107,25 +113,25 @@ Pair values with labels in a grid or inline. Use tabular figures and a dash for 
 
 ### Avatar, ImageTile, ProviderLogo
 
-Use circles of 48 or 36 in rows and a rounded 56-unit tile in detail. For missing or failed images show a stable initial or icon in `on-accent-container` on `accent-container`. Lists and detail headers use the same Avatar. Put picture labels over `picture-shade`. Use `effects.fast` for image replacement fades, interaction colours and selection outline opacity. Give selected images a solid `accent` outline with a contrasting inner line. Move and resize a small shared picture with `spatial.fast`.
+Size circular row pictures by density (`avatar.touch` or `avatar.dense`). Use a rounded `image-tile` in detail. For missing or failed images show a stable initial or icon in `on-accent-container` on `accent-container`. Lists and detail headers use the same Avatar. Put picture labels over `picture-shade`. Use `effects.fast` for image replacement fades, interaction colours and selection outline opacity. Give selected images a solid `accent` outline with a contrasting inner line. Move and resize a small shared picture with `spatial.fast`.
 
 ### Skeleton, ListSkeleton, EmptyState
 
-Wait 300 ms before showing static placeholders matching the content footprint. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Inside a list, sheet or pane, show the line `Nothing matches “query”.` in place of the rows instead. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry carrying the retry icon; a Note offers the text Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
+Wait `motion.skeleton-delay` before showing static placeholders matching the content footprint. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Inside a list, sheet or pane, show the line `Nothing matches “query”.` in place of the rows instead. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry carrying the retry icon; a Note offers the text Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
 
 ### CopyButton, CodeBlock
 
-Place Copy after a mono value as an XS text IconButton, keeping its full touch target. Use Button press shape (`spatial.fast`) and interaction colours (`effects.fast`). On success crossfade to a `success-text` check with `effects.fast`, hold for 1200 ms, then crossfade back. Show a dismissible danger Note on failure. Give CodeBlock a horizontally scrollable body with a thin `border-strong` scrollbar and an optional language and copy header, its S copy button inset 4 from the edges. Use a panel on its own or a sunken body inside an existing panel.
+Place Copy after a mono value as an XS text IconButton, keeping its full touch target. Use Button press shape (`spatial.fast`) and interaction colours (`effects.fast`). On success crossfade to a `success-text` check with `effects.fast`, hold for `motion.copy-feedback`, then crossfade back. Show a dismissible danger Note on failure. Give CodeBlock a horizontally scrollable body with a thin `border-strong` scrollbar and an optional language and copy header, its S copy button inset `space.4` from the edges. Use a panel on its own or a sunken body inside an existing panel.
 
 ## Lists and navigation
 
 ### ListGroup, ListRow, ListAddRow
 
-Label groups, allow a danger tone and omit empty groups. Keep rows at least 72 high on touch or 56 dense. Include a leading image and name, an optional excerpt and StatusLabel, then a time or one independent text IconButton with a label and tooltip. For selection use `accent-soft`, an `accent-text` name, a 1-unit inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. ListAddRow is an M AddButton after the last group. Fade it out during search with `effects.default` and back in when the search clears.
+Label groups, allow a danger tone and omit empty groups. Set the minimum height to `list-row.touch` or `list-row.dense`. Include a leading image and name, an optional excerpt and StatusLabel, then a time or one independent text IconButton with a label and tooltip. For selection use `accent-soft`, an `accent-text` name, a `hairline` inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. ListAddRow is an M AddButton after the last group. Fade it out during search with `effects.default` and back in when the search clears.
 
 ### WorkbenchList, WorkbenchDetail
 
-On wide layouts keep a 330-unit `pane` beside the flexible canvas. Scroll the selection into view with `spatial.default`. On narrow layouts show list or detail; Back restores the list. Allow search, scope and a hint footer. Before selection show an overview or EmptyState. Scroll the detail header’s tile, name, metadata and actions with content. Use `effects.fast` for row feedback. Change the detail along a shared axis: the outgoing content fades with `effects.fast`, then the incoming content fades in with `effects.default`, both travelling a short distance with `spatial.default`. Beside the pane the axis is vertical and follows list order; for the narrow full-page change it is horizontal, forward to the detail and back to the list.
+On wide layouts keep a `pane` of width `list-pane` beside the flexible canvas. Scroll the selection into view with `spatial.default`. On narrow layouts show list or detail; Back restores the list. Allow search, scope and a hint footer. Before selection show an overview or EmptyState. Scroll the detail header’s tile, name, metadata and actions with content. Use `effects.fast` for row feedback. Change the detail along a shared axis: the outgoing content fades with `effects.fast`, then the incoming content fades in with `effects.default`, both travelling a short distance with `spatial.default`. Beside the pane the axis is vertical and follows list order; for the narrow full-page change it is horizontal, forward to the detail and back to the list.
 
 ### TopBar, Rail, NavigationBar
 
@@ -135,11 +141,11 @@ Pair the title or breadcrumb with trailing actions. Use `bg-alt` for a Rail: exp
 
 ### Popover, MenuItem, Tooltip
 
-Anchor to the trigger within the viewport. Expand and collapse Popover from its anchor with `spatial.default` and fade it with `effects.default`. Menus and the Select menu are one surface: `surface` with a `border` edge, `elev` shadow, `brand-lg` corners and 4 inner padding. Rows take concentric `radius.medium` corners, `labelLarge` text and the Button state layer. Give menu rows a leading icon and verb, optional check or `danger-text`; a checked row keeps `accent-soft` with `accent-text` beside its check. Use `effects.fast` for interaction colours and check opacity. Arrows move focus, Enter picks, Escape dismisses and restores trigger focus. Show an inverse Tooltip on hover or focus without actions. Fade it in and out with `effects.fast`.
+Anchor to the trigger. Prefer an edge that fits the viewport. Expand and collapse Popover from its anchor with `spatial.default` and fade it with `effects.default`. Menus and the Select menu are one surface: `surface` with a `border` edge, `elev` shadow, `brand-lg` corners and `space.4` inner padding. Rows take concentric `radius.medium` corners, `labelLarge` text and the Button state layer. Give menu rows a leading icon and verb, optional check or `danger-text`; a checked row keeps `accent-soft` with `accent-text` beside its check. Use `effects.fast` for interaction colours and check opacity. Arrows move focus, Enter picks, Escape dismisses and restores trigger focus. Show an inverse Tooltip on hover or focus without actions. Fade it in and out with `effects.fast`.
 
 ### Dialog, ConfirmDialog, Sheet, Drawer
 
-Use a centred prompt, bottom sheet, end drawer or standing panel. Pad each 24 and set its title in `headlineSmall`. A bottom sheet carries a 32 × 4 `text-subtle` handle and stays at most 640 wide, centred. Dialogs, sheets and the standing panel sit on `surface`. An end drawer is 320 wide on `bg-alt`, the standing-panel look, with `brand-lg` start corners; it and the standing panel close from a header IconButton labelled Close. Messages such as Note and Snackbar label theirs Dismiss. Dismissive actions are text Buttons. Raise overlays above a `scrim` with `elev` except scrim-only sheets. On open and close, scale dialogs and standing panels with `spatial.default` and fade them with `effects.default`. Fade all scrims with `effects.default`. Slide sheets and drawers from their edge with `spatial.default`, including expansion and collapse. Actions use Button feedback.
+Use a centred prompt, bottom sheet, end drawer or standing panel. Pad each with `space.24` and set its title in `headlineSmall`. Centre a bottom sheet with a `space.32` × `space.4` `text-subtle` handle. Use the [overlay width limits](../reference/sections/lists-overlays/section.css) for sheets and drawers. Dialogs, sheets and the standing panel sit on `surface`. An end drawer uses `bg-alt`, the standing-panel look, with `brand-lg` start corners; it and the standing panel close from a header IconButton labelled Close. Messages such as Note and Snackbar label theirs Dismiss. Dismissive actions are text Buttons. Raise overlays above a `scrim` with `elev` except scrim-only sheets. On open and close, scale dialogs and standing panels with `spatial.default` and fade them with `effects.default`. Fade all scrims with `effects.default`. Slide sheets and drawers from their edge with `spatial.default`, including expansion and collapse. Actions use Button feedback.
 
 Label by title. Trap focus in the top modal and restore it on close. Let Escape, Back or a scrim press dismiss only when safe. In ConfirmDialog focus Cancel first, use a primary or danger commit and lock dismissal during irreversible work.
 

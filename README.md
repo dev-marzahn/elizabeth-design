@@ -1,65 +1,41 @@
 # Elizabeth Design
 
-The design system Regent and Gloriana share. It is the one source for their look: colours, type and fonts, spacing, radius, shadow, motion, and the rules for each component. The two apps differ only in their accent colours: Regent keeps its dusty rose, Gloriana uses the purple of its icon.
-
-The tokens are written once, as [W3C design-token JSON](https://www.designtokens.org/tr/2025.10/format/), and a generator turns them into the file each app reads. Nobody copies a value by hand. Component code is not shared: the [component catalogue](docs/catalogue.md) describes each component's variants, states and rules, and each app builds it.
+Regent and Gloriana share a design system. Choose the app’s [accent set](docs/design.md#accent-sets), take its generated values from a checkout and follow the [component catalogue](docs/catalogue.md#component-catalogue).
 
 ## What a release holds
 
-| File | For | What it is |
+| File | For | What to use |
 | --- | --- | --- |
-| `dist/regent.css` | Regent (Next.js, Tailwind v4) | CSS custom properties for light and dark, and the Tailwind `@theme` that maps them |
-| `dist/ElizabethTokens.kt` | Gloriana (Compose Multiplatform) | A Kotlin source file with every token, and the light and dark colours |
-| `dist/swatches.html` | People | A page showing every token in both apps' themes, light and dark |
-| `fonts/` | Both apps | The bundled fonts and their licences |
+| `dist/regent.css` | Regent (Next.js, Tailwind v4) | CSS custom properties under `:root` for light, `.dark` for dark overrides and a Tailwind `@theme inline` mapping |
+| `dist/ElizabethTokens.kt` | Gloriana (Compose Multiplatform) | `ElizabethLight` and `ElizabethDark` for colours (including fixed colours) and shadows, `ElizabethTokens` for everything else |
+| `dist/swatches.html` | Visual review | Compare swatches across apps and modes and play motion samples. Open the file from a checkout so the fonts load. |
+| `fonts/` | Both apps | [Font files and licences](fonts/README.md#fonts) |
 
-Every text and control colour pair in every theme meets WCAG AA. The check enforces this.
+See [the check](CONTRIBUTING.md#the-check) for WCAG AA coverage of the pairs in [tokens/contrast.json](tokens/contrast.json).
 
 ## Pin a release in an app
 
-An app checks in its output and the release it came from. It does not need Bun or this repo to build.
-
-1. Choose a release from the [tags](https://github.com/dev-marzahn/elizabeth-design/tags), for example `v1.0.0`, and read its notes for breaking changes.
-2. Write the tag into one file in the app, such as `design-tokens.version`, so every script reads the same release.
-3. Download the app's output from that tag into the app, in place of the old one:
-
-   ```sh
-   curl -fsSL "https://raw.githubusercontent.com/dev-marzahn/elizabeth-design/$(cat design-tokens.version)/dist/regent.css" \
-     -o src/app/elizabeth.css
-   ```
-
-   Gloriana downloads `dist/ElizabethTokens.kt` to its theme package instead. When fonts change, download the pinned tag's archive and unpack it in a fresh directory:
-
-   ```sh
-   tag=$(cat design-tokens.version)
-   tmp=$(mktemp -d)
-   curl -fsSL "https://github.com/dev-marzahn/elizabeth-design/archive/refs/tags/$tag.tar.gz" -o "$tmp/release.tar.gz" &&
-     tar -xzf "$tmp/release.tar.gz" -C "$tmp"
-   ```
-
-   Replace the app's bundled fonts with the contents of `"$tmp"/*/fonts/`, including every licence.
-4. Commit the version file and the output together.
-5. In the app's CI, download the same file again to a temporary path and fail when it differs from the checked-in copy (`cmp`), so nobody can hand-edit the app's copy.
-
-To move to a new release, change the version file and repeat step 3. A new major version can rename or remove tokens: its notes list each one and what to use instead.
+1. Choose a commit from your checkout or a [release tag](https://github.com/dev-marzahn/elizabeth-design/tags). For an upgrade, read the [migration notes](CONTRIBUTING.md#breaking-changes-and-versions).
+2. Record the full commit ID or tag in the app’s version file. Copy the app’s [output](#what-a-release-holds) from that revision into Regent’s stylesheet directory or Gloriana’s theme package. Take the [fonts](fonts/README.md#layout) and their licences from the same revision.
+3. Commit the version file and the copied files together. In the app’s CI, compare the copies byte for byte with that revision and fail on any difference.
 
 ## The component reference page
 
-`reference/` is a page that draws the catalogue's components from the tokens: each component in every variant and state side by side and, where it has one, a working copy to try with its motion to replay. Two switches show it in Regent's or Gloriana's accent, light or dark. A component appears on the page once its section lists it; [CONTRIBUTING.md](CONTRIBUTING.md#the-component-reference-page) says how.
+Compare your app with the samples in `reference/`. Switch apps and modes, try the live examples and replay their motion.
 
-To open it, run this from a checkout and open the `Local` address it prints:
+From the checkout, run these commands and open the `Local` address:
 
 ```sh
-bun install
+bun install --frozen-lockfile
 bun run reference
 ```
 
-The page is a picture to check each app's build of a component against, not code to share. No app imports from it, nothing in `dist/` comes from it, and it is not among the files a release asks an app to pin.
+See [the reference page guide](CONTRIBUTING.md#the-component-reference-page) to add an example.
 
 ## Work on the tokens
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add or change a token, regenerate the outputs and run the check. [GLOSSARY.md](GLOSSARY.md) defines the terms.
+Edit the [design-token JSON](https://www.designtokens.org/tr/2025.10/format/) and [regenerate the outputs](CONTRIBUTING.md#add-or-change-a-token). See the [glossary](GLOSSARY.md#language) for terms.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Each bundled font keeps its own licence, next to it in `fonts/`.
+[MIT](LICENSE), except for the [fonts](fonts/README.md#fonts).

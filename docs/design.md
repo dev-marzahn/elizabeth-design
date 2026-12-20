@@ -10,19 +10,14 @@ Choose the app’s accent set separately from light or dark mode. Use the same t
 
 Regent keeps its dusty rose. Gloriana takes its purple from its icon.
 
-| `accent` | Light | Dark |
-| --- | --- | --- |
-| Regent | `#A84D68` | `#E596AD` |
-| Gloriana | `#5B4A9E` | `#BFB0FF` |
-
-Use `accent` for fills, graphics and focus, `accent-hover` for hover and press on filled controls, and `accent-fg` for content on either fill. Use `accent-text` for words on neutral surfaces or `accent-soft`. Keep soft fills opaque so nesting cannot change contrast. Edge them with `accent-ring`, never the focus indicator. Reserve `accent-chip` for an icon on an accent button: the icon can meet graphical contrast where text would fail. On `inverse`, use `inverse-fg` for content and `inverse-accent` for actions and their focus outlines.
+Use `accent` for fills, graphics and focus, and `accent-fg` for content on an accent fill. Follow the [state-layer rule](catalogue.md#shared-states) for interaction. Use `accent-text` for words on neutral surfaces or `accent-soft`. Keep soft fills opaque so nesting cannot change contrast. Edge them with `accent-ring`, never the focus indicator. Reserve `accent-chip` for an icon on an accent button: the icon can meet graphical contrast where text would fail. On `inverse`, use `inverse-fg` for content and `inverse-accent` for actions and their focus outlines.
 
 ### Neutrals
 
 Regent’s warm stone is the source ramp. Generate every other app’s neutrals from it so a cooler accent sits on cooler beige without losing the lightness hierarchy or needing a hand-picked palette.
 
 1. In each mode, compute `warmth = cos(hue − 75°)` for Regent’s and the app’s `accent`, using OKLCH hue in degrees. The stone leans towards beige-yellow at 75°.
-2. Compute `share = 1 − (warmth(Regent) − warmth(app)) / 2`. Gloriana retains about 43% of the source chroma in light mode and 47% in dark. A warmer accent than rose can take the share above 1.
+2. Compute `share = 1 − (warmth(Regent) − warmth(app)) / 2`. A warmer accent than rose can take the share above 1.
 3. Keep each source neutral’s OKLCH lightness and hue. Multiply chroma by the share, except below 0.0005 where the source passes through unchanged. Convert back to sRGB and round to 8-bit channels. Check contrast again after rounding.
 
 | Role | Neutrals |
@@ -32,21 +27,21 @@ Regent’s warm stone is the source ramp. Generate every other app’s neutrals 
 | Names and values, secondary lines, hints | `text`, `text-muted`, `text-subtle` |
 | On muted or subtle fills | `on-neutral` |
 | Field edges, panels, inner dividers | `border-strong`, `border`, `border-subtle` |
-| Feedback, backdrop, off state, shadows | `inverse`, `inverse-fg`, `scrim` (40% light, 60% dark), `paused`, `shadow-ink` |
+| Feedback, backdrop, off state, shadows | `inverse`, `inverse-fg`, `scrim`, `paused`, `shadow-ink` |
 
-Container aliases `lowest`, `low`, `middle`, `high`, `highest`, `dim`, `bright` map in that order to `surface`, `pane`, `bg-alt`, `surface-2`, `surface-3`, `surface-3`, `surface` in light mode and `bg-alt`, `pane`, `surface`, `surface-2`, `surface-3`, `bg-alt`, `surface-3` in dark mode.
+Choose a container by role, from `container-lowest` through `container-highest`, or by brightness (`container-dim` and `container-bright`). See the aliases in [light](../tokens/light.json) and [dark](../tokens/dark.json) mode.
 
-Keep `fixed`, `fixed-dim`, `on-fixed` and `on-fixed-variant` unchanged across modes. Primary uses the app’s fixed accent colours. Secondary and tertiary use its light `surface-3`, `border-strong`, `text` and `text-muted` respectively.
+Keep fixed colours unchanged across modes. The primary set includes `primary-fixed`, `primary-fixed-dim`, `on-primary-fixed` and `on-primary-fixed-variant`. Use the same naming pattern for secondary and tertiary colours.
 
 ### Status and contrast
 
-Use `success`, `warning`, `info` and `paused` only as decorative fills. Use `success-text`, `warning-text`, `info-text` and `paused-text` for meaningful symbols and words, and `success-soft`, `warning-soft`, `info-soft` and `paused-soft` for the halo behind a status mark. Use `danger-text` for errors, `danger-soft` and `danger-border` for failure panels, `on-danger` on `danger`, and `on-danger-container` on `danger-container` for tonal destructive actions. Use `on-accent-container` on `accent-container` for tonal actions. For picture labels use `on-avatar` over `picture-shade` at 55–72%.
+Use `success`, `warning`, `info` and `paused` only as decorative fills. Use `success-text`, `warning-text`, `info-text` and `paused-text` for meaningful symbols and words, and `success-soft`, `warning-soft`, `info-soft` and `paused-soft` for the halo behind a status mark. Use `danger-text` for errors, `danger-soft` and `danger-border` for failure panels, `on-danger` on `danger`, and `on-danger-container` on `danger-container` for tonal destructive actions. Use `on-accent-container` on `accent-container` for tonal actions. For picture labels use `on-avatar` over `picture-shade` at the opacity specified in the mode’s token description.
 
-Check every new pair in all four themes, including intermediate states. Require 4.5:1 for text and 3:1 for controls, graphics and focus before rounding ratios. For chip icons, composite the chip over the actual button fill in sRGB and round channels to 8 bits before computing luminance. Apply alpha to the named colour, not the whole control. Decorative borders, shadows, halos, scrims and disabled content carry no contrast guarantee. Give controls and states a visible cue that does.
+Check each pair in every theme, including intermediate states. Require WCAG AA ratios of 4.5:1 for text and 3:1 for controls, graphics and focus before rounding ratios. For chip icons, use the actual button fill as the base for the [contrast calculation](../CONTRIBUTING.md#add-or-change-a-token). Apply alpha to the named colour, not the whole control. Decorative borders, shadows, halos, scrims and disabled content carry no contrast guarantee. Give controls and states a visible cue that does.
 
 ## Type
 
-Bundle static faces with their SIL OFL licences. Use Inter for UI (400, 500, 600 for search matches), Literata for display and reading (400 and 700, upright and italic at default optical size) and JetBrains Mono for mono (400). Never use synthetic faces. Use tabular figures for changing or aligned numbers. Use Material Symbols Outlined at weight 400, grade 0, filled for selection. Mirror directional icons in right-to-left layouts.
+Use the [bundled faces](../fonts/README.md#layout): Inter for UI (semibold for search matches), Literata for display and reading at default optical size and JetBrains Mono for mono. Never use synthetic faces. Use tabular figures for changing or aligned numbers. Use Material Symbols Outlined at weight 400, grade 0, filled for selection. Mirror directional icons in right-to-left layouts.
 
 | Slots | Use |
 | --- | --- |
@@ -61,19 +56,19 @@ Use touch sizes on compact and medium layouts, dense sizes on wide workbenches. 
 
 ## Spacing
 
-Dimensions use CSS px at default zoom or Compose dp. `space-N` measures N units: 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24 or 32. Hairlines measure 1. Use gutters of 16 for touch, 20 for detail and 12 for list headers. Icons measure 24, small 20, inline 16. Centre visuals in distinct targets of at least 48 for touch or 32 for dense controls.
+Use CSS px at default zoom or Compose dp. Choose gaps from `space` and thin dividers from `hairline`. Match the gutter to the layout (`gutter.touch`, `gutter.detail`, `gutter.list-header`) and the icon to its context (`icon.default`, `icon.small`, `icon.inline`). Keep each hit area at least `target.touch` or `target.dense` across in both directions.
 
 ## Radius
 
-Use `none` (0), `tag` (4), `brand` (10) for inputs, rows and buttons, `brand-lg` (16) for panels, modals and bubbles, and `pill` (half the shorter edge). Square buttons rest at `medium` (12) and press to `small` (8). Give a segmented track `medium` corners, inset its segments by 4 and subtract that inset for the inner radius, which lands on `small`.
+Use `radius.none` for sharp corners, `radius.tag` for tags, `radius.brand` for inputs and `radius.brand-lg` for panels, modals and bubbles. Use `radius.pill` for fully rounded ends. Choose [button corners](catalogue.md#button) by size and shape.
 
 ## Shadow
 
-Use `soft` for resting surfaces and `elev` for overlays; interactive surfaces signal state with neutral fills, never a lift shadow. Use `focus` for an opaque 2-unit accent outline with a 2-unit offset outside the clip. Never use tonal elevation. Where native rendering lacks blur control, use elevation 1 for `soft` and 12 for `elev` (6 for popups). Use `shadow-ink` for spot and ambient shadows where supported, platform grey otherwise.
+Use `soft` for resting surfaces and `elev` for overlays; interactive surfaces signal state with fills, never a lift shadow. Show focus as an opaque `accent` outline `focus.width` wide, `focus.offset` outside the clip. Never use tonal elevation. Where native rendering lacks blur control, use `elevation.soft` for resting surfaces, `elevation.elev-popup` for popups and `elevation.elev` for other overlays. Use `shadow-ink` for spot and ambient shadows where supported, platform grey otherwise.
 
 ## Motion
 
-All motion uses one of the six Material 3 Expressive springs. The [catalogue](catalogue.md#shared-states) assigns a spring to each animated property. Spatial springs move, resize or reshape an element and may overshoot. Effects springs change colour or opacity without overshoot.
+Use Material 3 Expressive springs for transitions. The [catalogue](catalogue.md#shared-states) assigns a spring to each animated property. Spatial springs move, resize or reshape an element and may overshoot. Effects springs change colour or opacity without overshoot.
 
 | Choose by the extent of the change | Position, size or shape | Colour or opacity |
 | --- | --- | --- |
@@ -85,4 +80,4 @@ Start related changes together. Preserve scroll position and focus. Follow a dra
 
 With reduced motion or system scale zero, jump to the end state, stop repeats and keep running indicators steady. Never use decorative loops.
 
-Three plain durations govern when a state changes: wait 300 ms before showing skeletons, hold copy feedback for 1200 ms and switch the cursor on or off every 500 ms, starting on. They do not set spring speeds.
+Use durations to schedule state changes. Start the cursor visible and toggle it every `motion.cursor-half-period`. For delays and timeouts see [Skeleton](catalogue.md#skeleton-listskeleton-emptystate), [CopyButton](catalogue.md#copybutton-codeblock) and [Snackbar](catalogue.md#snackbar).

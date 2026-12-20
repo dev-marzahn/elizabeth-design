@@ -1,12 +1,12 @@
 # Fonts
 
-The static faces both apps bundle, unchanged from their upstream releases. Each family keeps its licence, `OFL.txt`, next to its files. No app should synthesise a weight or an italic this folder lacks.
+The static faces both apps bundle, unchanged from their upstream release archives. Each family's folder holds its licence, the SIL Open Font License 1.1, in `OFL.txt`. [Type](../docs/design.md#type) says how the apps use them.
 
-| Family | Role | Version | Licence | Source | Weights |
-| --- | --- | --- | --- | --- | --- |
-| Inter | UI | 4.1 | SIL Open Font License 1.1 | [rsms/inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1), `Inter-4.1.zip` | 400, 500, 600 upright |
-| Literata | Display | 3.103 | SIL Open Font License 1.1 | [googlefonts/literata 3.103](https://github.com/googlefonts/literata/releases/tag/3.103), `3.103.zip`, default optical size | 400, 700, upright and italic |
-| JetBrains Mono | Mono | 2.304 | SIL Open Font License 1.1 | [JetBrains/JetBrainsMono v2.304](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304), `JetBrainsMono-2.304.zip` | 400 upright |
+| Directory | Release archive |
+| --- | --- |
+| `inter/` | [Inter-4.1.zip](https://github.com/rsms/inter/releases/tag/v4.1) |
+| `literata/` | [3.103.zip](https://github.com/googlefonts/literata/releases/tag/3.103) |
+| `jetbrains-mono/` | [JetBrainsMono-2.304.zip](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304) |
 
 ## Layout
 
@@ -28,4 +28,4 @@ Each family has two folders with the same faces:
 
 ## Changing a font
 
-Adding, removing or swapping a font, or changing its version, needs the maintainer's approval of the font and its licence first. Take the files from the upstream release, unchanged, update both folders and this file, and commit with `chore(fonts): ...` so the change appears in the release notes.
+Adding, removing or swapping a font, or changing its version, needs the maintainer's approval of the font and its licence first. Take the files from the upstream release, unchanged, update both folders and this file, and follow the [font commit convention](../CONTRIBUTING.md#commits-and-releases).

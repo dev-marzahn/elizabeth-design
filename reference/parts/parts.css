@@ -286,10 +286,7 @@
   opacity: var(--disabled-alpha);
 }
 
-.rp-button.outlined:disabled {
-  border-color: var(--border);
-}
-
+.rp-button.outlined:disabled::after,
 .rp-control.rp-edged:disabled::after {
   content: "";
   position: absolute;
