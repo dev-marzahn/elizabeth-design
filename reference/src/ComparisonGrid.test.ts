@@ -85,6 +85,15 @@ test("a row whose name clips inside a table that fits its samples falls back unt
   expect(grid.findAll(".name")).toHaveLength(6);
 });
 
+test("a grid with one state gives each sample the full width as soon as the table no longer fits", async () => {
+  boxesWide(() => 100);
+  namesNeed(80, (name) => (name.closest("table") ? 4 : 120));
+  const oneState: ComparisonSize = { ...size, states: ["Stopped"] };
+  const grid = mount(ComparisonGrid, { props: { size: oneState, sample: RowSample }, attachTo: document.body });
+  await flushPromises();
+  expect(grid.findAll(".states").map((states) => states.classes("single"))).toEqual([true, true]);
+});
+
 test("a name that clips inside a scroller not marked to scroll by design still makes the grid fall back", async () => {
   boxesWide(() => 100);
   namesNeed(80, (name) => (name.closest("table") ? 4 : 120));

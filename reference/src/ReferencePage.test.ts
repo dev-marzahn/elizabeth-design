@@ -1,4 +1,4 @@
-import { flushPromises, mount, type VueWrapper } from "@vue/test-utils";
+import { enableAutoUnmount, flushPromises, mount, type VueWrapper } from "@vue/test-utils";
 import type { Window as HappyDOMWindow } from "happy-dom";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { defineComponent, h, nextTick, ref } from "vue";
@@ -36,8 +36,12 @@ const section: Section = [
   },
 ];
 
+function mountPage(groups: Section): VueWrapper {
+  return mount(ReferencePage, { props: { groups }, attachTo: document.body });
+}
+
 test("an entry placed in a section shows its variant-by-state grid, a live copy and a working replay", async () => {
-  const page = mount(ReferencePage, { props: { groups: section }, attachTo: document.body });
+  const page = mountPage(section);
 
   expect(page.find("h2#chip").text()).toBe("Chip");
   expect(page.findAll("thead th").map((cell) => cell.text())).toEqual(["Rest", "Pressed"]);
@@ -53,12 +57,10 @@ test("an entry placed in a section shows its variant-by-state grid, a live copy 
   expect(page.find(".live-under-test").text()).toBe("replayed 0");
   await page.find("button.replay").trigger("click");
   expect(page.find(".live-under-test").text()).toBe("replayed 1");
-
-  page.unmount();
 });
 
 test("the top bar's Accent and Mode switches name each theme and apply the one chosen", async () => {
-  const page = mount(ReferencePage, { props: { groups: section }, attachTo: document.body });
+  const page = mountPage(section);
   const [accent, mode] = page.findAll("[role='radiogroup']").map((group) => group.findAll("[role='radio']"));
 
   expect([accent, mode].map((radios) => radios?.map((radio) => radio.text()))).toEqual([
@@ -70,7 +72,6 @@ test("the top bar's Accent and Mode switches name each theme and apply the one c
   await nextTick();
 
   expect(document.documentElement.dataset).toMatchObject({ app: "gloriana", mode: "dark" });
-  page.unmount();
 });
 
 declare global {
@@ -91,6 +92,7 @@ afterEach(() => {
   onScreen(defaultScreen.width, defaultScreen.touchPoints);
   history.replaceState(null, "", location.pathname);
 });
+enableAutoUnmount(afterEach);
 
 function everythingOverflows(): void {
   vi.spyOn(Element.prototype, "scrollWidth", "get").mockImplementation(function (this: Element) {
@@ -98,11 +100,16 @@ function everythingOverflows(): void {
   });
 }
 
-async function show(page: VueWrapper, id: string): Promise<void> {
+function mountPageAt(id: string): VueWrapper {
   history.replaceState(null, "", `#${id}`);
-  window.dispatchEvent(new HashChangeEvent("hashchange"));
-  await flushPromises();
+  const page = mountPage(catalogue);
   expect(page.find(`h2#${id}`).exists()).toBe(true);
+  return page;
+}
+
+async function switchesStack(page: VueWrapper): Promise<void> {
+  await flushPromises();
+  expect(page.find(".top-bar.stacked").exists()).toBe(true);
 }
 
 function shownLayout(page: VueWrapper) {
@@ -119,54 +126,49 @@ describe.each([1280, 1920])("a desktop %i wide with a mouse", (width) => {
   test("moves the switches below the title when they no longer fit beside it, and keeps the rail", async () => {
     onScreen(width, 0);
     everythingOverflows();
-    const page = mount(ReferencePage, { props: { groups: section }, attachTo: document.body });
-    await vi.waitFor(() => expect(page.find(".top-bar.stacked").exists()).toBe(true));
+    const page = mountPage(section);
+    await switchesStack(page);
     expect(page.findAll(".switches .segmented").map((group) => group.classes("fill"))).toEqual([true, true]);
     expect(shownLayout(page)).toMatchObject({ rail: true, drawer: false });
-    page.unmount();
   });
 
-  test("keeps the rail and dense density on the entries whose content once dropped it to the drawer", async () => {
+  test.each(droppedOnDesktop)("keeps the rail and dense density on %s, whose content once dropped it to the drawer", async (id) => {
     onScreen(width, 0);
     everythingOverflows();
-    const page = mount(ReferencePage, { props: { groups: catalogue }, attachTo: document.body });
-    for (const id of droppedOnDesktop) {
-      await show(page, id);
-      expect({ id, ...shownLayout(page) }).toEqual({ id, rail: true, drawer: false, density: "dense" });
-    }
-    page.unmount();
+    const page = mountPageAt(id);
+    await switchesStack(page);
+    expect(shownLayout(page)).toEqual({ rail: true, drawer: false, density: "dense" });
   });
 });
 
 describe.each([320, 390])("a phone %i wide", (width) => {
-  test("shows every entry with the drawer and touch density, and the drawer opens and closes", async () => {
+  test.each(placedEntries(catalogue).map(({ entry }) => entry.id))("shows %s with the drawer and touch density", async (id) => {
     onScreen(width, 5);
-    const page = mount(ReferencePage, { props: { groups: catalogue }, attachTo: document.body });
-    await vi.waitFor(() => expect(page.find(".top-bar.stacked").exists()).toBe(true));
-    for (const { entry } of placedEntries(catalogue)) {
-      await show(page, entry.id);
-      expect({ id: entry.id, ...shownLayout(page) }).toEqual({ id: entry.id, rail: false, drawer: true, density: "touch" });
-    }
+    const page = mountPageAt(id);
+    await switchesStack(page);
+    expect(shownLayout(page)).toEqual({ rail: false, drawer: true, density: "touch" });
+  });
+
+  test("opens and closes the drawer", async () => {
+    onScreen(width, 5);
+    const page = mountPage(section);
     await page.get(".trigger").trigger("click");
     expect(page.get("dialog").element.open).toBe(true);
     await page.get("dialog button").trigger("click");
     expect(page.get("dialog").element.open).toBe(false);
-    page.unmount();
   });
 });
 
-test("a touch tablet wide enough for the rail keeps it with touch density", async () => {
+test("a touch tablet wide enough for the rail keeps it with touch density", () => {
   onScreen(1024, 5);
-  const page = mount(ReferencePage, { props: { groups: section }, attachTo: document.body });
-  expect(shownLayout(page)).toEqual({ rail: true, drawer: false, density: "touch" });
-  page.unmount();
+  expect(shownLayout(mountPage(section))).toEqual({ rail: true, drawer: false, density: "touch" });
 });
 
 test("a malformed fragment falls back and grouped links still navigate and focus the destination", async () => {
   const first = section[0]!.entries[0]!;
   const grouped = { ...first, id: "choices", label: "Selection controls", name: "Switch, Checkbox, Radio" };
   history.replaceState(null, "", "#%");
-  const page = mount(ReferencePage, { props: { groups: [{ title: "Actions", entries: [first, grouped] }] }, attachTo: document.body });
+  const page = mountPage([{ title: "Actions", entries: [first, grouped] }]);
   expect(page.get("h2#chip").text()).toBe("Chip");
   expect(page.get('a[href="#choices"]').text()).toBe("Selection controls");
   for (const [hash, entry] of [["#choices", grouped], ["#%", first]] as const) {
@@ -178,5 +180,4 @@ test("a malformed fragment falls back and grouped links still navigate and focus
     expect(page.get(`h2#${entry.id}`).text()).toBe(entry.name);
     expect(document.activeElement).toBe(page.get(`h2#${entry.id}`).element);
   }
-  page.unmount();
 });
