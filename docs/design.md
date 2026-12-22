@@ -23,7 +23,7 @@ Regent’s warm stone is the source ramp. Generate every other app’s neutrals 
 | Role | Neutrals |
 | --- | --- |
 | Canvas, rail, list | `bg`, `bg-alt`, `pane` |
-| Raised, hover or track, press | `surface`, `surface-2`, `surface-3` |
+| Raised, hover or track, press or progress track | `surface`, `surface-2`, `surface-3` |
 | Names and values, secondary lines, hints | `text`, `text-muted`, `text-subtle` |
 | On muted or subtle fills | `on-neutral` |
 | Field edges, panels, inner dividers | `border-strong`, `border`, `border-subtle` |
@@ -35,7 +35,7 @@ Keep fixed colours unchanged across modes. The primary set includes `primary-fix
 
 ### Status and contrast
 
-Use `success`, `warning`, `info` and `paused` only as decorative fills. Use `success-text`, `warning-text`, `info-text` and `paused-text` for meaningful symbols and words, and `success-soft`, `warning-soft`, `info-soft` and `paused-soft` for the halo behind a status mark. Use `danger-text` for errors, `danger-soft` and `danger-border` for failure panels, `on-danger` on `danger`, and `on-danger-container` on `danger-container` for tonal destructive actions. Use `on-accent-container` on `accent-container` for tonal actions. For picture labels use `on-avatar` over `picture-shade` at the opacity specified in the mode’s token description.
+Use `success`, `warning`, `info` and `paused` only as decorative fills. Use `success-text`, `warning-text`, `info-text` and `paused-text` for meaningful symbols and words, and `success-soft`, `warning-soft`, `info-soft` and `paused-soft` for the halo behind a status mark. Fill a [progress bar](catalogue.md#progressbar) for a limit with `success-text`, `warning-text` or `danger-text`. Use `danger-text` for errors, `danger-soft` and `danger-border` for failure panels, `on-danger` on `danger`, and `on-danger-container` on `danger-container` for tonal destructive actions. Use `on-accent-container` on `accent-container` for tonal actions. For picture labels use `on-avatar` over `picture-shade` at the opacity specified in the mode’s token description.
 
 Check each pair in every theme, including intermediate states. Require WCAG AA ratios of 4.5:1 for text and 3:1 for controls, graphics and focus before rounding ratios. For chip icons, use the actual button fill as the base for the [contrast calculation](../CONTRIBUTING.md#add-or-change-a-token). Apply alpha to the named colour, not the whole control. Decorative borders, shadows, halos, scrims and disabled content carry no contrast guarantee. Give controls and states a visible cue that does.
 
@@ -68,7 +68,7 @@ Use `soft` for resting surfaces and `elev` for overlays; interactive surfaces si
 
 ## Motion
 
-Use Material 3 Expressive springs for transitions. The [catalogue](catalogue.md#shared-states) assigns a spring to each animated property. Spatial springs move, resize or reshape an element and may overshoot. Effects springs change colour or opacity without overshoot.
+Use Material 3 Expressive springs for transitions. The [catalogue](catalogue.md#shared-states) assigns a spring to each animated property. Spatial springs move, resize or reshape an element and may overshoot. Effects springs change colour or opacity without overshoot. The one exception for size is the [progress bar](catalogue.md#progressbar): it resizes with `motion.effects.default`, since an overshoot would show a value that was never reached.
 
 | Choose by the extent of the change | Position, size or shape | Colour or opacity |
 | --- | --- | --- |
