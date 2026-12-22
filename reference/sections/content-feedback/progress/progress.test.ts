@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { expect, test } from "vite-plus/test";
 import ProgressBar from "./ProgressBar.vue";
 import ProgressLive from "./ProgressLive.vue";
+import ProgressSample from "./ProgressSample.vue";
 
 const nearLimit = { tone: "warning", word: "Near the limit" } as const;
 const overLimit = { tone: "danger", word: "Over the limit" } as const;
@@ -18,6 +19,36 @@ test.each([
   expect(bar.attributes("aria-label")).toBe("Monthly budget");
   expect(bar.attributes("aria-valuenow")).toBe(now);
   expect(bar.attributes("aria-valuetext")).toBe(text);
+});
+
+test.each([
+  {
+    props: { size: "Limits and amounts", variant: "Monthly budget", state: "Amounts €41 of €50" },
+    shown: "€41 of €50 · Near the limit",
+    read: "€41 of €50, Near the limit",
+    now: "82",
+  },
+  {
+    props: { size: "Limits and amounts", variant: "Monthly budget", state: "Limit reached 100%" },
+    shown: "100% · Limit reached",
+    read: "100%, Limit reached",
+    now: "100",
+  },
+  {
+    props: { size: "Limits and amounts", variant: "Monthly budget", state: "Past a limit of zero €5 of €0" },
+    shown: "€5 of €0 · Over the limit",
+    read: "€5 of €0, Over the limit",
+    now: "100",
+  },
+  { props: { size: "Failed work", variant: "Library import", state: "Stopped at 60%" }, shown: "60%", read: "60%", now: "60" },
+])("the $props.state sample reads the value and word it shows", ({ props, shown, read, now }) => {
+  const sample = mount(ProgressSample, { props });
+  const bar = sample.get("[role='progressbar']");
+
+  expect(sample.get(".value").text()).toBe(shown);
+  expect(bar.attributes("aria-label")).toBe(props.variant);
+  expect(bar.attributes("aria-valuetext")).toBe(read);
+  expect(bar.attributes("aria-valuenow")).toBe(now);
 });
 
 test("a missing value reads as not available, without a progress bar role or its last limit's word", () => {
