@@ -6,7 +6,10 @@ import CopySample from "./copy/CopySample.vue";
 import NoteLive from "./tag-note/NoteLive.vue";
 import PanelLive from "./panel/PanelLive.vue";
 import PanelSample from "./panel/PanelSample.vue";
-import { pressableStates } from "../../parts/states.ts";
+import ProgressLive from "./progress/ProgressLive.vue";
+import ProgressSample from "./progress/ProgressSample.vue";
+import { budget, edgeValues, shares, tones } from "./progress/samples.ts";
+import { comparison, grid, pressableStates } from "../../parts/states.ts";
 import { statuses } from "../../parts/statuses.ts";
 import SettingsLive from "./settings/SettingsLive.vue";
 import SettingsSample from "./settings/SettingsSample.vue";
@@ -111,6 +114,24 @@ export default [
           prompt: "Count to a new value",
           instruction: "Add films and watch both numbers count up; replay to start from the first count.",
           component: StatsLive,
+          replayable: true,
+        },
+      },
+      {
+        id: "progress-bar",
+        label: "Progress bars",
+        name: "ProgressBar",
+        rule: "Shows work or a limit whose total is known: a fill, a gap and a surface-3 track ending in a stop dot. Work uses the accent; a limit uses success, warning or danger, always with a word. The fill moves with effects.default and never overshoots.",
+        sample: ProgressSample,
+        sizes: [
+          grid("Tones", tones, shares, "own"),
+          comparison("Edge values", [budget], Object.keys(edgeValues), "own"),
+          comparison("Right to left", ["Accent"], Object.keys(shares), "own"),
+        ],
+        live: {
+          prompt: "Move the bars",
+          instruction: "Import more films, spend past the limit, then switch to right to left.",
+          component: ProgressLive,
           replayable: true,
         },
       },

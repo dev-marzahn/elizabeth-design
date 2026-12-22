@@ -28,6 +28,11 @@ export async function checkLayout() {
     if (!fine) console.warn("Skipping fine-pointer dense coverage; testing touch layout instead");
     const catalogueWidths = [840, 1280, 1920];
     const detailOnlyWidths = [860, 920];
+    const phoneWidth = 390;
+    frame.width = String(phoneWidth);
+    const progressOnPhone = await show(frame, "#progress-bar");
+    checkPageWidth(progressOnPhone, phoneWidth, "#progress-bar", failures);
+    checkProgressBars(progressOnPhone, phoneWidth, failures);
     for (const width of [...catalogueWidths, ...detailOnlyWidths]) {
       frame.width = String(width);
       const workbench = await show(frame, "#workbench-list");
@@ -39,8 +44,9 @@ export async function checkLayout() {
       for (const hash of links) {
         const page = await show(frame, hash);
         const root = page.documentElement;
-        if (root.scrollWidth > root.clientWidth) failures.push(`${width} ${hash}: horizontal page scroll`);
+        checkPageWidth(page, width, hash, failures);
         if (hash === "#button" || hash === "#icon-button") checkOutlinedEdges(page, hash, failures);
+        if (hash === "#progress-bar") checkProgressBars(page, width, failures);
         if (hash === "#slider") {
           checkSliders(page, width, failures);
           root.dir = "rtl";
@@ -53,6 +59,63 @@ export async function checkLayout() {
     frame.remove();
   }
   if (failures.length) throw new Error(failures.join("\n"));
+}
+
+function checkPageWidth(page, width, hash, failures) {
+  const root = page.documentElement;
+  if (root.scrollWidth > root.clientWidth) failures.push(`${width} ${hash}: horizontal page scroll`);
+}
+
+const same = (length, other) => Math.abs(length - other) <= 0.5;
+
+const trackAlone = {
+  rule: "the track runs the full width without a fill",
+  holds: ({ bar, fill, track }) => fill.width === 0 && same(track.width, bar.width),
+};
+const fillAlone = {
+  rule: "the fill runs the full width without a track",
+  holds: ({ bar, fill, track }) => track.width === 0 && same(fill.width, bar.width),
+};
+const progressShapes = {
+  "ltr Missing": trackAlone,
+  "ltr 0%": trackAlone,
+  "rtl 0%": trackAlone,
+  "ltr Under 1%": { rule: "the fill is as long as it is thick", holds: ({ fill }) => same(fill.width, fill.height) },
+  "ltr 60%": { rule: "the fill is 60% of the bar", holds: ({ bar, fill }) => same(fill.width, bar.width * 0.6) },
+  "rtl 60%": { rule: "the fill is 60% of the bar", holds: ({ bar, fill }) => same(fill.width, bar.width * 0.6) },
+  "ltr 99%": {
+    rule: "a visible gap parts the fill from a track as long as it is thick",
+    holds: ({ gap, track }) => gap >= 2 && same(track.width, track.height),
+  },
+  "ltr 100%": fillAlone,
+  "rtl 100%": fillAlone,
+  "ltr 124%": fillAlone,
+};
+
+function progressParts(element, direction) {
+  const bar = element.getBoundingClientRect();
+  const fill = element.querySelector(".fill").getBoundingClientRect();
+  const track = element.querySelector(".track").getBoundingClientRect();
+  return direction === "rtl"
+    ? { bar, fill, track, fillInset: bar.right - fill.right, gap: fill.left - track.right, trackInset: track.left - bar.left }
+    : { bar, fill, track, fillInset: fill.left - bar.left, gap: track.left - fill.right, trackInset: bar.right - track.right };
+}
+
+function checkProgressBars(page, width, failures) {
+  const unseen = new Set(Object.keys(progressShapes));
+  for (const element of page.querySelectorAll(".sample .bar")) {
+    const { direction } = page.defaultView.getComputedStyle(element);
+    const value = element.getAttribute("aria-valuetext")?.split(",")[0] ?? "Missing";
+    const name = `${direction} ${value}`;
+    const shape = progressShapes[name];
+    if (!shape) throw new Error(`Unexpected progress bar sample ${name}`);
+    unseen.delete(name);
+    const parts = progressParts(element, direction);
+    if (!same(parts.fillInset, 0)) failures.push(`${width} ${name}: the fill does not touch the start edge`);
+    if (!same(parts.trackInset, 0)) failures.push(`${width} ${name}: the track does not touch the end edge`);
+    if (!shape.holds(parts)) failures.push(`${width} ${name}: expected that ${shape.rule}`);
+  }
+  if (unseen.size) throw new Error(`Missing progress bar samples: ${[...unseen].join(", ")}`);
 }
 
 function checkOutlinedEdges(page, hash, failures) {
