@@ -214,11 +214,12 @@ It measures the progress bar samples with the rest of the catalogue and once mor
 
 - At 0% or with a missing value, the track runs the full width without a fill.
 - Under 1%, the fill is as long as it is thick.
-- At 60%, the fill covers 60% of the bar.
+- At 60%, the fill covers 60% of the bar. At €41 of €50, it covers 82%.
 - At 99%, a gap parts the fill from a track as long as it is thick.
-- At 100% and past the limit, the fill runs the full width without a track.
+- At 100% and past the limit, a limit of zero included, the fill runs the full width without a track.
+- For failed work stopped at 60%, the fill covers 60% of the bar and the Note sits below it, as wide as the bar.
 
-The check stops with an error when one of these samples is missing or one it doesn't know appears.
+The check finds each sample's shape by a key in `progressShapes` in [layout.test.js](reference/src/layout.test.js). The key joins the grid's title, the direction and the value the bar reads out, without the limit's word: `Limits and amounts, ltr €41 of €50`. A bar without a value is `Missing`. Row and column labels are not part of the key. The check stops with an error when a sample's key is not in `progressShapes` or a key there has no sample. When a change to the samples adds, changes or removes a key, update `progressShapes`. Samples with the same key share one shape, so the check misses a removed sample while another has its key.
 
 ### The token guard
 

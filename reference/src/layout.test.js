@@ -76,29 +76,43 @@ const fillAlone = {
   rule: "the fill runs the full width without a track",
   holds: ({ bar, fill, track }) => track.width === 0 && same(fill.width, bar.width),
 };
+const fillOf = (percent) => ({
+  rule: `the fill is ${percent}% of the bar`,
+  holds: ({ bar, fill }) => same(fill.width, (bar.width * percent) / 100),
+});
+const stoppedAt = (percent) => ({
+  rule: `${fillOf(percent).rule} and a note as wide as the bar sits below it`,
+  holds: (parts) =>
+    fillOf(percent).holds(parts) && parts.note && same(parts.note.width, parts.bar.width) && parts.note.top > parts.bar.bottom,
+});
 const progressShapes = {
-  "ltr Missing": trackAlone,
-  "ltr 0%": trackAlone,
-  "rtl 0%": trackAlone,
-  "ltr Under 1%": { rule: "the fill is as long as it is thick", holds: ({ fill }) => same(fill.width, fill.height) },
-  "ltr 60%": { rule: "the fill is 60% of the bar", holds: ({ bar, fill }) => same(fill.width, bar.width * 0.6) },
-  "rtl 60%": { rule: "the fill is 60% of the bar", holds: ({ bar, fill }) => same(fill.width, bar.width * 0.6) },
-  "ltr 99%": {
+  "Tones, ltr 0%": trackAlone,
+  "Tones, ltr 60%": fillOf(60),
+  "Tones, ltr 100%": fillAlone,
+  "Edge values, ltr Under 1%": { rule: "the fill is as long as it is thick", holds: ({ fill }) => same(fill.width, fill.height) },
+  "Edge values, ltr 99%": {
     rule: "a visible gap parts the fill from a track as long as it is thick",
     holds: ({ gap, track }) => gap >= 2 && same(track.width, track.height),
   },
-  "ltr 100%": fillAlone,
-  "rtl 100%": fillAlone,
-  "ltr 124%": fillAlone,
+  "Edge values, ltr 124%": fillAlone,
+  "Edge values, ltr Missing": trackAlone,
+  "Limits and amounts, ltr €41 of €50": fillOf(82),
+  "Limits and amounts, ltr 100%": fillAlone,
+  "Limits and amounts, ltr €5 of €0": fillAlone,
+  "Failed work, ltr 60%": stoppedAt(60),
+  "Right to left, rtl 0%": trackAlone,
+  "Right to left, rtl 60%": fillOf(60),
+  "Right to left, rtl 100%": fillAlone,
 };
 
 function progressParts(element, direction) {
   const bar = element.getBoundingClientRect();
   const fill = element.querySelector(".fill").getBoundingClientRect();
   const track = element.querySelector(".track").getBoundingClientRect();
+  const note = element.closest(".sample").querySelector(".note")?.getBoundingClientRect();
   return direction === "rtl"
-    ? { bar, fill, track, fillInset: bar.right - fill.right, gap: fill.left - track.right, trackInset: track.left - bar.left }
-    : { bar, fill, track, fillInset: fill.left - bar.left, gap: track.left - fill.right, trackInset: bar.right - track.right };
+    ? { bar, fill, track, note, fillInset: bar.right - fill.right, gap: fill.left - track.right, trackInset: track.left - bar.left }
+    : { bar, fill, track, note, fillInset: fill.left - bar.left, gap: track.left - fill.right, trackInset: bar.right - track.right };
 }
 
 function checkProgressBars(page, width, failures) {
@@ -106,7 +120,8 @@ function checkProgressBars(page, width, failures) {
   for (const element of page.querySelectorAll(".sample .bar")) {
     const { direction } = page.defaultView.getComputedStyle(element);
     const value = element.getAttribute("aria-valuetext")?.split(",")[0] ?? "Missing";
-    const name = `${direction} ${value}`;
+    const grid = element.closest(".size").querySelector(".title").textContent;
+    const name = `${grid}, ${direction} ${value}`;
     const shape = progressShapes[name];
     if (!shape) throw new Error(`Unexpected progress bar sample ${name}`);
     unseen.delete(name);

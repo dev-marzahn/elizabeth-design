@@ -8,7 +8,7 @@ import PanelLive from "./panel/PanelLive.vue";
 import PanelSample from "./panel/PanelSample.vue";
 import ProgressLive from "./progress/ProgressLive.vue";
 import ProgressSample from "./progress/ProgressSample.vue";
-import { budget, edgeValues, shares, tones } from "./progress/samples.ts";
+import { barsByGrid, budget, failedWork, shares, tones, work } from "./progress/samples.ts";
 import { comparison, grid, pressableStates } from "../../parts/states.ts";
 import { statuses } from "../../parts/statuses.ts";
 import SettingsLive from "./settings/SettingsLive.vue";
@@ -125,7 +125,8 @@ export default [
         sample: ProgressSample,
         sizes: [
           grid("Tones", tones, shares, "own"),
-          comparison("Edge values", [budget], Object.keys(edgeValues), "own"),
+          ...Object.entries(barsByGrid).map(([title, bars]) => comparison(title, [budget], Object.keys(bars), "own")),
+          comparison("Failed work", [work], Object.keys(failedWork), "own"),
           comparison("Right to left", ["Accent"], Object.keys(shares), "own"),
         ],
         live: {

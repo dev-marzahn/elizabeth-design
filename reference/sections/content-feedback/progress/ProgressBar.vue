@@ -5,6 +5,7 @@ import { extentOf, percentText, type Limit } from "./progress.ts";
 const props = defineProps({
   label: { type: String, required: true },
   percent: { type: Number as PropType<number | undefined>, default: undefined },
+  amounts: { type: String as PropType<string | undefined>, default: undefined },
   limit: { type: Object as PropType<Limit | undefined>, default: undefined },
 });
 
@@ -21,7 +22,7 @@ watch([() => props.percent, () => props.limit], (_, [lastPercent]) => {
 
 const reading = computed(() => {
   if (props.percent === undefined) return undefined;
-  const value = percentText(props.percent);
+  const value = props.amounts ?? percentText(props.percent);
   const parts = props.limit ? [value, props.limit.word] : [value];
   return {
     shown: parts.join(" · "),

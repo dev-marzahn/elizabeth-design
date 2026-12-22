@@ -5,6 +5,7 @@ export interface Limit {
 
 export interface Progress {
   readonly percent: number | undefined;
+  readonly amounts?: string;
   readonly limit?: Limit;
 }
 
