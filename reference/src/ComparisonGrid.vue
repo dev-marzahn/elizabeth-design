@@ -27,7 +27,7 @@ function cellOf(sample: Element): Element {
 }
 
 const layout = useFallbackLayout<GridLayout>(
-  ["table", "pairs", "single"],
+  props.size.states.length === 1 ? ["table", "single"] : ["table", "pairs", "single"],
   box,
   shownSamplesDoNotFit,
   () => props.size,
