@@ -327,6 +327,13 @@
     "handle-gap": { "$type": "dimension", "$value": {"value": 6, "unit": "px"}, "$description": "Gap between the bar handle and the track on each side" },
     "stop": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Stop dot diameter at the end of the inactive track" }
   },
+  "progress": {
+    "thickness": {
+      "touch": { "$type": "dimension", "$value": {"value": 8, "unit": "px"}, "$description": "Progress bar fill and track thickness on touch" },
+      "dense": { "$type": "dimension", "$value": {"value": 6, "unit": "px"}, "$description": "Progress bar fill and track thickness on dense layouts" }
+    },
+    "stop": { "$type": "dimension", "$value": {"value": 4, "unit": "px"}, "$description": "Stop dot diameter in the rounded end of the progress bar track" }
+  },
   "radius": {
     "none": { "$type": "dimension", "$value": {"value": 0, "unit": "px"} },
     "tag": { "$type": "dimension", "$value": {"value": 4, "unit": "px"} },

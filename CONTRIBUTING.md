@@ -148,7 +148,7 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 | `rp-self-drawn` | A control that draws its own focus ring and disabled look, such as Choice or a slider's rail: it drops the ring and dimming of `rp-control` |
 | `rp-field-box`, `rp-bare-input` | A field's filled box, with its hover layer, focus edge and invalid colours from `aria-invalid`, and the borderless input inside it |
 | `rp-menu`, `rp-menu-row` | A menu's surface, and one row in it, which shows as selected while `aria-selected` or `aria-checked` is true. OptionMenu and OptionRow draw both |
-| `rp-tone-*` | The colours of a status tone: `success`, `warning`, `info`, `paused`, `danger` and `pending` set `--tone-soft` and `--tone-text`, `neutral` only `--tone-text`. StatusDot, StatusLabel, the status section's running line, tags and notes read them |
+| `rp-tone-*` | The colours of a status tone: `success`, `warning`, `info`, `paused`, `danger` and `pending` set `--tone-soft` and `--tone-text`, `neutral` only `--tone-text`. StatusDot, StatusLabel, the status section's running line, tags, notes and progress bars read them |
 | `rp-scroll-x` | Content that scrolls sideways by design, such as a CodeBlock's line |
 | `rp-visually-hidden` | Text only a screen reader reads |
 | `rp-jump` | Turns off every transition inside it; `jump` in `motion.ts` sets it |
@@ -209,6 +209,16 @@ await (await import("/src/layout.test.js")).checkLayout()
 ```
 
 The check looks for horizontal page scroll across the catalogue. For disabled outlined buttons and icon buttons it checks the transparent border and the colour, opacity, width and radius of the visible edge. It selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. It tests sliders in both left-to-right and right-to-left layouts. Each sample must fit the width of its cell, with only the grid gap between the slider's header and rail. The Pressed samples for “Set” and “Out of range” must each show a value bubble. Every pressed value bubble must stay between its sample's left and right edges.
+
+It measures the progress bar samples with the rest of the catalogue and once more at 390 px wide, where it also looks for horizontal page scroll. In both directions the fill must touch the start edge and the track the end edge. Each sample must also have the shape of its value:
+
+- At 0% or with a missing value, the track runs the full width without a fill.
+- Under 1%, the fill is as long as it is thick.
+- At 60%, the fill covers 60% of the bar.
+- At 99%, a gap parts the fill from a track as long as it is thick.
+- At 100% and past the limit, the fill runs the full width without a track.
+
+The check stops with an error when one of these samples is missing or one it doesn't know appears.
 
 ### The token guard
 

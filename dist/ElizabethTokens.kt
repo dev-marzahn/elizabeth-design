@@ -201,6 +201,9 @@ object ElizabethTokens {
   val sliderHandlePressedWidth: Dp = 2.dp
   val sliderHandleGap: Dp = 6.dp
   val sliderStop: Dp = 4.dp
+  val progressThicknessTouch: Dp = 8.dp
+  val progressThicknessDense: Dp = 6.dp
+  val progressStop: Dp = 4.dp
   val radiusNone: Dp = 0.dp
   val radiusTag: Dp = 4.dp
   val radiusSmall: Dp = 8.dp

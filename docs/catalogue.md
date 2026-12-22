@@ -111,6 +111,51 @@ Pair each dot with words. Map working to success, degraded to warning, failure t
 
 Pair values with labels in a grid or inline. Use tabular figures and a dash for missing values, reserving zero for measured zero. In either layout count LiveNumber to a changed value with `effects.default` so the count never overshoots. Announce the final value once.
 
+### ProgressBar
+
+Use ProgressBar for work or a limit whose total is known. When the length of the work is unknown, use [RunningLine](#statusdot-statuslabel-runningline) instead. The bar is static content, never focusable, and fills the width of its container.
+
+| Part | Draw |
+| --- | --- |
+| Fill and track | `progress.thickness.touch` or `progress.thickness.dense` thick, with `radius.pill` on both ends of each, the ends at the gap included. The track is `surface-3` in every tone |
+| Gap | `space.4` between fill and track, showing what lies behind the bar |
+| Stop dot | A round `progress.stop` dot in the fill’s colour, its centre half the thickness from the end of the track |
+| Label | Above the bar at the start, in `labelMedium` and `text`. It wraps |
+| Value | At the end of the label’s line in `labelMedium` with tabular figures, at least `space.12` from the label. When both don’t fit, it moves to its own line under the label, at the start |
+
+Part the words from the bar by `space.6`.
+
+Work keeps the accent throughout, even when full or failed. On failure keep the last value and add a danger [Note](#tag-note). A limit takes one of the other tones. The app sets where each starts, but past the limit is always danger. Never show these tones without a word after the value, as in “82% · Near the limit”. An app may use a more exact word, such as Blocked.
+
+| Tone | Fill and stop dot | Value and word | Word |
+| --- | --- | --- | --- |
+| Accent | `accent` | `text-muted` | None |
+| Success | `success-text` | `success-text` | On track |
+| Warning | `warning-text` | `warning-text` | Near the limit |
+| Danger | `danger-text` | `danger-text` | Over the limit, or Limit reached at exactly 100% |
+
+The fill covers the value’s share of the full width from the start edge, and the track takes the rest after the gap. An app may show amounts instead of the percentage, such as “€41 of €50”.
+
+| State | Bar | Value text |
+| --- | --- | --- |
+| Zero | The track alone, full width, with its stop dot | 0% |
+| Above zero, below the total | At its shortest the fill is a round dot, as long as it is thick. It always leaves the gap and a track at least as long as it is thick, with the stop dot, so only a full bar looks full | The percentage rounded down, or Under 1% |
+| Full | The fill alone, full width, without a stop dot | 100% |
+| Past the limit | As full, in danger | The real percentage rounded up, so just past the limit reads 101% |
+| Past a limit of zero | As full, in danger | The amounts, such as “€5 of €0”, since no percentage exists |
+| Missing, work with a total of zero, or a limit of zero with nothing used | The track alone, full width, without a stop dot | A `text-muted` dash without a word |
+
+Show the bar at its first value without growing it from zero. When the value changes, resize the fill with `effects.default`, the spring LiveNumber counts with. This is the [exception to spatial springs for size](design.md#motion). Change the colour of the fill, stop dot and words with `effects.fast`, and fade the stop dot with it on a move to or from full or missing.
+
+Spring only the fill’s width, from its current width to the new one, and draw the rest from it in every frame:
+
+- Keep the gap as wide as the fill until it reaches `space.4`. It opens as the fill leaves zero and closes as the fill returns.
+- Start the track after the gap and end it at the bar’s end. Towards full the track runs out first, then the fill covers the last `space.4`. Leaving full runs in reverse.
+- Clip the fill and the track to the bar’s `radius.pill` outline. While one is shorter than the thickness, slide it past the bar’s end as a round dot, never squashed. Move the stop dot with the track’s end and clip it with the track, so it shows only where the track is. The minimum lengths above apply only where a move ends.
+- Move to and from missing as to and from zero. A first value grows in its own tone and a lost value shrinks in its last one. Swap the dash and the value text at once, without counting.
+
+Give the bar the progress bar role, named by its label, with a range from 0 to 100 and the current value held within it. Set its value text to the value and the word, so it reads “Monthly budget, 124%, Over the limit”, and hide the visible words from screen readers. For a missing value drop the role, since a progress bar without a value reads as busy, and read “Monthly budget, Not available”. Keep value changes silent. Announce finished work (“Import complete”) and each move to a worse tone (“Monthly budget, Near the limit”) once, politely, without moving focus.
+
 ### Avatar, ImageTile, ProviderLogo
 
 Size circular row pictures by density (`avatar.touch` or `avatar.dense`). Use a rounded `image-tile` in detail. For missing or failed images show a stable initial or icon in `on-accent-container` on `accent-container`. Lists and detail headers use the same Avatar. Put picture labels over `picture-shade`. Use `effects.fast` for image replacement fades, interaction colours and selection outline opacity. Give selected images a solid `accent` outline with a contrasting inner line. Move and resize a small shared picture with `spatial.fast`.
