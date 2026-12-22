@@ -125,7 +125,7 @@ Use ProgressBar for work or a limit whose total is known. When the length of the
 
 Part the words from the bar by `space.6`.
 
-Work keeps the accent throughout, even when full or failed. On failure keep the last value and add a danger [Note](#tag-note). A limit takes one of the other tones. The app sets where each starts, but past the limit is always danger. Never show these tones without a word after the value, as in “82% · Near the limit”. An app may use a more exact word, such as Blocked.
+Work keeps the accent throughout, even when full or failed. On failure keep the last value and add a danger [Note](#tag-note) `space.12` below the bar. A limit takes one of the other tones. The app sets where each starts, but past the limit is always danger. Never show these tones without a word after the value, as in “82% · Near the limit”. An app may use a more exact word, such as Blocked.
 
 | Tone | Fill and stop dot | Value and word | Word |
 | --- | --- | --- | --- |
@@ -154,7 +154,7 @@ Spring only the fill’s width, from its current width to the new one, and draw 
 - Clip the fill and the track to the bar’s `radius.pill` outline. While one is shorter than the thickness, slide it past the bar’s end as a round dot, never squashed. Move the stop dot with the track’s end and clip it with the track, so it shows only where the track is. The minimum lengths above apply only where a move ends.
 - Move to and from missing as to and from zero. A first value grows in its own tone and a lost value shrinks in its last one. Swap the dash and the value text at once, without counting.
 
-Give the bar the progress bar role, named by its label, with a range from 0 to 100 and the current value held within it. Set its value text to the value and the word, so it reads “Monthly budget, 124%, Over the limit”, and hide the visible words from screen readers. For a missing value drop the role, since a progress bar without a value reads as busy, and read “Monthly budget, Not available”. Keep value changes silent. Announce finished work (“Import complete”) and each move to a worse tone (“Monthly budget, Near the limit”) once, politely, without moving focus.
+Give the bar the progress bar role, named by its label, with a range from 0 to 100 and the current value held within it. When the bar shows amounts, the current value is the percentage they make, 82 for “€41 of €50”. Past a limit of zero, where no percentage exists, it is 100. Set its value text to the value and the word, so it reads “Monthly budget, 124%, Over the limit”, and hide the visible words from screen readers. For a missing value drop the role, since a progress bar without a value reads as busy, and read “Monthly budget, Not available”. Keep value changes silent. Announce finished work (“Import complete”) and each move to a worse tone (“Monthly budget, Near the limit”) once, politely, without moving focus.
 
 ### Avatar, ImageTile, ProviderLogo
 
