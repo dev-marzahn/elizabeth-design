@@ -1,26 +1,40 @@
 <script setup lang="ts">
 import IconButton from "../../../parts/IconButton.vue";
+import ScrollRegion from "../parts/ScrollRegion.vue";
 
-withDefaults(defineProps<{ titleId: string; title: string; text?: string | null; handle?: boolean; closable?: boolean }>(), {
-  text: null,
-  handle: false,
-  closable: false,
-});
+withDefaults(
+  defineProps<{
+    titleId: string;
+    title: string;
+    text?: string | null;
+    handle?: boolean;
+    closable?: boolean;
+    frozenAt?: number | undefined;
+  }>(),
+  { text: null, handle: false, closable: false, frozenAt: undefined },
+);
 defineEmits<{ close: [] }>();
 </script>
 
 <template>
-  <div class="overlay-body" :class="{ handled: handle }">
-    <span v-if="handle" class="handle" aria-hidden="true" />
-    <div class="header">
-      <h4 :id="titleId" class="title type-headline-small">{{ title }}</h4>
-      <IconButton v-if="closable" class="close" icon="close" label="Close" @click="$emit('close')" />
+  <div class="overlay-body">
+    <div class="top" :class="{ handled: handle }">
+      <span v-if="handle" class="handle" aria-hidden="true" />
+      <div class="header">
+        <h4 :id="titleId" class="title type-headline-small">{{ title }}</h4>
+        <IconButton v-if="closable" class="close" icon="close" label="Close" @click="$emit('close')" />
+      </div>
+      <slot name="toolbar" />
     </div>
-    <div v-if="text || $slots.more">
-      <p v-if="text" class="text type-body-medium">{{ text }}</p>
-      <slot name="more" />
-    </div>
-    <slot />
+    <ScrollRegion :above-footer="Boolean($slots.actions)" :frozen-at="frozenAt">
+      <div class="content" :class="{ last: !$slots.actions }">
+        <div v-if="text || $slots.more">
+          <p v-if="text" class="text type-body-medium">{{ text }}</p>
+          <slot name="more" />
+        </div>
+        <slot />
+      </div>
+    </ScrollRegion>
     <div v-if="$slots.actions" class="actions">
       <slot name="actions" />
     </div>
@@ -29,12 +43,27 @@ defineEmits<{ close: [] }>();
 
 <style scoped>
 .overlay-body {
-  display: grid;
-  gap: var(--space-12);
-  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  isolation: isolate;
 }
 
-.overlay-body.handled {
+.top,
+.actions {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding-inline: var(--space-24);
+}
+
+.top {
+  display: grid;
+  gap: var(--space-12);
+  padding-block-start: var(--space-24);
+}
+
+.top.handled {
   padding-block-start: var(--space-16);
 }
 
@@ -64,6 +93,16 @@ defineEmits<{ close: [] }>();
   margin-inline-end: calc(var(--space-8) * -1);
 }
 
+.content {
+  display: grid;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-24);
+}
+
+.content.last {
+  padding-block-end: var(--space-24);
+}
+
 .text {
   margin: 0;
   color: var(--text-muted);
@@ -74,6 +113,6 @@ defineEmits<{ close: [] }>();
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-8);
-  padding-block-start: var(--space-8);
+  padding-block: var(--space-8) var(--space-24);
 }
 </style>

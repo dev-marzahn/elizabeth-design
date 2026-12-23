@@ -37,6 +37,26 @@
   text-align: start;
 }
 
+.lo-screen.tall {
+  block-size: var(--lo-stage-tall-phone-block);
+}
+
+.lo-frame {
+  --lo-overlay-surface: var(--surface);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: var(--lo-overlay-surface);
+}
+
+dialog.lo-frame:not([open]) {
+  display: none;
+}
+
+.lo-frame.phone-high {
+  max-block-size: min(var(--lo-stage-tall-phone-block), calc(100% - var(--space-32)));
+}
+
 .lo-scrim {
   position: absolute;
   inset: 0;
@@ -50,13 +70,12 @@
 .lo-sheet {
   border-start-start-radius: var(--radius-brand-lg);
   border-start-end-radius: var(--radius-brand-lg);
-  background: var(--surface);
 }
 
 .lo-drawer {
+  --lo-overlay-surface: var(--bg-alt);
   border-start-start-radius: var(--radius-brand-lg);
   border-end-start-radius: var(--radius-brand-lg);
-  background: var(--bg-alt);
 }
 
 .lo-sheet.frozen {
@@ -64,7 +83,6 @@
   inset-inline: 0;
   inset-block-end: 0;
   max-block-size: calc(100% - var(--space-32));
-  overflow: auto;
 }
 
 .lo-later-enter-active,

@@ -1,11 +1,6 @@
-import { comparison } from "../../../parts/states.ts";
+import { comparison, grid } from "../../../parts/states.ts";
+import { scrollPositions } from "../parts/scrollPositions.ts";
 import type { Placement } from "./Overlay.vue";
-
-export const dialogTables = {
-  dialog: comparison("Dialog", ["Prompt"], ["Open"], "fixed"),
-  confirm: comparison("ConfirmDialog", ["Primary commit", "Danger commit"], ["Open", "Working"], "fixed"),
-  surfaces: comparison("Sheet and Drawer", ["Bottom sheet", "Scrim-only sheet", "End drawer", "Standing panel"], ["Open"], "fixed"),
-};
 
 export const prompt = { title: "Rename source", text: "Give Margaret a name the team will recognise.", value: "Margaret" };
 
@@ -51,3 +46,20 @@ export const surfaces = {
   "End drawer": { label: "End drawer", placement: "end", scrim: true, raised: true, title: "Filters", text: "Narrow the list by status and time.", actions: null },
   "Standing panel": { label: "Standing panel", placement: "standing", scrim: false, raised: true, title: "Details", text: "Margaret, ready since 09:41.", actions: null },
 } as const satisfies Record<string, SurfaceKind>;
+
+const filtering = { title: "Filters", text: "Pick which sources the list shows." };
+const filterActions: SheetActions = { secondary: "Cancel", commit: "Apply" };
+
+export const scrolledSurfaces = {
+  Dialog: { label: "Long dialog", placement: "center", scrim: true, raised: true, ...filtering, actions: filterActions },
+  "Bottom sheet": { ...surfaces["Bottom sheet"], label: "Long bottom sheet", ...filtering, actions: filterActions },
+  "End drawer": { ...surfaces["End drawer"], ...filtering },
+  "Standing panel": { ...surfaces["Standing panel"], ...filtering },
+} as const satisfies Record<string, SurfaceKind>;
+
+export const dialogTables = {
+  dialog: comparison("Dialog", ["Prompt"], ["Open"], "fixed"),
+  confirm: comparison("ConfirmDialog", ["Primary commit", "Danger commit"], ["Open", "Working"], "fixed"),
+  surfaces: comparison("Sheet and Drawer", ["Bottom sheet", "Scrim-only sheet", "End drawer", "Standing panel"], ["Open"], "fixed"),
+  scrolled: grid("Scrolled content", scrolledSurfaces, scrollPositions, "fixed"),
+};
