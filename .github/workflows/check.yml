@@ -29,7 +29,11 @@ jobs:
       - uses: dev-marzahn/conventions/.github/flaky-tests@106.1.0
         with:
           run: |
+            echo "test('planted failure', () => { throw new Error('planted'); });" >> reference/sections/lists-overlays/snackbar/Snackbar.test.ts
             bunx vp test run --root reference --testTimeout=5000 --reporter=default --reporter="$FLAKY_TESTS_REPORTER"
             bun test --timeout=5000
           packages: reference
+          unread-files: |
+            **/*.md
+            .github/**
       - run: bun scripts/check.ts
