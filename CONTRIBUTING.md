@@ -20,7 +20,7 @@ bun run check
 | `generator/` | Turns the tokens into each output |
 | `dist/` | [Release outputs](README.md#what-a-release-holds) |
 | `fonts/` | [Font files and update instructions](fonts/README.md#changing-a-font) |
-| `scripts/` | The `generate` and `check` commands: reading and validating tokens, contrast, comparing outputs, and the reference page's token guard |
+| `scripts/` | The `generate` and `check` commands: running the tests, reading and validating tokens, contrast, comparing outputs, and the reference page's token guard |
 | `test/` | The Bun tests, some on fixtures in `test/fixtures/` |
 | `reference/` | The component reference page, a Vue app served by Vite+ |
 | `reference/src/` | The page shell: layout, accent and mode switches, catalogue links, the entry frame, and its component tests |
@@ -187,16 +187,33 @@ The shell's own reduced-motion rule turns off every CSS transition and animation
 
 ## The check
 
-`bun run check` runs on every pull request to `main` as the GitHub Actions job `check`, and a pull request cannot merge without it. It:
+`bun run check` runs on every pull request to `main` as the GitHub Actions job `check`, and a pull request cannot merge without it. Pull requests merge through GitHub's merge queue. The queue first runs `check` on `main` with the pull request and any queued ahead of it merged in, and merges only if that passes.
+
+The check:
 
 1. type-checks the TypeScript, and the reference page's Vue files;
-2. runs the Bun tests, and the reference page's component tests;
+2. runs the Bun tests and the reference page's component tests at the same time, each test within a [time limit](#the-time-limit-for-a-test);
 3. reads every token file and fails on invalid JSON, an unsupported type or value, a broken or circular alias, a path set in two files, or a token one theme has and another lacks;
 4. prints the ratio for each pair in `tokens/contrast.json` in each theme and fails below the [role’s minimum](docs/design.md#status-and-contrast);
 5. runs the generator in memory and fails on changed, missing or extra outputs in `dist/`;
 6. reads every `.vue`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`, `.css`, `.html`, `.htm` and `.svg` file under `reference/`, except `reference/build/`, `node_modules/` and component tests (`*.test.ts` and the other script extensions), and reports [token guard violations](#the-token-guard). A component test never draws on the page, so it may use raw sizes and colours as fixtures.
 
-Each failure names the file, the token path or the pair and its ratio. To fix drift, run `bun run generate`; never edit `dist/` by hand. `bun scripts/check.ts <directory>` and `bun scripts/generate.ts <directory>` run against another directory laid out the same way, such as a test fixture.
+Step 2 prints nothing until both test runners have ended, then the output of the Bun tests followed by that of the component tests. A failure in one runner doesn't stop the other, so you see the failures of both.
+
+Each failure in steps 3 to 6 names the file, the token path or the pair and its ratio. To fix drift, run `bun run generate`; never edit `dist/` by hand. `bun scripts/check.ts <directory>` and `bun scripts/generate.ts <directory>` run against another directory laid out the same way, such as a test fixture.
+
+### The time limit for a test
+
+In `bun run check`, a test may take 2 seconds on your machine and 5 seconds on GitHub Actions. [scripts/test.ts](scripts/test.ts) sets both limits. A test that goes over fails the check, with one exception: on your machine, a component test that times out runs once more, and fails if that run fails for any reason. If it passes the second time, the output lists it with `(retry x1)`.
+
+The output names each test that failed because it timed out. On your machine, a Bun test shows `this test timed out after 2000ms` and a component test `Test timed out in 2000ms`. On GitHub Actions, both say `5000ms`.
+
+When a test times out or shows `(retry x1)`, make it do less or split it into smaller tests. To run one test file under the local limit:
+
+```sh
+bun test test/check.test.ts --timeout=2000
+bunx vp test run --root reference src/ComparisonGrid.test.ts --testTimeout=2000
+```
 
 ### Browser layout check
 
