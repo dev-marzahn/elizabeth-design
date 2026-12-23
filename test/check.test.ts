@@ -33,15 +33,20 @@ test("adding only a UTF-8 BOM counts as drift", async () => {
   expect(run("check", project).output).toContain("dist/tokens.txt: differs");
 });
 
-test("a hand-edited output fails the check until it is regenerated", async () => {
+async function projectWithHandEditedOutput(): Promise<string> {
   const project = await copyOfFixture();
-  expect(run("check", project).passed).toBe(true);
-
   await edit(project, "dist/tokens.txt", (text) => text.replace('"value":16', '"value":18'));
-  const edited = run("check", project);
+  return project;
+}
+
+test("a hand-edited output fails the check", async () => {
+  const edited = run("check", await projectWithHandEditedOutput());
   expect(edited.passed).toBe(false);
   expect(edited.output).toContain("dist/tokens.txt: differs from what the generator makes from the tokens");
+});
 
+test("regenerating a hand-edited output makes the check pass", async () => {
+  const project = await projectWithHandEditedOutput();
   expect(run("generate", project).passed).toBe(true);
   expect(run("check", project).passed).toBe(true);
 });
