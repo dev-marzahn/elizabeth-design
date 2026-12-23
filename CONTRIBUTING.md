@@ -25,7 +25,7 @@ bun run check
 | `reference/` | The component reference page, a Vue app served by Vite+ |
 | `reference/src/` | The page shell: layout, accent and mode switches, catalogue links, the entry frame, and its component tests |
 | `reference/sections/` | One folder per catalogue section, holding its entries and their components |
-| `reference/parts/` | The components and helpers shared across sections and the shell: see [Shared parts](#shared-parts) |
+| `reference/parts/` | Where a component or helper goes that more than one section, or the shell, uses: see [Shared parts](#shared-parts) |
 | `reference/build/` | The page's stylesheet, built from the tokens in memory, and the Vue type-check |
 
 Each app's theme is `shared.json`, its mode's file and its own accent file for that mode, merged. A token path may appear in only one of them.
@@ -110,7 +110,7 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 
 ### Shared parts
 
-`reference/parts/` holds the components and helpers that more than one section, or the shell, draws. Those that only one section's entries share go in a `parts/` folder inside that section, such as `reference/sections/content-feedback/parts/`. An entry imports a part and never copies it. When a section needs a component another section built, move that component into `reference/parts/` and import it from both.
+Put a component or helper that more than one section, or the shell, uses in `reference/parts/`. Put one that only one section's entries share in a `parts/` folder inside that section, such as `reference/sections/content-feedback/parts/`. An entry imports a part and never copies it. When a section needs a component another section built, move that component into `reference/parts/` and import it from both.
 
 | File | What it gives |
 | --- | --- |
@@ -123,7 +123,7 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 | `SwitchMark.vue` | The switch's track and thumb, drawn from `on`, with optional `icons`, and with `standalone` its own state layer and focus ring for a row that does not react itself; the thumb grows while its `rp-control` is pressed and greys while it is disabled |
 | `Icon.vue`, `icons.ts` | An icon by `name` at `default`, `small` or `inline` size. Add its paths to `iconPaths`, a variant to `filledPaths` for the `filled` prop and its name to `directionalIcons` if it should mirror in right-to-left layouts. Without a filled variant, `filled` keeps the original paths. |
 | `ProgressArc.vue` | The open ring a busy control shows in place of its icon |
-| `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` shown above it that names the group (`captionHidden` keeps it for screen readers only, where the options' labels already make the group plain), optional `labels`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
+| `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` that names the group, shown above it, or next to it with the `beside` arrangement (`captionHidden` keeps it for screen readers only, where the options' labels already make the group plain), optional `labels`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
 | `TextInput.vue` | A field box with its input: a `kind` of `single`, `search`, `multiline`, `masked` or `read-only`; its class and style go on the box, every other attribute on the input |
 | `SearchInput.vue`, `search.ts`, `Kbd.vue`, `keys.ts` | The search field with its scope hint ("Search 12 notes"), clear button and keyboard shortcut. `Kbd.vue` shows a shortcut's `keys`; `keys.ts` names modifier keys for screen readers and `aria-keyshortcuts`, and tells whether a key press matches a shortcut |
 | `OptionMenu.vue`, `OptionRow.vue` | A menu that picks one of its `options`, opening against its `anchor`, below or above as `placementOf` decides: `id`, `anchor`, `align` (`start` or `end`, passed to `placementOf`), `v-model:open` and `v-model:chosen`, and a `settle` event when the menu closes itself, on a pick or Escape, which callers wire to `returnFocus` from `useMenuTrigger`. Closing it through `open`, as the trigger does, fires no `settle`. Arrow keys, Home and End move, Enter or Space picks, and Escape closes. `OptionRow.vue` is one row of it, a `label` with an optional `detail` and a check while selected, also used on its own as a `button` through `tag` |
@@ -183,28 +183,53 @@ Write every colour, size and motion as a token's custom property, named from its
 
 A custom property the page declares itself, such as `--inset: var(--space-8)`, can be used anywhere on the page. In a section, query features such as `prefers-reduced-motion` rather than adding width breakpoints. Use the shell’s layout and density instead. The [token guard](#the-token-guard) checks specific literals, not every breakpoint.
 
-The shell's own reduced-motion rule turns off every CSS transition and animation on the page. A section adds a reduced-motion rule only for motion the shell's rule does not cover, such as `scroll-behavior: smooth`; a script asks `motionReduced()` from `reference/parts/motion.ts`.
+The shell's own reduced-motion rule turns off every CSS transition and animation on the page. A section adds a reduced-motion rule only for motion the shell's rule does not cover, such as `scroll-behavior: smooth`. In a script, call `motionReduced()` from `reference/parts/motion.ts`.
 
 ## The check
 
-`bun run check` runs on every pull request to `main` as the GitHub Actions job `check`, and a pull request cannot merge without it. Pull requests merge through GitHub's merge queue. The queue first runs `check` on `main` with the pull request and any queued ahead of it merged in, and merges only if that passes.
+`bun run check` runs the whole check on your machine. The GitHub Actions job `check` runs the same steps on every pull request to `main`, and a pull request cannot merge until the job passes. There, some failed component tests [don't block](#flaky-component-tests).
+
+Pull requests merge through GitHub's merge queue. The queue first runs `check` on `main` with the pull request and any queued ahead of it merged in, and merges only if that passes.
+
+The job doesn't call `bun run check`: [check.yml](.github/workflows/check.yml) lists the commands itself. When you add a command to the `check` script in `package.json` or to `scripts/test.ts`, add it to `.github/workflows/check.yml` too, or it won't run on pull requests. A check you add inside `scripts/check.ts` or the `typecheck` script needs no change there, because the job runs both.
 
 The check:
 
 1. type-checks the TypeScript, and the reference page's Vue files;
-2. runs the Bun tests and the reference page's component tests at the same time, each test within a [time limit](#the-time-limit-for-a-test);
+2. runs the Bun tests and the reference page's component tests (the `*.test.ts` files under `reference/`), each test within a [time limit](#the-time-limit-for-a-test);
 3. reads every token file and fails on invalid JSON, an unsupported type or value, a broken or circular alias, a path set in two files, or a token one theme has and another lacks;
 4. prints the ratio for each pair in `tokens/contrast.json` in each theme and fails below the [role’s minimum](docs/design.md#status-and-contrast);
 5. runs the generator in memory and fails on changed, missing or extra outputs in `dist/`;
-6. reads every `.vue`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`, `.css`, `.html`, `.htm` and `.svg` file under `reference/`, except `reference/build/`, `node_modules/` and component tests (`*.test.ts` and the other script extensions), and reports [token guard violations](#the-token-guard). A component test never draws on the page, so it may use raw sizes and colours as fixtures.
+6. reads every `.vue`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`, `.css`, `.html`, `.htm` and `.svg` file under `reference/`, except `reference/build/`, `node_modules/` and test files (`*.test.ts` and the other script extensions), and reports [token guard violations](#the-token-guard). A test file never draws on the page, so it may use raw sizes and colours as fixtures.
 
-Step 2 prints nothing until both test runners have ended, then the output of the Bun tests followed by that of the component tests. A failure in one runner doesn't stop the other, so you see the failures of both.
+In `bun run check`, step 2 runs both test runners at the same time. It prints nothing until both have ended, then the output of the Bun tests followed by that of the component tests. A failure in one runner doesn't stop the other, so you see the failures of both. The `check` job runs the component tests first, then the Bun tests, and prints their output as they run. A failed component test doesn't stop the Bun tests there.
 
 Each failure in steps 3 to 6 names the file, the token path or the pair and its ratio. To fix drift, run `bun run generate`; never edit `dist/` by hand. `bun scripts/check.ts <directory>` and `bun scripts/generate.ts <directory>` run against another directory laid out the same way, such as a test fixture.
 
+### Flaky component tests
+
+A failed Bun test always fails the `check` job. For a failed component test, it depends on whether its test file has an open issue and whether your change can reach the file. It can when it changes the test file itself or a file the test imports, directly or through other files:
+
+| The failed component test's file | The failure |
+| --- | --- |
+| Has an open `flaky-test` issue | Doesn't block. The job adds it to the issue as a comment |
+| Has no open issue, and your change can reach it | Blocks |
+| Has no open issue, and your change can't reach it | Doesn't block. The job opens an issue for the file |
+
+Read the failure even when it doesn't block: your change may have broken the test in a way the job can't see. The job's summary on GitHub lists each failed test file with its outcome and a link to any issue the job opened or commented on. You can also find the issues [by their label](https://github.com/dev-marzahn/elizabeth-design/issues?q=is%3Aissue+label%3Aflaky-test). Each is titled `Flaky test:` and the file's path, such as `Flaky test: reference/parts/icons.test.ts`. Leave the title and the label as they are, because the job finds the issue by them.
+
+While the issue is open, no failed test in that file fails the job, on any pull request or on `main`. On your machine it still fails `bun run check`. Once the test is fixed, close the issue: from the next run on, the file's failures count again.
+
+Two cases are stricter:
+
+- **Every failed component test without an open issue fails the job** when the change has a file that is neither a component test nor imported by one, directly or through other files, such as a token file, a workflow or the lockfile, or when it removes or renames a file. Markdown files don't count. The same goes for every push to `main`.
+- **Every failed component test fails the job, even with an open issue,** when a Bun test fails too, when Vitest, which runs the component tests, fails for more than its failed tests, or when the job can't write issues, as on a pull request from a fork. If a Bun test or Vitest itself caused this, the job writes no summary: its log gives the cause after `No failed test can be forgiven.`
+
+The Conventions docs have the [rules in full](https://github.com/dev-marzahn/conventions/blob/106.1.0/docs/workflows.md#flaky-tests) and [every case in which failures count](https://github.com/dev-marzahn/conventions/blob/106.1.0/docs/workflows.md#when-failures-count).
+
 ### The time limit for a test
 
-In `bun run check`, a test may take 2 seconds on your machine and 5 seconds on GitHub Actions. [scripts/test.ts](scripts/test.ts) sets both limits. A test that goes over fails the check, with one exception: on your machine, a component test that times out runs once more, and fails if that run fails for any reason. If it passes the second time, the output lists it with `(retry x1)`.
+A test may take 2 seconds on your machine and 5 seconds on GitHub Actions. [scripts/test.ts](scripts/test.ts) sets both limits for `bun run check`, and [check.yml](.github/workflows/check.yml) sets the 5 seconds for the `check` job, so change them together. A test that goes over fails. On your machine, a component test that times out runs once more, and fails if that run fails for any reason. If it passes the second time, the output lists it with `(retry x1)`. In the `check` job, a component test that times out can be [set aside as flaky](#flaky-component-tests) like any other failed one.
 
 The output names each test that failed because it timed out. On your machine, a Bun test shows `this test timed out after 2000ms` and a component test `Test timed out in 2000ms`. On GitHub Actions, both say `5000ms`.
 
@@ -296,6 +321,6 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 The owner requests a release in a ticket. After merge, an agent pushes a `vX.Y.Z` tag on a commit in `main`’s history. Tags outside that format, such as `v100.0`, don’t start the [release workflow](.github/workflows/release.yml).
 
-GitHub Actions runs **Check release assets** first. If [the check](#the-check) fails, GitHub skips the release. Otherwise, the shared release workflow from Conventions rejects tags off `main` before publication. For a tag on `main`, it publishes a GitHub Release with [git-cliff](https://git-cliff.org) notes from [cliff.toml](cliff.toml) and attaches `regent.css`, `ElizabethTokens.kt` and `swatches.html`.
+For a tag, GitHub Actions first runs `bun run check` in the job **Check release assets**. No failed test is set aside there, not even one with an open `flaky-test` issue. If [the check](#the-check) fails, GitHub skips the release. Otherwise, the shared release workflow from Conventions rejects tags off `main` before publication. For a tag on `main`, it publishes a GitHub Release with [git-cliff](https://git-cliff.org) notes from [cliff.toml](cliff.toml) and attaches `regent.css`, `ElizabethTokens.kt` and `swatches.html`.
 
-Pull requests to `main` that change `.github/workflows/release.yml` or `cliff.toml` get a dry run without publication. Read the unreleased notes in the workflow summary and the asset list in the **Check the assets** step log.
+Pull requests to `main` that change `.github/workflows/release.yml` or `cliff.toml` get a dry run without publication. The dry run skips `bun run check`, because the `check` job runs on the same pull request. Read the unreleased notes in the workflow summary and the asset list in the **Check the assets** step log.
