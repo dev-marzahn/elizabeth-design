@@ -27,7 +27,7 @@ conventional_commits = true
 filter_unconventional = true
 filter_commits = true
 protect_breaking_commits = false
-tag_pattern = "v[0-9]+\\.[0-9]+\\.[0-9]+"
+tag_pattern = "^v?[0-9]+\\.[0-9]+\\.[0-9]+$"
 sort_commits = "oldest"
 commit_parsers = [
   { field = "breaking", pattern = "^true$", group = "Breaking changes" },
