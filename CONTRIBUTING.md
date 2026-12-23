@@ -225,9 +225,9 @@ Run `bun run reference`, open the address it prints and run this in the browser 
 await (await import("/src/layout.test.js")).checkLayout()
 ```
 
-The check looks for horizontal page scroll across the catalogue. For disabled outlined buttons and icon buttons it checks the transparent border and the colour, opacity, width and radius of the visible edge. It selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. It tests sliders in both left-to-right and right-to-left layouts. Each sample must fit the width of its cell, with only the grid gap between the slider's header and rail. The Pressed samples for “Set” and “Out of range” must each show a value bubble. Every pressed value bubble must stay between its sample's left and right edges.
+The check opens every entry at 840, 1280 and 1920 px wide, and the progress bar, dialog and choice entries at 390 px too. It looks for horizontal page scroll each time. For disabled outlined buttons and icon buttons it checks the transparent border and the colour, opacity, width and radius of the visible edge. At 840, 860, 920, 1280 and 1920 px, it selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. The page scroll check does not run at 860 and 920 px. It tests sliders in both left-to-right and right-to-left layouts. Each sample must fit the width of its cell, with only the grid gap between the slider's header and rail. The Pressed samples for “Set” and “Out of range” must each show a value bubble. Every pressed value bubble must stay between its sample's left and right edges.
 
-It measures the progress bar samples with the rest of the catalogue and once more at 390 px wide, where it also looks for horizontal page scroll. In both directions the fill must touch the start edge and the track the end edge. Each sample must also have the shape of its value:
+In the progress bar samples, in both directions, the fill must touch the start edge and the track the end edge. Each sample must also have the shape of its value:
 
 - At 0% or with a missing value, the track runs the full width without a fill.
 - Under 1%, the fill is as long as it is thick.
@@ -237,6 +237,28 @@ It measures the progress bar samples with the rest of the catalogue and once mor
 - For failed work stopped at 60%, the fill covers 60% of the bar and the Note sits below it, as wide as the bar.
 
 The check finds each sample's shape by a key in `progressShapes` in [layout.test.js](reference/src/layout.test.js). The key joins the grid's title, the direction and the value the bar reads out, without the limit's word: `Limits and amounts, ltr €41 of €50`. A bar without a value is `Missing`. Row and column labels are not part of the key. The check stops with an error when a sample's key is not in `progressShapes` or a key there has no sample. When a change to the samples adds, changes or removes a key, update `progressShapes`. Samples with the same key share one shape, so the check misses a removed sample while another has its key.
+
+In the “Scrolled content” and “Scrolled choices” grids, each sample's content must be at least twice as high as the space it scrolls in. The columns must be scrolled to the start, half way and the end, and show these fades:
+
+| Samples | At the start | Part way | At the end |
+| --- | --- | --- | --- |
+| Dialog, Bottom sheet, ModelPicker | Bottom | Top and bottom | Top |
+| End drawer, Standing panel, which have no footer | None | Top | Top |
+
+Each fade must lie on its edge of the scrolled content, as wide as that content and `space.24` high. Part way, at least one line of text must have its middle under each fade.
+
+The check also opens the live Long dialog, Long bottom sheet and ModelPicker at each of the four widths, in a window 800 px high and in one 320 px high:
+
+- Each must open scrolled to the top.
+- Each control in the scrolled content, focused in order and then in reverse, must be clear of the fades with its focus ring. A control taller than the space between the fades must show its start.
+- When the check presses the middle control under the bottom fade, the content must not move until the release. The control must then scroll clear.
+- That control, under the bottom fade again, must also scroll clear when it gets focus after a press without a release: a right press, or a press ended by a context menu, a cancelled pointer or the window losing focus.
+
+`scrolledDialogs` and `scrolledChoices` in [layout.test.js](reference/src/layout.test.js) list the fades of each sample, by row label and in column order. The check spaces the scroll positions evenly over the columns. When you add, rename or remove a scrolled row, add or remove a column, or give a row a footer or take it away, update these lists. The check stops with an error when a listed row has a different number of samples, but it does not notice a row that is not listed.
+
+The `checkOverlays` calls in `checksAtEveryWidth` name each grid's title and the start of the label on each button that opens a live overlay. When you remove a grid or button, or change a grid's title or the start of a button's label, update the call, or the check stops with an error. When you add a scrolled grid, add a `checkOverlays` call for it with a list of its fades. `checksAtEveryWidth` holds one function per entry, so a second scrolled grid in an entry needs a function that runs both calls. When you add a long live overlay, add its button to the call for its entry. The check does not notice a grid or button that no call names.
+
+A live overlay in a call must have controls in its scrolled content and a footer whose first button closes it. The check measures the fade above the footer and closes the overlay with that button. Without a footer, it stops with an error.
 
 ### The token guard
 
