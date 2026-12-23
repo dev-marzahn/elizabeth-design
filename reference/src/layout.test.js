@@ -17,7 +17,7 @@ async function show(frame, hash) {
 
 export async function checkLayout() {
   const frame = document.createElement("iframe");
-  frame.style.cssText = "position:fixed;inset:0;height:800px;border:0";
+  frame.style.cssText = `position:fixed;inset:0;height:${windowHeight}px;border:0`;
   frame.src = "/#workbench-list";
   const loaded = new Promise((resolve) => frame.onload = resolve);
   document.body.append(frame);
@@ -30,9 +30,11 @@ export async function checkLayout() {
     const detailOnlyWidths = [860, 920];
     const phoneWidth = 390;
     frame.width = String(phoneWidth);
-    const progressOnPhone = await show(frame, "#progress-bar");
-    checkPageWidth(progressOnPhone, phoneWidth, "#progress-bar", failures);
-    checkProgressBars(progressOnPhone, phoneWidth, failures);
+    for (const [hash, checkSamples] of Object.entries(checksAtEveryWidth)) {
+      const page = await show(frame, hash);
+      checkPageWidth(page, phoneWidth, hash, failures);
+      await checkSamples(page, phoneWidth, failures);
+    }
     for (const width of [...catalogueWidths, ...detailOnlyWidths]) {
       frame.width = String(width);
       const workbench = await show(frame, "#workbench-list");
@@ -46,7 +48,7 @@ export async function checkLayout() {
         const root = page.documentElement;
         checkPageWidth(page, width, hash, failures);
         if (hash === "#button" || hash === "#icon-button") checkOutlinedEdges(page, hash, failures);
-        if (hash === "#progress-bar") checkProgressBars(page, width, failures);
+        await checksAtEveryWidth[hash]?.(page, width, failures);
         if (hash === "#slider") {
           checkSliders(page, width, failures);
           root.dir = "rtl";
@@ -132,6 +134,198 @@ function checkProgressBars(page, width, failures) {
   }
   if (unseen.size) throw new Error(`Missing progress bar samples: ${[...unseen].join(", ")}`);
 }
+
+const fadesAboveFooter = [["below"], ["above", "below"], ["above"]];
+const fadesWithoutFooter = [[], ["above"], ["above"]];
+const scrolledDialogs = {
+  Dialog: fadesAboveFooter,
+  "Bottom sheet": fadesAboveFooter,
+  "End drawer": fadesWithoutFooter,
+  "Standing panel": fadesWithoutFooter,
+};
+const scrolledChoices = { ModelPicker: fadesAboveFooter };
+
+function textLines(element) {
+  const texts = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const lines = [];
+  while (texts.nextNode()) {
+    const range = element.ownerDocument.createRange();
+    range.selectNodeContents(texts.currentNode);
+    lines.push(...range.getClientRects());
+  }
+  return lines;
+}
+
+function checkFade(fade, scroller, name, failures) {
+  const box = fade.getBoundingClientRect();
+  const view = scroller.getBoundingClientRect();
+  const height = parseFloat(getComputedStyle(fade).getPropertyValue("--space-24"));
+  const edge = fade.matches(".above") ? "top" : "bottom";
+  if (!same(box[edge], view[edge]) || !same(box.width, view.width) || !same(box.height, height)) {
+    failures.push(`${name}: the ${edge} fade does not span the edge of the scrolled content`);
+  }
+}
+
+function checkTextUnderFade(fade, scroller, name, failures) {
+  const box = fade.getBoundingClientRect();
+  const middles = textLines(scroller).map((line) => (line.top + line.bottom) / 2);
+  if (!middles.some((middle) => middle > box.top && middle < box.bottom)) failures.push(`${name}: no line of text under a fade`);
+}
+
+function checkScrolledSample(sample, position, expected, name, failures) {
+  const scroller = sample.querySelector(".scroller");
+  const distance = scroller.scrollHeight - scroller.clientHeight;
+  if (distance < scroller.clientHeight) failures.push(`${name}: the content is less than twice as high as its space`);
+  if (Math.abs(scroller.scrollTop - distance * position) > 1) failures.push(`${name}: scrolled to ${scroller.scrollTop} of ${distance}`);
+  const shown = [...sample.querySelectorAll(".fade")].filter((fade) => getComputedStyle(fade).opacity === "1");
+  const edges = shown.map((fade) => (fade.matches(".above") ? "above" : "below"));
+  if (edges.join() !== expected.join()) failures.push(`${name}: fades ${edges.join(" and ") || "nowhere"}, expected ${expected.join(" and ") || "nowhere"}`);
+  const partWay = position > 0 && position < 1;
+  for (const fade of shown) {
+    checkFade(fade, scroller, name, failures);
+    if (partWay) checkTextUnderFade(fade, scroller, name, failures);
+  }
+}
+
+function checkScrolledSamples(page, title, variants, width, failures) {
+  const grid = [...page.querySelectorAll(".size")].find((size) => size.querySelector(".title").textContent === title);
+  if (!grid) throw new Error(`Missing grid ${title}`);
+  for (const [variant, columns] of Object.entries(variants)) {
+    const samples = grid.querySelectorAll(`.sample[data-variant="${variant}"]`);
+    if (samples.length !== columns.length) throw new Error(`${title}: expected ${columns.length} ${variant} samples, found ${samples.length}`);
+    for (const [index, expected] of columns.entries()) {
+      const position = index / (columns.length - 1);
+      checkScrolledSample(samples[index], position, expected, `${width} ${variant} at ${position * 100}%`, failures);
+    }
+  }
+}
+
+const windowHeight = 800;
+const shortWindowHeight = 320;
+
+function focusRingRoom(element) {
+  const style = getComputedStyle(element);
+  return parseFloat(style.getPropertyValue("--focus-width")) + parseFloat(style.getPropertyValue("--focus-offset"));
+}
+
+function clearSpace(region) {
+  const scroller = region.querySelector(".scroller");
+  const view = scroller.getBoundingClientRect();
+  const hiddenBelow = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+  return {
+    top: scroller.scrollTop > 1 ? region.querySelector(".above").getBoundingClientRect().bottom : view.top,
+    bottom: hiddenBelow > 1 ? region.querySelector(".below").getBoundingClientRect().top : view.bottom,
+  };
+}
+
+function checkClearOfFades(control, region, name, failures) {
+  const box = control.getBoundingClientRect();
+  const ring = focusRingRoom(control);
+  const outline = { top: box.top - ring, bottom: box.bottom + ring };
+  const clear = clearSpace(region);
+  const taller = outline.bottom - outline.top > clear.bottom - clear.top + 1;
+  const startShows = outline.top >= clear.top - 1 && box.top < clear.bottom;
+  const endShows = taller || outline.bottom <= clear.bottom + 1;
+  if (!startShows || !endShows) failures.push(`${name}: "${control.textContent.trim()}" is under a fade while it has focus`);
+}
+
+function focusIn(input, options) {
+  input.focus(options);
+  const page = input.ownerDocument;
+  if (!page.hasFocus()) input.dispatchEvent(new page.defaultView.FocusEvent("focusin", { bubbles: true }));
+}
+
+function scrollUnderBottomFade(control, scroller) {
+  scroller.scrollTop += control.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom;
+}
+
+const pressesWithoutRelease = {
+  "a right press": (control, { MouseEvent }) => {
+    control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 2 }));
+  },
+  "a press ended by a context menu": (control, { MouseEvent }) => {
+    control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    control.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }));
+  },
+  "a press ended by a cancelled pointer": (control, { MouseEvent, PointerEvent }) => {
+    control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    control.dispatchEvent(new PointerEvent("pointercancel", { bubbles: true }));
+  },
+  "a press ended by the window losing focus": (control, page) => {
+    control.dispatchEvent(new page.MouseEvent("mousedown", { bubbles: true }));
+    page.dispatchEvent(new page.FocusEvent("blur"));
+  },
+};
+
+function checkFocusAfterPressesWithoutRelease(input, region, name, failures) {
+  const control = input.closest(".rp-control");
+  for (const [description, press] of Object.entries(pressesWithoutRelease)) {
+    input.blur();
+    scrollUnderBottomFade(control, region.querySelector(".scroller"));
+    press(control, input.ownerDocument.defaultView);
+    focusIn(input, { preventScroll: true });
+    checkClearOfFades(control, region, `${name}, after ${description}`, failures);
+  }
+}
+
+async function checkPress(input, region, name, failures) {
+  const { MouseEvent } = input.ownerDocument.defaultView;
+  const scroller = region.querySelector(".scroller");
+  const control = input.closest(".rp-control");
+  scrollUnderBottomFade(control, scroller);
+  const before = scroller.scrollTop;
+  control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+  focusIn(input, { preventScroll: true });
+  if (scroller.scrollTop !== before) failures.push(`${name}: the content moves before a press is released`);
+  control.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+  await nextFrame();
+  await nextFrame();
+  if (scroller.scrollTop === before) failures.push(`${name}: a control pressed under a fade stays there after the release`);
+  checkClearOfFades(control, region, `${name}, pressed`, failures);
+}
+
+async function checkLiveOverlay(page, trigger, name, failures) {
+  const button = [...page.querySelectorAll(".try button")].find((candidate) => candidate.textContent.trim().startsWith(trigger));
+  if (!button) throw new Error(`Missing live example ${trigger}`);
+  button.click();
+  await nextFrame();
+  await nextFrame();
+  const overlay = page.querySelector("dialog[open]");
+  for (const motion of overlay.getAnimations({ subtree: true })) motion.finish();
+  const region = overlay.querySelector(".scroll-region");
+  const scroller = region.querySelector(".scroller");
+  if (scroller.scrollTop !== 0) failures.push(`${name}: opens scrolled to ${scroller.scrollTop}`);
+  const inputs = [...scroller.querySelectorAll("input, button")];
+  for (const input of [...inputs, ...inputs.toReversed()]) {
+    focusIn(input);
+    checkClearOfFades(input.closest(".rp-control"), region, name, failures);
+  }
+  const middleInput = inputs[Math.floor(inputs.length / 2)];
+  await checkPress(middleInput, region, name, failures);
+  checkFocusAfterPressesWithoutRelease(middleInput, region, name, failures);
+  overlay.querySelector(".actions button").click();
+  await nextFrame();
+}
+
+async function checkLiveOverlays(page, triggers, width, failures) {
+  const frame = page.defaultView.frameElement;
+  for (const height of [windowHeight, shortWindowHeight]) {
+    frame.style.height = `${height}px`;
+    for (const trigger of triggers) await checkLiveOverlay(page, trigger, `${width}x${height} ${trigger}`, failures);
+  }
+  frame.style.height = `${windowHeight}px`;
+}
+
+const checkOverlays = (title, variants, triggers) => async (page, width, failures) => {
+  checkScrolledSamples(page, title, variants, width, failures);
+  await checkLiveOverlays(page, triggers, width, failures);
+};
+
+const checksAtEveryWidth = {
+  "#progress-bar": checkProgressBars,
+  "#dialog": checkOverlays("Scrolled content", scrolledDialogs, ["Long dialog", "Long bottom sheet"]),
+  "#choice-sheet": checkOverlays("Scrolled choices", scrolledChoices, ["Model"]),
+};
 
 function checkOutlinedEdges(page, hash, failures) {
   const buttons = page.querySelectorAll(".rp-button.outlined:disabled");

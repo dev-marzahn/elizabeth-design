@@ -6,6 +6,7 @@ export type Placement = "center" | "bottom" | "end";
 const props = withDefaults(defineProps<{ open: boolean; placement: Placement; labelledby: string; raised?: boolean }>(), { raised: true });
 const emit = defineEmits<{ dismiss: [] }>();
 const dialog = ref<HTMLDialogElement | null>(null);
+const openings = ref(0);
 
 function sync(isOpen: boolean): void {
   const element = dialog.value;
@@ -18,20 +19,26 @@ function dismissOnScrim(event: MouseEvent): void {
   if (event.target === dialog.value) emit("dismiss");
 }
 
-watch(() => props.open, sync);
+watch(
+  () => props.open,
+  (isOpen) => {
+    if (isOpen) openings.value += 1;
+  },
+);
+watch(() => props.open, sync, { flush: "post" });
 onMounted(() => sync(props.open));
 </script>
 
 <template>
   <dialog
     ref="dialog"
-    class="lo-overlay"
+    class="lo-overlay lo-frame"
     :class="[placement, { 'lo-sheet': placement === 'bottom', 'lo-drawer': placement === 'end', 'lo-raised': raised }]"
     :aria-labelledby="labelledby"
     @close="emit('dismiss')"
     @click="dismissOnScrim"
   >
-    <slot />
+    <slot :key="openings" />
   </dialog>
 </template>
 
@@ -47,10 +54,6 @@ onMounted(() => sync(props.open));
     opacity var(--motion-effects-default-duration) var(--motion-effects-default-easing),
     overlay var(--motion-spatial-default-duration) var(--motion-spatial-default-easing) allow-discrete,
     display var(--motion-spatial-default-duration) var(--motion-spatial-default-easing) allow-discrete;
-}
-
-.lo-overlay:not(.lo-drawer) {
-  background: var(--surface);
 }
 
 .center {

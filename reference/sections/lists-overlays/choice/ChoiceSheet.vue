@@ -17,16 +17,19 @@ withDefaults(
     current: string;
     status?: ChoiceStatus;
     scope?: Scope | null;
+    frozenAt?: number | undefined;
   }>(),
-  { status: "choices", scope: null },
+  { status: "choices", scope: null, frozenAt: undefined },
 );
 defineEmits<{ pick: [key: string]; retry: []; cancel: [] }>();
 const query = defineModel<string>("query", { default: "" });
 </script>
 
 <template>
-  <OverlayBody :title-id="titleId" :title="title" handle>
-    <SearchInput v-if="scope" v-model="query" class="bleed" :scope="scope" />
+  <OverlayBody :title-id="titleId" :title="title" handle :frozen-at="frozenAt">
+    <template v-if="scope" #toolbar>
+      <SearchInput v-model="query" class="bleed" :scope="scope" />
+    </template>
     <p v-if="status === 'loading'" class="in-place type-body-medium" role="status"><ProgressArc /> Loading choices</p>
     <div v-else-if="status === 'failed'" class="in-place" role="status">
       <p class="type-body-medium">Couldn’t load the choices.</p>

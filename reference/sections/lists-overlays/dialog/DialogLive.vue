@@ -2,20 +2,28 @@
 import { ref, useId } from "vue";
 import Button from "../../../parts/Button.vue";
 import TextInput from "../../../parts/TextInput.vue";
+import FilterList from "./FilterList.vue";
+import { initialFilters } from "./filters.ts";
 import Overlay from "./Overlay.vue";
 import OverlayBody from "./OverlayBody.vue";
-import { confirmations, prompt, surfaces } from "./surfaces.ts";
+import { confirmations, prompt, scrolledSurfaces, surfaces } from "./surfaces.ts";
 
-type Opened = "prompt" | "confirm" | "sheet" | "flat-sheet" | "drawer" | null;
+type Opened = "prompt" | "confirm" | "sheet" | "flat-sheet" | "drawer" | "long-dialog" | "long-sheet" | null;
 
 const opened = ref<Opened>(null);
 const standing = ref(false);
 const sheetExpanded = ref(false);
 const name = ref(prompt.value);
 const outcome = ref("Nothing changed yet");
+const appliedFilters = ref(initialFilters);
+const draftFilters = ref(initialFilters);
 const ids = { prompt: useId(), confirm: useId(), sheet: useId(), flatSheet: useId(), drawer: useId(), standing: useId() };
 const confirmation = confirmations["Danger commit"];
 const { "Bottom sheet": sheet, "Scrim-only sheet": flatSheet, "End drawer": drawer, "Standing panel": panel } = surfaces;
+const longOverlays = [
+  { key: "long-dialog", titleId: useId(), surface: scrolledSurfaces.Dialog },
+  { key: "long-sheet", titleId: useId(), surface: scrolledSurfaces["Bottom sheet"] },
+] as const;
 
 function finish(result: string): void {
   outcome.value = result;
@@ -25,6 +33,16 @@ function finish(result: string): void {
 function openSheet(): void {
   sheetExpanded.value = false;
   opened.value = "sheet";
+}
+
+function openFilters(overlay: "long-dialog" | "long-sheet"): void {
+  draftFilters.value = appliedFilters.value;
+  opened.value = overlay;
+}
+
+function applyFilters(): void {
+  appliedFilters.value = draftFilters.value;
+  finish("Filters applied");
 }
 
 function replay(): void {
@@ -43,18 +61,19 @@ defineExpose({ replay });
       <Button tone="outlined" aria-haspopup="dialog" @press="opened = 'flat-sheet'">{{ flatSheet.label }}</Button>
       <Button tone="outlined" aria-haspopup="dialog" @press="opened = 'drawer'">{{ drawer.label }}</Button>
       <Button tone="outlined" :aria-expanded="standing" :aria-controls="ids.standing" @press="standing = !standing">{{ panel.label }}</Button>
+      <Button v-for="{ key, surface } in longOverlays" :key="key" tone="outlined" aria-haspopup="dialog" @press="openFilters(key)">{{ surface.label }}</Button>
     </div>
     <div class="stage">
       <p class="outcome type-body-medium" role="status">{{ outcome }}</p>
       <Transition name="rp-overlay">
-        <aside v-if="standing" :id="ids.standing" class="standing" :aria-labelledby="`${ids.standing}-title`">
+        <aside v-if="standing" :id="ids.standing" class="lo-frame standing" :aria-labelledby="`${ids.standing}-title`">
           <OverlayBody :title-id="`${ids.standing}-title`" :title="panel.title" :text="panel.text" closable @close="standing = false" />
         </aside>
       </Transition>
     </div>
 
     <Overlay :open="opened === 'prompt'" placement="center" :labelledby="ids.prompt" @dismiss="opened = null">
-      <form @submit.prevent="finish(`Renamed to ${name}`)">
+      <form class="prompt" @submit.prevent="finish(`Renamed to ${name}`)">
         <OverlayBody :title-id="ids.prompt" :title="prompt.title" :text="prompt.text">
           <TextInput v-model="name" aria-label="Name" autofocus />
           <template #actions>
@@ -106,6 +125,24 @@ defineExpose({ replay });
     <Overlay :open="opened === 'drawer'" placement="end" :labelledby="ids.drawer" @dismiss="opened = null">
       <OverlayBody :title-id="ids.drawer" :title="drawer.title" :text="drawer.text" closable @close="opened = null" />
     </Overlay>
+
+    <Overlay
+      v-for="{ key, titleId, surface } in longOverlays"
+      :key="key"
+      class="phone-high"
+      :open="opened === key"
+      :placement="surface.placement"
+      :labelledby="titleId"
+      @dismiss="opened = null"
+    >
+      <OverlayBody :title-id="titleId" :title="surface.title" :text="surface.text" :handle="surface.placement === 'bottom'">
+        <FilterList v-model="draftFilters" />
+        <template #actions>
+          <Button tone="text" @press="opened = null">{{ surface.actions.secondary }}</Button>
+          <Button tone="filled" @press="applyFilters">{{ surface.actions.commit }}</Button>
+        </template>
+      </OverlayBody>
+    </Overlay>
   </div>
 </template>
 
@@ -141,11 +178,13 @@ defineExpose({ replay });
   inset-block: var(--space-8);
   inset-inline-end: var(--space-8);
   max-inline-size: calc(100% - var(--space-16));
-  overflow: auto;
   border: var(--hairline) solid var(--border);
   border-radius: var(--radius-brand-lg);
-  background: var(--surface);
   box-shadow: var(--shadow-elev);
+}
+
+.prompt {
+  display: contents;
 }
 
 .more {

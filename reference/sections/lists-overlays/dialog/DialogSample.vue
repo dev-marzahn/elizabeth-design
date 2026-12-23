@@ -4,19 +4,25 @@ import type { SampleProps } from "../../../src/entry.ts";
 import Button from "../../../parts/Button.vue";
 import TextInput from "../../../parts/TextInput.vue";
 import { named, hasFlag, stateNamed } from "../../../parts/states.ts";
+import { scrollPositions } from "../parts/scrollPositions.ts";
+import FilterList from "./FilterList.vue";
+import { initialFilters } from "./filters.ts";
 import OverlayBody from "./OverlayBody.vue";
-import { confirmations, dialogTables, prompt, surfaces } from "./surfaces.ts";
+import { confirmations, dialogTables, prompt, scrolledSurfaces, surfaces, type SurfaceKind } from "./surfaces.ts";
 
 const props = defineProps<{ size: string; variant: string; state: string }>() satisfies SampleProps;
-const frozen = computed(() => stateNamed(props.state));
 const titleId = useId();
-const working = computed(() => hasFlag(frozen.value, "is-working"));
+const working = computed(() => hasFlag(stateNamed(props.state), "is-working"));
 const confirmation = computed(() => (props.size === dialogTables.confirm.title ? named(confirmations, props.variant) : null));
-const surface = computed(() => (props.size === dialogTables.surfaces.title ? named(surfaces, props.variant) : null));
+const scrolled = computed(() => props.size === dialogTables.scrolled.title);
+const surface = computed<SurfaceKind | null>(() => {
+  if (scrolled.value) return named(scrolledSurfaces, props.variant);
+  return props.size === dialogTables.surfaces.title ? named(surfaces, props.variant) : null;
+});
 </script>
 
 <template>
-  <div class="lo-screen" data-density="dense">
+  <div class="lo-screen" :class="{ tall: scrolled }" data-density="dense">
     <ul class="behind type-body-medium" aria-hidden="true">
       <li>Margaret</li>
       <li>Ines</li>
@@ -25,6 +31,7 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
     <template v-if="surface">
       <div v-if="surface.scrim" class="lo-scrim" />
       <div
+        class="lo-frame"
         :class="[surface.placement === 'bottom' ? 'lo-sheet frozen' : `panel ${surface.placement}`, { 'lo-drawer': surface.placement === 'end', 'lo-raised': surface.raised }]"
         role="dialog"
         :aria-labelledby="titleId"
@@ -35,7 +42,9 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
           :text="surface.text"
           :handle="surface.placement === 'bottom'"
           :closable="surface.actions === null"
+          :frozen-at="scrolled ? named(scrollPositions, state) : undefined"
         >
+          <FilterList v-if="scrolled" :model-value="initialFilters" />
           <template v-if="surface.actions" #actions>
             <Button tone="text">{{ surface.actions.secondary }}</Button>
             <Button tone="filled">{{ surface.actions.commit }}</Button>
@@ -45,7 +54,7 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
     </template>
     <template v-else>
       <div class="lo-scrim" />
-      <div class="panel center lo-raised" :role="confirmation ? 'alertdialog' : 'dialog'" :aria-labelledby="titleId">
+      <div class="lo-frame panel center lo-raised" :role="confirmation ? 'alertdialog' : 'dialog'" :aria-labelledby="titleId">
         <OverlayBody v-if="confirmation" :title-id="titleId" :title="confirmation.title" :text="confirmation.text">
           <template #actions>
             <Button tone="text" :disabled="working">Cancel</Button>
@@ -78,15 +87,16 @@ const surface = computed(() => (props.size === dialogTables.surfaces.title ? nam
   position: absolute;
 }
 
-.panel:not(.lo-drawer) {
-  background: var(--surface);
-}
-
 .center {
   inset-inline: var(--space-8);
   inset-block-start: 50%;
+  max-block-size: 100%;
   translate: 0 -50%;
   border-radius: var(--radius-brand-lg);
+}
+
+.tall .center {
+  max-block-size: calc(100% - var(--space-16));
 }
 
 .end {
