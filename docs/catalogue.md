@@ -192,11 +192,19 @@ Anchor to the trigger. Prefer an edge that fits the viewport. Expand and collaps
 
 Use a centred prompt, bottom sheet, end drawer or standing panel. Pad each with `space.24` and set its title in `headlineSmall`. Centre a bottom sheet with a `space.32` × `space.4` `text-subtle` handle. Use the [overlay width limits](../reference/sections/lists-overlays/section.css) for sheets and drawers. Dialogs, sheets and the standing panel sit on `surface`. An end drawer uses `bg-alt`, the standing-panel look, with `brand-lg` start corners; it and the standing panel close from a header IconButton labelled Close. Messages such as Note and Snackbar label theirs Dismiss. Dismissive actions are text Buttons. Raise overlays above a `scrim` with `elev` except scrim-only sheets. On open and close, scale dialogs and standing panels with `spatial.default` and fade them with `effects.default`. Fade all scrims with `effects.default`. Slide sheets and drawers from their edge with `spatial.default`, including expansion and collapse. Actions use Button feedback.
 
+Keep the top part and the footer in place and scroll only the content between them. Fade the content out where it goes under either one:
+
+- **Look:** draw a straight gradient from the surface’s own colour at the fixed part to the same colour at zero alpha: `bg-alt` on an end drawer, `surface` on the others. Make it `space.24` high and draw it across the surface’s full width, inside its border if it has one. Add no line or shadow.
+- **Place:** lay the top fade over the content directly below the title, or below the toolbar or search field fixed under it. A toolbar keeps its own divider above the fade. Lay the bottom fade directly above the footer that holds the buttons. A surface without a footer has no bottom fade.
+- **When:** show the top fade only while content is hidden above and the bottom fade only while content is hidden below. Update both when the content scrolls or either it or the surface changes size. Content that fits shows neither. Nothing changes size or place when a fade comes or goes.
+- **Motion:** fade each one in and out with `effects.fast` at a constant height. If an overlay opens with content hidden, show the fade from the first frame and move it with the overlay.
+- **Input and focus:** let presses, drags and the wheel through to the content, and hide the fades from screen readers. Draw the fixed parts and their focus outlines above the fades. Scroll a focused element until it and its focus outline are clear of both fades. The first and last elements need no extra scroll room: at the start or end of the content that edge has no fade. After a press, wait for the release before scrolling. If the element is taller than the clear space, show its start; in a multiline Field keep the line with the cursor clear.
+
 Label by title. Trap focus in the top modal and restore it on close. Let Escape, Back or a scrim press dismiss only when safe. In ConfirmDialog focus Cancel first, use a primary or danger commit and lock dismissal during irreversible work.
 
 ### ChoiceSheet, ModelPicker
 
-Compose a Sheet with its handle, title and a text Cancel, a SearchInput for long lists, ListGroup labels and the Select option rows as radios. Follow Sheet focus, slide (`spatial.default`) and scrim fade (`effects.default`). The current choice keeps `accent-soft` with `accent-text` beside its check. Show loading, no results or a tonal Retry in place. Commit on pick; Cancel leaves the choice intact.
+Compose a Sheet with its handle, title and a text Cancel, a SearchInput for long lists, ListGroup labels and the Select option rows as radios. Follow Sheet focus, slide (`spatial.default`) and scrim fade (`effects.default`). Keep the SearchInput fixed under the title and follow the [Sheet’s scrolled content](#dialog-confirmdialog-sheet-drawer), with the top fade directly below the search field, or below the title when there is none. The current choice keeps `accent-soft` with `accent-text` beside its check. Show loading, no results or a tonal Retry in place. Commit on pick; Cancel leaves the choice intact.
 
 ### Snackbar
 
