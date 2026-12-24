@@ -203,7 +203,7 @@ Pull requests merge through GitHub's merge queue. The queue first runs `check` o
 
 To change the Bun version, change `packageManager` in `package.json` and `bun-version` in `check.yml` together.
 
-[drift.yml](.github/workflows/drift.yml) runs every night, not on pull requests. It fails once the oldest Conventions release that the workflows pin has been superseded for more than 7 days. The Conventions docs describe [the drift check](https://github.com/dev-marzahn/conventions/blob/107.1.0/docs/keeping-up.md#the-drift-check) in full.
+[drift.yml](.github/workflows/drift.yml) runs every night, not on pull requests. It fails once the oldest Conventions release that the workflows pin has been superseded for more than 7 days. The Conventions docs describe [the drift check](https://github.com/dev-marzahn/conventions/blob/107.3.0/docs/keeping-up.md#the-drift-check) in full.
 
 The check:
 
@@ -220,7 +220,7 @@ Each failure in steps 3 to 6 names the file, the token path or the pair and its 
 
 ### The size limit
 
-A pull request may change at most 1,500 lines of code, added and deleted lines together. Tests, lockfiles and `dist/` don't count. The job's summary on GitHub lists the counted files, biggest first. The Conventions docs list [everything left out of the count](https://github.com/dev-marzahn/conventions/blob/107.1.0/docs/workflows.md#pull-request-size).
+A pull request may change at most 1,500 lines of code, added and deleted lines together. Tests, lockfiles and `dist/` don't count. The job's summary on GitHub lists the counted files, biggest first. The Conventions docs list [everything left out of the count](https://github.com/dev-marzahn/conventions/blob/107.3.0/docs/workflows.md#pull-request-size).
 
 Split a pull request over the limit. Only for a mechanical change, such as a rename or a move, add the `oversize` label instead and say why in a line of the description. With the label, the job passes at any size. Adding or removing a label reruns the count, not `check`.
 
@@ -243,7 +243,7 @@ Two cases are stricter:
 - **Every failed component test without an open issue fails the job** when the change has a file that is neither a component test nor imported by one, directly or through other files, such as a token file, a workflow or the lockfile, or when it removes or renames a file. Markdown files don't count. The same goes for every push to `main`.
 - **Every failed component test fails the job, even with an open issue,** when a Bun test fails too, when Vitest, which runs the component tests, fails for more than its failed tests, or when the job can't write issues, as on a pull request from a fork. If a Bun test or Vitest itself caused this, the job writes no summary: its log gives the cause after `No failed test can be forgiven.`
 
-The Conventions docs have the [rules in full](https://github.com/dev-marzahn/conventions/blob/107.1.0/docs/workflows.md#flaky-tests) and [every case in which failures count](https://github.com/dev-marzahn/conventions/blob/107.1.0/docs/workflows.md#when-failures-count).
+The Conventions docs have the [rules in full](https://github.com/dev-marzahn/conventions/blob/107.3.0/docs/workflows.md#flaky-tests) and [every case in which failures count](https://github.com/dev-marzahn/conventions/blob/107.3.0/docs/workflows.md#when-failures-count).
 
 ### The time limit for a test
 
@@ -335,8 +335,16 @@ Mark a breaking commit with `!` and a `BREAKING CHANGE:` footer that says what t
 
 ## Commits and releases
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), scoped to the area they change: `feat(tokens): ...`, `fix(generator): ...`, `docs(catalogue): ...`, `chore(fonts): ...`. Release notes include all breaking changes. For non-breaking changes, they include only `feat`, `fix`, `docs`, `perf` and `chore(fonts)` commits.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), scoped to the area they change: `feat(tokens): ...`, `fix(generator): ...`, `docs(catalogue): ...`, `chore(fonts): ...`. Release notes cover the commits after the last earlier commit with a version tag, whether or not that tag was published. They include all breaking changes among those commits. For non-breaking changes, they include only `feat`, `fix`, `docs`, `perf` and `chore(fonts)` commits.
 
 The owner requests a release in a ticket. After merge, an agent pushes a `vX.Y.Z` tag on a commit in `main`’s history. The tag starts the [release workflow](.github/workflows/release.yml). A tag without the `v`, such as `100.1.0`, starts it too. Tags in any other format, such as `v100.0`, don’t.
 
-The shared release workflow from Conventions rejects tags off `main`. For a tag on `main`, it publishes a GitHub Release with [git-cliff](https://git-cliff.org) notes from [cliff.toml](cliff.toml) and no attached files. The apps [take the files from the repo at the tag](README.md#pin-a-release-in-an-app).
+The shared release workflow from Conventions rejects tags off `main`. For a tag on `main`, it writes the release notes with [git-cliff](https://git-cliff.org) from [cliff.toml](cliff.toml). The run then waits in the GitHub environment `release` until the owner approves it. Nothing is published before that.
+
+To review a release, the owner opens its run in the [list of release runs](https://github.com/dev-marzahn/elizabeth-design/actions/workflows/release.yml) and reads the notes in the run's summary. **Review deployments**, with `release` selected, then offers **Approve and deploy** and **Reject**. An approval publishes a GitHub Release with those notes and no attached files. The apps [take the files from the repo at the tag](README.md#pin-a-release-in-an-app).
+
+The Conventions docs describe [what happens when a release is rejected or expires](https://github.com/dev-marzahn/conventions/blob/107.3.0/docs/workflows.md#when-a-release-is-rejected-or-expires). Their steps for deleting a pushed tag and pushing it again don't work in this repo, because a ruleset stops anyone from moving or deleting a tag. Instead:
+
+- **To release the same commit after a rejection**, choose **Re-run failed jobs** in the run within 30 days of its start. The run then waits for a new approval.
+- **To release the same commit after those 30 days**, push a tag with a new version on it. The notes list the same changes as the unpublished ones. Create the tag with `git tag -a`: with a lightweight tag, the run fails while it writes the notes. It also fails when the new tag sorts before the old one as text, as `v100.10.0` does before `v100.9.0`. In that case, release a later commit.
+- **To release a later commit**, push a tag with a new version on it. Its notes leave out the commits up to the unpublished tag, breaking changes included. After the release is published, edit its notes on GitHub and add the missing entries from the summary of the unpublished tag's run. GitHub [allows this on an immutable release](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases).
