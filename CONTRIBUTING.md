@@ -155,7 +155,7 @@ Put a component or helper that more than one section, or the shell, uses in `ref
 | `rp-reveal` | Content that opens and closes from zero height: the `Transition` or `TransitionGroup` name and the class on each item, which `Reveal.vue` sets for one slot. Add `fast` for the fast springs |
 | `rp-overlay`, `rp-fade`, `rp-fade-default` | `Transition` names: an overlay that grows in and fades, and a fade on the fast or the default spring |
 
-A part takes the state a sample freezes through its `look` prop (`is-hover`, `is-focus` or `is-pressed`) and its `disabled` prop, so a sample turns its `state` into both with `controlState` or a table built from `interactionStates`. Only the parts declare `rp-` classes; a section uses them and names its own classes without the prefix.
+A part with a `look` prop (`is-hover`, `is-focus` or `is-pressed`) and a `disabled` prop takes the state a sample freezes through them, so a sample turns its `state` into both with `controlState` or a table built from `interactionStates`. Only the parts declare `rp-` classes; a section uses them and names its own classes without the prefix.
 
 ### The entry frame
 
@@ -168,7 +168,7 @@ An entry (`Entry` in `reference/src/entry.ts`) is what the frame needs to show o
 | `name` | The heading, such as "Button" |
 | `rule` | The catalogue rule, in one or two sentences |
 | `sample` | A component that draws one cell. It gets `size`, `variant` and `state` as string props and must show that state without being touched |
-| `sizes` | One comparison grid per size: a `title`, its `variants` (rows), `states` (columns) and the samples' `width`. Use `sharedStates` in `entry.ts` for standard control states. Set `width` to `"fixed"` to centre each sample at its own size or `"own"` to stretch it to fill its column subject to a minimum width |
+| `sizes` | One comparison grid per size: a `title`, its `variants` (rows), `states` (columns) and the samples' `width`. For the rest, hover, focus, pressed and disabled states, use `pressableStates` from `reference/parts/states.ts`. Set `width` to `"fixed"` to centre each sample at its own size or `"own"` to stretch it to fill its column subject to a minimum width |
 | `live` | Optional: a working copy, with a `prompt` (its heading), an `instruction`, the `component` and `replayable` (`true` or `false`). With `replayable: true` the frame shows a Replay button, and the component must expose `replay()` (`defineExpose({ replay })`); without it, pressing Replay throws an error naming the entry. The optional `containsPanel: true` drops the frame's own panel for a component that draws one |
 
 Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A grid with one state skips the two-to-a-row step, so each variant's sample gets the full width. A sample stops fitting when it reaches past its cell or the grid's edge, when the component it draws reaches past the sample, or when it cuts off content: an element inside it whose horizontal overflow is not `visible`, such as an ellipsised name, holds content wider than itself. An element with `rp-scroll-x` or `rp-visually-hidden` (in the class table above), and everything inside it, never counts as cut off. A scroller without `rp-scroll-x` counts as cutting off its content.
@@ -203,7 +203,7 @@ Pull requests merge through GitHub's merge queue. The queue first runs `check` o
 
 To change the Bun version, change `packageManager` in `package.json` and `bun-version` in `check.yml` together.
 
-[drift.yml](.github/workflows/drift.yml) runs every night, not on pull requests. It fails once the oldest Conventions release that the workflows pin has been superseded for more than 7 days. The Conventions docs describe [the drift check](https://github.com/dev-marzahn/conventions/blob/107.4.0/docs/keeping-up.md#the-drift-check) in full.
+[drift.yml](.github/workflows/drift.yml) runs every night, not on pull requests. It fails once the oldest Conventions release that the workflows pin has been superseded for more than 7 days. The Conventions docs describe [the drift check](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/keeping-up.md#the-drift-check) in full.
 
 The check:
 
@@ -220,7 +220,7 @@ Each failure in steps 3 to 6 names the file, the token path or the pair and its 
 
 ### The size limit
 
-A pull request may change at most 1,500 lines of code, added and deleted lines together. Tests, lockfiles and `dist/` don't count. The job's summary on GitHub lists the counted files, biggest first. The Conventions docs list [everything left out of the count](https://github.com/dev-marzahn/conventions/blob/107.4.0/docs/workflows.md#pull-request-size).
+A pull request may change at most 1,500 lines of code, added and deleted lines together. Tests, lockfiles and `dist/` don't count. The job's summary on GitHub lists the counted files, biggest first. The Conventions docs list [everything left out of the count](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#pull-request-size).
 
 Split a pull request over the limit. Only for a mechanical change, such as a rename or a move, add the `oversize` label instead and say why in a line of the description. With the label, the job passes at any size. Adding or removing a label reruns the count, not `check`.
 
@@ -243,7 +243,7 @@ Two cases are stricter:
 - **Every failed component test without an open issue fails the job** when the change has a file that is neither a component test nor imported by one, directly or through other files, such as a token file, a workflow or the lockfile, or when it removes or renames a file. Markdown files don't count. The same goes for every push to `main`.
 - **Every failed component test fails the job, even with an open issue,** when a Bun test fails too, when Vitest, which runs the component tests, fails for more than its failed tests, or when the job can't write issues, as on a pull request from a fork. If a Bun test or Vitest itself caused this, the job writes no summary: its log gives the cause after `No failed test can be forgiven.`
 
-The Conventions docs have the [rules in full](https://github.com/dev-marzahn/conventions/blob/107.4.0/docs/workflows.md#flaky-tests) and [every case in which failures count](https://github.com/dev-marzahn/conventions/blob/107.4.0/docs/workflows.md#when-failures-count).
+The Conventions docs have the [rules in full](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#flaky-tests) and [every case in which failures count](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#when-failures-count).
 
 ### The time limit for a test
 
@@ -310,9 +310,9 @@ The guard reads `<style>` blocks and CSS files, `style` attributes, size and col
 | Message | Rejects | Fix |
 | --- | --- | --- |
 | `colour … is not a token` | A hex colour, a colour function such as `rgb()` or `color-mix()`, or a named colour such as `red` in a colour property, custom property, at-rule condition or standalone script string | A colour token: `var(--text)` |
-| `size … is not a token` | A hard-coded length such as `12px` or a bare number in a size attribute | A size token: `var(--space-12)` |
-| `duration … is not a token` | A literal time such as `2ms` or `0.2s` | A spring's or a duration token's property: `var(--motion-effects-fast-duration)` |
-| `curve … is not a spring` | `cubic-bezier()`, `steps()`, `linear()`, or a keyword such as `ease-out` | A spring easing: `var(--motion-effects-fast-easing)` |
+| `size … is not a token` | A nonzero length in an absolute or font-relative unit, such as `12px` or `1rem`, or a nonzero bare number in a size attribute or property, such as `width: 24` in a script. Percentages, viewport units and the page's `(min-width: 840px)` condition pass | A size token: `var(--space-12)` |
+| `duration … is not a token` | A nonzero literal time such as `2ms` or `0.2s` | A spring's or a duration token's property: `var(--motion-effects-fast-duration)` |
+| `curve … is not a spring` | `cubic-bezier()`, `steps()`, `linear()`, or a keyword such as `ease-out` in an easing, transition or animation property or as a standalone script string | A spring easing: `var(--motion-effects-fast-easing)` |
 | `transition needs a … easing in every layer` (or `animation`, `easing`, `transition-timing-function`, `animation-timing-function`) | A layer of that property with no spring easing; in CSS, a `transition-duration` or `animation-duration` whose value holds a `var()` and whose rule has no timing function is checked the same way | Give every layer a spring easing |
 | `transition duration needs an explicit spring timing function` (or `animation duration`) | A script style object with `transitionDuration` or `animationDuration`, or their kebab-case keys, and no `transitionTimingFunction` or `animationTimingFunction` (or its kebab-case key) beside it | Add the timing function with a spring easing |
 | `… with a literal delay` or `… with a literal time` | A number as the time argument of `setTimeout` or `setInterval`, as the options argument of `animate()`, or as a `duration`, `delay` or `endDelay` | Read the duration from a token |
@@ -349,7 +349,7 @@ For such a tag the run fails. If the version is the reason, a rerun fails too. F
 
 To review a release, the owner opens its run in the [list of release runs](https://github.com/dev-marzahn/elizabeth-design/actions/workflows/release.yml) and reads the notes in the run's summary. **Review deployments**, with `release` selected, then offers **Approve and deploy** and **Reject**. An approval publishes a GitHub Release with those notes and no attached files. The apps [take the files from the repo at the tag](README.md#pin-a-release-in-an-app).
 
-The Conventions docs describe [what happens when a release is rejected or expires](https://github.com/dev-marzahn/conventions/blob/107.4.0/docs/workflows.md#when-a-release-is-rejected-or-expires). They tell you to delete the pushed tag, and to do the same with [a tag refused for its version](https://github.com/dev-marzahn/conventions/blob/107.4.0/docs/workflows.md#pushing-a-tag-by-hand). That doesn't work in this repo, because a ruleset stops anyone from moving or deleting a tag. Leave the tag and do this instead:
+The Conventions docs describe [what happens when a release is rejected or expires](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#when-a-release-is-rejected-or-expires). They tell you to delete the pushed tag, and to do the same with [a tag refused for its version](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#pushing-a-tag-by-hand). That doesn't work in this repo, because a ruleset stops anyone from moving or deleting a tag. Leave the tag and do this instead:
 
 - **To release the same commit after a rejection**, choose **Re-run failed jobs** in the run within 30 days of its start. The run then waits for a new approval.
 - **After a tag off `main` was refused**, a rerun passes only once the tagged commit itself is in `main`'s history; otherwise, release a later commit on `main`.
