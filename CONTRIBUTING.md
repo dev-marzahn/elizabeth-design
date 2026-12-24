@@ -203,7 +203,7 @@ Pull requests merge through GitHub's merge queue. The queue first runs `check` o
 
 To change the Bun version, change `packageManager` in `package.json` and `bun-version` in `check.yml` together.
 
-[drift.yml](.github/workflows/drift.yml) runs every night, not on pull requests. It fails once the oldest Conventions release that the workflows pin has been superseded for more than 7 days. The Conventions docs describe [the drift check](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/keeping-up.md#the-drift-check) in full.
+[drift.yml](.github/workflows/drift.yml) runs every night, not on pull requests. It fails once the oldest Conventions release that the workflows pin has been superseded for more than 7 days. The Conventions docs describe [the drift check](https://github.com/dev-marzahn/conventions/blob/108.1.0/docs/keeping-up.md#the-drift-check) in full.
 
 The check:
 
@@ -220,7 +220,7 @@ Each failure in steps 3 to 6 names the file, the token path or the pair and its 
 
 ### The size limit
 
-A pull request may change at most 1,500 lines of code, added and deleted lines together. Tests, lockfiles and `dist/` don't count. The job's summary on GitHub lists the counted files, biggest first. The Conventions docs list [everything left out of the count](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#pull-request-size).
+A pull request may change at most 1,500 lines of code, added and deleted lines together. Tests, lockfiles and `dist/` don't count. The job's summary on GitHub lists the counted files, biggest first. The Conventions docs list [everything left out of the count](https://github.com/dev-marzahn/conventions/blob/108.1.0/docs/workflows.md#pull-request-size).
 
 Split a pull request over the limit. Only for a mechanical change, such as a rename or a move, add the `oversize` label instead and say why in a line of the description. With the label, the job passes at any size. Adding or removing a label reruns the count, not `check`.
 
@@ -243,7 +243,7 @@ Two cases are stricter:
 - **Every failed component test without an open issue fails the job** when the change has a file that is neither a component test nor imported by one, directly or through other files, such as a token file, a workflow or the lockfile, or when it removes or renames a file. Markdown files don't count. The same goes for every push to `main`.
 - **Every failed component test fails the job, even with an open issue,** when a Bun test fails too, when Vitest, which runs the component tests, fails for more than its failed tests, or when the job can't write issues, as on a pull request from a fork. If a Bun test or Vitest itself caused this, the job writes no summary: its log gives the cause after `No failed test can be forgiven.`
 
-The Conventions docs have the [rules in full](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#flaky-tests) and [every case in which failures count](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#when-failures-count).
+The Conventions docs have the [rules in full](https://github.com/dev-marzahn/conventions/blob/108.1.0/docs/workflows.md#flaky-tests) and [every case in which failures count](https://github.com/dev-marzahn/conventions/blob/108.1.0/docs/workflows.md#when-failures-count).
 
 ### The time limit for a test
 
@@ -349,7 +349,7 @@ For such a tag the run fails. If the version is the reason, a rerun fails too. F
 
 To review a release, the owner opens its run in the [list of release runs](https://github.com/dev-marzahn/elizabeth-design/actions/workflows/release.yml) and reads the notes in the run's summary. **Review deployments**, with `release` selected, then offers **Approve and deploy** and **Reject**. An approval publishes a GitHub Release with those notes and no attached files. The apps [take the files from the repo at the tag](README.md#pin-a-release-in-an-app).
 
-The Conventions docs describe [what happens when a release is rejected or expires](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#when-a-release-is-rejected-or-expires). They tell you to delete the pushed tag, and to do the same with [a tag refused for its version](https://github.com/dev-marzahn/conventions/blob/108.0.0/docs/workflows.md#pushing-a-tag-by-hand). That doesn't work in this repo, because a ruleset stops anyone from moving or deleting a tag. Leave the tag and do this instead:
+The Conventions docs describe [what happens when a release is rejected or expires](https://github.com/dev-marzahn/conventions/blob/108.1.0/docs/workflows.md#when-a-release-is-rejected-or-expires). They tell you to delete the pushed tag, and to do the same with [a tag refused for its version](https://github.com/dev-marzahn/conventions/blob/108.1.0/docs/workflows.md#pushing-a-tag-by-hand). That doesn't work in this repo, because a ruleset stops anyone from moving or deleting a tag. Leave the tag and do this instead:
 
 - **To release the same commit after a rejection**, choose **Re-run failed jobs** in the run within 30 days of its start. The run then waits for a new approval.
 - **After a tag off `main` was refused**, a rerun passes only once the tagged commit itself is in `main`'s history; otherwise, release a later commit on `main`.
