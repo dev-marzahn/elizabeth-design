@@ -23,7 +23,7 @@ function contentDoesNotFit(element: Element, bounds: DOMRect): boolean {
     if (child.classList.contains(visuallyHidden)) continue;
     if (sticksOut(child.getBoundingClientRect(), bounds)) return true;
     if (child.classList.contains(scrollsByDesign)) continue;
-    if ((cutsOff(child) && overflows(child)) || contentDoesNotFit(child, bounds)) return true;
+    if ((overflows(child) && cutsOff(child)) || contentDoesNotFit(child, bounds)) return true;
   }
   return false;
 }
