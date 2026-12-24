@@ -1,35 +1,23 @@
-name: check
-
+name: Check
 on:
+  pull_request:
+  merge_group:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
-  merge_group:
-
-permissions:
-  contents: read
-
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
-    runs-on: ubuntu-latest
     permissions:
       contents: read
       issues: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        with:
-          bun-version-file: package.json
-      - run: bun install --frozen-lockfile
-      - run: bun run typecheck
-      - uses: dev-marzahn/conventions/.github/flaky-tests@106.1.0
-        with:
-          run: |
-            bunx vp test run --root reference --testTimeout=5000 --reporter=default --reporter="$FLAKY_TESTS_REPORTER"
-            bun test --timeout=5000
-          packages: reference
-      - run: bun scripts/check.ts
+    uses: dev-marzahn/conventions/.github/workflows/command-check.yml@107.1.0
+    with:
+      bun-version: '1.5.0'
+      node-version: '26.15.1'
+      run: |
+        bun run typecheck
+        bun run test --reporter="$FLAKY_TESTS_REPORTER"
+      packages: reference
+      run-after: bun scripts/check.ts

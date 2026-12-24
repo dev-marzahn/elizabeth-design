@@ -16,7 +16,7 @@ See [the check](CONTRIBUTING.md#the-check) for WCAG AA coverage of the pairs in 
 ## Pin a release in an app
 
 1. Choose a tag such as `v100.0.0` on [GitHub Releases](https://github.com/dev-marzahn/elizabeth-design/releases). For an upgrade, check the release notes for [breaking changes](CONTRIBUTING.md#breaking-changes-and-versions).
-2. Record the tag in the app’s version file. From the release assets, download `regent.css` into Regent’s stylesheet directory or `ElizabethTokens.kt` into Gloriana’s theme package. Take the [fonts and licences](fonts/README.md#layout) from the source archive for the same tag.
+2. Record the tag in the app’s version file. From the repo at that tag, copy `dist/regent.css` into Regent’s stylesheet directory or `dist/ElizabethTokens.kt` into Gloriana’s theme package, and the [fonts and licences](fonts/README.md#layout) from `fonts/`.
 3. Commit the version file and the copied files together. In the app’s CI, compare the copies byte for byte with the tagged files and fail on any difference.
 
 ## The component reference page
