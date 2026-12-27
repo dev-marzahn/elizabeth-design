@@ -1,5 +1,6 @@
 import type { Scope } from "../../../parts/search.ts";
 import { controlState, type ControlState, type StateTable } from "../../../parts/states.ts";
+import { searchShortcut } from "../parts/searchShortcut.ts";
 
 export const projects: Scope = { count: 3, one: "project", other: "projects" };
 
@@ -13,8 +14,6 @@ export const searchVariants: StateTable<SearchVariant> = {
   Filled: { query: "launch", scope: projects },
   "One in scope": { query: "", scope: { ...projects, count: 1 } },
 };
-
-export const searchShortcut: readonly string[] = ["/"];
 
 export const kbdVariants: StateTable<readonly string[]> = {
   "Single key": searchShortcut,

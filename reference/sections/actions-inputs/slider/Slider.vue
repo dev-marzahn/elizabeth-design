@@ -105,7 +105,7 @@ function drag(event: PointerEvent): void {
         :label="`Clear ${label}`"
         @click="clear"
       />
-      <label class="rp-control rp-field-box amount type-label-large" :class="{ 'is-disabled': disabled }">
+      <label class="rp-control rp-sized rp-field-box amount type-body-large" :class="{ 'is-disabled': disabled }">
         <span class="digits">
           <span class="widest" aria-hidden="true">{{ widestBound(range) }}</span>
           <input
@@ -173,6 +173,10 @@ function drag(event: PointerEvent): void {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
+}
+
+[data-density="touch"] .header {
+  gap: var(--space-12);
 }
 
 .clear {

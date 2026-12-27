@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { named, typingStates } from "../../../parts/states.ts";
-import { searchShortcut, searchVariants } from "./scope.ts";
+import { searchShortcut } from "../parts/searchShortcut.ts";
+import { searchVariants } from "./scope.ts";
 import SearchInput from "../../../parts/SearchInput.vue";
 
 const props = defineProps<{ variant: string; state: string }>();

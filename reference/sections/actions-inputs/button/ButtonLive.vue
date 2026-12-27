@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { usePressDemo } from "../../../parts/press.ts";
+import { usePressDemo } from "./press.ts";
 import Button from "../../../parts/Button.vue";
 
 const live = ref<HTMLElement | null>(null);

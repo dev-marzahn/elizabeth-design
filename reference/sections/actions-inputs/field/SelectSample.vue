@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { named } from "../../../parts/states.ts";
-import Field from "./Field.vue";
+import Field from "../parts/Field.vue";
 import { regionOptions, selectError, selectStates, selectVariants } from "./fields.ts";
-import Select from "./Select.vue";
+import Select from "../parts/Select.vue";
 
 const props = defineProps<{ variant: string; state: string }>();
 const select = computed(() => named(selectVariants, props.variant));
@@ -13,9 +13,7 @@ const shown = computed(() => named(selectStates, props.state));
 <template>
   <Field v-slot="control" label="Region" :error="shown.invalid ? selectError : undefined">
     <Select
-      :id="control.id"
-      :described-by="control.describedBy"
-      :invalid="control.invalid"
+      v-bind="control"
       :options="shown.empty ? [] : regionOptions"
       placeholder="Choose a region"
       :model-value="select.chosen"

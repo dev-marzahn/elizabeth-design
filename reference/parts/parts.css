@@ -42,9 +42,19 @@
   --tone-text: var(--accent-text);
 }
 
+.rp-sized {
+  --control-visual: var(--control-s);
+}
+
+.rp-sized.xs {
+  --control-visual: var(--control-xs);
+}
+
+.rp-sized.m {
+  --control-visual: var(--control-m);
+}
+
 .rp-control {
-  --control-visual: var(--target);
-  --control-inline: var(--control-visual);
   position: relative;
   cursor: pointer;
   outline: none;
@@ -90,8 +100,7 @@
   pointer-events: none;
 }
 
-.rp-self-drawn::before,
-.rp-field-box::before {
+.rp-self-drawn::before {
   content: none;
 }
 
@@ -100,11 +109,18 @@
   opacity: 1;
 }
 
-.rp-reach::after {
+.rp-reach::after,
+.rp-field-box::before {
   content: "";
   position: absolute;
-  inset-block: calc((var(--control-visual) - max(var(--control-visual), var(--target))) / 2);
-  inset-inline: calc((var(--control-inline) - max(var(--control-inline), var(--target))) / 2);
+  inset: min(0px, calc((100% - var(--target)) / 2));
+}
+
+.rp-field-box::before {
+  z-index: -1;
+  border-radius: 0;
+  outline: none;
+  pointer-events: inherit;
 }
 
 .rp-bare {
@@ -114,7 +130,7 @@
 }
 
 .rp-button {
-  --control-visual: var(--control-s);
+  --control-inline: var(--control-visual);
   --pad: var(--space-16);
   --chip: var(--button-chip);
   --rest-radius: calc(var(--control-visual) / 2);
@@ -127,7 +143,8 @@
   justify-content: center;
   gap: var(--space-8);
   isolation: isolate;
-  block-size: var(--control-visual);
+  block-size: fit-content;
+  min-block-size: var(--control-visual);
   padding-inline: var(--pad);
   border: var(--hairline) solid transparent;
   border-radius: var(--rest-radius);
@@ -136,7 +153,6 @@
 }
 
 .rp-button.xs {
-  --control-visual: var(--control-xs);
   --pad: var(--space-12);
   --chip: var(--space-24);
   --narrow-trim: var(--space-4);
@@ -145,7 +161,6 @@
 }
 
 .rp-button.m {
-  --control-visual: var(--control-m);
   --pad: var(--space-24);
   --chip: calc(var(--icon-default) + var(--space-16));
   --press-radius: var(--radius-brand-lg);
@@ -436,7 +451,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  min-block-size: var(--target);
+  isolation: isolate;
+  min-block-size: var(--control-visual);
   padding-inline: var(--space-12);
   --field-fill: var(--surface-3);
   --field-ink: var(--text);
@@ -446,6 +462,10 @@
   background-color: var(--field-fill);
   color: var(--field-ink);
   cursor: text;
+}
+
+.rp-field-box.m {
+  padding-inline: var(--space-16);
 }
 
 .rp-field-box:is([aria-invalid="true"], :has([aria-invalid="true"])) {
@@ -497,6 +517,7 @@
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
+  text-overflow: ellipsis;
   outline: none;
 }
 

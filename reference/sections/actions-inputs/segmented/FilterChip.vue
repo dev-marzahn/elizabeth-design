@@ -1,7 +1,3 @@
-<script lang="ts">
-export type ChipSize = "regular" | "dense";
-</script>
-
 <script setup lang="ts">
 import type { PropType } from "vue";
 import Icon from "../../../parts/Icon.vue";
@@ -15,7 +11,6 @@ defineProps({
   picker: Boolean,
   expanded: Boolean,
   disabled: Boolean,
-  size: { type: String as PropType<ChipSize>, default: "regular" },
   look: { type: String as PropType<Look | undefined>, default: undefined },
 });
 </script>
@@ -24,7 +19,7 @@ defineProps({
   <button
     type="button"
     class="rp-control rp-reach rp-edged ai-filter-chip type-label-large"
-    :class="[size, look, { on }]"
+    :class="[look, { on }]"
     :aria-pressed="picker ? undefined : on"
     :aria-haspopup="picker ? 'listbox' : undefined"
     :aria-expanded="picker ? expanded : undefined"
@@ -39,24 +34,19 @@ defineProps({
 
 <style scoped>
 .ai-filter-chip {
-  --control-visual: var(--ai-filter-chip);
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: var(--space-6);
   isolation: isolate;
-  block-size: var(--control-visual);
+  block-size: fit-content;
+  min-block-size: var(--control-xs);
   padding-inline: var(--space-12);
   border: var(--hairline) solid var(--border-strong);
   border-radius: var(--radius-brand);
   background-color: transparent;
   color: var(--text-muted);
   white-space: nowrap;
-}
-
-.ai-filter-chip.dense {
-  --control-visual: var(--ai-filter-chip-dense);
-  padding-inline: var(--space-8);
 }
 
 .ai-filter-chip.on:enabled {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { usePressDemo } from "../../../parts/press.ts";
+import { usePressDemo } from "./press.ts";
 import BackButton from "../../../parts/BackButton.vue";
 import IconButton from "../../../parts/IconButton.vue";
 

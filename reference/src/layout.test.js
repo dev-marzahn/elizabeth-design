@@ -33,6 +33,7 @@ export async function checkLayout() {
     for (const [hash, checkSamples] of Object.entries(checksAtEveryWidth)) {
       const page = await show(frame, hash);
       checkPageWidth(page, phoneWidth, hash, failures);
+      checkTabWidths(page, phoneWidth, hash, failures);
       await checkSamples(page, phoneWidth, failures);
     }
     for (const width of [...catalogueWidths, ...detailOnlyWidths]) {
@@ -47,6 +48,7 @@ export async function checkLayout() {
         const page = await show(frame, hash);
         const root = page.documentElement;
         checkPageWidth(page, width, hash, failures);
+        checkTabWidths(page, width, hash, failures);
         if (hash === "#button" || hash === "#icon-button") checkOutlinedEdges(page, hash, failures);
         await checksAtEveryWidth[hash]?.(page, width, failures);
         if (hash === "#slider") {
@@ -66,6 +68,16 @@ export async function checkLayout() {
 function checkPageWidth(page, width, hash, failures) {
   const root = page.documentElement;
   if (root.scrollWidth > root.clientWidth) failures.push(`${width} ${hash}: horizontal page scroll`);
+}
+
+function checkTabWidths(page, width, hash, failures) {
+  for (const tab of page.querySelectorAll(".segmented [role='radio']")) {
+    const tabWidth = tab.getBoundingClientRect().width;
+    const target = parseFloat(getComputedStyle(tab).getPropertyValue("--target"));
+    if (tabWidth < target && !same(tabWidth, target)) {
+      failures.push(`${width} ${hash}: the tab "${tab.textContent.trim()}" is ${tabWidth} wide, narrower than its tap area ${target}`);
+    }
+  }
 }
 
 const same = (length, other) => Math.abs(length - other) <= 0.5;
@@ -187,9 +199,14 @@ function checkScrolledSample(sample, position, expected, name, failures) {
   }
 }
 
-function checkScrolledSamples(page, title, variants, width, failures) {
+function gridTitled(page, title) {
   const grid = [...page.querySelectorAll(".size")].find((size) => size.querySelector(".title").textContent === title);
   if (!grid) throw new Error(`Missing grid ${title}`);
+  return grid;
+}
+
+function checkScrolledSamples(page, title, variants, width, failures) {
+  const grid = gridTitled(page, title);
   for (const [variant, columns] of Object.entries(variants)) {
     const samples = grid.querySelectorAll(`.sample[data-variant="${variant}"]`);
     if (samples.length !== columns.length) throw new Error(`${title}: expected ${columns.length} ${variant} samples, found ${samples.length}`);
@@ -321,7 +338,54 @@ const checkOverlays = (title, variants, triggers) => async (page, width, failure
   await checkLiveOverlays(page, triggers, width, failures);
 };
 
+const controlsPerSize = {
+  S: { token: "--control-s", count: 5 },
+  XS: { token: "--control-xs", count: 5 },
+  M: { token: "--control-m", count: 6 },
+};
+
+function tapAreaCorners(box) {
+  const bounds = box.getBoundingClientRect();
+  const reach = getComputedStyle(box, "::before");
+  const left = bounds.left + parseFloat(reach.left) + 1;
+  const right = bounds.right - parseFloat(reach.right) - 1;
+  const top = bounds.top + parseFloat(reach.top) + 1;
+  const bottom = bounds.bottom - parseFloat(reach.bottom) - 1;
+  return { "top left": [left, top], "top right": [right, top], "bottom left": [left, bottom], "bottom right": [right, bottom] };
+}
+
+function checkTapAreaCorners(grid, name, failures) {
+  const inertSamples = [...grid.querySelectorAll("[inert]")];
+  for (const sample of inertSamples) sample.inert = false;
+  for (const [index, box] of grid.querySelectorAll(".rp-field-box").entries()) {
+    box.scrollIntoView({ block: "center", behavior: "instant" });
+    const missed = Object.entries(tapAreaCorners(box)).filter(([, point]) => box.ownerDocument.elementFromPoint(...point) !== box);
+    if (missed.length) {
+      failures.push(`${name}: a press misses field box ${index + 1} in its tap area's ${missed.map(([corner]) => corner).join(", ")}`);
+    }
+  }
+  for (const sample of inertSamples) sample.inert = true;
+}
+
+function checkControlSizes(page, width, failures) {
+  for (const [title, { token, count }] of Object.entries(controlsPerSize)) {
+    const grid = gridTitled(page, title);
+    checkTapAreaCorners(grid, `${width} Control sizes, ${title}`, failures);
+    const controls = [...grid.querySelectorAll(".sample :is(.rp-button, .rp-field-box, .segmented .track)")];
+    if (controls.length !== count) throw new Error(`Control sizes, ${title}: expected ${count} controls, found ${controls.length}`);
+    const expected = parseFloat(page.defaultView.getComputedStyle(page.documentElement).getPropertyValue(token));
+    const heights = controls.map((control) => control.getBoundingClientRect().height);
+    if (!heights.every((height) => same(height, heights[0]))) {
+      failures.push(`${width} Control sizes, ${title}: the controls differ in height: ${heights.join(", ")}`);
+    }
+    if (!heights.every((height) => same(height, expected))) {
+      failures.push(`${width} Control sizes, ${title}: heights ${heights.join(", ")} differ from ${token} ${expected}`);
+    }
+  }
+}
+
 const checksAtEveryWidth = {
+  "#control-sizes": checkControlSizes,
   "#progress-bar": checkProgressBars,
   "#dialog": checkOverlays("Scrolled content", scrolledDialogs, ["Long dialog", "Long bottom sheet"]),
   "#choice-sheet": checkOverlays("Scrolled choices", scrolledChoices, ["Model"]),

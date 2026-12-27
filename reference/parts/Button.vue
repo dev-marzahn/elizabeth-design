@@ -24,7 +24,7 @@ const chip = computed(() => carriesChip(props.tone) && props.icon !== undefined)
 <template>
   <button
     type="button"
-    class="rp-control rp-reach rp-button"
+    class="rp-control rp-sized rp-reach rp-button"
     :class="[tone, size, shape, look, rules.labelType, { contained: hasContainer(tone), 'with-chip': chip }]"
     :disabled="disabled"
     :aria-busy="busy || undefined"

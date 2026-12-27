@@ -16,7 +16,7 @@ const rules = computed(() => sizeRules[props.size]);
 <template>
   <button
     type="button"
-    class="add-button rp-control rp-reach rp-edged"
+    class="add-button rp-control rp-sized rp-reach rp-edged"
     :class="[size, look, rules.labelType]"
     :disabled="disabled"
     @click="emit('press')"
@@ -29,8 +29,6 @@ const rules = computed(() => sizeRules[props.size]);
 
 <style scoped>
 .add-button {
-  --control-visual: var(--control-s);
-  --control-inline: var(--target);
   position: relative;
   display: flex;
   align-items: center;
@@ -46,13 +44,11 @@ const rules = computed(() => sizeRules[props.size]);
 }
 
 .add-button.xs {
-  --control-visual: var(--control-xs);
   gap: var(--space-4);
   padding-inline: var(--space-12);
 }
 
 .add-button.m {
-  --control-visual: var(--control-m);
   gap: var(--space-12);
   padding-inline: var(--space-24);
   border-radius: var(--radius-brand-lg);

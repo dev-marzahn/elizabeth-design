@@ -1,6 +1,6 @@
 import { onBeforeUnmount, ref, type Ref } from "vue";
-import { motionReduced, springDuration } from "./motion.ts";
-import type { Look } from "./states.ts";
+import { motionReduced, springDuration } from "../../../parts/motion.ts";
+import type { Look } from "../../../parts/states.ts";
 
 export interface PressDemo {
   readonly look: Readonly<Ref<Look | undefined>>;
