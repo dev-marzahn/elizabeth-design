@@ -1,11 +1,5 @@
-const nextFrame = () => new Promise(requestAnimationFrame);
-
-async function layoutSettled(page) {
-  await nextFrame();
-  await page.fonts.ready;
-  await nextFrame();
-  await nextFrame();
-}
+import { checkListRows, checkLists } from "./layoutLists.js";
+import { atEachTypeSize, contentWidth, finishTransitions, heightOf, layoutSettled, nextFrame, same, textLines } from "./layoutMeasures.js";
 
 async function show(frame, hash) {
   const page = frame.contentWindow;
@@ -123,11 +117,6 @@ function checkWholeTexts(root, name, failures) {
     const cut = textLines(element).find((line) => boxThatCuts(line, element));
     if (cut) failures.push(`${name}: "${texts.currentNode.textContent.trim()}" is cut by .${boxThatCuts(cut, element).classList[0]}`);
   }
-}
-
-function contentWidth(element) {
-  const { paddingLeft, paddingRight } = getComputedStyle(element);
-  return element.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
 }
 
 function inputTextWidth(input) {
@@ -263,8 +252,6 @@ function checkTabWidths(page, width, hash, failures) {
   }
 }
 
-const same = (length, other) => Math.abs(length - other) <= 0.5;
-
 const trackAlone = {
   rule: "the track runs the full width without a fill",
   holds: ({ bar, fill, track }) => fill.width === 0 && same(track.width, bar.width),
@@ -339,17 +326,6 @@ const scrolledDialogs = {
   "Standing panel": fadesWithoutFooter,
 };
 const scrolledChoices = { ModelPicker: fadesAboveFooter };
-
-function textLines(element) {
-  const texts = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-  const lines = [];
-  while (texts.nextNode()) {
-    const range = element.ownerDocument.createRange();
-    range.selectNodeContents(texts.currentNode);
-    lines.push(...range.getClientRects());
-  }
-  return lines;
-}
 
 const lineCount = (element) => new Set(textLines(element).map(({ top }) => Math.round(top))).size;
 
@@ -540,24 +516,6 @@ const controlsPerSize = {
     enlargedLikeField: { picker: ".trigger", tabs: ".segmented .track" },
   },
 };
-
-function finishTransitions(page) {
-  for (const motion of page.getAnimations()) if (motion instanceof page.defaultView.CSSTransition) motion.finish();
-}
-
-async function atEachTypeSize(page, check) {
-  const root = page.documentElement;
-  for (const typeSize of ["100%", "130%", "200%"]) {
-    root.style.fontSize = typeSize;
-    await layoutSettled(page);
-    finishTransitions(page);
-    check(typeSize);
-  }
-  root.style.fontSize = "";
-  await layoutSettled(page);
-}
-
-const heightOf = (element) => element.getBoundingClientRect().height;
 
 function checkSameHeight(elements, height, name, failures) {
   const heights = elements.map(heightOf);
@@ -762,53 +720,6 @@ async function checkFields(page, width, failures) {
   await checkLiveFields(page, width, failures);
 }
 
-const middleOf = (element) => {
-  const { top, bottom } = element.getBoundingClientRect();
-  return (top + bottom) / 2;
-};
-
-function roomBesideDetails(row) {
-  const content = row.querySelector(".content");
-  const details = row.querySelector(".details");
-  return contentWidth(content) - details.getBoundingClientRect().width - parseFloat(getComputedStyle(content).columnGap);
-}
-
-function checkListRow(row, typeSize, name, failures) {
-  const title = row.querySelector(".name");
-  const text = title.parentElement;
-  const { bottom, left, width } = text.getBoundingClientRect();
-  if (title.scrollWidth > title.clientWidth + 1) failures.push(`${name}: the name needs ${title.scrollWidth} and is cut at ${title.clientWidth}`);
-  for (const part of row.querySelectorAll(".avatar, .action")) {
-    if (!same(middleOf(part), middleOf(text))) failures.push(`${name}: .${part.classList[0]} is not centred on the name and excerpt`);
-  }
-  const besideName = [...row.querySelectorAll(".status, .time")];
-  if (!besideName.length) return;
-  const moved = besideName.filter((part) => part.getBoundingClientRect().top >= bottom - 0.5);
-  const leastRoom = 4.5 * parseFloat(getComputedStyle(title).fontSize);
-  if (moved.length === 0) {
-    if (width < leastRoom - 0.5) failures.push(`${name}: the name has ${width} of room, less than ${leastRoom}`);
-    return;
-  }
-  if (typeSize === "100%") failures.push(`${name}: the status or time moves at normal type`);
-  const roomBeside = roomBesideDetails(row);
-  const neededRoom = Math.max(leastRoom, textLines(title)[0].width);
-  if (roomBeside > neededRoom + 0.5) failures.push(`${name}: the status or time moves although the name has ${roomBeside} beside it and needs ${neededRoom}`);
-  if (moved.length < besideName.length) failures.push(`${name}: the status and time do not move together`);
-  if (!same(moved[0].getBoundingClientRect().left, left)) failures.push(`${name}: the moved line does not start where the name does`);
-}
-
-async function checkListRows(page, width, failures) {
-  await atEachTypeSize(page, (typeSize) => {
-    const rows = page.querySelectorAll("main .list-row");
-    if (!rows.length) throw new Error("Missing list rows");
-    for (const row of rows) {
-      const { variant } = row.closest(".sample")?.dataset ?? {};
-      const place = variant ? `frozen ${variant}` : "live";
-      checkListRow(row, typeSize, `${width} ${place} row "${row.querySelector(".name").textContent}" at ${typeSize} type`, failures);
-    }
-  });
-}
-
 function brokenWords(root) {
   const page = root.ownerDocument;
   const texts = page.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -872,7 +783,7 @@ async function checkNavigationExample(page, width, failures) {
 }
 
 const checksAtEveryWidth = {
-  "#list-group": checkListRows,
+  "#list-group": checkLists,
   "#workbench-list": checkListRows,
   "#top-bar": checkNavigationExample,
   "#control-sizes": checkControlSizes,

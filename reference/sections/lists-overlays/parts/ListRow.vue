@@ -50,44 +50,46 @@ watch(
 </script>
 
 <template>
-  <div class="list-row" :class="{ removable }">
-    <button
-      ref="main"
-      type="button"
-      class="rp-control rp-bare main"
-      :class="classes"
-      :disabled="disabled"
-      :aria-pressed="selected"
-      @click="emit('select')"
-      @transitionend="settleHighlight"
-      @transitioncancel="settleHighlight"
-    >
-      <span class="rp-state-layer" />
-      <Avatar class="picture" shape="row" :initial="row.name.charAt(0)" />
-      <span class="content">
-        <span class="words">
-          <span class="name type-title-medium">{{ row.name }}</span>
-          <span class="excerpt type-body-medium">{{ row.excerpt }}</span>
+  <div class="list-row">
+    <div class="parts" :class="{ removable }">
+      <button
+        ref="main"
+        type="button"
+        class="rp-control rp-bare main"
+        :class="classes"
+        :disabled="disabled"
+        :aria-pressed="selected"
+        @click="emit('select')"
+        @transitionend="settleHighlight"
+        @transitioncancel="settleHighlight"
+      >
+        <span class="rp-state-layer" />
+        <Avatar class="picture" shape="row" :initial="row.name.charAt(0)" />
+        <span class="content">
+          <span class="words">
+            <span class="name type-title-medium">{{ row.name }}</span>
+            <span class="excerpt type-body-medium">{{ row.excerpt }}</span>
+          </span>
+          <span v-if="row.status || time" class="details">
+            <StatusLabel v-if="row.status" :status="row.status" />
+            <span v-if="time" class="time type-label-small">{{ time }}</span>
+          </span>
         </span>
-        <span v-if="row.status || time" class="details">
-          <StatusLabel v-if="row.status" :status="row.status" />
-          <span v-if="time" class="time type-label-small">{{ time }}</span>
-        </span>
-      </span>
-    </button>
-    <IconButton
-      v-if="removable"
-      class="action"
-      icon="trash"
-      :label="`Remove ${row.name}`"
-      :disabled="disabled"
-      @click="$emit('remove')"
-    />
+      </button>
+      <IconButton
+        v-if="removable"
+        class="action"
+        icon="trash"
+        :label="`Remove ${row.name}`"
+        :disabled="disabled"
+        @click="$emit('remove')"
+      />
+    </div>
   </div>
 </template>
 
 <style scoped>
-.list-row {
+.parts {
   --words-block: max(
     var(--avatar),
     var(--control-s),
