@@ -94,6 +94,14 @@ onBeforeUnmount(() => document.removeEventListener("keydown", focusOnShortcut));
   padding-inline-end: calc((var(--control-visual) - var(--control-xs)) / 2);
 }
 
+.search-box.is-disabled > .clear {
+  opacity: 1;
+}
+
+.shortcut {
+  --key-fill: var(--container-bright);
+}
+
 .glass {
   flex: none;
 }

@@ -1,4 +1,7 @@
 import { expect, test } from "bun:test";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { contrastRatio, describe, loadPairs, measure, type Measurement } from "../scripts/contrast.ts";
 import { loadThemes } from "../scripts/tokens.ts";
 import type { Token } from "../scripts/values.ts";
@@ -51,9 +54,9 @@ test("a state-layered filled control fails AA when the content state layer drops
     ["state-layer.focus", { type: "number", value: 0.1 }],
   ]);
   const pairs = [
-    { foreground: "accent-fg", background: "accent", stateLayer: "state-layer.hover", role: "text" as const },
-    { foreground: "accent-fg", background: "accent", stateLayer: "state-layer.focus", role: "text" as const },
-  ];
+    { foreground: "accent-fg", background: "accent", stateLayer: { opacity: "state-layer.hover" }, role: "text" },
+    { foreground: "accent-fg", background: "accent", stateLayer: { opacity: "state-layer.focus" }, role: "text" },
+  ] as const;
   const regent = measure([{ brand: "regent", mode: "light", tokens }], pairs);
   if (!regent.ok) throw new Error(regent.problems.join());
   expect(regent.value.map(({ passes }) => passes)).toEqual([true, false]);
@@ -74,10 +77,24 @@ test("a state layer builds from the already-emitted foreground and emitted numbe
   ]);
   const gloriana = measure(
     [{ brand: "gloriana", mode: "light", tokens }],
-    [{ foreground: "fg", background: "bg", stateLayer: "layer", role: "text" }],
+    [{ foreground: "fg", background: "bg", stateLayer: { opacity: "layer" }, role: "text" }],
   );
   if (!gloriana.ok) throw new Error(gloriana.problems.join());
   expect(gloriana.value[0]?.ratio).toBeCloseTo(3.4314, 4);
+});
+
+test("a state layer takes the colour its pair names instead of the foreground's", () => {
+  const tokens = new Map<string, Token>([
+    ["black", { type: "color", value: grey(0) }],
+    ["white", { type: "color", value: grey(1) }],
+    ["layer", { type: "number", value: 0.5 }],
+  ]);
+  const result = measure(
+    [{ brand: "regent", mode: "light", tokens }],
+    [{ foreground: "black", background: "white", stateLayer: { opacity: "layer", color: "white" }, role: "text" }],
+  );
+  if (!result.ok) throw new Error(result.problems.join());
+  expect(describe(result.value[0]!)).toContain("black on white with layer in white  21.00:1  ok");
 });
 
 function requireRow(byLayer: ReadonlyMap<string, Measurement>, layer: string, label: string): Measurement {
@@ -104,11 +121,12 @@ test("the loaded pairs and themes measure filled and Snackbar state layers and p
     ["text-muted", "container-high"],
   ] as const) {
     const rows = measured.value.filter(
-      ({ pair }) => pair.foreground === foreground && pair.background === background,
+      ({ pair }) =>
+        pair.foreground === foreground && pair.background === background && pair.stateLayer?.color === undefined,
     );
     for (const theme of themeNames) {
       const byLayer = new Map(
-        rows.filter((row) => row.theme === theme).map((row) => [row.pair.stateLayer ?? "rest", row]),
+        rows.filter((row) => row.theme === theme).map((row) => [row.pair.stateLayer?.opacity ?? "rest", row]),
       );
       const label = `${foreground} on ${background} in ${theme}`;
       const rest = requireRow(byLayer, "rest", label);
@@ -133,9 +151,9 @@ test("a stateLayer must name a number token between 0 and 1", () => {
   const result = measure(
     [{ brand: "regent", mode: "light", tokens }],
     [
-      { foreground: "fg", background: "bg", stateLayer: "missing", role: "text" },
-      { foreground: "fg", background: "bg", stateLayer: "fg", role: "text" },
-      { foreground: "fg", background: "bg", stateLayer: "too-high", role: "text" },
+      { foreground: "fg", background: "bg", stateLayer: { opacity: "missing" }, role: "text" },
+      { foreground: "fg", background: "bg", stateLayer: { opacity: "fg" }, role: "text" },
+      { foreground: "fg", background: "bg", stateLayer: { opacity: "too-high" }, role: "text" },
     ],
   );
   expect(result).toEqual({
@@ -144,6 +162,42 @@ test("a stateLayer must name a number token between 0 and 1", () => {
       "tokens/contrast.json: missing is not a token",
       "tokens/contrast.json: fg is a color, not a number",
       "tokens/contrast.json: too-high must be between 0 and 1",
+    ],
+  });
+});
+
+test("a pair with a stateLayerColor but no stateLayer is refused", async () => {
+  const root = await mkdtemp(join(tmpdir(), "contrast-"));
+  try {
+    const rest = { foreground: "fg", background: "bg", role: "text" };
+    await Bun.write(join(root, "tokens/contrast.json"), JSON.stringify([rest, { ...rest, stateLayerColor: "fg" }]));
+    expect(await loadPairs(root)).toEqual({
+      ok: false,
+      problems: [expect.stringContaining("tokens/contrast.json: pair 2 needs")],
+    });
+  } finally {
+    await rm(root, { recursive: true });
+  }
+});
+
+test("a stateLayerColor must name a color token", () => {
+  const tokens = new Map<string, Token>([
+    ["fg", { type: "color", value: grey(1) }],
+    ["bg", { type: "color", value: grey(0) }],
+    ["layer", { type: "number", value: 0.08 }],
+  ]);
+  const result = measure(
+    [{ brand: "regent", mode: "light", tokens }],
+    [
+      { foreground: "fg", background: "bg", stateLayer: { opacity: "layer", color: "missing" }, role: "text" },
+      { foreground: "fg", background: "bg", stateLayer: { opacity: "layer", color: "layer" }, role: "text" },
+    ],
+  );
+  expect(result).toEqual({
+    ok: false,
+    problems: [
+      "tokens/contrast.json: missing is not a token",
+      "tokens/contrast.json: layer is a number, not a color",
     ],
   });
 });

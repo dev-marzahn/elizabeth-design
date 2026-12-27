@@ -209,11 +209,10 @@ function drag(event: PointerEvent): void {
   text-align: end;
 }
 
-.amount input[aria-invalid="true"] {
-  color: var(--danger-text);
+.unit {
+  color: var(--field-unit-ink);
 }
 
-.unit,
 .bounds {
   color: var(--text-muted);
 }

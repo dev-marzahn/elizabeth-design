@@ -29,7 +29,7 @@ defineProps<{ keys: readonly string[] }>();
   min-inline-size: calc(var(--type-label-medium-line-height) + 2 * var(--space-2));
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-tag);
-  background-color: var(--bg-alt);
+  background-color: var(--key-fill, var(--bg-alt));
   color: var(--text-muted);
   font-family: var(--font-mono);
 }
