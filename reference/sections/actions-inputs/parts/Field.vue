@@ -23,7 +23,7 @@ const support = computed(() => props.error || props.hint);
 
 <template>
   <div class="ai-field">
-    <div class="ai-labelled">
+    <div class="ai-labelled" :data-label="label">
       <label :for="controlId" class="ai-field-label">{{ label }}</label>
       <slot :id="controlId" :described-by="support && supportId" :invalid="Boolean(error)" size="m" />
     </div>

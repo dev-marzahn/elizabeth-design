@@ -11,7 +11,7 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
     <nav v-if="trail" class="crumbs type-title-medium" aria-label="Breadcrumb">
       <a href="#" class="rp-control rp-reach crumb" @click.prevent>{{ trail }}</a>
       <Icon name="chevron" size="small" class="separator" />
-      <span aria-current="page">{{ title }}</span>
+      <span class="current" aria-current="page">{{ title }}</span>
     </nav>
     <div v-else class="titles">
       <Transition name="lo-title">
@@ -29,7 +29,6 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
 .top-bar {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
   padding-block: var(--space-8);
   padding-inline: var(--space-16) var(--space-8);
   border-block-end: var(--hairline) solid var(--border);
@@ -40,24 +39,30 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
 .titles {
   display: grid;
   flex: 1;
-  min-inline-size: 0;
+  align-items: center;
 }
 
 .title {
   grid-area: 1 / 1;
   margin: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+}
+
+.title,
+.current {
+  max-inline-size: calc(100% - var(--space-8));
+}
+
+.titles,
+.crumbs {
+  overflow-wrap: anywhere;
 }
 
 .crumbs {
   display: flex;
   flex: 1;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
-  min-inline-size: 0;
-  white-space: nowrap;
 }
 
 .crumb {

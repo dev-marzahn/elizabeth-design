@@ -31,6 +31,7 @@ const sample = destinations[1];
 .top-bar-sample {
   inline-size: var(--lo-stage-top-bar-inline);
   text-align: start;
+  text-wrap: var(--line-wrap);
 }
 
 .destination-sample {

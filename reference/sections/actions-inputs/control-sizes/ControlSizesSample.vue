@@ -41,7 +41,8 @@ const models = { one: "model", other: "models" };
 }
 
 .flexible {
-  flex: 1 0 max-content;
+  flex: 1 0 auto;
+  inline-size: max-content;
   min-inline-size: calc(var(--space-32) * 4);
   max-inline-size: 100%;
 }

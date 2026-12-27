@@ -10,28 +10,73 @@
   --field-edge: max(0px, (var(--control-m) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template: 1fr auto / [text-start] 1fr [text-end marks-start] auto [marks-end] var(--space-16);
 }
 
-.ai-labelled .rp-field-box :is(.rp-bare-input, .ai-field-value) {
-  padding-block-start: var(--field-label-room);
+.ai-labelled::before,
+.ai-labelled::after {
+  content: attr(data-label);
+  visibility: hidden;
+}
+
+.ai-labelled::before,
+.ai-labelled::after,
+.ai-field-label {
+  grid-area: 1 / text;
+  margin-inline-start: var(--space-16);
+  overflow-wrap: anywhere;
+}
+
+.ai-labelled::before {
+  margin-block-start: var(--field-edge);
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line-height);
+}
+
+.ai-labelled::after {
+  grid-row: 1 / -1;
+  margin-block: var(--field-edge);
+  font-size: var(--type-body-large-size);
+  line-height: var(--type-body-large-line-height);
+}
+
+.ai-field > .ai-labelled :is(.ai-select, .rp-field-box) {
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template: subgrid / subgrid;
+}
+
+.ai-field > .ai-labelled .rp-field-box {
+  gap: 0;
+  padding-block: var(--field-edge);
+  padding-inline-end: 0;
+}
+
+.ai-labelled .rp-field-box > * + * {
+  grid-area: 1 / marks / -1;
+  margin-inline-start: var(--space-8);
+}
+
+.ai-labelled .rp-field-box > :is(.rp-bare-input, .ai-field-value) {
+  grid-area: 2 / text;
+  align-self: start;
+  inline-size: 100%;
+  margin-block: 0;
 }
 
 .ai-field-label {
   position: absolute;
   z-index: 1;
-  inset-block-start: calc((100% - var(--type-body-large-line-height)) / 2);
-  inset-inline-start: var(--space-16);
-  max-inline-size: calc(100% - var(--space-32));
-  overflow: hidden;
+  inset-block-start: 50%;
+  grid-row: 1 / -1;
   color: var(--text-subtle);
   font-size: var(--type-body-large-size);
   line-height: var(--type-body-large-line-height);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  translate: 0 -50%;
   pointer-events: none;
   transition:
     inset-block-start var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
+    translate var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
     font-size var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
     line-height var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing),
     color var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
@@ -41,6 +86,7 @@
   inset-block-start: var(--field-edge);
   font-size: var(--type-body-small-size);
   line-height: var(--type-body-small-line-height);
+  translate: 0 0;
 }
 
 .ai-labelled:is(:hover, :has(.is-hover)) > .ai-field-label {

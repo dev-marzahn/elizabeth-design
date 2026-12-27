@@ -134,7 +134,7 @@ function choose(destination: NavigationDestination) {
   display: flex;
   flex: none;
   inline-size: var(--control-s);
-  margin-inline: calc(var(--space-8) * -1) 0;
+  margin-inline: calc(var(--space-8) * -1) var(--space-8);
   transition:
     inline-size var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
     margin var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
@@ -143,7 +143,7 @@ function choose(destination: NavigationDestination) {
 
 .toggle-slot.hidden {
   inline-size: 0;
-  margin-inline: 0 calc(var(--space-8) * -1);
+  margin-inline: 0;
   overflow: hidden;
   opacity: 0;
 }
