@@ -47,19 +47,22 @@ onBeforeUnmount(() => document.removeEventListener("keydown", focusOnShortcut));
 <template>
   <label class="rp-control rp-sized rp-field-box search-box type-body-large" :class="[size, look, { 'is-disabled': disabled }]">
     <Icon name="search" :size="controlSizeRules[size].icon" class="glass" />
-    <input
-      ref="field"
-      v-model="query"
-      class="rp-bare-input"
-      type="search"
-      :aria-label="hint"
-      :aria-keyshortcuts="shortcut && ariaShortcut(shortcut)"
-      :placeholder="hint"
-      :disabled="disabled"
-      @focus="typing = true"
-      @blur="typing = false"
-      @keydown.esc.prevent="escape"
-    />
+    <span class="entry">
+      <span v-if="!query" class="hint-room" aria-hidden="true">{{ hint }}</span>
+      <input
+        ref="field"
+        v-model="query"
+        class="rp-bare-input"
+        type="search"
+        :aria-label="hint"
+        :aria-keyshortcuts="shortcut && ariaShortcut(shortcut)"
+        :placeholder="hint"
+        :disabled="disabled"
+        @focus="typing = true"
+        @blur="typing = false"
+        @keydown.esc.prevent="escape"
+      />
+    </span>
     <Transition name="rp-fade" mode="out-in">
       <span v-if="query" key="clear" class="end clear">
         <IconButton icon="close" label="Clear search" size="xs" :disabled="disabled" @click="clear" />
@@ -87,7 +90,12 @@ onBeforeUnmount(() => document.removeEventListener("keydown", focusOnShortcut));
 }
 
 .search-box:has(> .shortcut) {
-  padding-inline-end: var(--shortcut-inset);
+  --round-end: calc(max(var(--control-visual), var(--type-body-large-line-height), var(--key-block)) / 2);
+  --key-corner-reach: calc(var(--round-end) - var(--radius-tag));
+  --key-corner-rise: calc(var(--key-block) / 2 - var(--radius-tag));
+  --key-corner-slope: tan(atan2(var(--key-corner-rise), var(--key-corner-reach)));
+  --key-corner-run: calc(var(--key-corner-reach) * sqrt(max(0, 1 - pow(var(--key-corner-slope), 2))));
+  padding-inline-end: max(var(--shortcut-inset), var(--key-corner-reach) - var(--key-corner-run));
 }
 
 .search-box:has(> .clear) {
@@ -106,8 +114,30 @@ onBeforeUnmount(() => document.removeEventListener("keydown", focusOnShortcut));
   flex: none;
 }
 
+.entry {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+.entry > * {
+  grid-area: 1 / 1;
+}
+
+.hint-room {
+  visibility: hidden;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+input {
+  inline-size: 0;
+  min-inline-size: 100%;
+}
+
 input::-webkit-search-cancel-button {
-  appearance: none;
+  display: none;
 }
 
 .end {

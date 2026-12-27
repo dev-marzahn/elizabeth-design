@@ -3,7 +3,7 @@ import type { PropType } from "vue";
 import Icon from "../../../parts/Icon.vue";
 import IconButton from "../../../parts/IconButton.vue";
 import { controlState, type PressableState } from "../../../parts/states.ts";
-import { noteIcons, type NoteTone } from "../parts/tones.ts";
+import { noteIcons, type NoteTone } from "./tones.ts";
 
 defineProps({
   tone: { type: String as PropType<NoteTone>, required: true },

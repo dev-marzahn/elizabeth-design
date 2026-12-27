@@ -4,13 +4,14 @@ defineProps<{ fallback: boolean }>();
 
 <template>
   <span class="logo" role="img" aria-label="Provider">
-    <span v-if="fallback" class="cf-muted type-title-small">P</span>
+    <span v-if="fallback" class="initial cf-muted type-title-small">P</span>
   </span>
 </template>
 
 <style scoped>
 .logo {
   display: grid;
+  grid-template-rows: 100%;
   place-items: center;
   inline-size: var(--avatar);
   block-size: var(--avatar);

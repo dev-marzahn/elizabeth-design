@@ -3,8 +3,8 @@ import { computed } from "vue";
 import type { SampleProps } from "../../../src/entry.ts";
 import AddButton from "../../../parts/AddButton.vue";
 import { controlState, hasFlag, named, stateNamed } from "../../../parts/states.ts";
-import ListGroup from "./ListGroup.vue";
-import ListRow from "./ListRow.vue";
+import ListGroup from "../parts/ListGroup.vue";
+import ListRow from "../parts/ListRow.vue";
 import { addRowModes, listTables, sampleRows } from "./rows.ts";
 
 type Density = "touch" | "dense";

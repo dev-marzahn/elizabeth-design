@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
-import Overlay from "../dialog/Overlay.vue";
+import Overlay from "../parts/Overlay.vue";
 import Button from "../../../parts/Button.vue";
 import ChoiceSheet from "./ChoiceSheet.vue";
 import { labelOf, manyModels, matching, modelScope, sortOrders } from "./choices.ts";

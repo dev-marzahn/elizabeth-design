@@ -5,8 +5,8 @@ import { motionReduced } from "../../../parts/motion.ts";
 import type { Scope } from "../../../parts/search.ts";
 import SearchInput from "../../../parts/SearchInput.vue";
 import { useLiveHighlight } from "./highlight.ts";
-import ListGroup from "./ListGroup.vue";
-import ListRow, { type RowContent } from "./ListRow.vue";
+import ListGroup from "../parts/ListGroup.vue";
+import ListRow, { type RowContent } from "../parts/ListRow.vue";
 
 interface LiveRow extends RowContent {
   readonly id: number;
@@ -98,6 +98,7 @@ defineExpose({ replay });
 <style scoped>
 .live-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   inline-size: var(--list-pane);
   max-inline-size: 100%;

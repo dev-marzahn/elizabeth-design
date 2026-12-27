@@ -34,7 +34,7 @@ const stacked = computed(() => props.kind !== "rail");
 <style scoped>
 .destination {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: var(--space-12);
   min-block-size: var(--target);
@@ -77,13 +77,11 @@ const stacked = computed(() => props.kind !== "rail");
 }
 
 .label {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: normal;
 }
 
 .stacked {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 1fr;
   justify-items: center;
   gap: var(--space-4);
   padding-block: var(--space-4);

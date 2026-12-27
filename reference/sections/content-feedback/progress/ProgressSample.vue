@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { named, sampleProps } from "../../../parts/states.ts";
-import NoteBox from "../tag-note/NoteBox.vue";
+import NoteBox from "../parts/NoteBox.vue";
 import ProgressBar from "./ProgressBar.vue";
 import { barsByGrid, failedWork, shares, tones } from "./samples.ts";
 

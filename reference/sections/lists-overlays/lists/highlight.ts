@@ -1,6 +1,6 @@
 import { shallowRef } from "vue";
 import { motionReduced } from "../../../parts/motion.ts";
-import type { Highlight } from "./ListRow.vue";
+import type { Highlight } from "../parts/ListRow.vue";
 
 export function useLiveHighlight<Key>() {
   const target = shallowRef<{ key: Key; phase: Highlight } | null>(null);

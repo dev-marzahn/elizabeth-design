@@ -7,7 +7,7 @@ import { named, hasFlag, stateNamed } from "../../../parts/states.ts";
 import { scrollPositions } from "../parts/scrollPositions.ts";
 import FilterList from "./FilterList.vue";
 import { initialFilters } from "./filters.ts";
-import OverlayBody from "./OverlayBody.vue";
+import OverlayBody from "../parts/OverlayBody.vue";
 import { confirmations, dialogTables, prompt, scrolledSurfaces, surfaces, type SurfaceKind } from "./surfaces.ts";
 
 const props = defineProps<{ size: string; variant: string; state: string }>() satisfies SampleProps;

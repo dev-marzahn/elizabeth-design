@@ -16,7 +16,7 @@ const nameError = computed(() => (name.value.trim() === "" ? "Enter a name" : un
       <TextInput
         v-bind="control"
         v-model="name"
-        placeholder="For example, Quarterly report"
+        placeholder="Quarterly report"
       />
     </Field>
     <Field v-slot="control" label="Region">

@@ -1,5 +1,5 @@
 import { comparison, pressableStates } from "../../../parts/states.ts";
-import type { RowContent } from "./ListRow.vue";
+import type { RowContent } from "../parts/ListRow.vue";
 
 const rowStates = [...pressableStates, "Selected", "Live highlight", "Selected, live"] as const;
 const rowVariants = ["Row with time", "Row with action"];

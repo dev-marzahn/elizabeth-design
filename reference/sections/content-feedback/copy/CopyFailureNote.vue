@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NoteBox from "../tag-note/NoteBox.vue";
+import NoteBox from "../parts/NoteBox.vue";
 
 defineProps<{ shown: boolean }>();
 const emit = defineEmits<{ dismiss: [] }>();
