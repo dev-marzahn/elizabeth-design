@@ -33,7 +33,9 @@ const nameError = computed(() => (name.value.trim() === "" ? "Enter a name" : un
 <style scoped>
 .ai-live-fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
-  min-inline-size: 0;
+  inline-size: var(--ai-stage-fields-inline);
+  max-inline-size: 100%;
 }
 </style>
