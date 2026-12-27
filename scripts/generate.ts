@@ -1,15 +1,17 @@
 import { render } from "./outputs.ts";
-import { fail, projectRoot } from "./report.ts";
+import { runFromCommandLine, type Print } from "./report.ts";
 import { loadThemes } from "./tokens.ts";
 
-const failed = "Nothing was generated";
-const root = projectRoot();
+export async function generate(root: string, print: Print): Promise<readonly string[]> {
+  const themes = await loadThemes(root);
+  if (!themes.ok) return themes.problems;
 
-const themes = await loadThemes(root);
-if (!themes.ok) fail(failed, themes.problems);
+  const outputs = await render(root, themes.value);
+  if (!outputs.ok) return outputs.problems;
 
-const outputs = await render(root, themes.value);
-if (!outputs.ok) fail(failed, outputs.problems);
+  await outputs.value.write();
+  for (const path of outputs.value.paths) print(`wrote ${path}`);
+  return [];
+}
 
-await outputs.value.write();
-for (const path of outputs.value.paths) console.log(`wrote ${path}`);
+if (import.meta.main) await runFromCommandLine(generate, "Nothing was generated");

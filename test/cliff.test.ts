@@ -6,18 +6,32 @@ import { $ } from "bun";
 
 const cliffConfig = resolve(import.meta.dir, "../cliff.toml");
 
+const twoTaggedCommits = `commit refs/heads/main
+mark :1
+committer Test <test@example.com> Thu, 01 Jan 2026 00:00:00 +0000
+data <<END
+feat(tokens): add the first colours
+END
+
+reset refs/tags/v100.0.0
+from :1
+
+commit refs/heads/main
+mark :2
+committer Test <test@example.com> Fri, 02 Jan 2026 00:00:00 +0000
+data <<END
+fix(generator): restore missing spacing
+END
+
+reset refs/tags/100.0.1
+from :2
+`;
+
 test.skipIf(!Bun.which("git-cliff"))("a tag without the v prefix gets its own release notes", async () => {
   const repository = await mkdtemp(join(tmpdir(), "release-notes-"));
-  const git = (...args: string[]) =>
-    $`git -c user.name=Test -c user.email=test@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null ${args}`.cwd(repository).quiet();
   try {
-    const commitOn = (date: string, message: string) =>
-      git("commit", "--allow-empty", "-m", message).env({ ...process.env, GIT_COMMITTER_DATE: date });
-    await git("init");
-    await commitOn("2026-01-01T00:00:00Z", "feat(tokens): add the first colours");
-    await git("tag", "--no-sign", "v100.0.0");
-    await commitOn("2026-01-02T00:00:00Z", "fix(generator): restore missing spacing");
-    await git("tag", "--no-sign", "100.0.1");
+    await $`git init --initial-branch=main`.cwd(repository).quiet();
+    await $`git -c fastimport.unpackLimit=0 fast-import --date-format=rfc2822 < ${Buffer.from(twoTaggedCommits)}`.cwd(repository).quiet();
     const notes = await $`git-cliff --config ${cliffConfig} --current`.cwd(repository).quiet().text();
     expect(notes).toContain("## 100.0.1 ");
     expect(notes).toContain("restore missing spacing");
