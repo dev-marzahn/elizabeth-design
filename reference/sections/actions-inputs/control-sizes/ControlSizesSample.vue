@@ -34,13 +34,19 @@ const models = { one: "model", other: "models" };
 <style scoped>
 .line {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: var(--line-wrap);
   align-items: center;
   gap: var(--space-16) var(--space-12);
+  padding-inline-end: var(--ring-room);
 }
 
 .flexible {
-  flex: 1 1 calc(var(--space-32) * 4);
+  flex: 1 0 max-content;
   min-inline-size: calc(var(--space-32) * 4);
+  max-inline-size: 100%;
+}
+
+.flexible :deep(.rp-bare-input) {
+  field-sizing: content;
 }
 </style>

@@ -17,6 +17,7 @@ body {
 }
 
 button {
+  padding-block: 0;
   font: inherit;
 }
 

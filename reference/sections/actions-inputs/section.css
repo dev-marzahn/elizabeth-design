@@ -6,7 +6,7 @@
 
 .ai-labelled {
   --field-label-room: var(--type-body-small-line-height);
-  --field-edge: calc((var(--control-m) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
+  --field-edge: max(0px, (var(--control-m) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -19,7 +19,7 @@
 .ai-field-label {
   position: absolute;
   z-index: 1;
-  inset-block-start: calc((var(--control-m) - var(--type-body-large-line-height)) / 2);
+  inset-block-start: calc((100% - var(--type-body-large-line-height)) / 2);
   inset-inline-start: var(--space-16);
   max-inline-size: calc(100% - var(--space-32));
   overflow: hidden;

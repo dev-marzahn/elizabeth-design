@@ -1,5 +1,12 @@
 const nextFrame = () => new Promise(requestAnimationFrame);
 
+async function layoutSettled(page) {
+  await nextFrame();
+  await page.fonts.ready;
+  await nextFrame();
+  await nextFrame();
+}
+
 async function show(frame, hash) {
   const page = frame.contentWindow;
   if (page.location.hash !== hash) {
@@ -7,11 +14,8 @@ async function show(frame, hash) {
     page.location.replace(hash);
     await changed;
   }
-  await nextFrame();
+  await layoutSettled(page.document);
   if (page.document.querySelector("main h2")?.id !== hash.slice(1)) throw new Error(`Missing entry ${hash}`);
-  await page.document.fonts.ready;
-  await nextFrame();
-  await nextFrame();
   return page.document;
 }
 
@@ -28,13 +32,14 @@ export async function checkLayout() {
     if (!fine) console.warn("Skipping fine-pointer dense coverage; testing touch layout instead");
     const catalogueWidths = [840, 1280, 1920];
     const detailOnlyWidths = [860, 920];
-    const phoneWidth = 390;
-    frame.width = String(phoneWidth);
-    for (const [hash, checkSamples] of Object.entries(checksAtEveryWidth)) {
-      const page = await show(frame, hash);
-      checkPageWidth(page, phoneWidth, hash, failures);
-      checkTabWidths(page, phoneWidth, hash, failures);
-      await checkSamples(page, phoneWidth, failures);
+    for (const width of [360, 390]) {
+      frame.width = String(width);
+      for (const [hash, checkSamples] of Object.entries(checksAtEveryWidth)) {
+        const page = await show(frame, hash);
+        checkPageWidth(page, width, hash, failures);
+        checkTabWidths(page, width, hash, failures);
+        await checkSamples(page, width, failures);
+      }
     }
     for (const width of [...catalogueWidths, ...detailOnlyWidths]) {
       frame.width = String(width);
@@ -59,10 +64,11 @@ export async function checkLayout() {
         }
       }
     }
+    await checkLateFonts(frame, failures);
   } finally {
     frame.remove();
   }
-  if (failures.length) throw new Error(failures.join("\n"));
+  if (failures.length) throw new Error([...new Set(failures)].join("\n"));
 }
 
 function checkPageWidth(page, width, hash, failures) {
@@ -338,11 +344,48 @@ const checkOverlays = (title, variants, triggers) => async (page, width, failure
   await checkLiveOverlays(page, triggers, width, failures);
 };
 
+const oneLineFrom = 1280;
 const controlsPerSize = {
-  S: { token: "--control-s", count: 5 },
-  XS: { token: "--control-xs", count: 5 },
-  M: { token: "--control-m", count: 6 },
+  S: {
+    token: "--control-s",
+    count: 5,
+    labelBesideFrom: { dense: oneLineFrom, touch: oneLineFrom },
+    enlargedLikeField: { picker: ".trigger" },
+    widerThanLine: [],
+  },
+  XS: {
+    token: "--control-xs",
+    count: 5,
+    labelBesideFrom: { dense: oneLineFrom, touch: oneLineFrom },
+    enlargedLikeField: { picker: ".trigger" },
+    widerThanLine: [],
+  },
+  M: {
+    token: "--control-m",
+    count: 6,
+    labelBesideFrom: { dense: oneLineFrom, touch: 1920 },
+    enlargedLikeField: { picker: ".trigger", tabs: ".segmented .track" },
+    widerThanLine: [{ text: "Search models", width: 360, typeSize: "200%" }],
+  },
 };
+
+async function atEachTypeSize(page, check) {
+  const root = page.documentElement;
+  for (const typeSize of ["100%", "130%", "200%"]) {
+    root.style.fontSize = typeSize;
+    await layoutSettled(page);
+    check(typeSize);
+  }
+  root.style.fontSize = "";
+  await layoutSettled(page);
+}
+
+const heightOf = (element) => element.getBoundingClientRect().height;
+
+function checkSameHeight(elements, height, name, failures) {
+  const heights = elements.map(heightOf);
+  if (!heights.every((other) => same(other, height))) failures.push(`${name}: ${heights.join(", ")} high, expected ${height}`);
+}
 
 function tapAreaCorners(box) {
   const bounds = box.getBoundingClientRect();
@@ -367,25 +410,152 @@ function checkTapAreaCorners(grid, name, failures) {
   for (const sample of inertSamples) sample.inert = true;
 }
 
-function checkControlSizes(page, width, failures) {
-  for (const [title, { token, count }] of Object.entries(controlsPerSize)) {
-    const grid = gridTitled(page, title);
-    checkTapAreaCorners(grid, `${width} Control sizes, ${title}`, failures);
-    const controls = [...grid.querySelectorAll(".sample :is(.rp-button, .rp-field-box, .segmented .track)")];
-    if (controls.length !== count) throw new Error(`Control sizes, ${title}: expected ${count} controls, found ${controls.length}`);
-    const expected = parseFloat(page.defaultView.getComputedStyle(page.documentElement).getPropertyValue(token));
-    const heights = controls.map((control) => control.getBoundingClientRect().height);
-    if (!heights.every((height) => same(height, heights[0]))) {
-      failures.push(`${width} Control sizes, ${title}: the controls differ in height: ${heights.join(", ")}`);
-    }
-    if (!heights.every((height) => same(height, expected))) {
-      failures.push(`${width} Control sizes, ${title}: heights ${heights.join(", ")} differ from ${token} ${expected}`);
+function checkOneLine(grid, name, failures) {
+  const middles = [...grid.querySelector(".line").children].map((part) => {
+    const box = part.getBoundingClientRect();
+    return (box.top + box.bottom) / 2;
+  });
+  if (!middles.every((middle) => same(middle, middles[0]))) failures.push(`${name}: the parts wrap to another line`);
+}
+
+function inputTextWidth(input) {
+  const context = input.ownerDocument.createElement("canvas").getContext("2d");
+  context.font = getComputedStyle(input).font;
+  return context.measureText(input.value || input.placeholder).width;
+}
+
+function checkWholeText(grid, textsWiderThanLine, name, failures) {
+  const line = grid.querySelector(".line");
+  const fullLine = line.clientWidth - parseFloat(getComputedStyle(line).paddingInlineEnd);
+  for (const box of grid.querySelectorAll(".rp-field-box")) {
+    const text = box.querySelector("input, .value");
+    const words = text.value || text.placeholder || text.textContent;
+    const needed = text.matches("input") ? inputTextWidth(text) : text.scrollWidth;
+    if (needed <= text.clientWidth + 1) continue;
+    if (!textsWiderThanLine.includes(words)) failures.push(`${name}: "${words}" needs ${needed} and is cut at ${text.clientWidth}`);
+    const { width } = box.getBoundingClientRect();
+    if (!same(width, fullLine)) failures.push(`${name}: "${words}" is cut in a box ${width} wide on a line of ${fullLine}`);
+  }
+}
+
+function checkEnlargedHeights(grid, enlargedLikeField, name, failures) {
+  const field = heightOf(grid.querySelector(".text-input"));
+  for (const [part, selector] of Object.entries(enlargedLikeField)) {
+    checkSameHeight([...grid.querySelectorAll(selector)], field, `${name}: the ${part} beside the field`, failures);
+  }
+}
+
+const labelStandsBeside = (grid) => grid.querySelector("table") !== null;
+
+function checkLabelsBeside(page, width, moment, failures) {
+  const { density } = page.documentElement.dataset;
+  for (const [title, { labelBesideFrom }] of Object.entries(controlsPerSize)) {
+    if (width >= labelBesideFrom[density] && !labelStandsBeside(gridTitled(page, title))) {
+      failures.push(`${width} Control sizes, ${title} ${moment}: the label "All controls" is not beside the parts`);
     }
   }
 }
 
+async function checkControlSizes(page, width, failures) {
+  checkLabelsBeside(page, width, "at first", failures);
+  for (const [title, { token, count }] of Object.entries(controlsPerSize)) {
+    const grid = gridTitled(page, title);
+    const name = `${width} Control sizes, ${title}`;
+    checkTapAreaCorners(grid, name, failures);
+    const controls = [...grid.querySelectorAll(".sample :is(.rp-button, .rp-field-box, .segmented .track)")];
+    if (controls.length !== count) throw new Error(`Control sizes, ${title}: expected ${count} controls, found ${controls.length}`);
+    const expected = parseFloat(getComputedStyle(page.documentElement).getPropertyValue(token));
+    checkSameHeight(controls, expected, `${name}: the controls`, failures);
+    if (width >= oneLineFrom) checkOneLine(grid, name, failures);
+  }
+  await atEachTypeSize(page, (typeSize) => {
+    for (const [title, { enlargedLikeField, widerThanLine }] of Object.entries(controlsPerSize)) {
+      const grid = gridTitled(page, title);
+      const name = `${width} Control sizes, ${title} at ${typeSize} type`;
+      const textsWiderThanLine = widerThanLine.filter((cut) => cut.width === width && cut.typeSize === typeSize).map(({ text }) => text);
+      checkWholeText(grid, textsWiderThanLine, name, failures);
+      checkEnlargedHeights(grid, enlargedLikeField, name, failures);
+    }
+  });
+  checkLabelsBeside(page, width, "after enlarged type", failures);
+}
+
+function fontFaceRules(page) {
+  const rules = [...page.styleSheets].flatMap((sheet) => [...sheet.cssRules]).filter((rule) => rule instanceof page.defaultView.CSSFontFaceRule);
+  if (!rules.length) throw new Error("Missing web fonts");
+  return rules;
+}
+
+function replaceRule(rule, css) {
+  const sheet = rule.parentStyleSheet;
+  const index = [...sheet.cssRules].indexOf(rule);
+  sheet.deleteRule(index);
+  sheet.insertRule(css, index);
+}
+
+function scaleFonts(page, scale) {
+  for (const rule of fontFaceRules(page)) replaceRule(rule, rule.cssText.replace(/\}$/, `size-adjust: ${scale}; }`));
+}
+
+const labelPlaces = (page) =>
+  Object.keys(controlsPerSize)
+    .map((title) => `${title} ${labelStandsBeside(gridTitled(page, title)) ? "beside" : "above"}`)
+    .join(", ");
+
+async function checkLateFonts(frame, failures) {
+  const width = 1200;
+  frame.width = String(width);
+  const settled = labelPlaces(await show(frame, "#control-sizes"));
+  for (const [standIn, scale] of Object.entries({ narrower: "50%", wider: "300%" })) {
+    scaleFonts(await show(frame, "#button"), scale);
+    const page = await show(frame, "#control-sizes");
+    if (labelPlaces(page) === settled) failures.push(`${width} Control sizes: a ${standIn} font moves no label, so a late web font goes unchecked`);
+    scaleFonts(page, "100%");
+    await layoutSettled(page);
+    const places = labelPlaces(page);
+    if (places !== settled) failures.push(`${width} Control sizes, web font after a ${standIn} one: labels ${places}, expected ${settled}`);
+  }
+}
+
+function checkCentred(top, bottom, box, name, failures) {
+  const above = top - box.top;
+  const below = box.bottom - bottom;
+  if (above < -0.5 || below < -0.5) failures.push(`${name} reaches out of its box: ${above} above, ${below} below`);
+  if (!same(above, below)) failures.push(`${name} is not centred in its box: ${above} above, ${below} below`);
+}
+
+function checkFieldLabel(labelled, name, failures) {
+  const box = labelled.querySelector(".rp-field-box");
+  const label = labelled.querySelector(".ai-field-label");
+  const value = labelled.querySelector(".rp-bare-input, .ai-field-value");
+  const wasEmpty = box.dataset.empty;
+  delete box.dataset.empty;
+  checkCentred(label.getBoundingClientRect().top, value.getBoundingClientRect().bottom, box.getBoundingClientRect(), `${name} with its value`, failures);
+  box.dataset.empty = "true";
+  if (!labelled.querySelector(".is-focus")) {
+    const alone = label.getBoundingClientRect();
+    checkCentred(alone.top, alone.bottom, box.getBoundingClientRect(), `${name} alone`, failures);
+  }
+  if (wasEmpty === undefined) delete box.dataset.empty;
+}
+
+async function checkFieldLabels(page, width, failures) {
+  await atEachTypeSize(page, (typeSize) => {
+    const context = `${width} Fields at ${typeSize} type`;
+    const labels = [...page.querySelectorAll(".sample .ai-labelled")];
+    if (!labels.length) throw new Error("Missing fields with their label inside");
+    for (const labelled of labels) {
+      const { variant } = labelled.closest(".sample").dataset;
+      checkFieldLabel(labelled, `${context}: the ${variant} label`, failures);
+    }
+    const field = heightOf(page.querySelector(".sample .text-input.single"));
+    checkSameHeight([...page.querySelectorAll(".sample .trigger")], field, `${context}: the pickers with their label inside`, failures);
+  });
+}
+
 const checksAtEveryWidth = {
   "#control-sizes": checkControlSizes,
+  "#field-input-select": checkFieldLabels,
   "#progress-bar": checkProgressBars,
   "#dialog": checkOverlays("Scrolled content", scrolledDialogs, ["Long dialog", "Long bottom sheet"]),
   "#choice-sheet": checkOverlays("Scrolled choices", scrolledChoices, ["Model"]),

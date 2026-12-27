@@ -35,5 +35,5 @@ export default defineConfig({
   plugins: [vue(), elizabethThemes()],
   server: { fs: { allow: [repositoryRoot] } },
   resolve: { alias: { "/fonts": `${repositoryRoot}fonts` } },
-  test: { environment: "happy-dom", include: ["**/*.test.ts"] },
+  test: { environment: "happy-dom", setupFiles: ["src/testFonts.ts"], include: ["**/*.test.ts"] },
 });

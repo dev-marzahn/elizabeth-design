@@ -147,6 +147,14 @@ tbody tr {
   min-inline-size: 0;
 }
 
+.table .sample {
+  --line-wrap: nowrap;
+}
+
+.stacked .sample {
+  --line-wrap: wrap;
+}
+
 .own-width > :deep(*) {
   flex: 1 1 auto;
   min-inline-size: calc(var(--space-32) * 5);

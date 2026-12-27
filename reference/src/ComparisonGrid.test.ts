@@ -49,6 +49,20 @@ test("a grid whose samples are wider than any column falls back to one column an
   expect(grid.findAll(".drawn")).toHaveLength(6);
 });
 
+test("a grid settles again when a web font arrives and changes how wide its samples are", async () => {
+  let sampleWidth = 100;
+  boxesWide((element) => (element.matches(".sample > *") ? sampleWidth : 100));
+  const grid = mount(ComparisonGrid, { props: { size, sample: Sample } });
+  const tableShownAt = async (width: number) => {
+    sampleWidth = width;
+    document.fonts.dispatchEvent(new Event("loadingdone"));
+    await flushPromises();
+    return grid.find("table").exists();
+  };
+  expect(await tableShownAt(300)).toBe(false);
+  expect(await tableShownAt(100)).toBe(true);
+});
+
 test("a nested indicator drawn past the start of its sample forces a wider layout", async () => {
   const Indicator = sampleDrawing(() => h("div", [h("span", { class: "indicator" }, "650 €")]));
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
