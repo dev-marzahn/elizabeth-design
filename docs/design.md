@@ -23,10 +23,10 @@ Regent’s warm stone is the source ramp. Generate every other app’s neutrals 
 | Role | Neutrals |
 | --- | --- |
 | Canvas, rail, list | `bg`, `bg-alt`, `pane` |
-| Raised, hover or track, press or progress track | `surface`, `surface-2`, `surface-3` |
+| Raised, hover or track or field, press or progress track | `surface`, `surface-2`, `surface-3` |
 | Names and values, secondary lines, hints | `text`, `text-muted`, `text-subtle` |
 | On muted or subtle fills | `on-neutral` |
-| Field edges, panels, inner dividers | `border-strong`, `border`, `border-subtle` |
+| Control edges, panels, inner dividers | `border-strong`, `border`, `border-subtle` |
 | Feedback, backdrop, off state, shadows | `inverse`, `inverse-fg`, `scrim`, `paused`, `shadow-ink` |
 
 Choose a container by role, from `container-lowest` through `container-highest`, or by brightness (`container-dim` and `container-bright`). See the aliases in [light](../tokens/light.json) and [dark](../tokens/dark.json) mode.
@@ -35,7 +35,7 @@ Keep fixed colours unchanged across modes. The primary set includes `primary-fix
 
 ### Status and contrast
 
-Use `success`, `warning`, `info` and `paused` only as decorative fills. Use `success-text`, `warning-text`, `info-text` and `paused-text` for meaningful symbols and words, and `success-soft`, `warning-soft`, `info-soft` and `paused-soft` for the halo behind a status mark. Fill a [progress bar](catalogue.md#progressbar) for a limit with `success-text`, `warning-text` or `danger-text`. Use `danger-text` for errors, `danger-soft` and `danger-border` for failure panels, `on-danger` on `danger`, and `on-danger-container` on `danger-container` for tonal destructive actions. Use `on-accent-container` on `accent-container` for tonal actions. For picture labels use `on-avatar` over `picture-shade` at the opacity specified in the mode’s token description.
+Use `success`, `warning`, `info` and `paused` only as decorative fills. Use `success-text`, `warning-text`, `info-text` and `paused-text` for meaningful symbols and words, and `success-soft`, `warning-soft`, `info-soft` and `paused-soft` for the halo behind a status mark. Fill a [progress bar](catalogue.md#progressbar) for a limit with `success-text`, `warning-text` or `danger-text`. Use `danger-text` for errors, `danger-soft` and `danger-border` for failure panels, `on-danger` on `danger`, and `on-danger-container` on `danger-container` for tonal destructive actions and [fields in error](catalogue.md#field-input-select). Use `on-accent-container` on `accent-container` for tonal actions. For picture labels use `on-avatar` over `picture-shade` at the opacity specified in the mode’s token description.
 
 Check each pair in every theme, including intermediate states. Require WCAG AA ratios of 4.5:1 for text and 3:1 for controls, graphics and focus before rounding ratios. For chip icons, use the actual button fill as the base for the [contrast calculation](../CONTRIBUTING.md#add-or-change-a-token). Apply alpha to the named colour, not the whole control. Decorative borders, shadows, halos, scrims and disabled content carry no contrast guarantee. Give controls and states a visible cue that does.
 
@@ -64,7 +64,7 @@ Use `radius.none` for sharp corners, `radius.tag` for tags, `radius.brand` for i
 
 ## Shadow
 
-Use `soft` for resting surfaces and `elev` for overlays; interactive surfaces signal state with fills, never a lift shadow. Show focus as an opaque `accent` outline `focus.width` wide, `focus.offset` outside the clip. Never use tonal elevation. Where native rendering lacks blur control, use `elevation.soft` for resting surfaces, `elevation.elev-popup` for popups and `elevation.elev` for other overlays. Use `shadow-ink` for spot and ambient shadows where supported, platform grey otherwise.
+Use `soft` for resting surfaces and `elev` for overlays; interactive surfaces signal state with fills, never a lift shadow. Show focus as an opaque `accent` outline `focus.width` wide, `focus.offset` outside the clip. A [field](catalogue.md#field-input-select) draws it as an inner edge instead, in `danger` when in error. Never use tonal elevation. Where native rendering lacks blur control, use `elevation.soft` for resting surfaces, `elevation.elev-popup` for popups and `elevation.elev` for other overlays. Use `shadow-ink` for spot and ambient shadows where supported, platform grey otherwise.
 
 ## Motion
 

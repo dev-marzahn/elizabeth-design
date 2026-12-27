@@ -56,6 +56,8 @@ Each app's theme is `shared.json`, its mode's file and its own accent file for t
 
    Read `accent-fg on accent with state-layer.focus` as the contrast of the label against the fill after blending the label colour over it at focus opacity. For a text button, use the surface behind it as `background`.
 
+   Without `stateLayerColor` the state layer has the foreground's colour. Where the component draws the layer in another colour than the text, set `stateLayerColor` to that colour's token path, beside `stateLayer`. For example, a field's label is `text-muted` under the pointer, on a layer of `text`: `{ "foreground": "text-muted", "background": "container-high", "stateLayer": "state-layer.hover", "stateLayerColor": "text", "role": "text" }`. Leave it out where both colours are the same.
+
    A translucent background needs `"over"`, the opaque token it lies on: `{ "foreground": "accent-fg", "background": "accent-chip", "over": "accent", "role": "control" }`. The one exception to a token path is `"over": "#ffffff"`: the fixed opaque white reference for the brightest possible picture, independent of the label colour. The check rounds only the inputs to emitted 8-bit sRGB channels with CSS decimal alpha or Kotlin byte alpha. It keeps fractional channels when blending layers and measuring luminance. Each role needs its [minimum ratio](docs/design.md#status-and-contrast) in every theme.
 4. Run `bun run generate`, then `bun run check`, and commit the token files and `dist/` together.
 

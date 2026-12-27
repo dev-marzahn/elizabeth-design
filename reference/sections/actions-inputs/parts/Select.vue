@@ -76,13 +76,12 @@ const shown = computed(() => {
 
 .trigger {
   justify-content: space-between;
-  color: var(--text);
   text-align: start;
   cursor: pointer;
 }
 
 .trigger.unset .value {
-  color: var(--text-subtle);
+  color: var(--field-hint-ink);
 }
 
 .trigger[aria-disabled="true"] {

@@ -42,6 +42,10 @@
   line-height: var(--type-body-small-line-height);
 }
 
+.ai-labelled:is(:hover, :has(.is-hover)) > .ai-field-label {
+  color: var(--text-muted);
+}
+
 .ai-labelled:is(:focus-within, :has(.is-focus)) > .ai-field-label {
   color: var(--accent-text);
 }

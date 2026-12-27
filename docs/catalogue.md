@@ -68,7 +68,30 @@ Disabled keeps the label at `disabled-alpha` and greys the mark instead of fadin
 
 ### Field, Input, Select
 
-Follow the Material 3 filled text field for single-line, multiline, masked, read-only or picker content, with the brand radius in place of the underline. Inset the content `space.12` at the sides, `space.16` in M. Fill with `surface-3`. The label sits inside, only [in M](#control-sizes): it rests in the middle while the field is empty and rises to body-small above the value when the field has a value or focus. A placeholder shows only under focus. An optional hint sits below the field, and an error replaces it in the same slot. Hover lays the text state layer over the fill; focus turns the fill `surface` with an `accent` edge of `focus.width` and an `accent-text` label, with no outer ring. Invalid fills with `danger-container` in `on-danger-container`, edges focus in `danger`, and turns the label, icon and message `danger-text`. Disabled fills with `surface-2` and draws the label, value and hint at `disabled-alpha`. Use `effects.fast` for interaction colours and error fades, `spatial.fast` for the label move and the extra error height. Select follows the field: it shows its value and dropdown arrow, opens and closes with Popover motion, and disables picking while loading or empty. Its options take the Button state layer, and the chosen option keeps `accent-soft`.
+Follow the Material 3 filled text field for single-line, multiline, masked, read-only or picker content, with the brand radius in place of the underline. Inset the content `space.12` at the sides, `space.16` in M. The label sits inside, only [in M](#control-sizes): it rests in the middle while the field is empty and rises to body-small above the value when the field has a value or focus. With a label inside, a placeholder shows only under focus. An optional hint sits below the field in `text-subtle`, and an error replaces it in the same slot in `danger-text`. Select follows the field: it shows its value and dropdown arrow, opens and closes with Popover motion, and disables picking while loading or empty, when a message such as “Loading options” takes the place of the value. Its options take the Button state layer, and the chosen option keeps `accent-soft`.
+
+Fill every kind with `container-high`, like the track of [Segmented](#segmented-filterchip):
+
+| State | Fill | Edge | Content |
+| --- | --- | --- | --- |
+| Rest | `container-high` | None, or `border-strong` on `bg-alt` | Value and icons `text`, unit `text-muted`. Label, placeholder and a Select’s message `text-subtle` |
+| Under the pointer | `container-high` under a `text` layer at `state-layer.hover` | As at rest | As at rest, but the label, placeholder and a Select’s message turn `text-muted` to stay legible on the layer |
+| Focused, or a Select that is open | `surface` without a layer | `accent`, `focus.width` wide, inside the field, with no outer ring | As at rest, but the label turns `accent-text` |
+| Error | `danger-container`, under the pointer with an `on-danger-container` layer at `state-layer.hover` | None | Value, placeholder, unit, arrow and a Select’s message `on-danger-container`. Label and error icon `danger-text` |
+| Error, focused | `surface` without a layer | `danger`, `focus.width` wide, inside the field | As focused, but the label and error icon are `danger-text` |
+| Disabled | `container-high` without a layer | None, or `text` at `disabled-container-alpha` on `bg-alt` | `text` at `disabled-alpha`. The hint below fades to `disabled-alpha` too |
+
+Draw an action inside the field, such as Clear, Show or Copy, in `text` with its own `text` state layer in every state but disabled, error included. Show the edge of focus at once. Use `effects.fast` for its removal, the other colour changes and error fades, `spatial.fast` for the label move and the extra error height.
+
+The fill marks how far a field reaches, and its content shows that it is a field. So never leave a field blank: without a label inside, give it an icon or a placeholder that shows whenever the field is empty, focused or not. Choose the background by this table:
+
+| Background | Where | Field |
+| --- | --- | --- |
+| `bg`, `pane`, `surface` | Page, list pane, Panel, Dialog, Sheet, standing panel, Popover | No edge until it has focus |
+| `bg-alt` | End drawer, Rail | The fill barely shows on it in light mode. At rest and under the pointer, draw a `hairline` `border-strong` edge inside the field, in both modes. It adds nothing to the field’s size. In focus, in error and when disabled, take the edge from the state table above |
+| `container-high`, `surface-2`, `surface-3`, or a tint such as `accent-soft` or `danger-soft` | A tinted group | Never. The background matches the fill or comes close to it. Drop the group’s fill and frame it with a `hairline` `border` edge, so its fields stand on the background behind it |
+
+Of the `container` tokens use only `container-low`, an alias of `pane`, as a background for fields. The others match the fill, come close to it or stand for different backgrounds in light and dark.
 
 ### Slider
 
@@ -76,9 +99,15 @@ Show the label, minimum, maximum and editable actual value with units. Keep out-
 
 ### SearchInput, Kbd
 
-Follow the Material 3 search bar: a `pill`-shaped Input without a label, with the same fill, hover and focus as the Field, a `text` search icon and a pluralised scope hint as the placeholder. Inset the search icon `space.16` from the start, `space.12` in XS, and the shortcut hint `space.4` from the end in XS, `space.8` in S and `space.16` in M. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. A shown shortcut works: pressing it outside a text field focuses the search, and the field names it in `aria-keyshortcuts`. The shortcut hint fades out while the field has focus.
+Follow the Material 3 search bar: a `pill`-shaped Input without a label, with a `text` search icon and a pluralised scope hint as the placeholder. It takes the fill, edge, content colours and backgrounds of the [Field](#field-input-select) in every state but error, which it doesn’t have: show a failed search in the results. Inset the search icon `space.16` from the start, `space.12` in XS, and the shortcut hint `space.4` from the end in XS, `space.8` in S and `space.16` in M. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. A shown shortcut works: pressing it outside a text field focuses the search, and the field names it in `aria-keyshortcuts`. The shortcut hint fades out while the field has focus.
 
-Set Kbd as a static mono shortcut hint on sunken fill, each key at least as wide as it is tall. Modifier symbols use the UI font and carry their spoken name (Command, Control, Option, Shift).
+Set Kbd as a static mono shortcut hint in `text-muted`, each key at least as wide as it is tall. Modifier symbols use the UI font and carry their spoken name (Command, Control, Option, Shift). Fill each key by where it stands:
+
+| Where | Fill |
+| --- | --- |
+| In a SearchInput | `container-bright`, like the active tab of Segmented. The field’s hover layer covers the key too. When the search is disabled, the whole key fades to `disabled-alpha`, fill included |
+| On `bg`, `pane` or `surface` | `bg-alt` |
+| On `bg-alt` | `container-bright` |
 
 ### Segmented, FilterChip
 
