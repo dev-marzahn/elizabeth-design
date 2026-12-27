@@ -75,7 +75,7 @@ defineExpose({ replay });
     <Overlay :open="opened === 'prompt'" placement="center" :labelledby="ids.prompt" @dismiss="opened = null">
       <form class="prompt" @submit.prevent="finish(`Renamed to ${name}`)">
         <OverlayBody :title-id="ids.prompt" :title="prompt.title" :text="prompt.text">
-          <TextInput v-model="name" aria-label="Name" autofocus />
+          <TextInput v-model="name" aria-label="Name" placeholder="Source name" autofocus />
           <template #actions>
             <Button tone="text" @press="opened = null">Cancel</Button>
             <Button tone="filled" type="submit">Save</Button>

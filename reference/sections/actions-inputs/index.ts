@@ -118,7 +118,7 @@ export default [
         id: "search",
         label: "Search",
         name: "SearchInput, Kbd",
-        rule: "A pill-shaped field without a label: a search icon and a pluralised scope hint name what is searched. Clear fades in once there is text; Escape clears first, then leaves. The shortcut hint works from anywhere outside a text field and fades out while the field has focus. Kbd is a static mono hint on the sunken fill, with modifier symbols named for screen readers.",
+        rule: "A pill-shaped field without a label: a search icon and a pluralised scope hint name what is searched. Clear fades in once there is text; Escape clears first, then leaves. The shortcut hint works from anywhere outside a text field and fades out while the field has focus. Kbd is a static mono hint with modifier symbols named for screen readers. Its keys are lighter than the field in a search, lighter than the background on bg-alt, and sunken elsewhere.",
         sample: SearchSample,
         sizes: [grid("SearchInput", searchVariants, typingStates, "own"), grid("Kbd", kbdVariants, kbdStates, "fixed")],
         live: {
