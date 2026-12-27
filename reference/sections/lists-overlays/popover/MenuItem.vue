@@ -33,6 +33,7 @@ const checkable = computed(() => props.checked !== null);
 <style scoped>
 .menu-item {
   inline-size: 100%;
+  padding-block: var(--space-4);
 }
 
 .danger {
@@ -41,9 +42,7 @@ const checkable = computed(() => props.checked !== null);
 
 .label {
   flex: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .check {

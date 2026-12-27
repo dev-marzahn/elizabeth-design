@@ -153,6 +153,8 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", closeOutside))
 .menu {
   position: absolute;
   z-index: 2;
+  inline-size: max-content;
+  max-inline-size: var(--lo-stage-menu-max-inline);
   inset-block-start: calc(100% + var(--space-4));
   inset-inline-start: 0;
 }

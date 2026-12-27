@@ -112,7 +112,7 @@ To add a component, add one entry to its group in the folder's `index.ts`, one p
 
 ### Shared parts
 
-Put a component or helper that more than one section, or the shell, uses in `reference/parts/`. Put one that only one section's entries share in a `parts/` folder inside that section, such as `reference/sections/content-feedback/parts/`. An entry imports a part and never copies it. When a section needs a component another section built, move that component into `reference/parts/` and import it from both.
+Put a component or helper that more than one section, or the shell, uses in `reference/parts/`. Put one that only one section's entries share in a `parts/` folder inside that section, such as `reference/sections/content-feedback/parts/NoteBox.vue`. An entry imports a part and never copies it. When a section needs a component another section built, move that component into `reference/parts/` and import it from both.
 
 | File | What it gives |
 | --- | --- |
@@ -127,7 +127,7 @@ Put a component or helper that more than one section, or the shell, uses in `ref
 | `ProgressArc.vue` | The open ring a busy control shows in place of its icon |
 | `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` that names the group, shown above it, or next to it with the `beside` arrangement (`captionHidden` keeps it for screen readers only, where the options' labels already make the group plain), optional `labels`, a `size` from `sizes.ts`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
 | `TextInput.vue` | A field box with its input: a `kind` of `single`, `search`, `multiline`, `masked` or `read-only`, and a `size` from `sizes.ts`; its class and style go on the box, every other attribute on the input |
-| `SearchInput.vue`, `search.ts`, `Kbd.vue`, `keys.ts` | The search field with its scope hint ("Search 12 notes", or "Search notes" without a `count`), clear button, keyboard shortcut and a `size` from `sizes.ts`. `Kbd.vue` shows a shortcut's `keys`; `keys.ts` names modifier keys for screen readers and `aria-keyshortcuts`, and tells whether a key press matches a shortcut |
+| `SearchInput.vue`, `search.ts`, `Kbd.vue`, `keys.ts` | The search field with its scope hint ("Search 12 notes", or "Search notes" without a `count`), clear button, keyboard shortcut and a `size` from `sizes.ts`. While it is empty, its natural width fits the whole hint. `Kbd.vue` shows a shortcut's `keys`; `keys.ts` names modifier keys for screen readers and `aria-keyshortcuts`, and tells whether a key press matches a shortcut |
 | `OptionMenu.vue`, `OptionRow.vue` | A menu that picks one of its `options`, opening against its `anchor`, below or above as `placementOf` decides: `id`, `anchor`, `align` (`start` or `end`, passed to `placementOf`), `v-model:open` and `v-model:chosen`, and a `settle` event when the menu closes itself, on a pick or Escape, which callers wire to `returnFocus` from `useMenuTrigger`. Closing it through `open`, as the trigger does, fires no `settle`. Arrow keys, Home and End move, Enter or Space picks, and Escape closes. `OptionRow.vue` is one row of it, a `label` with an optional `detail` and a check while selected, also used on its own as a `button` through `tag` |
 | `menuTrigger.ts` | `useMenuTrigger`, for the control that opens an OptionMenu: the menu id, the trigger's `aria-haspopup`, `aria-expanded` and `aria-controls`, a toggle that returns focus to the trigger on close, the arrow keys that open it, and closing when focus leaves the `holder`. It takes whether there is anything to pick, and opens nothing while there isn't |
 | `StatusLabel.vue`, `StatusDot.vue`, `statuses.ts` | A status's dot and word, for its one prop, `status` (a `Status` from `statuses.ts`). `statuses.ts` lists the statuses and the tone each takes; `StatusDot.vue` is the dot alone on its tonal halo, `hollow` for a status with no tone, and reads its colours from an `rp-tone-*` class around it |
@@ -174,7 +174,7 @@ An entry (`Entry` in `reference/src/entry.ts`) is what the frame needs to show o
 | `sizes` | One comparison grid per size: a `title`, its `variants` (rows), `states` (columns) and the samples' `width`. For the rest, hover, focus, pressed and disabled states, use `pressableStates` from `reference/parts/states.ts`. Set `width` to `"fixed"` to centre each sample at its own size or `"own"` to stretch it to fill its column subject to a minimum width |
 | `live` | Optional: a working copy, with a `prompt` (its heading), an `instruction`, the `component` and `replayable` (`true` or `false`). With `replayable: true` the frame shows a Replay button, and the component must expose `replay()` (`defineExpose({ replay })`); without it, pressing Replay throws an error naming the entry. The optional `containsPanel: true` drops the frame's own panel for a component that draws one |
 
-Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A grid with one state skips the two-to-a-row step, so each variant's sample gets the full width. A sample stops fitting when it reaches past its cell or the grid's edge, when the component it draws reaches past the sample, or when it cuts off content: an element inside it whose horizontal overflow is not `visible`, such as an ellipsised name, holds content wider than itself. An element with `rp-scroll-x` or `rp-visually-hidden` (in the class table above), and everything inside it, never counts as cut off. A scroller without `rp-scroll-x` counts as cutting off its content. The grid picks its layout again when its size or content changes and when a web font finishes loading.
+Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples and state names fit, then each variant's states two to a row, then one to a row. A state name stops fitting when it is wider than its column. A grid with one state skips the two-to-a-row step, so each variant's sample gets the full width. A sample stops fitting when it reaches past its cell or the grid's edge, when the component it draws reaches past the sample, or when it cuts off content: an element inside it whose horizontal overflow is not `visible`, such as an ellipsised name, holds content wider than itself. An element with `rp-scroll-x` or `rp-visually-hidden` (in the class table above), and everything inside it, never counts as cut off. A scroller without `rp-scroll-x` counts as cutting off its content. The grid picks its layout again when its size or content changes and when a web font finishes loading.
 
 In a sample that is a line of several parts, set `flex-wrap: var(--line-wrap)` on the line. The parts then stay on one line in the full table and wrap where they need to in the other layouts, so the row label stands beside the parts only while they fit on one line.
 
@@ -186,7 +186,7 @@ Write every colour, size and motion as a token's custom property, named from its
 - one alias for each token with a `dense` and a `touch` form, without that segment, which follows the page's density: `var(--target)`, `var(--type-label-large-size)`. The control heights have no alias, since `var(--control-s)` is the same at both densities. A frozen sample can keep one density with `data-density` on an element around it. Never set it in a live example, whose tap areas must follow the page;
 - a class per type role that sets its family, weight, size, line height and tracking: `type-label-large`, `type-body-medium`.
 
-The page removes the browser's block padding from every `button`, so a picker drawn as a button is as high as the field beside it. Set the block padding a button needs in its own class.
+The page removes the browser's block padding from every `button`, so a picker drawn as a button is as high as the field beside it while its value is on one line. Set the block padding a button needs in its own class.
 
 A custom property the page declares itself, such as `--inset: var(--space-8)`, can be used anywhere on the page. In a section, query features such as `prefers-reduced-motion` rather than adding width breakpoints. Use the shell’s layout and density instead. The [token guard](#the-token-guard) checks specific literals, not every breakpoint.
 
@@ -267,7 +267,7 @@ bunx vp test run --root reference src/ComparisonGrid.test.ts --testTimeout=2000
 
 ### Browser layout check
 
-`bun run check` does not measure browser layout. Use a mouse or trackpad as the primary pointer. With a coarse pointer the browser check skips the dense layout and tests the touch layout instead.
+`bun run check` does not measure browser layout. Use a mouse or trackpad as the primary pointer. With a coarse pointer the browser check skips the dense layout and tests the touch layout instead. Set your system to show scrollbars only while scrolling: a scrollbar that takes up width makes the page narrower, and the check fails.
 
 Run `bun run reference`, open the address it prints and run this in the browser console:
 
@@ -275,14 +275,34 @@ Run `bun run reference`, open the address it prints and run this in the browser 
 await (await import("/src/layout.test.js")).checkLayout()
 ```
 
-The check opens every entry at 840, 1280 and 1920 px wide, and the control sizes, field, progress bar, dialog and choice entries at 360 and 390 px too. Each time it looks for horizontal page scroll and for a Segmented tab narrower than its tap area. For disabled outlined buttons and icon buttons it checks the transparent border and the colour, opacity, width and radius of the visible edge. At 840, 860, 920, 1280 and 1920 px, it selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. The page scroll and tab checks do not run at 860 and 920 px. It tests sliders in both left-to-right and right-to-left layouts. Each sample must fit the width of its cell, with only the grid gap between the slider's header and rail. The Pressed samples for “Set” and “Out of range” must each show a value bubble. Every pressed value bubble must stay between its sample's left and right edges.
+The check opens every entry at 360, 390, 840, 1280 and 1920 px wide. At each width it measures these at 100%, 130% and 200% type:
+
+| What | Must |
+| --- | --- |
+| Page | Not scroll sideways |
+| Text in the entry | Not be cut off at any side, except the texts in `textThatMayBeCut`. Text you can scroll to doesn't count as cut off |
+| Value or placeholder of a one-line field or search | Fit, unless the field is as wide as its container in `roomForFields`. In a frozen sample at 100% type it must always fit |
+| Live example | Stay within the room its card gives it |
+| Letter in an avatar or provider logo | Stand in the middle of the picture's height. The picture must keep the size of its token |
+| Shortcut in a search | Keep the corners of its last key inside the search's round end. In XS at 100% type it must stand `space.4` from the end |
+| Catalogue links, in the rail or the drawer | Be at least as high as their text, in a list that doesn't scroll sideways |
+| Live dialogs, sheets and drawers, opened one by one | Not scroll sideways, and follow the two text rules above |
+
+Two lists in [layout.test.js](reference/src/layout.test.js) decide which text may be cut off:
+
+- `textThatMayBeCut` holds the selectors of the name and excerpt in a list row, and of the letter in an avatar, which has its own check. Add a text only when [the catalogue](docs/catalogue.md#text-that-doesnt-fit) lets it end in an ellipsis.
+- `roomForFields` holds the selectors of the containers that limit a field's width. The check compares a field with the closest one around it. When you put a field in a narrower container that isn't listed, add that container, or the check reports a cut text although the field fills its room.
+
+The check finds a live overlay by the `aria-haspopup="dialog"` on the button that opens it, so set that on every such button. Build the overlay with `OverlayBody.vue` from `reference/sections/lists-overlays/parts/`: the check measures its scroll area and stops with an error when there is none.
+
+At the same five widths, at normal type size, the check also looks for a Segmented tab narrower than its tap area. For disabled outlined buttons and icon buttons it checks the transparent border and the colour, opacity, width and radius of the visible edge. At 840, 860, 920, 1280 and 1920 px, it selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. No other check runs at 860 and 920 px. It tests sliders in both left-to-right and right-to-left layouts. Each sample must fit the width of its cell, with only the grid gap between the slider's header and rail. The Pressed samples for “Set” and “Out of range” must each show a value bubble. Every pressed value bubble must stay between its sample's left and right edges.
 
 In each grid of the control sizes entry, at normal type size, every control must be as high as the grid's height token, `--control-s`, `--control-xs` or `--control-m`. A press just inside each corner of a field's tap area must land on that field. From 1280 px, the parts must stand on one line. The label “All controls” must stand beside them from 1280 px too, except in M on touch, where it must from 1920 px. The check looks for the label again after it has enlarged the type and set it back.
 
-At 100%, 130% and 200% type, the check also measures:
+Two entries have more checks at 100%, 130% and 200% type:
 
-- **Control sizes:** no text in a field, picker or search may be cut off, apart from the texts listed in `widerThanLine`. Pickers must be as high as the field beside them, and in M the tabs too.
-- **Fields with their label inside:** the label and value must stand centred in the box as one block, and so must the label alone in an empty field. Neither may reach out of the box. Pickers must be as high as the single-line field.
+- **Control sizes:** pickers must be as high as the field beside them, and in M the tabs too.
+- **Fields with their label inside:** the label and value must stand centred in the box as one block, and so must the label alone in an empty field. Neither may reach out of the box. A picker must be as high as the single-line field while its value is on one line, and one line higher for each further line.
 
 `controlsPerSize` in [layout.test.js](reference/src/layout.test.js) lists what the check expects of each grid in the control sizes entry, under the grid's title. Update it when you change the grid:
 
@@ -291,7 +311,6 @@ At 100%, 130% and 200% type, the check also measures:
 | `token`, `count` | The height token and the number of controls |
 | `labelBesideFrom` | The width from which the label must stand beside the parts, for each density |
 | `enlargedLikeField` | The parts that must be as high as the field at every type size, with their selectors |
-| `widerThanLine` | Each text that needs more than the full line and may be cut off, with its width and type size. Its box must still take the full line |
 
 At 1200 px the check opens the control sizes entry with the web fonts scaled to 50% and then to 300%, and sets them back to full size, as if the real font had arrived late. Each label must end up where it stands when the font is there from the start. If a scaled font moves no label, the check fails, because it would miss a late font.
 
@@ -324,7 +343,7 @@ The check also opens the live Long dialog, Long bottom sheet and ModelPicker at 
 
 `scrolledDialogs` and `scrolledChoices` in [layout.test.js](reference/src/layout.test.js) list the fades of each sample, by row label and in column order. The check spaces the scroll positions evenly over the columns. When you add, rename or remove a scrolled row, add or remove a column, or give a row a footer or take it away, update these lists. The check stops with an error when a listed row has a different number of samples, but it does not notice a row that is not listed.
 
-The `checkOverlays` calls in `checksAtEveryWidth` name each grid's title and the start of the label on each button that opens a live overlay. When you remove a grid or button, or change a grid's title or the start of a button's label, update the call, or the check stops with an error. When you add a scrolled grid, add a `checkOverlays` call for it with a list of its fades. `checksAtEveryWidth` holds one function per entry, so a second scrolled grid in an entry needs a function that runs both calls. When you add a long live overlay, add its button to the call for its entry. The check does not notice a grid or button that no call names.
+The `checkOverlays` calls in `checksAtEveryWidth` name each grid's title and the start of the label on each button that opens a live overlay. When you remove a grid or button, or change a grid's title or the start of a button's label, update the call, or the check stops with an error. When you add a scrolled grid, add a `checkOverlays` call for it with a list of its fades. `checksAtEveryWidth` holds one function per entry, so a second scrolled grid in an entry needs a function that runs both calls. When you add a long live overlay, add its button to the call for its entry. The fade and focus checks do not notice a grid or button that no call names.
 
 A live overlay in a call must have controls in its scrolled content and a footer whose first button closes it. The check measures the fade above the footer and closes the overlay with that button. Without a footer, it stops with an error.
 

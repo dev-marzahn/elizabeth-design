@@ -56,7 +56,7 @@ defineProps<{
   display: flex;
   align-items: center;
   isolation: isolate;
-  block-size: var(--target);
+  min-block-size: var(--target);
   padding-inline: var(--space-16);
   border-radius: var(--radius-pill);
   color: var(--text);
@@ -64,9 +64,8 @@ defineProps<{
 }
 
 .name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
 }
 
 .link[aria-current="page"] {

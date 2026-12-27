@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import IconButton from "../../../parts/IconButton.vue";
-import ScrollRegion from "../parts/ScrollRegion.vue";
+import ScrollRegion from "./ScrollRegion.vue";
 
 withDefaults(
   defineProps<{
@@ -59,6 +59,7 @@ defineEmits<{ close: [] }>();
 
 .top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-12);
   padding-block-start: var(--space-24);
 }
@@ -95,6 +96,7 @@ defineEmits<{ close: [] }>();
 
 .content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-12);
   padding: var(--space-12) var(--space-24);
 }

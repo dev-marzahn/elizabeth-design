@@ -24,10 +24,9 @@ defineProps<{ keys: readonly string[] }>();
 
 .key {
   position: relative;
-  display: inline-grid;
-  place-items: center;
-  min-inline-size: calc(var(--type-label-medium-line-height) + 2 * var(--space-2));
+  min-inline-size: var(--key-block);
   padding: var(--space-2) var(--space-4);
+  text-align: center;
   border-radius: var(--radius-tag);
   background-color: var(--key-fill, var(--bg-alt));
   color: var(--text-muted);

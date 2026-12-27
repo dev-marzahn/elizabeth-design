@@ -23,10 +23,11 @@ defineExpose({ replay: showAgain });
   display: grid;
   gap: var(--space-8);
   justify-items: start;
+  inline-size: calc(var(--space-32) * 11);
+  max-inline-size: 100%;
 }
 
 .settings-live > :first-child {
-  inline-size: calc(var(--space-32) * 11);
-  max-inline-size: 100%;
+  justify-self: stretch;
 }
 </style>

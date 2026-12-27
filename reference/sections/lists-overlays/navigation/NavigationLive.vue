@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import IconButton from "../../../parts/IconButton.vue";
 import Segmented from "../../../parts/Segmented.vue";
 import { movesAhead, sharedAxis } from "../parts/sharedAxis.ts";
@@ -12,6 +12,17 @@ type Navigation = (typeof navigations)[number];
 const navigationLabels: Readonly<Record<Navigation, string>> = { rail: "Rail", bar: "Bar" };
 const navigation = ref<Navigation>("rail");
 const railExpanded = ref(true);
+const railItems = ref<HTMLElement | null>(null);
+const railInlineSize = ref<string>();
+const railItemsSize = new ResizeObserver(([items]) => {
+  const inlineSize = items?.borderBoxSize[0]?.inlineSize;
+  if (inlineSize) railInlineSize.value = `${inlineSize}px`;
+});
+watch(railItems, (items) => {
+  railItemsSize.disconnect();
+  if (items) railItemsSize.observe(items);
+}, { flush: "post" });
+onBeforeUnmount(() => railItemsSize.disconnect());
 const current = ref<NavigationDestination>(destinations[0]);
 const contents: Readonly<Record<NavigationDestination["key"], { heading: string; line: string }>> = {
   home: { heading: "4 recent sources", line: "Opened in the last week." },
@@ -48,9 +59,9 @@ function choose(destination: NavigationDestination) {
       </TopBar>
       <div class="body">
         <Transition name="lo-rail">
-          <nav v-if="onRail" class="rail-nav" :class="{ collapsed: !railExpanded }" aria-label="Rail">
+          <nav v-if="onRail" class="rail-nav" :style="{ inlineSize: railInlineSize }" aria-label="Rail">
             <Transition name="lo-rail-items">
-              <div :key="String(railExpanded)" class="rail-items">
+              <div :key="String(railExpanded)" ref="railItems" class="rail-items" :class="{ collapsed: !railExpanded }">
                 <Destination
                   v-for="destination in destinations"
                   :key="destination.key"
@@ -103,10 +114,10 @@ function choose(destination: NavigationDestination) {
 
 .frame {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
   inline-size: var(--lo-stage-navigation-inline);
   max-inline-size: 100%;
-  block-size: var(--lo-stage-navigation-block);
+  min-block-size: var(--lo-stage-navigation-block);
   overflow: hidden;
   border: var(--hairline) solid var(--border);
   border-radius: var(--radius-brand-lg);
@@ -123,7 +134,7 @@ function choose(destination: NavigationDestination) {
   display: flex;
   flex: none;
   inline-size: var(--control-s);
-  margin-inline: calc(var(--space-8) * -1) 0;
+  margin-inline: calc(var(--space-8) * -1) var(--space-8);
   transition:
     inline-size var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
     margin var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),
@@ -132,7 +143,7 @@ function choose(destination: NavigationDestination) {
 
 .toggle-slot.hidden {
   inline-size: 0;
-  margin-inline: 0 calc(var(--space-8) * -1);
+  margin-inline: 0;
   overflow: hidden;
   opacity: 0;
 }
@@ -147,8 +158,8 @@ function choose(destination: NavigationDestination) {
   display: grid;
   flex: none;
   align-content: start;
-  inline-size: var(--lo-stage-rail-inline);
-  padding: var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: content-box;
   overflow: hidden;
   border-inline-end: var(--hairline) solid var(--border);
   background: var(--bg-alt);
@@ -157,18 +168,20 @@ function choose(destination: NavigationDestination) {
     inline-size var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
 }
 
-.rail-nav.collapsed {
-  inline-size: var(--lo-stage-rail-collapsed-inline);
-}
-
 .rail-items {
+  --rail-inline: var(--lo-stage-rail-inline);
   display: grid;
   grid-area: 1 / 1;
-  grid-template-columns: minmax(0, 1fr);
+  justify-self: start;
+  align-content: start;
   gap: var(--space-4);
+  inline-size: min-content;
+  min-inline-size: calc(var(--rail-inline) - var(--hairline));
+  padding: var(--space-8);
 }
 
-.collapsed .rail-items {
+.rail-items.collapsed {
+  --rail-inline: var(--lo-stage-rail-collapsed-inline);
   gap: var(--space-8);
 }
 

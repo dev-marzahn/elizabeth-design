@@ -20,13 +20,13 @@ const scope = { ...projects, count: names.length };
 <style scoped>
 .ai-live-search {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
-  inline-size: var(--ai-stage-search-inline);
-  max-inline-size: 100%;
-  min-inline-size: 0;
 }
 
 .outcome {
+  inline-size: var(--ai-stage-search-inline);
+  max-inline-size: 100%;
   margin: 0;
   color: var(--text-muted);
 }

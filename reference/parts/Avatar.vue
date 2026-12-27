@@ -18,6 +18,7 @@ defineProps<{ shape: AvatarShape; initial?: string | undefined }>();
   position: relative;
   display: grid;
   flex: none;
+  grid-template-rows: 100%;
   place-items: center;
   overflow: hidden;
   inline-size: var(--avatar);

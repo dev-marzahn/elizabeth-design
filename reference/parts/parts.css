@@ -4,6 +4,10 @@
   --ring-room: calc(var(--focus-width) + var(--focus-offset));
 }
 
+[data-density] {
+  --key-block: calc(var(--type-label-medium-line-height) + 2 * var(--space-2));
+}
+
 .rp-scroll-x {
   overflow-x: auto;
 }
@@ -553,6 +557,10 @@
   letter-spacing: inherit;
   text-overflow: ellipsis;
   outline: none;
+}
+
+input.rp-bare-input {
+  overflow: clip;
 }
 
 .rp-bare-input::placeholder {

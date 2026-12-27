@@ -30,39 +30,18 @@ export async function checkLayout() {
     await loaded;
     const fine = frame.contentWindow.matchMedia("(pointer: fine)").matches;
     if (!fine) console.warn("Skipping fine-pointer dense coverage; testing touch layout instead");
-    const catalogueWidths = [840, 1280, 1920];
+    const phoneWidths = [360, 390];
+    const widePageWidths = [840, 1280, 1920];
     const detailOnlyWidths = [860, 920];
-    for (const width of [360, 390]) {
-      frame.width = String(width);
-      for (const [hash, checkSamples] of Object.entries(checksAtEveryWidth)) {
-        const page = await show(frame, hash);
-        checkPageWidth(page, width, hash, failures);
-        checkTabWidths(page, width, hash, failures);
-        await checkSamples(page, width, failures);
-      }
-    }
-    for (const width of [...catalogueWidths, ...detailOnlyWidths]) {
+    for (const width of [...widePageWidths, ...detailOnlyWidths]) {
       frame.width = String(width);
       const workbench = await show(frame, "#workbench-list");
       if (fine && workbench.documentElement.dataset.density !== "dense") throw new Error(`${width}: expected dense layout`);
       await checkDetail(workbench, width, failures);
-      if (detailOnlyWidths.includes(width)) continue;
-      const links = Array.from(workbench.querySelectorAll("nav a"), (link) => link.hash);
-      if (!links.includes("#slider")) throw new Error("Missing catalogue links");
-      for (const hash of links) {
-        const page = await show(frame, hash);
-        const root = page.documentElement;
-        checkPageWidth(page, width, hash, failures);
-        checkTabWidths(page, width, hash, failures);
-        if (hash === "#button" || hash === "#icon-button") checkOutlinedEdges(page, hash, failures);
-        await checksAtEveryWidth[hash]?.(page, width, failures);
-        if (hash === "#slider") {
-          checkSliders(page, width, failures);
-          root.dir = "rtl";
-          checkSliders(page, width, failures);
-          root.dir = "ltr";
-        }
-      }
+    }
+    for (const width of [...phoneWidths, ...widePageWidths]) {
+      frame.width = String(width);
+      await checkEntries(frame, width, failures);
     }
     await checkLateFonts(frame, failures);
   } finally {
@@ -71,9 +50,207 @@ export async function checkLayout() {
   if (failures.length) throw new Error([...new Set(failures)].join("\n"));
 }
 
-function checkPageWidth(page, width, hash, failures) {
-  const root = page.documentElement;
-  if (root.scrollWidth > root.clientWidth) failures.push(`${width} ${hash}: horizontal page scroll`);
+async function checkEntries(frame, width, failures) {
+  const firstPage = await show(frame, "#button");
+  const hashes = Array.from(firstPage.querySelectorAll(catalogueLink), (link) => link.hash);
+  if (!hashes.includes("#slider")) throw new Error("Missing catalogue links");
+  await checkCatalogueLinks(firstPage, width, failures);
+  for (const hash of hashes) {
+    const page = await show(frame, hash);
+    const root = page.documentElement;
+    checkTabWidths(page, width, hash, failures);
+    if (hash === "#button" || hash === "#icon-button") checkOutlinedEdges(page, hash, failures);
+    await checksAtEveryWidth[hash]?.(page, width, failures);
+    if (hash === "#slider") {
+      checkSliders(page, width, failures);
+      root.dir = "rtl";
+      checkSliders(page, width, failures);
+      root.dir = "ltr";
+    }
+    await checkFit(page, width, hash, failures);
+    await checkOpenedOverlays(page, width, failures);
+  }
+}
+
+const catalogueLink = "nav[aria-label='Components'] a";
+
+async function checkCatalogueLinks(page, width, failures) {
+  const drawer = page.querySelector(".page > .top-bar dialog");
+  drawer?.showModal();
+  await atEachTypeSize(page, (typeSize) => {
+    for (const link of page.querySelectorAll(catalogueLink)) {
+      const box = link.getBoundingClientRect();
+      const whole = textLines(link).every((line) => line.top >= box.top - 1 && line.bottom <= box.bottom + 1);
+      if (!whole) failures.push(`${width} at ${typeSize} type: the catalogue link "${link.textContent}" is ${box.height} high, less than its text`);
+    }
+    const list = page.querySelector(drawer ? ".page > .top-bar dialog" : ".page > .body > .rail > nav");
+    if (list.scrollWidth > list.clientWidth) {
+      failures.push(`${width} at ${typeSize} type: the catalogue links need ${list.scrollWidth} and are cut at ${list.clientWidth}`);
+    }
+  });
+  drawer?.close();
+}
+
+const isShown = (element) => element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !element.closest(".rp-visually-hidden");
+
+const cutEdges = [
+  { overflow: "overflowX", start: "left", end: "right", rounding: 1 },
+  { overflow: "overflowY", start: "top", end: "bottom", rounding: 2 },
+];
+
+function boxThatCuts(line, element) {
+  for (const { overflow, start, end, rounding } of cutEdges) {
+    let shown = line;
+    for (let box = element; box; box = box.parentElement) {
+      const behaviour = getComputedStyle(box)[overflow];
+      if (behaviour === "visible") continue;
+      const bounds = box.getBoundingClientRect();
+      if (behaviour === "auto" || behaviour === "scroll") shown = bounds;
+      else if (shown[start] < bounds[start] - rounding || shown[end] > bounds[end] + rounding) return box;
+    }
+  }
+  return null;
+}
+
+const textThatMayBeCut = ".list-row :is(.name, .excerpt), .avatar > .initial";
+
+function checkWholeTexts(root, name, failures) {
+  const texts = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT, ({ textContent }) =>
+    textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT);
+  while (texts.nextNode()) {
+    const element = texts.currentNode.parentElement;
+    if (element.closest(textThatMayBeCut) || !isShown(element)) continue;
+    const cut = textLines(element).find((line) => boxThatCuts(line, element));
+    if (cut) failures.push(`${name}: "${texts.currentNode.textContent.trim()}" is cut by .${boxThatCuts(cut, element).classList[0]}`);
+  }
+}
+
+function contentWidth(element) {
+  const { paddingLeft, paddingRight } = getComputedStyle(element);
+  return element.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+}
+
+function inputTextWidth(input) {
+  const context = input.ownerDocument.createElement("canvas").getContext("2d");
+  context.font = getComputedStyle(input).font;
+  return context.measureText(input.value || input.placeholder).width;
+}
+
+const roomForFields = ".overlay-body > .top, .overlay-body .content, .pane, .live-list, .line, .sample, .try";
+
+const fillsItsRoom = (box) => box.getBoundingClientRect().width >= contentWidth(box.closest(roomForFields)) - 0.5;
+
+function checkFieldTexts(root, typeSize, name, failures) {
+  for (const input of root.querySelectorAll("input.rp-bare-input")) {
+    const needed = inputTextWidth(input);
+    if (needed <= input.clientWidth + 1 || !isShown(input)) continue;
+    const mustBeWhole = typeSize === "100%" && input.closest(".sample");
+    if (mustBeWhole || !fillsItsRoom(input.closest(".rp-field-box"))) {
+      failures.push(`${name}: "${input.value || input.placeholder}" needs ${needed} and is cut at ${input.clientWidth}`);
+    }
+  }
+}
+
+const drawnPastItsPart = ".rp-state-layer, .segmented .scroller";
+
+function widerThan(room, parent) {
+  for (const element of parent.children) {
+    if (element.matches(drawnPastItsPart) || !isShown(element)) continue;
+    const box = element.getBoundingClientRect();
+    if (box.width && (box.left < room.left - 0.5 || box.right > room.right + 0.5)) return element;
+    const wider = getComputedStyle(element).overflowX === "visible" && widerThan(room, element);
+    if (wider) return wider;
+  }
+  return null;
+}
+
+function checkLiveExampleWidth(page, name, failures) {
+  const card = page.querySelector(".try");
+  if (!card) return;
+  const { left } = card.getBoundingClientRect();
+  const start = left + card.clientLeft + parseFloat(getComputedStyle(card).paddingLeft);
+  const room = { left: start, right: start + contentWidth(card) };
+  const wider = widerThan(room, card);
+  if (!wider) return;
+  const box = wider.getBoundingClientRect();
+  failures.push(`${name}: in the live example, .${wider.classList[0]} runs from ${box.left - room.left} to ${box.right - room.left} in a room of ${contentWidth(card)}`);
+}
+
+function checkInitials(page, name, failures) {
+  for (const initial of page.querySelectorAll(":is(.avatar, .logo) > .initial")) {
+    const picture = initial.parentElement;
+    const size = parseFloat(getComputedStyle(picture).getPropertyValue(picture.matches(".tile") ? "--image-tile" : "--avatar"));
+    checkSameHeight([picture], size, `${name}: the picture`, failures);
+    const box = picture.getBoundingClientRect();
+    const letter = initial.getBoundingClientRect();
+    const [above, below] = [letter.top - box.top, box.bottom - letter.bottom];
+    if (!same(above, below)) failures.push(`${name}: the letter ${initial.textContent} is ${(above - below) / 2} below the centre of its picture`);
+  }
+}
+
+function reachPastRoundEnd(key, box) {
+  const end = box.getBoundingClientRect();
+  const corner = key.getBoundingClientRect();
+  const endRadius = end.height / 2;
+  const cornerRadius = parseFloat(getComputedStyle(key).borderTopRightRadius);
+  const across = corner.right - cornerRadius - (end.right - endRadius);
+  const middle = end.top + endRadius;
+  const furthest = Math.max(
+    Math.hypot(across, corner.top + cornerRadius - middle),
+    Math.hypot(across, corner.bottom - cornerRadius - middle),
+  );
+  return furthest + cornerRadius - endRadius;
+}
+
+function checkShortcuts(page, typeSize, name, failures) {
+  for (const shortcut of page.querySelectorAll(".search-box > .shortcut")) {
+    const box = shortcut.parentElement;
+    const past = reachPastRoundEnd(shortcut.querySelector(".key:last-child"), box);
+    if (past > 0.1) failures.push(`${name}: the shortcut's corner is ${past} outside the round end of its search`);
+    if (typeSize !== "100%" || !box.matches(".xs")) continue;
+    const inset = box.getBoundingClientRect().right - shortcut.getBoundingClientRect().right;
+    const expected = parseFloat(getComputedStyle(box).getPropertyValue("--space-4"));
+    if (!same(inset, expected)) failures.push(`${name}: the shortcut in an XS search is ${inset} from the end, expected ${expected}`);
+  }
+}
+
+async function checkFit(page, width, hash, failures) {
+  await atEachTypeSize(page, (typeSize) => {
+    const name = `${width} ${hash} at ${typeSize} type`;
+    const root = page.documentElement;
+    if (root.scrollWidth > root.clientWidth) failures.push(`${name}: horizontal page scroll`);
+    const main = page.querySelector("main");
+    checkWholeTexts(main, name, failures);
+    checkFieldTexts(main, typeSize, name, failures);
+    checkLiveExampleWidth(page, name, failures);
+    checkInitials(page, name, failures);
+    checkShortcuts(page, typeSize, name, failures);
+  });
+}
+
+async function openOverlay(button) {
+  button.click();
+  await nextFrame();
+  await nextFrame();
+  const overlay = button.ownerDocument.querySelector("dialog[open]");
+  for (const motion of overlay.getAnimations({ subtree: true })) motion.finish();
+  return overlay;
+}
+
+async function checkOpenedOverlays(page, width, failures) {
+  for (const button of page.querySelectorAll(".try [aria-haspopup='dialog']")) {
+    const overlay = await openOverlay(button);
+    await atEachTypeSize(page, (typeSize) => {
+      const name = `${width} ${button.textContent.trim()}, open at ${typeSize} type`;
+      for (const box of [overlay, overlay.querySelector(".scroller")]) {
+        if (box.scrollWidth > box.clientWidth) failures.push(`${name}: .${box.classList[0]} needs ${box.scrollWidth} and is ${box.clientWidth} wide`);
+      }
+      checkWholeTexts(overlay, name, failures);
+      checkFieldTexts(overlay, typeSize, name, failures);
+    });
+    overlay.close();
+    await nextFrame();
+  }
 }
 
 function checkTabWidths(page, width, hash, failures) {
@@ -173,6 +350,8 @@ function textLines(element) {
   }
   return lines;
 }
+
+const lineCount = (element) => new Set(textLines(element).map(({ top }) => Math.round(top))).size;
 
 function checkFade(fade, scroller, name, failures) {
   const box = fade.getBoundingClientRect();
@@ -310,11 +489,7 @@ async function checkPress(input, region, name, failures) {
 async function checkLiveOverlay(page, trigger, name, failures) {
   const button = [...page.querySelectorAll(".try button")].find((candidate) => candidate.textContent.trim().startsWith(trigger));
   if (!button) throw new Error(`Missing live example ${trigger}`);
-  button.click();
-  await nextFrame();
-  await nextFrame();
-  const overlay = page.querySelector("dialog[open]");
-  for (const motion of overlay.getAnimations({ subtree: true })) motion.finish();
+  const overlay = await openOverlay(button);
   const region = overlay.querySelector(".scroll-region");
   const scroller = region.querySelector(".scroller");
   if (scroller.scrollTop !== 0) failures.push(`${name}: opens scrolled to ${scroller.scrollTop}`);
@@ -351,21 +526,18 @@ const controlsPerSize = {
     count: 5,
     labelBesideFrom: { dense: oneLineFrom, touch: oneLineFrom },
     enlargedLikeField: { picker: ".trigger" },
-    widerThanLine: [],
   },
   XS: {
     token: "--control-xs",
     count: 5,
     labelBesideFrom: { dense: oneLineFrom, touch: oneLineFrom },
     enlargedLikeField: { picker: ".trigger" },
-    widerThanLine: [],
   },
   M: {
     token: "--control-m",
     count: 6,
     labelBesideFrom: { dense: oneLineFrom, touch: 1920 },
     enlargedLikeField: { picker: ".trigger", tabs: ".segmented .track" },
-    widerThanLine: [{ text: "Search models", width: 360, typeSize: "200%" }],
   },
 };
 
@@ -374,6 +546,7 @@ async function atEachTypeSize(page, check) {
   for (const typeSize of ["100%", "130%", "200%"]) {
     root.style.fontSize = typeSize;
     await layoutSettled(page);
+    for (const motion of page.getAnimations()) if (motion instanceof page.defaultView.CSSTransition) motion.finish();
     check(typeSize);
   }
   root.style.fontSize = "";
@@ -418,26 +591,6 @@ function checkOneLine(grid, name, failures) {
   if (!middles.every((middle) => same(middle, middles[0]))) failures.push(`${name}: the parts wrap to another line`);
 }
 
-function inputTextWidth(input) {
-  const context = input.ownerDocument.createElement("canvas").getContext("2d");
-  context.font = getComputedStyle(input).font;
-  return context.measureText(input.value || input.placeholder).width;
-}
-
-function checkWholeText(grid, textsWiderThanLine, name, failures) {
-  const line = grid.querySelector(".line");
-  const fullLine = line.clientWidth - parseFloat(getComputedStyle(line).paddingInlineEnd);
-  for (const box of grid.querySelectorAll(".rp-field-box")) {
-    const text = box.querySelector("input, .value");
-    const words = text.value || text.placeholder || text.textContent;
-    const needed = text.matches("input") ? inputTextWidth(text) : text.scrollWidth;
-    if (needed <= text.clientWidth + 1) continue;
-    if (!textsWiderThanLine.includes(words)) failures.push(`${name}: "${words}" needs ${needed} and is cut at ${text.clientWidth}`);
-    const { width } = box.getBoundingClientRect();
-    if (!same(width, fullLine)) failures.push(`${name}: "${words}" is cut in a box ${width} wide on a line of ${fullLine}`);
-  }
-}
-
 function checkEnlargedHeights(grid, enlargedLikeField, name, failures) {
   const field = heightOf(grid.querySelector(".text-input"));
   for (const [part, selector] of Object.entries(enlargedLikeField)) {
@@ -469,12 +622,9 @@ async function checkControlSizes(page, width, failures) {
     if (width >= oneLineFrom) checkOneLine(grid, name, failures);
   }
   await atEachTypeSize(page, (typeSize) => {
-    for (const [title, { enlargedLikeField, widerThanLine }] of Object.entries(controlsPerSize)) {
-      const grid = gridTitled(page, title);
+    for (const [title, { enlargedLikeField }] of Object.entries(controlsPerSize)) {
       const name = `${width} Control sizes, ${title} at ${typeSize} type`;
-      const textsWiderThanLine = widerThanLine.filter((cut) => cut.width === width && cut.typeSize === typeSize).map(({ text }) => text);
-      checkWholeText(grid, textsWiderThanLine, name, failures);
-      checkEnlargedHeights(grid, enlargedLikeField, name, failures);
+      checkEnlargedHeights(gridTitled(page, title), enlargedLikeField, name, failures);
     }
   });
   checkLabelsBeside(page, width, "after enlarged type", failures);
@@ -549,7 +699,12 @@ async function checkFieldLabels(page, width, failures) {
       checkFieldLabel(labelled, `${context}: the ${variant} label`, failures);
     }
     const field = heightOf(page.querySelector(".sample .text-input.single"));
-    checkSameHeight([...page.querySelectorAll(".sample .trigger")], field, `${context}: the pickers with their label inside`, failures);
+    for (const picker of page.querySelectorAll(".sample .trigger")) {
+      const value = picker.querySelector(".value");
+      const wrappedLines = lineCount(value) - 1;
+      const expected = field + wrappedLines * parseFloat(getComputedStyle(value).lineHeight);
+      checkSameHeight([picker], expected, `${context}: the picker "${value.textContent}" with its label inside`, failures);
+    }
   });
 }
 

@@ -14,6 +14,15 @@ Apply these rules to every interactive variant, including actions inside a stati
 - Show the outline immediately on focus. Use `effects.fast` for focus fill changes, outline removal, disabled opacity and busy indicator appearance or removal.
 - Spring names omit `motion.`. Use the same spring in both directions unless specified. Follow the [motion rules](design.md#motion) for related changes and reduced motion.
 
+## Text that doesn’t fit
+
+Keep text whole at normal and enlarged type. Only these may end in an ellipsis:
+
+- The value or placeholder of a one-line Field or SearchInput, once the field is as wide as its container allows, because an input can’t wrap. The label and the hint or error below the field stay whole.
+- The name and the excerpt of a [list row](#listgroup-listrow-listaddrow), one line each, so rows stay equally high.
+
+Every other text wraps, or its part widens or grows in height. The value or message of a Select wraps, and the Select grows with it. Text in a part that scrolls sideways, such as a CodeBlock, may stay on one line.
+
 ## Actions and inputs
 
 ### Button
@@ -99,7 +108,7 @@ Show the label, minimum, maximum and editable actual value with units. Keep out-
 
 ### SearchInput, Kbd
 
-Follow the Material 3 search bar: a `pill`-shaped Input without a label, with a `text` search icon and a pluralised scope hint as the placeholder. It takes the fill, edge, content colours and backgrounds of the [Field](#field-input-select) in every state but error, which it doesn’t have: show a failed search in the results. Inset the search icon `space.16` from the start, `space.12` in XS, and the shortcut hint `space.4` from the end in XS, `space.8` in S and `space.16` in M. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. A shown shortcut works: pressing it outside a text field focuses the search, and the field names it in `aria-keyshortcuts`. The shortcut hint fades out while the field has focus.
+Follow the Material 3 search bar: a `pill`-shaped Input without a label, with a `text` search icon and a pluralised scope hint as the placeholder. It takes the fill, edge, content colours and backgrounds of the [Field](#field-input-select) in every state but error, which it doesn’t have: show a failed search in the results. Inset the search icon `space.16` from the start, `space.12` in XS, and the shortcut hint `space.4` from the end in XS, `space.8` in S and `space.16` in M. At enlarged type move the shortcut hint farther in where its corners would leave the round end. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. A shown shortcut works: pressing it outside a text field focuses the search, and the field names it in `aria-keyshortcuts`. The shortcut hint fades out while the field has focus.
 
 Set Kbd as a static mono shortcut hint in `text-muted`, each key at least as wide as it is tall. Modifier symbols use the UI font and carry their spoken name (Command, Control, Option, Shift). Fill each key by where it stands:
 
@@ -237,7 +246,7 @@ On wide layouts keep a `pane` of width `list-pane` beside the flexible canvas. S
 
 ### TopBar, Rail, NavigationBar
 
-Pair the title or breadcrumb with trailing actions. Use `bg-alt` for a Rail: expanded, labels sit beside the icons; collapsed, they sit beneath. On narrow layouts use a bar or drawer as the app requires. Mark the current destination with a filled `accent-text` icon on `accent-soft` and a text label; in a collapsed Rail and a NavigationBar the `accent-soft` pill sits behind the icon and carries the hover, press and focus states. Use `effects.fast` for interaction and selection colours and `spatial.fast` for the selection indicator’s shape. Slide bars and rails in or out and expand or collapse them with `spatial.default`. Fade changing titles and labels out with `effects.fast`, then in with `effects.default`. Change the destination's content along the Workbench shared axis in destination order: vertical beside a Rail, horizontal above a NavigationBar.
+Pair the title or breadcrumb with trailing actions. Use `bg-alt` for a Rail: expanded, labels sit beside the icons; collapsed, they sit beneath. Widen an expanded Rail until the longest word in its labels fits, and wrap a longer label. On narrow layouts use a bar or drawer as the app requires. Mark the current destination with a filled `accent-text` icon on `accent-soft` and a text label; in a collapsed Rail and a NavigationBar the `accent-soft` pill sits behind the icon and carries the hover, press and focus states. Use `effects.fast` for interaction and selection colours and `spatial.fast` for the selection indicator’s shape. Slide bars and rails in or out and expand or collapse them with `spatial.default`. Fade changing titles and labels out with `effects.fast`, then in with `effects.default`. Change the destination's content along the Workbench shared axis in destination order: vertical beside a Rail, horizontal above a NavigationBar.
 
 ## Overlays
 
