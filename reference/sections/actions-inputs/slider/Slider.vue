@@ -146,8 +146,9 @@ function drag(event: PointerEvent): void {
         <span class="rest" />
         <span v-if="!atEnd" class="stop" />
       </span>
-      <span class="handle" aria-hidden="true">
-        <span v-if="value !== undefined" class="bubble type-label-large">{{ withUnit(value, range) }}</span>
+      <span class="handle" />
+      <span v-if="value !== undefined" class="bubble-row" aria-hidden="true">
+        <span class="bubble type-label-large">{{ withUnit(value, range) }}</span>
       </span>
     </div>
     <div class="bounds type-body-small" aria-hidden="true">
@@ -206,6 +207,7 @@ function drag(event: PointerEvent): void {
 .amount input {
   field-sizing: content;
   min-inline-size: 100%;
+  overflow: visible;
   text-align: end;
 }
 
@@ -230,7 +232,6 @@ function drag(event: PointerEvent): void {
   --active-ink: var(--accent);
   --inactive-ink: var(--accent-container);
   display: block;
-  container-type: inline-size;
   block-size: var(--target);
   touch-action: none;
   user-select: none;
@@ -312,30 +313,39 @@ function drag(event: PointerEvent): void {
   outline-color: var(--accent);
 }
 
-.bubble {
+.bubble-row {
+  --lead: calc((2 * var(--ai-fraction) - 1) * (100% - var(--handle-room)));
   position: absolute;
   z-index: 1;
-  inset-block-end: calc(100% + var(--space-4));
-  left: 50%;
+  inset-block-end: calc((var(--target) + var(--slider-handle)) / 2 + var(--space-4));
+  inset-inline: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.bubble-row::before,
+.bubble-row::after {
+  content: "";
+  flex: 1 1 max(0%, var(--lead));
+}
+
+.bubble-row::after {
+  --lead: calc((1 - 2 * var(--ai-fraction)) * (100% - var(--handle-room)));
+}
+
+.bubble {
+  flex: none;
   padding: var(--space-4) var(--space-12);
   border-radius: var(--radius-pill);
   background-color: var(--inverse);
   color: var(--inverse-fg);
   white-space: nowrap;
   opacity: 0;
-  pointer-events: none;
-  --from-left: var(--ai-fraction);
-  --handle-center: calc(var(--handle-room) / 2 + var(--from-left) * (100cqi - var(--handle-room)));
-  translate: clamp(calc(-1 * var(--handle-center)), -50%, calc(100cqi - var(--handle-center) - 100%)) 0;
   scale: var(--overlay-from-scale);
   transform-origin: bottom center;
   transition:
     opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing),
     scale var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
-}
-
-.bubble:dir(rtl) {
-  --from-left: calc(1 - var(--ai-fraction));
 }
 
 .rail:active .bubble,

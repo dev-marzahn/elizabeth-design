@@ -267,13 +267,50 @@ bunx vp test run --root reference src/ComparisonGrid.test.ts --testTimeout=2000
 
 ### Browser layout check
 
-`bun run check` does not measure browser layout. Use a mouse or trackpad as the primary pointer. With a coarse pointer the browser check skips the dense layout and tests the touch layout instead. Set your system to show scrollbars only while scrolling: a scrollbar that takes up width makes the page narrower, and the check fails.
+`bun run check` does not measure browser layout. When you change how the reference page looks, run the browser layout check in Chromium, Chrome's engine, and in WebKit, Safari's engine. Run it in each with a mouse, which tests the dense layout from 840 px, and with touch, which tests the touch layout at every width.
 
-Run `bun run reference`, open the address it prints and run this in the browser console:
+[Playwright](https://playwright.dev) runs both engines and sets the pointer. Install it in a new folder outside the checkout, so that it doesn't change `package.json`:
 
-```js
-await (await import("/src/layout.test.js")).checkLayout()
+```sh
+bun add playwright@1.63.0
+bunx playwright install chromium webkit
 ```
+
+Save this in the folder as `check-layout.ts`:
+
+```ts
+import { chromium, webkit } from "playwright";
+
+const pointers = { mouse: {}, touch: { hasTouch: true, isMobile: true } };
+
+for (const engine of [chromium, webkit]) {
+  const browser = await engine.launch();
+  for (const [pointer, options] of Object.entries(pointers)) {
+    const page = await browser.newPage(options);
+    await page.goto(process.argv[2]);
+    const result = await page.evaluate(async () => {
+      const { checkLayout } = await import("/src/layout.test.js");
+      return checkLayout().then(() => "passed", (error) => error.message);
+    });
+    console.log(`${engine.name()}, ${pointer}: ${result}`);
+  }
+  await browser.close();
+}
+```
+
+Run `bun run reference` in the checkout. Then run the script in the folder with the `Local` address:
+
+```sh
+bun check-layout.ts http://localhost:5173/
+```
+
+The four runs take a few minutes. Each must print `passed`, as in `webkit, touch: passed`. Otherwise it prints what failed.
+
+A pass leaves these out:
+
+- **Columns:** Safari can pick fewer columns for a grid than Chrome, and the check still passes. Compare the entry you changed by eye in both, at the same window width. Without Safari, open it in WebKit from the folder: `bunx playwright open --browser webkit "http://localhost:5173/#slider"`. Replace `http://localhost:5173/` with the `Local` address that `bun run reference` prints, and `#slider` with the hash of the entry you changed. The page's address shows the hash after you click the entry in the catalogue.
+- **A slider's amount:** the check measures its text at 10 px, smaller than it is drawn, so it can miss a cut amount.
+- **A font that arrives while you switch entries:** the check waits for the fonts before it goes to another entry.
 
 The check opens every entry at 360, 390, 840, 1280 and 1920 px wide. At each width it measures these at 100%, 130% and 200% type:
 
