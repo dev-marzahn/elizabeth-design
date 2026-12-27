@@ -29,7 +29,7 @@ const rules = computed(() => sizeRules[props.size]);
 
 <style scoped>
 .add-button {
-  --control-visual: var(--button-s);
+  --control-visual: var(--control-s);
   --control-inline: var(--target);
   position: relative;
   display: flex;
@@ -46,13 +46,13 @@ const rules = computed(() => sizeRules[props.size]);
 }
 
 .add-button.xs {
-  --control-visual: var(--button-xs);
+  --control-visual: var(--control-xs);
   gap: var(--space-4);
   padding-inline: var(--space-12);
 }
 
 .add-button.m {
-  --control-visual: var(--button-m);
+  --control-visual: var(--control-m);
   gap: var(--space-12);
   padding-inline: var(--space-24);
   border-radius: var(--radius-brand-lg);

@@ -1,8 +1,5 @@
 :root {
   --overlay-from-scale: 0.8;
-  --button-xs: var(--target-dense);
-  --button-s: calc(var(--target-dense) + var(--space-8));
-  --button-m: calc(var(--target-dense) + var(--space-24));
   --button-chip: calc(var(--icon-small) + var(--space-8));
   --ring-room: calc(var(--focus-width) + var(--focus-offset));
 }
@@ -117,7 +114,7 @@
 }
 
 .rp-button {
-  --control-visual: var(--button-s);
+  --control-visual: var(--control-s);
   --pad: var(--space-16);
   --chip: var(--button-chip);
   --rest-radius: calc(var(--control-visual) / 2);
@@ -139,7 +136,7 @@
 }
 
 .rp-button.xs {
-  --control-visual: var(--button-xs);
+  --control-visual: var(--control-xs);
   --pad: var(--space-12);
   --chip: var(--space-24);
   --narrow-trim: var(--space-4);
@@ -148,7 +145,7 @@
 }
 
 .rp-button.m {
-  --control-visual: var(--button-m);
+  --control-visual: var(--control-m);
   --pad: var(--space-24);
   --chip: calc(var(--icon-default) + var(--space-16));
   --press-radius: var(--radius-brand-lg);

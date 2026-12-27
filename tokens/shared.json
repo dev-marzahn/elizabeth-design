@@ -289,16 +289,21 @@
   },
   "target": {
     "touch": { "$type": "dimension", "$value": {"value": 48, "unit": "px"}, "$description": "Touch target minimum" },
-    "dense": { "$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "Dense control minimum" }
+    "dense": { "$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "Dense target minimum" }
+  },
+  "control": {
+    "xs": { "$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "XS control minimum height" },
+    "s": { "$type": "dimension", "$value": {"value": 40, "unit": "px"}, "$description": "S control minimum height, the default size" },
+    "m": { "$type": "dimension", "$value": {"value": 56, "unit": "px"}, "$description": "M control minimum height" }
   },
   "list-row": {
-    "touch": { "$type": "dimension", "$value": {"value": 72, "unit": "px"}, "$description": "List row minimum height on touch" },
+    "touch": { "$type": "dimension", "$value": {"value": 56, "unit": "px"}, "$description": "List row minimum height on touch" },
     "dense": { "$type": "dimension", "$value": {"value": 56, "unit": "px"}, "$description": "List row minimum height on dense layouts" }
   },
   "list-pane": { "$type": "dimension", "$value": {"value": 330, "unit": "px"}, "$description": "WorkbenchList pane width beside the canvas" },
   "avatar": {
-    "touch": { "$type": "dimension", "$value": {"value": 48, "unit": "px"}, "$description": "Avatar circle size on touch" },
-    "dense": { "$type": "dimension", "$value": {"value": 36, "unit": "px"}, "$description": "Avatar circle size on dense layouts" }
+    "touch": { "$type": "dimension", "$value": {"value": 40, "unit": "px"}, "$description": "Avatar circle size on touch" },
+    "dense": { "$type": "dimension", "$value": {"value": 40, "unit": "px"}, "$description": "Avatar circle size on dense layouts" }
   },
   "image-tile": { "$type": "dimension", "$value": {"value": 56, "unit": "px"}, "$description": "ImageTile size" },
   "switch": {

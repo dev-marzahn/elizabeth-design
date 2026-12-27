@@ -122,7 +122,7 @@ function choose(destination: NavigationDestination) {
 .toggle-slot {
   display: flex;
   flex: none;
-  inline-size: var(--button-s);
+  inline-size: var(--control-s);
   margin-inline: calc(var(--space-8) * -1) 0;
   transition:
     inline-size var(--motion-spatial-default-duration) var(--motion-spatial-default-easing),

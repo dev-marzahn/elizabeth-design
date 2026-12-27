@@ -100,7 +100,7 @@ watch(
 }
 
 .removable .main {
-  padding-inline-end: calc(var(--button-s) + var(--space-12));
+  padding-inline-end: calc(var(--control-s) + var(--space-12));
 }
 
 .main.is-selected {
