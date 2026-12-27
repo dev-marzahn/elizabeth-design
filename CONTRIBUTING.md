@@ -118,21 +118,21 @@ Put a component or helper that more than one section, or the shell, uses in `ref
 | `IconButton.vue` | A button with only an icon: `icon` and `label` (its accessible name and tooltip), `tone`, `size`, `shape`, a `width` of `narrow`, `uniform` or `wide`, `on` for a toggle drawn filled, `disabled`, and a slot that replaces the icon |
 | `BackButton.vue` | A text-tone Button showing a back icon and its `destination`, with "Back to" the destination as its accessible name, or a back IconButton without one |
 | `AddButton.vue` | The full-width row with a dashed edge, a plus icon and its slot as the label, for adding an item to a list: a `size` from `buttons.ts`, `disabled`, and a `press` event |
-| `Avatar.vue` | The avatar circle with an optional `initial`, or a picture in its slot. Its `shape` is `row`, which follows the page's density; `row-touch` or `row-dense`, which keep one density's size; or `tile`, the larger square image tile with rounded corners |
+| `Avatar.vue` | The avatar circle with an optional `initial`, or a picture in its slot. Its `shape` is `row`, the circle in a list row, or `tile`, the larger square image tile with rounded corners |
 | `Choice.vue` | A switch, checkbox or radio with its label: a `kind`, a `value` of `off`, `on` or `mixed`, `label`, `name`, `icons` for the switch, `invalid`, `disabled`, and a `change` event with the new checked state. `flush` drops its own inline padding, for a choice that lines up with the content beside it |
 | `SwitchMark.vue` | The switch's track and thumb, drawn from `on`, with optional `icons`, and with `standalone` its own state layer and focus ring for a row that does not react itself; the thumb grows while its `rp-control` is pressed and greys while it is disabled |
 | `Icon.vue`, `icons.ts` | An icon by `name` at `default`, `small` or `inline` size. Add its paths to `iconPaths`, a variant to `filledPaths` for the `filled` prop and its name to `directionalIcons` if it should mirror in right-to-left layouts. Without a filled variant, `filled` keeps the original paths. |
 | `ProgressArc.vue` | The open ring a busy control shows in place of its icon |
-| `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` that names the group, shown above it, or next to it with the `beside` arrangement (`captionHidden` keeps it for screen readers only, where the options' labels already make the group plain), optional `labels`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
-| `TextInput.vue` | A field box with its input: a `kind` of `single`, `search`, `multiline`, `masked` or `read-only`; its class and style go on the box, every other attribute on the input |
-| `SearchInput.vue`, `search.ts`, `Kbd.vue`, `keys.ts` | The search field with its scope hint ("Search 12 notes"), clear button and keyboard shortcut. `Kbd.vue` shows a shortcut's `keys`; `keys.ts` names modifier keys for screen readers and `aria-keyshortcuts`, and tells whether a key press matches a shortcut |
+| `Segmented.vue` | A segmented control whose `v-model` is one of its `options`: a `caption` that names the group, shown above it, or next to it with the `beside` arrangement (`captionHidden` keeps it for screen readers only, where the options' labels already make the group plain), optional `labels`, a `size` from `sizes.ts`, an `arrangement` of `scroll`, `beside` or `fill`, and `lookOn`, the option that shows the `look` |
+| `TextInput.vue` | A field box with its input: a `kind` of `single`, `search`, `multiline`, `masked` or `read-only`, and a `size` from `sizes.ts`; its class and style go on the box, every other attribute on the input |
+| `SearchInput.vue`, `search.ts`, `Kbd.vue`, `keys.ts` | The search field with its scope hint ("Search 12 notes", or "Search notes" without a `count`), clear button, keyboard shortcut and a `size` from `sizes.ts`. `Kbd.vue` shows a shortcut's `keys`; `keys.ts` names modifier keys for screen readers and `aria-keyshortcuts`, and tells whether a key press matches a shortcut |
 | `OptionMenu.vue`, `OptionRow.vue` | A menu that picks one of its `options`, opening against its `anchor`, below or above as `placementOf` decides: `id`, `anchor`, `align` (`start` or `end`, passed to `placementOf`), `v-model:open` and `v-model:chosen`, and a `settle` event when the menu closes itself, on a pick or Escape, which callers wire to `returnFocus` from `useMenuTrigger`. Closing it through `open`, as the trigger does, fires no `settle`. Arrow keys, Home and End move, Enter or Space picks, and Escape closes. `OptionRow.vue` is one row of it, a `label` with an optional `detail` and a check while selected, also used on its own as a `button` through `tag` |
 | `menuTrigger.ts` | `useMenuTrigger`, for the control that opens an OptionMenu: the menu id, the trigger's `aria-haspopup`, `aria-expanded` and `aria-controls`, a toggle that returns focus to the trigger on close, the arrow keys that open it, and closing when focus leaves the `holder`. It takes whether there is anything to pick, and opens nothing while there isn't |
 | `StatusLabel.vue`, `StatusDot.vue`, `statuses.ts` | A status's dot and word, for its one prop, `status` (a `Status` from `statuses.ts`). `statuses.ts` lists the statuses and the tone each takes; `StatusDot.vue` is the dot alone on its tonal halo, `hollow` for a status with no tone, and reads its colours from an `rp-tone-*` class around it |
 | `Reveal.vue` | Opens and closes its slot from zero height, by `open`; `instant` skips the transition |
-| `buttons.ts` | The button tones, sizes and shapes, `hasContainer` and `carriesChip` for each tone, and `sizeRules`: the label type and icon sizes at each size |
+| `sizes.ts` | `ControlSize`, the sizes `xs`, `s` and `m` that every sized part takes, with `s` as the default, and `controlSizeRules`: the label type and icon size at each |
+| `buttons.ts` | The button tones, sizes and shapes, `hasContainer` and `carriesChip` for each tone, and `sizeRules`: `controlSizeRules` with the icon sizes for a filled button's chip and an icon-only button |
 | `states.ts` | The state names and their `is-` classes: `controlState` and `interactionStates` turn a state into the `look` and `disabled` a part takes, `interactionFlags` and `hasFlag` read its classes, `named` looks up a sample's variant or state, and `comparison` and `grid` build a size for an entry's `sizes`, taking the samples' width last |
-| `press.ts` | `usePressDemo`: presses and releases a control for an entry's Replay |
 | `placement.ts` | `placementOf` chooses above or below the anchor and aligns the menu to the preferred edge (`align`, default `start`) if it fits, or the opposite edge otherwise. If neither alignment fits, the menu can overflow. |
 | `motion.ts` | Spring and token durations read from the page, `motionReduced`, and `jump` and `useShowAgain` to replay or skip a transition |
 | `parts.css` | The global `rp-` classes, loaded once by the page, in the table below |
@@ -140,13 +140,14 @@ Put a component or helper that more than one section, or the shell, uses in `ref
 | Class | Use it for |
 | --- | --- |
 | `rp-control` | Anything that reacts to the pointer or keyboard. It draws the focus ring on `:focus-visible` or `is-focus`, and dims and stops reacting while disabled. Add `on-inverse` for a control on an inverse surface, so the ring stays visible |
-| `rp-reach` | A control drawn smaller than the touch target: its hit area grows to the target |
+| `rp-sized` | A control with a size: it sets `--control-visual` to the height of `s`, or of `xs` or `m` with that class beside it. The control sets its own height from the property |
+| `rp-reach` | A control that can be smaller than its tap area: where its drawn width or height is below `--target`, the tap area reaches past it to that size |
 | `rp-bare` | A button or row that draws no border or background of its own |
 | `rp-button` | The shape of Button and IconButton; use those parts rather than the class |
 | `rp-state-layer` | An empty `span`, first inside an `rp-control`, that lays the content colour over the control on hover, focus and press. Use it for every hover, focus and pressed look. Add `nested` for a layer deeper inside the control, such as a checkbox's halo, that follows the control's state |
 | `rp-edged` | A bordered control whose state layer covers the edge. The default disabled style shows a faint edge without fill. A selected disabled FilterChip hides the edge and uses the state layer as a faint fill. |
 | `rp-self-drawn` | A control that draws its own focus ring and disabled look, such as Choice or a slider's rail: it drops the ring and dimming of `rp-control` |
-| `rp-field-box`, `rp-bare-input` | A field's filled box, with its hover layer, focus edge and invalid colours from `aria-invalid`, and the borderless input inside it |
+| `rp-field-box`, `rp-bare-input` | A field's filled box, with its hover layer, focus edge and invalid colours from `aria-invalid`, and the borderless input inside it. Put `rp-sized` on the box for its height, but not `rp-reach`: the box extends its own tap area |
 | `rp-menu`, `rp-menu-row` | A menu's surface, and one row in it, which shows as selected while `aria-selected` or `aria-checked` is true. OptionMenu and OptionRow draw both |
 | `rp-tone-*` | The colours of a status tone: `success`, `warning`, `info`, `paused`, `danger` and `pending` set `--tone-soft` and `--tone-text`, `neutral` only `--tone-text`. StatusDot, StatusLabel, the status section's running line, tags, notes and progress bars read them |
 | `rp-scroll-x` | Content that scrolls sideways by design, such as a CodeBlock's line |
@@ -171,15 +172,19 @@ An entry (`Entry` in `reference/src/entry.ts`) is what the frame needs to show o
 | `sizes` | One comparison grid per size: a `title`, its `variants` (rows), `states` (columns) and the samples' `width`. For the rest, hover, focus, pressed and disabled states, use `pressableStates` from `reference/parts/states.ts`. Set `width` to `"fixed"` to centre each sample at its own size or `"own"` to stretch it to fill its column subject to a minimum width |
 | `live` | Optional: a working copy, with a `prompt` (its heading), an `instruction`, the `component` and `replayable` (`true` or `false`). With `replayable: true` the frame shows a Replay button, and the component must expose `replay()` (`defineExpose({ replay })`); without it, pressing Replay throws an error naming the entry. The optional `containsPanel: true` drops the frame's own panel for a component that draws one |
 
-Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A grid with one state skips the two-to-a-row step, so each variant's sample gets the full width. A sample stops fitting when it reaches past its cell or the grid's edge, when the component it draws reaches past the sample, or when it cuts off content: an element inside it whose horizontal overflow is not `visible`, such as an ellipsised name, holds content wider than itself. An element with `rp-scroll-x` or `rp-visually-hidden` (in the class table above), and everything inside it, never counts as cut off. A scroller without `rp-scroll-x` counts as cutting off its content.
+Grid cells are inert and switch off transitions and animations, so a sample never takes focus or clicks and holds its state still. In either layout a grid shows the full table while its samples fit, then each variant's states two to a row, then one to a row. A grid with one state skips the two-to-a-row step, so each variant's sample gets the full width. A sample stops fitting when it reaches past its cell or the grid's edge, when the component it draws reaches past the sample, or when it cuts off content: an element inside it whose horizontal overflow is not `visible`, such as an ellipsised name, holds content wider than itself. An element with `rp-scroll-x` or `rp-visually-hidden` (in the class table above), and everything inside it, never counts as cut off. A scroller without `rp-scroll-x` counts as cutting off its content. The grid picks its layout again when its size or content changes and when a web font finishes loading.
+
+In a sample that is a line of several parts, set `flex-wrap: var(--line-wrap)` on the line. The parts then stay on one line in the full table and wrap where they need to in the other layouts, so the row label stands beside the parts only while they fit on one line.
 
 ### Values on the page
 
 Write every colour, size and motion as a token's custom property, named from its path in kebab case: `var(--space-16)`, `var(--accent)`, `var(--type-label-large-touch-size)`. On top of the tokens the page has:
 
 - a duration and an easing for each spring: `var(--motion-spatial-fast-duration)` and `var(--motion-spatial-fast-easing)`, for `spatial` or `effects` and `fast`, `default` or `slow`;
-- one alias for each token with a `dense` and a `touch` form, without that segment, which follows the page's density: `var(--target)`, `var(--type-label-large-size)`;
+- one alias for each token with a `dense` and a `touch` form, without that segment, which follows the page's density: `var(--target)`, `var(--type-label-large-size)`. The control heights have no alias, since `var(--control-s)` is the same at both densities. A frozen sample can keep one density with `data-density` on an element around it. Never set it in a live example, whose tap areas must follow the page;
 - a class per type role that sets its family, weight, size, line height and tracking: `type-label-large`, `type-body-medium`.
+
+The page removes the browser's block padding from every `button`, so a picker drawn as a button is as high as the field beside it. Set the block padding a button needs in its own class.
 
 A custom property the page declares itself, such as `--inset: var(--space-8)`, can be used anywhere on the page. In a section, query features such as `prefers-reduced-motion` rather than adding width breakpoints. Use the shell’s layout and density instead. The [token guard](#the-token-guard) checks specific literals, not every breakpoint.
 
@@ -268,7 +273,25 @@ Run `bun run reference`, open the address it prints and run this in the browser 
 await (await import("/src/layout.test.js")).checkLayout()
 ```
 
-The check opens every entry at 840, 1280 and 1920 px wide, and the progress bar, dialog and choice entries at 390 px too. It looks for horizontal page scroll each time. For disabled outlined buttons and icon buttons it checks the transparent border and the colour, opacity, width and radius of the visible edge. At 840, 860, 920, 1280 and 1920 px, it selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. The page scroll check does not run at 860 and 920 px. It tests sliders in both left-to-right and right-to-left layouts. Each sample must fit the width of its cell, with only the grid gap between the slider's header and rail. The Pressed samples for “Set” and “Out of range” must each show a value bubble. Every pressed value bubble must stay between its sample's left and right edges.
+The check opens every entry at 840, 1280 and 1920 px wide, and the control sizes, field, progress bar, dialog and choice entries at 360 and 390 px too. Each time it looks for horizontal page scroll and for a Segmented tab narrower than its tap area. For disabled outlined buttons and icon buttons it checks the transparent border and the colour, opacity, width and radius of the visible edge. At 840, 860, 920, 1280 and 1920 px, it selects a workbench item and checks that its name fits on one line and you can scroll to the end of its details. The page scroll and tab checks do not run at 860 and 920 px. It tests sliders in both left-to-right and right-to-left layouts. Each sample must fit the width of its cell, with only the grid gap between the slider's header and rail. The Pressed samples for “Set” and “Out of range” must each show a value bubble. Every pressed value bubble must stay between its sample's left and right edges.
+
+In each grid of the control sizes entry, at normal type size, every control must be as high as the grid's height token, `--control-s`, `--control-xs` or `--control-m`. A press just inside each corner of a field's tap area must land on that field. From 1280 px, the parts must stand on one line. The label “All controls” must stand beside them from 1280 px too, except in M on touch, where it must from 1920 px. The check looks for the label again after it has enlarged the type and set it back.
+
+At 100%, 130% and 200% type, the check also measures:
+
+- **Control sizes:** no text in a field, picker or search may be cut off, apart from the texts listed in `widerThanLine`. Pickers must be as high as the field beside them, and in M the tabs too.
+- **Fields with their label inside:** the label and value must stand centred in the box as one block, and so must the label alone in an empty field. Neither may reach out of the box. Pickers must be as high as the single-line field.
+
+`controlsPerSize` in [layout.test.js](reference/src/layout.test.js) lists what the check expects of each grid in the control sizes entry, under the grid's title. Update it when you change the grid:
+
+| Key | Holds |
+| --- | --- |
+| `token`, `count` | The height token and the number of controls |
+| `labelBesideFrom` | The width from which the label must stand beside the parts, for each density |
+| `enlargedLikeField` | The parts that must be as high as the field at every type size, with their selectors |
+| `widerThanLine` | Each text that needs more than the full line and may be cut off, with its width and type size. Its box must still take the full line |
+
+At 1200 px the check opens the control sizes entry with the web fonts scaled to 50% and then to 300%, and sets them back to full size, as if the real font had arrived late. Each label must end up where it stands when the font is there from the start. If a scaled font moves no label, the check fails, because it would miss a late font.
 
 In the progress bar samples, in both directions, the fill must touch the start edge and the track the end edge. Each sample must also have the shape of its value:
 
@@ -290,7 +313,7 @@ In the “Scrolled content” and “Scrolled choices” grids, each sample's co
 
 Each fade must lie on its edge of the scrolled content, as wide as that content and `space.24` high. Part way, at least one line of text must have its middle under each fade.
 
-The check also opens the live Long dialog, Long bottom sheet and ModelPicker at each of the four widths, in a window 800 px high and in one 320 px high:
+The check also opens the live Long dialog, Long bottom sheet and ModelPicker at 360, 390, 840, 1280 and 1920 px wide, in a window 800 px high and in one 320 px high:
 
 - Each must open scrolled to the top.
 - Each control in the scrolled content, focused in order and then in reverse, must be clear of the fades with its focus ring. A control taller than the space between the fades must show its start.
