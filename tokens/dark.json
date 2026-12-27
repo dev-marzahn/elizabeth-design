@@ -62,7 +62,7 @@
   "border-strong": {
     "$type": "color",
     "$value": { "colorSpace": "srgb", "components": [0.2078, 0.1961, 0.1882], "hex": "#353230" },
-    "$description": "Fields, secondary actions",
+    "$description": "Edge of secondary actions, and of a field only on bg-alt",
     "$extensions": { "elizabeth-design": {"neutral": true} }
   },
   "border": {
