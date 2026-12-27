@@ -178,6 +178,8 @@ Grid cells are inert and switch off transitions and animations, so a sample neve
 
 In a sample that is a line of several parts, set `flex-wrap: var(--line-wrap)` on the line. The parts then stay on one line in the full table and wrap where they need to in the other layouts, so the row label stands beside the parts only while they fit on one line.
 
+Set `flex-wrap: var(--last-layout-wrap, wrap)` instead when the parts may wrap only once the grid has no other layout left, such as the status and time in a list row. They then stay on one line in the full table and with two states to a row, so the grid takes fewer columns before they move. With one state to a row they wrap where they need to. The fallback `wrap` applies in a live example, where neither property is set.
+
 ### Values on the page
 
 Write every colour, size and motion as a token's custom property, named from its path in kebab case: `var(--space-16)`, `var(--accent)`, `var(--type-label-large-touch-size)`. On top of the tokens the page has:
@@ -290,7 +292,7 @@ The check opens every entry at 360, 390, 840, 1280 and 1920 px wide. At each wid
 
 Two lists in [layout.test.js](reference/src/layout.test.js) decide which text may be cut off:
 
-- `textThatMayBeCut` holds the selectors of the name and excerpt in a list row, and of the letter in an avatar, which has its own check. Add a text only when [the catalogue](docs/catalogue.md#text-that-doesnt-fit) lets it end in an ellipsis.
+- `textThatMayBeCut` holds the selectors of the name and excerpt in a list row, and of the letter in an avatar. The name and the letter have their own checks. Add a text only when [the catalogue](docs/catalogue.md#text-that-doesnt-fit) lets it end in an ellipsis.
 - `roomForFields` holds the selectors of the containers that limit a field's width. The check compares a field with the closest one around it. When you put a field in a narrower container that isn't listed, add that container, or the check reports a cut text although the field fills its room.
 
 The check finds a live overlay by the `aria-haspopup="dialog"` on the button that opens it, so set that on every such button. Build the overlay with `OverlayBody.vue` from `reference/sections/lists-overlays/parts/`: the check measures its scroll area and stops with an error when there is none.
@@ -316,6 +318,22 @@ The check of the live fields stops with an error when the live example has more 
 | `enlargedLikeField` | The parts that must be as high as the field at every type size, with their selectors |
 
 At 1200 px the check opens the control sizes entry with the web fonts scaled to 50% and then to 300%, and sets them back to full size, as if the real font had arrived late. Each label must end up where it stands when the font is there from the start. If a scaled font moves no label, the check fails, because it would miss a late font.
+
+At 360, 390, 840, 1280 and 1920 px and at 100%, 130% and 200% type, the check measures every list row in the “Lists” and “List and detail” entries, in the frozen samples and the live examples. It holds them to [the catalogue's rule for a row that runs out of room](docs/catalogue.md#listgroup-listrow-listaddrow):
+
+- The name must be whole. The catalogue lets a longer name end in an ellipsis, but the names on the reference page are short enough to fit.
+- The picture and the action must be centred on the name and excerpt.
+- While the status and time stand beside the name, the name must have at least the least room.
+- The status and time must stay beside the name while that leaves it its whole length and the least room. At 100% type they must never move.
+- When they move, they must move together, and their line must start where the name does.
+
+At the same widths and type sizes, the check goes through the live example of the “Navigation” entry. It opens Home, Library and People with the rail expanded, with the rail collapsed and with the navigation bar. In all three, no word may break inside itself. With the rail, expanded or collapsed, the check also measures the menu button and the rail:
+
+- The menu button must show wherever the expanded rail fits: at every width at 100% and 130% type, and from 840 px at 200%.
+- While the menu button shows, the rail must be as the check last set it, and the button's `aria-expanded` must say the same.
+- While the menu button is hidden, the rail must be collapsed.
+
+`checkNavigationExample` in [layout.test.js](reference/src/layout.test.js) names the three destinations, and `expandedRailMustFit` holds the widths and type sizes at which the button must show. Update them when you change the destinations or their text.
 
 In the progress bar samples, in both directions, the fill must touch the start edge and the track the end edge. Each sample must also have the shape of its value:
 

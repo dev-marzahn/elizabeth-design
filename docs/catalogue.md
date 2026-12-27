@@ -19,7 +19,7 @@ Apply these rules to every interactive variant, including actions inside a stati
 Keep text whole at normal and enlarged type. Only these may end in an ellipsis:
 
 - The value or placeholder of a one-line Field or SearchInput, once the field is as wide as its container allows, because an input can’t wrap. The label and the hint or error below the field stay whole.
-- The name and the excerpt of a [list row](#listgroup-listrow-listaddrow), one line each, so rows stay equally high.
+- The name and the excerpt of a [list row](#listgroup-listrow-listaddrow), one line each. The entry says when each is cut and when the status and time move to make room for the name.
 
 Every other text wraps, or its part widens or grows in height. The value or message of a Select wraps, and the Select grows with it. Text in a part that scrolls sideways, such as a CodeBlock, may stay on one line.
 
@@ -228,7 +228,7 @@ Make circular row pictures and ProviderLogo 40 on every screen: `avatar.touch` a
 
 ### Skeleton, ListSkeleton, EmptyState
 
-Wait `motion.skeleton-delay` before showing static placeholders matching the content footprint. In ListSkeleton give each row the height, padding and picture size of the [list row](#listgroup-listrow-listaddrow) it stands for. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Inside a list, sheet or pane, show the line `Nothing matches “query”.` in place of the rows instead. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry carrying the retry icon; a Note offers the text Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
+Wait `motion.skeleton-delay` before showing static placeholders matching the content footprint. In ListSkeleton give each row the height, padding and picture size of the [list row](#listgroup-listrow-listaddrow) it stands for, and a placeholder for each part that every row of its list has. Move the status and time placeholders below the text, as in the row, when they would leave the name less than the least room. Fade placeholders in and out with `effects.fast` without moving content on first load. Only a list row with a part that not every row has, or with a name longer than its room, may grow when the content arrives. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Inside a list, sheet or pane, show the line `Nothing matches “query”.` in place of the rows instead. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry carrying the retry icon; a Note offers the text Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
 
 ### CopyButton, CodeBlock
 
@@ -239,6 +239,21 @@ Place Copy after a mono value as an XS text IconButton, keeping its full tap are
 ### ListGroup, ListRow, ListAddRow
 
 Label groups, allow a danger tone and omit empty groups. Make each row at least 56 high on every screen, with `space.6` above and below its text: `list-row.touch` and `list-row.dense` have the same value. Include a leading [picture](#avatar-imagetile-providerlogo) of 40 and a name, an optional excerpt and StatusLabel, then a time or one independent text IconButton with a label and tooltip. For selection use `accent-soft`, an `accent-text` name, a `hairline` inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. ListAddRow is an M AddButton after the last group. Fade it out during search with `effects.default` and back in when the search clears.
+
+When a row runs out of room, keep every part. They give way in this order:
+
+| Order | Part | What it does | When |
+| --- | --- | --- | --- |
+| 1 | Excerpt | Ends in an ellipsis | As soon as it is longer than its room |
+| 2 | Status and time | Move together to one line below the excerpt, or below the name in a row without an excerpt. The line begins at the name’s start edge, with the status first and `space.12` between the two. If they don’t fit on that line, the time wraps below the status | When, beside the name, they would leave it less room than its whole length or than the least room |
+| 3 | Name | Ends in an ellipsis | When it is longer than its room with the status and time moved |
+
+- **Room** is the width between the picture and whatever stands after the name, without the `space.12` gaps. The length of the excerpt never moves the status or time.
+- **The least room** is 4.5 times the type size of `type.titleMedium` as shown: 72 at normal touch type, 144 at twice the size. It holds for shorter names too, whatever the window’s width or the language.
+- **An action**, such as Remove, never moves. It stands at the row’s end in place of the time, and its width counts as taken. A status beside it moves by the same rule.
+- **Height:** a row gets higher when its status and time move, by the one or two lines they take, less any room the minimum of 56 still had. Each row decides by its own room, so it can be higher than its neighbours.
+- **Picture and action** stay centred on the name and excerpt, or on the name alone in a row without an excerpt. Start the moved line below the picture and action too. The selected row’s tint, ring and start mark cover the whole row.
+- **Reading order** is name, excerpt, status, time, then the action, wherever the parts stand. Move the status and time without animation, and put them back beside the name once there is room.
 
 ### WorkbenchList, WorkbenchDetail
 
