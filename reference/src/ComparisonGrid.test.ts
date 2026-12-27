@@ -49,18 +49,42 @@ test("a grid whose samples are wider than any column falls back to one column an
   expect(grid.findAll(".drawn")).toHaveLength(6);
 });
 
-test("a grid settles again when a web font arrives and changes how wide its samples are", async () => {
-  let sampleWidth = 100;
+function fontOnItsWay(widths: { before: number; after: number }) {
+  let sampleWidth = widths.before;
   boxesWide((element) => (element.matches(".sample > *") ? sampleWidth : 100));
-  const grid = mount(ComparisonGrid, { props: { size, sample: Sample } });
-  const tableShownAt = async (width: number) => {
-    sampleWidth = width;
-    document.fonts.dispatchEvent(new Event("loadingdone"));
-    await flushPromises();
-    return grid.find("table").exists();
+  const { promise, resolve } = Promise.withResolvers<FontFaceSet>();
+  return {
+    startLoading() {
+      vi.spyOn(document.fonts, "ready", "get").mockReturnValue(promise);
+      document.fonts.dispatchEvent(new Event("loading"));
+    },
+    async arrive() {
+      sampleWidth = widths.after;
+      resolve(document.fonts);
+      await flushPromises();
+    },
   };
-  expect(await tableShownAt(300)).toBe(false);
-  expect(await tableShownAt(100)).toBe(true);
+}
+
+test("a grid settles again once a font that starts loading later has arrived", async () => {
+  const font = fontOnItsWay({ before: 100, after: 300 });
+  const grid = mount(ComparisonGrid, { props: { size, sample: Sample } });
+  await flushPromises();
+  font.startLoading();
+  await flushPromises();
+  expect(grid.find("table").exists()).toBe(true);
+  await font.arrive();
+  expect(grid.find("table").exists()).toBe(false);
+});
+
+test("a grid mounted while a font is loading starts again from the table once the font has arrived", async () => {
+  const font = fontOnItsWay({ before: 300, after: 100 });
+  font.startLoading();
+  const grid = mount(ComparisonGrid, { props: { size, sample: Sample } });
+  await flushPromises();
+  expect(grid.find("table").exists()).toBe(false);
+  await font.arrive();
+  expect(grid.find("table").exists()).toBe(true);
 });
 
 test("a nested indicator drawn past the start of its sample forces a wider layout", async () => {

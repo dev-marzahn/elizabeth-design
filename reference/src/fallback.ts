@@ -72,6 +72,9 @@ export function useFallbackLayout<Mode extends string>(
     void settleFrom(earlierModeMayFit ? 0 : index.value);
   }
 
+  const { fonts } = document;
+  const settleOnceFontsArrive = () => fonts.ready.then(settleAgain);
+
   let frame = 0;
   const observer = new ResizeObserver(() => {
     cancelAnimationFrame(frame);
@@ -79,12 +82,13 @@ export function useFallbackLayout<Mode extends string>(
   });
   onMounted(() => {
     if (box.value) observer.observe(box.value);
-    document.fonts.addEventListener("loadingdone", settleAgain);
+    fonts.addEventListener("loading", settleOnceFontsArrive);
     void settleAgain();
+    void settleOnceFontsArrive();
   });
   onBeforeUnmount(() => {
     observer.disconnect();
-    document.fonts.removeEventListener("loadingdone", settleAgain);
+    fonts.removeEventListener("loading", settleOnceFontsArrive);
     cancelAnimationFrame(frame);
   });
   watch(contentChanges, settleAgain, { flush: "post" });
