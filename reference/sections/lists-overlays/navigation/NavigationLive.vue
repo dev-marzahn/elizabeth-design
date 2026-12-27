@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import IconButton from "../../../parts/IconButton.vue";
 import Segmented from "../../../parts/Segmented.vue";
 import { movesAhead, sharedAxis } from "../parts/sharedAxis.ts";
@@ -11,7 +11,24 @@ const navigations = ["rail", "bar"] as const;
 type Navigation = (typeof navigations)[number];
 const navigationLabels: Readonly<Record<Navigation, string>> = { rail: "Rail", bar: "Bar" };
 const navigation = ref<Navigation>("rail");
-const railExpanded = ref(true);
+const onRail = computed(() => navigation.value === "rail");
+const railChosenExpanded = ref(true);
+const expandedRailFits = ref(true);
+const railExpanded = computed(() => railChosenExpanded.value && expandedRailFits.value);
+const canToggleRail = computed(() => onRail.value && expandedRailFits.value);
+const example = ref<HTMLElement | null>(null);
+const narrowestExpanded = ref<HTMLElement | null>(null);
+
+function measureExpandedRail(): void {
+  if (!example.value || !narrowestExpanded.value) return;
+  expandedRailFits.value = narrowestExpanded.value.getBoundingClientRect().width <= example.value.getBoundingClientRect().width;
+}
+
+const expandedRailRoom = new ResizeObserver(measureExpandedRail);
+onMounted(() => {
+  for (const box of [example.value, narrowestExpanded.value]) if (box) expandedRailRoom.observe(box);
+});
+onBeforeUnmount(() => expandedRailRoom.disconnect());
 const railItems = ref<HTMLElement | null>(null);
 const railInlineSize = ref<string>();
 const railItemsSize = new ResizeObserver(([items]) => {
@@ -30,7 +47,6 @@ const contents: Readonly<Record<NavigationDestination["key"], { heading: string;
   people: { heading: "3 people", line: "Each of them can edit the library." },
 };
 const content = computed(() => contents[current.value.key]);
-const onRail = computed(() => navigation.value === "rail");
 const destinationKeys = destinations.map((destination) => destination.key);
 const movingAhead = ref(true);
 const axis = computed(() => sharedAxis(onRail.value ? "vertical" : "horizontal", movingAhead.value));
@@ -42,17 +58,33 @@ function choose(destination: NavigationDestination) {
 </script>
 
 <template>
-  <div class="live-navigation">
+  <div ref="example" class="live-navigation">
+    <div ref="narrowestExpanded" class="narrowest-expanded" aria-hidden="true" inert>
+      <TopBar v-for="destination in destinations" :key="destination.key" :title="destination.label">
+        <template #leading><div class="toggle-slot" /></template>
+      </TopBar>
+      <div class="body">
+        <div class="rail-items">
+          <Destination v-for="destination in destinations" :key="destination.key" :icon="destination.icon" :label="destination.label" kind="rail" />
+        </div>
+        <div class="canvas">
+          <div v-for="{ heading, line } in contents" :key="heading">
+            <p class="heading type-title-medium">{{ heading }}</p>
+            <p class="line type-body-medium">{{ line }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
     <Segmented v-model="navigation" caption="Navigation" :options="navigations" :labels="navigationLabels" />
     <div class="frame" :class="{ narrow: !onRail }">
       <TopBar :title="current.label">
         <template #leading>
-          <div class="toggle-slot" :class="{ hidden: !onRail }" :inert="!onRail">
+          <div class="toggle-slot" :class="{ hidden: !canToggleRail }" :inert="!canToggleRail">
             <IconButton
               icon="menu"
               :label="railExpanded ? 'Collapse rail' : 'Expand rail'"
               :aria-expanded="railExpanded"
-              @click="railExpanded = !railExpanded"
+              @click="railChosenExpanded = !railChosenExpanded"
             />
           </div>
         </template>
@@ -110,6 +142,23 @@ function choose(destination: NavigationDestination) {
   inline-size: var(--lo-stage-navigation-inline);
   min-inline-size: 0;
   max-inline-size: 100%;
+}
+
+.narrowest-expanded {
+  position: fixed;
+  visibility: hidden;
+  inline-size: min-content;
+  border: var(--hairline) solid;
+}
+
+.narrowest-expanded,
+.narrowest-expanded :deep(.titles) {
+  overflow-wrap: normal;
+}
+
+.narrowest-expanded .rail-items {
+  flex: none;
+  margin-inline-end: var(--hairline);
 }
 
 .frame {

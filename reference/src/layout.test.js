@@ -1,11 +1,5 @@
-const nextFrame = () => new Promise(requestAnimationFrame);
-
-async function layoutSettled(page) {
-  await nextFrame();
-  await page.fonts.ready;
-  await nextFrame();
-  await nextFrame();
-}
+import { checkListRows, checkLists } from "./layoutLists.js";
+import { atEachTypeSize, contentWidth, finishTransitions, heightOf, layoutSettled, nextFrame, same, textLines } from "./layoutMeasures.js";
 
 async function show(frame, hash) {
   const page = frame.contentWindow;
@@ -123,11 +117,6 @@ function checkWholeTexts(root, name, failures) {
     const cut = textLines(element).find((line) => boxThatCuts(line, element));
     if (cut) failures.push(`${name}: "${texts.currentNode.textContent.trim()}" is cut by .${boxThatCuts(cut, element).classList[0]}`);
   }
-}
-
-function contentWidth(element) {
-  const { paddingLeft, paddingRight } = getComputedStyle(element);
-  return element.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
 }
 
 function inputTextWidth(input) {
@@ -263,8 +252,6 @@ function checkTabWidths(page, width, hash, failures) {
   }
 }
 
-const same = (length, other) => Math.abs(length - other) <= 0.5;
-
 const trackAlone = {
   rule: "the track runs the full width without a fill",
   holds: ({ bar, fill, track }) => fill.width === 0 && same(track.width, bar.width),
@@ -339,17 +326,6 @@ const scrolledDialogs = {
   "Standing panel": fadesWithoutFooter,
 };
 const scrolledChoices = { ModelPicker: fadesAboveFooter };
-
-function textLines(element) {
-  const texts = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-  const lines = [];
-  while (texts.nextNode()) {
-    const range = element.ownerDocument.createRange();
-    range.selectNodeContents(texts.currentNode);
-    lines.push(...range.getClientRects());
-  }
-  return lines;
-}
 
 const lineCount = (element) => new Set(textLines(element).map(({ top }) => Math.round(top))).size;
 
@@ -540,24 +516,6 @@ const controlsPerSize = {
     enlargedLikeField: { picker: ".trigger", tabs: ".segmented .track" },
   },
 };
-
-function finishTransitions(page) {
-  for (const motion of page.getAnimations()) if (motion instanceof page.defaultView.CSSTransition) motion.finish();
-}
-
-async function atEachTypeSize(page, check) {
-  const root = page.documentElement;
-  for (const typeSize of ["100%", "130%", "200%"]) {
-    root.style.fontSize = typeSize;
-    await layoutSettled(page);
-    finishTransitions(page);
-    check(typeSize);
-  }
-  root.style.fontSize = "";
-  await layoutSettled(page);
-}
-
-const heightOf = (element) => element.getBoundingClientRect().height;
 
 function checkSameHeight(elements, height, name, failures) {
   const heights = elements.map(heightOf);
@@ -762,7 +720,72 @@ async function checkFields(page, width, failures) {
   await checkLiveFields(page, width, failures);
 }
 
+function brokenWords(root) {
+  const page = root.ownerDocument;
+  const texts = page.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const broken = [];
+  while (texts.nextNode()) {
+    const text = texts.currentNode;
+    if (!isShown(text.parentElement)) continue;
+    for (const { 0: word, index } of text.data.matchAll(/\S+/g)) {
+      const range = page.createRange();
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      if (new Set(Array.from(range.getClientRects(), ({ top }) => Math.round(top))).size > 1) broken.push(word);
+    }
+  }
+  return broken;
+}
+
+const railButtonStates = { expanded: "true", collapsed: "false" };
+
+const expandedRailMustFit = (width, typeSize) => width >= 840 || typeSize !== "200%";
+
+function checkRail(example, choice, mustFit, name, failures) {
+  const button = example.querySelector("[aria-expanded]");
+  const rail = [...example.querySelectorAll(".destination.rail")].some(isShown) ? "expanded" : "collapsed";
+  if (!isShown(button)) {
+    if (mustFit) failures.push(`${name}: the menu button is missing although the expanded rail fits`);
+    if (rail === "expanded") failures.push(`${name}: the rail is expanded without its menu button`);
+    return;
+  }
+  if (rail !== choice) failures.push(`${name}: the rail is ${rail} beside its menu button`);
+  if (button.ariaExpanded !== railButtonStates[choice]) failures.push(`${name}: the menu button does not say that the rail is ${choice}`);
+}
+
+async function checkNavigationExample(page, width, failures) {
+  const example = page.querySelector(".live-navigation");
+  const press = async (control) => {
+    control.click();
+    await layoutSettled(page);
+    finishTransitions(page);
+    await layoutSettled(page);
+  };
+  const checkDestinations = async (navigation, checkMore) => {
+    for (const label of ["Home", "Library", "People"]) {
+      const destination = [...example.querySelectorAll("nav .destination")].find((link) => link.textContent.trim() === label);
+      await press(destination);
+      await atEachTypeSize(page, (typeSize) => {
+        const name = `${width} live navigation, ${navigation}, ${label} at ${typeSize} type`;
+        for (const word of brokenWords(example)) failures.push(`${name}: "${word}" breaks inside itself`);
+        checkMore?.(typeSize, name);
+      });
+    }
+  };
+  const [rail, bar] = example.querySelectorAll("[role='radio']");
+  for (const choice of Object.keys(railButtonStates)) {
+    await checkDestinations(`${choice} rail`, (typeSize, name) => checkRail(example, choice, expandedRailMustFit(width, typeSize), name, failures));
+    await press(example.querySelector("[aria-expanded]"));
+  }
+  await press(bar);
+  await checkDestinations("bar");
+  await press(rail);
+}
+
 const checksAtEveryWidth = {
+  "#list-group": checkLists,
+  "#workbench-list": checkListRows,
+  "#top-bar": checkNavigationExample,
   "#control-sizes": checkControlSizes,
   "#field-input-select": checkFields,
   "#progress-bar": checkProgressBars,

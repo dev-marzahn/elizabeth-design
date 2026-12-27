@@ -45,9 +45,9 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
 .title {
   grid-area: 1 / 1;
   margin: 0;
+  margin-inline-end: var(--space-8);
 }
 
-.title,
 .current {
   max-inline-size: calc(100% - var(--space-8));
 }
