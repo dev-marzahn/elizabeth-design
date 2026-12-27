@@ -541,12 +541,16 @@ const controlsPerSize = {
   },
 };
 
+function finishTransitions(page) {
+  for (const motion of page.getAnimations()) if (motion instanceof page.defaultView.CSSTransition) motion.finish();
+}
+
 async function atEachTypeSize(page, check) {
   const root = page.documentElement;
   for (const typeSize of ["100%", "130%", "200%"]) {
     root.style.fontSize = typeSize;
     await layoutSettled(page);
-    for (const motion of page.getAnimations()) if (motion instanceof page.defaultView.CSSTransition) motion.finish();
+    finishTransitions(page);
     check(typeSize);
   }
   root.style.fontSize = "";
@@ -708,9 +712,59 @@ async function checkFieldLabels(page, width, failures) {
   });
 }
 
+const nameInput = (card) => card.querySelector("input.rp-bare-input");
+const supportText = (card) => card.querySelector(".support").textContent;
+
+async function enterName(card, value, expectedMessage) {
+  const input = nameInput(card);
+  const page = input.ownerDocument;
+  input.value = value;
+  input.dispatchEvent(new page.defaultView.Event("input", { bubbles: true }));
+  await layoutSettled(page);
+  finishTransitions(page);
+  await layoutSettled(page);
+  const message = supportText(card);
+  if (message !== expectedMessage) throw new Error(`Live fields: "${value}" as Name shows "${message}", expected "${expectedMessage}"`);
+}
+
+const liveFieldLooks = { "under the pointer": "is-hover", "in focus": "is-focus" };
+
+async function checkLiveFields(page, width, failures) {
+  const card = page.querySelector(".try");
+  const fields = [...card.querySelectorAll(".rp-field-box")];
+  if (fields.length !== 2) throw new Error(`Live fields: expected Name and Region, found ${fields.length} fields`);
+  const nameAtRest = nameInput(card).value;
+  const hintAtRest = supportText(card);
+  const widthAtRest = {};
+  const checkState = (state) =>
+    atEachTypeSize(page, (typeSize) => {
+      const name = `${width} Live fields ${state} at ${typeSize} type`;
+      const widths = fields.map((field) => field.getBoundingClientRect().width);
+      const expected = (widthAtRest[typeSize] ??= widths[0]);
+      if (!widths.every((fieldWidth) => same(fieldWidth, expected))) failures.push(`${name}: ${widths.join(" and ")} wide, expected ${expected}`);
+      checkLiveExampleWidth(page, name, failures);
+      checkWholeTexts(card, name, failures);
+    });
+
+  await checkState("at rest");
+  for (const [state, look] of Object.entries(liveFieldLooks)) {
+    for (const field of fields) field.classList.add(look);
+    await checkState(state);
+    for (const field of fields) field.classList.remove(look);
+  }
+  await enterName(card, "", "Enter a name");
+  await checkState("with Name in error");
+  await enterName(card, nameAtRest, hintAtRest);
+}
+
+async function checkFields(page, width, failures) {
+  await checkFieldLabels(page, width, failures);
+  await checkLiveFields(page, width, failures);
+}
+
 const checksAtEveryWidth = {
   "#control-sizes": checkControlSizes,
-  "#field-input-select": checkFieldLabels,
+  "#field-input-select": checkFields,
   "#progress-bar": checkProgressBars,
   "#dialog": checkOverlays("Scrolled content", scrolledDialogs, ["Long dialog", "Long bottom sheet"]),
   "#choice-sheet": checkOverlays("Scrolled choices", scrolledChoices, ["Model"]),

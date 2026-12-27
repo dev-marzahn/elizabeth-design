@@ -1,5 +1,6 @@
 :root {
   --ai-stage-add-inline: calc(var(--space-32) * 11);
+  --ai-stage-fields-inline: calc(var(--type-body-large-size) * 11.5 + var(--space-8) + var(--icon-default) + 2 * var(--space-16));
   --ai-stage-search-inline: calc(var(--space-32) * 12);
   --ai-stage-slider-inline: calc(var(--space-32) * 10);
 }

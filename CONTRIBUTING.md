@@ -299,10 +299,13 @@ At the same five widths, at normal type size, the check also looks for a Segment
 
 In each grid of the control sizes entry, at normal type size, every control must be as high as the grid's height token, `--control-s`, `--control-xs` or `--control-m`. A press just inside each corner of a field's tap area must land on that field. From 1280 px, the parts must stand on one line. The label “All controls” must stand beside them from 1280 px too, except in M on touch, where it must from 1920 px. The check looks for the label again after it has enlarged the type and set it back.
 
-Two entries have more checks at 100%, 130% and 200% type:
+At 360, 390, 840, 1280 and 1920 px, the control sizes entry and the “Field, Input, Select” entry have more checks at 100%, 130% and 200% type:
 
 - **Control sizes:** pickers must be as high as the field beside them, and in M the tabs too.
 - **Fields with their label inside:** the label and value must stand centred in the box as one block, and so must the label alone in an empty field. Neither may reach out of the box. A picker must be as high as the single-line field while its value is on one line, and one line higher for each further line.
+- **Live Name and Region fields:** the check measures both at rest, with the hover look, with the focus look, and after it has cleared Name to put it in error. In every state both must be as wide as Name is at rest at the same page width and type size. They must stay within the room their card gives them, and no label, picker value, hint or error message may be cut off.
+
+The check of the live fields stops with an error when the live example has more or fewer than two fields, or when clearing Name doesn't show “Enter a name”. When you change that message in [FieldLive.vue](reference/sections/actions-inputs/field/FieldLive.vue), change it in `checkLiveFields` in [layout.test.js](reference/src/layout.test.js) too.
 
 `controlsPerSize` in [layout.test.js](reference/src/layout.test.js) lists what the check expects of each grid in the control sizes entry, under the grid's title. Update it when you change the grid:
 
