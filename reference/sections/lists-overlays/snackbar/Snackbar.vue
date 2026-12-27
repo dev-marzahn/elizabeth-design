@@ -61,7 +61,7 @@ onBeforeUnmount(stopTimer);
 .snackbar {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-8);
   padding-block: var(--space-4);
   padding-inline: var(--space-16) var(--space-4);
   border-radius: var(--radius-brand);

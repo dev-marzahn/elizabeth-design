@@ -48,7 +48,7 @@ function choose(destination: NavigationDestination) {
       </TopBar>
       <div class="body">
         <Transition name="lo-rail">
-          <nav v-if="onRail" class="rail-nav" :class="{ collapsed: !railExpanded }" data-density="dense" aria-label="Rail">
+          <nav v-if="onRail" class="rail-nav" :class="{ collapsed: !railExpanded }" aria-label="Rail">
             <Transition name="lo-rail-items">
               <div :key="String(railExpanded)" class="rail-items">
                 <Destination
@@ -74,7 +74,7 @@ function choose(destination: NavigationDestination) {
         </div>
       </div>
       <Transition name="lo-bar">
-        <nav v-if="!onRail" class="bar-nav" data-density="touch" aria-label="Navigation bar">
+        <nav v-if="!onRail" class="bar-nav" aria-label="Navigation bar">
           <Destination
             v-for="destination in destinations"
             :key="destination.key"

@@ -87,7 +87,7 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", closeOutside))
 </script>
 
 <template>
-  <div class="live-popover" data-density="dense">
+  <div class="live-popover">
     <div class="toolbar">
       <div ref="host" class="anchor">
         <Button

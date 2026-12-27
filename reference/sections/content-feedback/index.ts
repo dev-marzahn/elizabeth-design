@@ -140,11 +140,10 @@ export default [
         id: "avatar",
         label: "Avatars",
         name: "Avatar, ImageTile, ProviderLogo",
-        rule: "Circles of 48 or 36 in rows and a rounded 56 tile in detail, with a stable initial or icon when the image is missing. Selection draws a solid accent outline with a contrasting inner line.",
+        rule: "Circles of 40 in rows and a rounded 56 tile in detail, with a stable initial or icon when the image is missing. Selection draws a solid accent outline with a contrasting inner line.",
         sample: AvatarSample,
         sizes: [
-          { title: "Row · 48", variants: ["Image", "Initial", "Icon"], states: avatarStates, width: "fixed" },
-          { title: "Row · 36", variants: ["Image", "Initial", "Icon"], states: avatarStates, width: "fixed" },
+          { title: "Row · 40", variants: ["Image", "Initial", "Icon"], states: avatarStates, width: "fixed" },
           { title: "Detail · 56", variants: ["Image", "Labelled", "Icon"], states: avatarStates, width: "fixed" },
           { title: "ProviderLogo", variants: ["Frame", "Fallback"], states: rest, width: "fixed" },
         ],

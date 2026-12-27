@@ -53,7 +53,7 @@ defineExpose({ replay });
 </script>
 
 <template>
-  <div class="live-dialogs" data-density="dense">
+  <div class="live-dialogs">
     <div class="triggers">
       <Button tone="outlined" aria-haspopup="dialog" @press="opened = 'prompt'">Rename</Button>
       <Button tone="outlined" aria-haspopup="dialog" @press="opened = 'confirm'">Delete</Button>

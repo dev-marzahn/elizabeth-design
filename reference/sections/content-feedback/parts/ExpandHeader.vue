@@ -14,7 +14,7 @@ const emit = defineEmits<{ toggle: [] }>();
 <template>
   <button
     type="button"
-    class="header rp-control rp-bare"
+    class="header rp-control rp-reach rp-bare"
     :class="[interactionFlags(state), over, { open }]"
     :disabled="hasFlag(state, 'is-disabled')"
     :aria-expanded="open"
@@ -28,11 +28,13 @@ const emit = defineEmits<{ toggle: [] }>();
 
 <style scoped>
 .header {
+  --control-visual: var(--control-s);
+  --control-inline: var(--target);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
-  min-block-size: var(--target);
+  min-block-size: var(--control-visual);
   padding-inline: var(--space-12);
   border-radius: var(--radius-small);
   text-align: start;

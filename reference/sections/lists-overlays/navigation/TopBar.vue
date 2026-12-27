@@ -9,7 +9,7 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
   <header class="top-bar">
     <slot name="leading" />
     <nav v-if="trail" class="crumbs type-title-medium" aria-label="Breadcrumb">
-      <a href="#" class="rp-control crumb" @click.prevent>{{ trail }}</a>
+      <a href="#" class="rp-control rp-reach crumb" @click.prevent>{{ trail }}</a>
       <Icon name="chevron" size="small" class="separator" />
       <span aria-current="page">{{ title }}</span>
     </nav>
@@ -61,6 +61,9 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
 }
 
 .crumb {
+  --control-visual: var(--type-title-medium-line-height);
+  --control-inline: var(--target);
+  min-inline-size: var(--control-inline);
   color: var(--text-muted);
   text-decoration: none;
 }
@@ -71,6 +74,7 @@ withDefaults(defineProps<{ title: string; trail?: string | null }>(), { trail: n
 
 .actions {
   display: flex;
+  gap: calc(max(var(--target), var(--control-s)) - var(--control-s));
 }
 
 .lo-title-enter-active {

@@ -92,7 +92,7 @@ watch(
   align-items: center;
   gap: var(--space-12);
   min-block-size: var(--list-row);
-  padding-block: var(--space-8);
+  padding-block: var(--space-6);
   padding-inline: var(--space-12);
   border-radius: var(--radius-brand);
   color: var(--text);

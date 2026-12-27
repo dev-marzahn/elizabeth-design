@@ -1,13 +1,12 @@
 import { shallowRef } from "vue";
+import { motionReduced } from "../../../parts/motion.ts";
 import type { Highlight } from "./ListRow.vue";
-
-const reducedMotion = "(prefers-reduced-motion: reduce)";
 
 export function useLiveHighlight<Key>() {
   const target = shallowRef<{ key: Key; phase: Highlight } | null>(null);
 
   function flash(key: Key): void {
-    target.value = matchMedia(reducedMotion).matches ? null : { key, phase: "on" };
+    target.value = motionReduced() ? null : { key, phase: "on" };
   }
 
   function settled(key: Key): void {
