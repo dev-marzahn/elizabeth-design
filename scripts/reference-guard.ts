@@ -79,7 +79,7 @@ function valueHits(text: string, offset: number, property: string): Hit[] {
   for (const match of matches(curveFunction, text)) add(match.index, `curve ${match[1]}() is not a spring; use motion.spatial.* or motion.effects.*`);
   if (dimension.test(property) && /^-?[\d.]+$/.test(text) && !isZero(text)) add(0, `size ${text} is not a token`);
   if (colourProperty.test(property) || property.startsWith("--") || property.startsWith("@")) {
-    for (const match of matches(/(?<![\w-])[a-z]+(?![\w-])/gi, text)) {
+    for (const match of matches(/(?<![\w-])[a-z]+(?![\w(-])/gi, text)) {
       if (namedColours.has(match[0].toLowerCase())) add(match.index, `colour ${match[0]} is not a token`);
     }
   }

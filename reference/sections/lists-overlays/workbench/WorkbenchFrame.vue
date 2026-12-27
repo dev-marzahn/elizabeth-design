@@ -52,7 +52,8 @@ watch(
 
 .wide {
   inline-size: 100%;
-  grid-template-columns: var(--list-pane) minmax(0, 1fr);
+  grid-template-columns: min(var(--list-pane), 100%) minmax(calc(var(--space-32) * 5), 1fr);
+  overflow-x: auto;
 }
 
 .narrow {

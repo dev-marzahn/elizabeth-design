@@ -90,10 +90,7 @@ const shown = computed(() => {
 
 .value {
   flex: 1 1 auto;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  margin-block: var(--field-edge, max(0px, (var(--control-visual) - var(--type-body-large-line-height)) / 2));
 }
 
 .invalid-mark {

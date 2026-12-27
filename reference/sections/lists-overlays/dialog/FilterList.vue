@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Choice from "../../../parts/Choice.vue";
-import ListGroup from "../lists/ListGroup.vue";
+import ListGroup from "../parts/ListGroup.vue";
 import { filterGroups } from "./filters.ts";
 
 const chosen = defineModel<ReadonlySet<string>>({ required: true });

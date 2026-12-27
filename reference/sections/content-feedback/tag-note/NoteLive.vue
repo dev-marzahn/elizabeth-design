@@ -3,7 +3,7 @@ import Button from "../../../parts/Button.vue";
 import { useCycle } from "../parts/cycle.ts";
 import { useShowAgain } from "../../../parts/motion.ts";
 import { noteSentences, noteTones } from "../parts/tones.ts";
-import NoteBox from "./NoteBox.vue";
+import NoteBox from "../parts/NoteBox.vue";
 
 const { shown, instant, showAgain } = useShowAgain();
 const { current: tone, advance: changeTone } = useCycle(noteTones);

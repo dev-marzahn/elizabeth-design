@@ -3,7 +3,7 @@ import { computed } from "vue";
 import Button from "../../../parts/Button.vue";
 import { named, oneOf, controlState, pressableStates, sampleProps } from "../../../parts/states.ts";
 import { noteSentences } from "../parts/tones.ts";
-import NoteBox from "./NoteBox.vue";
+import NoteBox from "../parts/NoteBox.vue";
 import TagChip from "./TagChip.vue";
 
 const props = defineProps(sampleProps);

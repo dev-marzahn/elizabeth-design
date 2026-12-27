@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from "vue";
-import ListRow from "../lists/ListRow.vue";
+import ListRow from "../parts/ListRow.vue";
 import type { Scope } from "../../../parts/search.ts";
 import SearchInput from "../../../parts/SearchInput.vue";
 import Segmented from "../../../parts/Segmented.vue";
@@ -48,6 +48,7 @@ onMounted(revealSelection);
 <style scoped>
 .pane {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   gap: var(--space-8);
   min-block-size: 0;

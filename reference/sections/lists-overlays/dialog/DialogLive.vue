@@ -4,8 +4,8 @@ import Button from "../../../parts/Button.vue";
 import TextInput from "../../../parts/TextInput.vue";
 import FilterList from "./FilterList.vue";
 import { initialFilters } from "./filters.ts";
-import Overlay from "./Overlay.vue";
-import OverlayBody from "./OverlayBody.vue";
+import Overlay from "../parts/Overlay.vue";
+import OverlayBody from "../parts/OverlayBody.vue";
 import { confirmations, prompt, scrolledSurfaces, surfaces } from "./surfaces.ts";
 
 type Opened = "prompt" | "confirm" | "sheet" | "flat-sheet" | "drawer" | "long-dialog" | "long-sheet" | null;

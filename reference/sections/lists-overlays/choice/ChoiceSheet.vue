@@ -5,8 +5,8 @@ import ProgressArc from "../../../parts/ProgressArc.vue";
 import Reveal from "../../../parts/Reveal.vue";
 import SearchInput from "../../../parts/SearchInput.vue";
 import type { Scope } from "../../../parts/search.ts";
-import OverlayBody from "../dialog/OverlayBody.vue";
-import ListGroup from "../lists/ListGroup.vue";
+import OverlayBody from "../parts/OverlayBody.vue";
+import ListGroup from "../parts/ListGroup.vue";
 import type { ChoiceGroup, ChoiceStatus } from "./choices.ts";
 
 withDefaults(

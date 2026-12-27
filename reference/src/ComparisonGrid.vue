@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, type Component } from "vue";
 import type { ComparisonSize, SampleProps } from "./entry.ts";
-import { sampleDoesNotFit, useFallbackLayout } from "./fallback.ts";
+import { overflows, sampleDoesNotFit, useFallbackLayout } from "./fallback.ts";
 
 const props = defineProps<{
   size: ComparisonSize;
@@ -14,10 +14,13 @@ const stacked = ref<HTMLElement | null>(null);
 
 type GridLayout = "table" | "pairs" | "single";
 
-function shownSamplesDoNotFit(): boolean {
+function shownCellsDoNotFit(): boolean {
   const shown = layout.value === "table" ? table.value : stacked.value;
   if (!shown) return false;
-  return [...shown.querySelectorAll(".sample")].some((sample) => sampleDoesNotFit(sample, cellOf(sample), shown));
+  return (
+    [...shown.querySelectorAll(".state")].some(overflows) ||
+    [...shown.querySelectorAll(".sample")].some((sample) => sampleDoesNotFit(sample, cellOf(sample), shown))
+  );
 }
 
 function cellOf(sample: Element): Element {
@@ -29,7 +32,7 @@ function cellOf(sample: Element): Element {
 const layout = useFallbackLayout<GridLayout>(
   props.size.states.length === 1 ? ["table", "single"] : ["table", "pairs", "single"],
   box,
-  shownSamplesDoNotFit,
+  shownCellsDoNotFit,
   () => props.size,
 );
 const columns = computed(() => `max-content repeat(${props.size.states.length}, minmax(0, 1fr))`);
@@ -91,6 +94,7 @@ const columns = computed(() => `max-content repeat(${props.size.states.length}, 
 
 .title {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .table-box {

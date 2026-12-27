@@ -25,7 +25,7 @@ defineExpose({ replay: restart });
   display: grid;
   gap: var(--space-8);
   justify-items: start;
-  inline-size: calc(var(--space-32) * 6);
+  min-inline-size: calc(var(--space-32) * 6);
   max-inline-size: 100%;
 }
 

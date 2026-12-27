@@ -73,6 +73,10 @@ test("custom values and fallbacks cannot hide colours or lengths", () => {
   ]);
 });
 
+test("the tangent function is not read as the colour tan", () => {
+  expect(guard("a.css", ".a{--slope:tan(var(--space-4));--ink:tan}")).toEqual(["a.css:1: colour tan is not a token"]);
+});
+
 test("motion cannot default to ease or replace a generated spring", () => {
   const duration = "transition-property:opacity;transition-duration:var(--motion-effects-fast-duration)";
   expect(guard("a.css", `.a{${duration}}`)).not.toHaveLength(0);
