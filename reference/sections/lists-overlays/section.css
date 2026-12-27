@@ -12,6 +12,7 @@
   --lo-stage-snackbar-live-inline: calc(var(--space-32) * 12);
   --lo-stage-snackbar-live-block: calc(var(--space-32) * 4);
   --lo-stage-overlay-room-block: calc(var(--space-32) * 6);
+  --lo-stage-menu-max-inline: calc(var(--space-32) * 8.75);
   --lo-stage-popover-end-room: calc(var(--space-32) * 3);
   --lo-stage-rail-inline: calc(var(--space-32) * 4);
   --lo-stage-rail-collapsed-inline: calc(var(--space-32) * 2 + var(--space-8));

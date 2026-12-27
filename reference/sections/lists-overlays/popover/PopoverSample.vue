@@ -40,13 +40,17 @@ const tooltipSide = computed(() => (props.size === popoverTables.tooltip.title ?
   </div>
   <div v-else class="anchor-sample" data-density="dense">
     <Button tone="outlined">Actions</Button>
-    <div class="rp-menu lo-fit" role="menu" aria-label="Actions">
+    <div class="rp-menu" role="menu" aria-label="Actions">
       <MenuItem v-for="entry in sourceMenu" :key="entry.key" :icon="entry.icon" :label="entry.label" :danger="'danger' in entry" :checked="entry.key === 'pin' ? true : null" />
     </div>
   </div>
 </template>
 
 <style scoped>
+.rp-menu {
+  text-wrap: var(--line-wrap);
+}
+
 .anchor-sample {
   display: grid;
   justify-items: start;

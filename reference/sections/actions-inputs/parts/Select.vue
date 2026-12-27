@@ -49,11 +49,13 @@ const shown = computed(() => {
       @keydown="openByKey"
     >
       <span class="value ai-field-value" :class="{ 'ai-field-placeholder': awaitingPick }">{{ shown }}</span>
-      <Transition name="rp-fade">
-        <span v-if="invalid" class="invalid-mark"><Icon name="error" :size="controlSizeRules[size].icon" /></span>
-      </Transition>
-      <ProgressArc v-if="loading" />
-      <Icon v-else name="expand" :size="controlSizeRules[size].icon" />
+      <span class="marks">
+        <Transition name="rp-fade">
+          <span v-if="invalid" class="invalid-mark"><Icon name="error" :size="controlSizeRules[size].icon" /></span>
+        </Transition>
+        <ProgressArc v-if="loading" />
+        <Icon v-else name="expand" :size="controlSizeRules[size].icon" />
+      </span>
     </button>
     <OptionMenu
       :id="menuId"
@@ -91,6 +93,12 @@ const shown = computed(() => {
 .value {
   flex: 1 1 auto;
   margin-block: var(--field-edge, max(0px, (var(--control-visual) - var(--type-body-large-line-height)) / 2));
+}
+
+.marks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
 }
 
 .invalid-mark {
