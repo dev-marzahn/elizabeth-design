@@ -25,6 +25,7 @@ const props = defineProps({
 });
 const emit = defineEmits<{ select: []; remove: []; highlightSettled: [] }>();
 const main = ref<HTMLButtonElement | null>(null);
+const time = computed(() => (props.removable ? undefined : props.row.time));
 
 const classes = computed(() => [
   props.look,
@@ -62,13 +63,17 @@ watch(
       @transitioncancel="settleHighlight"
     >
       <span class="rp-state-layer" />
-      <Avatar shape="row" :initial="row.name.charAt(0)" />
-      <span class="text">
-        <span class="name type-title-medium">{{ row.name }}</span>
-        <span class="excerpt type-body-medium">{{ row.excerpt }}</span>
+      <Avatar class="picture" shape="row" :initial="row.name.charAt(0)" />
+      <span class="content">
+        <span class="words">
+          <span class="name type-title-medium">{{ row.name }}</span>
+          <span class="excerpt type-body-medium">{{ row.excerpt }}</span>
+        </span>
+        <span v-if="row.status || time" class="details">
+          <StatusLabel v-if="row.status" :status="row.status" />
+          <span v-if="time" class="time type-label-small">{{ time }}</span>
+        </span>
       </span>
-      <StatusLabel v-if="row.status" :status="row.status" />
-      <span v-if="row.time && !removable" class="time type-label-small">{{ row.time }}</span>
     </button>
     <IconButton
       v-if="removable"
@@ -83,16 +88,23 @@ watch(
 
 <style scoped>
 .list-row {
-  position: relative;
+  --words-block: max(
+    var(--avatar),
+    var(--control-s),
+    calc(var(--type-title-medium-line-height) + var(--type-body-medium-line-height))
+  );
   display: grid;
+  grid-template-rows: minmax(var(--space-6), 1fr) auto minmax(var(--space-6), 1fr);
+  min-block-size: var(--list-row);
 }
 
 .main {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  min-block-size: var(--list-row);
-  padding-block: var(--space-6);
+  display: grid;
+  grid-row: 1 / -1;
+  grid-column: 1;
+  grid-template-rows: subgrid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-12);
   padding-inline: var(--space-12);
   border-radius: var(--radius-brand);
   color: var(--text);
@@ -138,10 +150,30 @@ watch(
   opacity: 1;
 }
 
-.text {
+.picture,
+.content,
+.action {
+  grid-row: 2;
+}
+
+.picture {
+  margin-block: calc((var(--words-block) - var(--avatar)) / 2);
+}
+
+.content,
+.details {
+  display: flex;
+  flex-wrap: var(--last-layout-wrap, wrap);
+  align-items: center;
+  column-gap: var(--space-12);
+}
+
+.words {
   display: grid;
-  flex: 1;
-  min-inline-size: 0;
+  flex: 1 1 max-content;
+  align-content: center;
+  min-inline-size: min(100%, calc(4.5 * var(--type-title-medium-size)));
+  min-block-size: var(--words-block);
 }
 
 .name,
@@ -156,6 +188,7 @@ watch(
 }
 
 .excerpt {
+  contain: inline-size;
   color: var(--text-muted);
 }
 
@@ -165,9 +198,10 @@ watch(
 }
 
 .action {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: var(--space-8);
-  margin-block: auto;
+  grid-column: 1;
+  align-self: start;
+  justify-self: end;
+  margin-block: calc((var(--words-block) - var(--control-s)) / 2);
+  margin-inline-end: var(--space-8);
 }
 </style>

@@ -762,7 +762,119 @@ async function checkFields(page, width, failures) {
   await checkLiveFields(page, width, failures);
 }
 
+const middleOf = (element) => {
+  const { top, bottom } = element.getBoundingClientRect();
+  return (top + bottom) / 2;
+};
+
+function roomBesideDetails(row) {
+  const content = row.querySelector(".content");
+  const details = row.querySelector(".details");
+  return contentWidth(content) - details.getBoundingClientRect().width - parseFloat(getComputedStyle(content).columnGap);
+}
+
+function checkListRow(row, typeSize, name, failures) {
+  const title = row.querySelector(".name");
+  const text = title.parentElement;
+  const { bottom, left, width } = text.getBoundingClientRect();
+  if (title.scrollWidth > title.clientWidth + 1) failures.push(`${name}: the name needs ${title.scrollWidth} and is cut at ${title.clientWidth}`);
+  for (const part of row.querySelectorAll(".avatar, .action")) {
+    if (!same(middleOf(part), middleOf(text))) failures.push(`${name}: .${part.classList[0]} is not centred on the name and excerpt`);
+  }
+  const besideName = [...row.querySelectorAll(".status, .time")];
+  if (!besideName.length) return;
+  const moved = besideName.filter((part) => part.getBoundingClientRect().top >= bottom - 0.5);
+  const leastRoom = 4.5 * parseFloat(getComputedStyle(title).fontSize);
+  if (moved.length === 0) {
+    if (width < leastRoom - 0.5) failures.push(`${name}: the name has ${width} of room, less than ${leastRoom}`);
+    return;
+  }
+  if (typeSize === "100%") failures.push(`${name}: the status or time moves at normal type`);
+  const roomBeside = roomBesideDetails(row);
+  const neededRoom = Math.max(leastRoom, textLines(title)[0].width);
+  if (roomBeside > neededRoom + 0.5) failures.push(`${name}: the status or time moves although the name has ${roomBeside} beside it and needs ${neededRoom}`);
+  if (moved.length < besideName.length) failures.push(`${name}: the status and time do not move together`);
+  if (!same(moved[0].getBoundingClientRect().left, left)) failures.push(`${name}: the moved line does not start where the name does`);
+}
+
+async function checkListRows(page, width, failures) {
+  await atEachTypeSize(page, (typeSize) => {
+    const rows = page.querySelectorAll("main .list-row");
+    if (!rows.length) throw new Error("Missing list rows");
+    for (const row of rows) {
+      const { variant } = row.closest(".sample")?.dataset ?? {};
+      const place = variant ? `frozen ${variant}` : "live";
+      checkListRow(row, typeSize, `${width} ${place} row "${row.querySelector(".name").textContent}" at ${typeSize} type`, failures);
+    }
+  });
+}
+
+function brokenWords(root) {
+  const page = root.ownerDocument;
+  const texts = page.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const broken = [];
+  while (texts.nextNode()) {
+    const text = texts.currentNode;
+    if (!isShown(text.parentElement)) continue;
+    for (const { 0: word, index } of text.data.matchAll(/\S+/g)) {
+      const range = page.createRange();
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      if (new Set(Array.from(range.getClientRects(), ({ top }) => Math.round(top))).size > 1) broken.push(word);
+    }
+  }
+  return broken;
+}
+
+const railButtonStates = { expanded: "true", collapsed: "false" };
+
+const expandedRailMustFit = (width, typeSize) => width >= 840 || typeSize !== "200%";
+
+function checkRail(example, choice, mustFit, name, failures) {
+  const button = example.querySelector("[aria-expanded]");
+  const rail = [...example.querySelectorAll(".destination.rail")].some(isShown) ? "expanded" : "collapsed";
+  if (!isShown(button)) {
+    if (mustFit) failures.push(`${name}: the menu button is missing although the expanded rail fits`);
+    if (rail === "expanded") failures.push(`${name}: the rail is expanded without its menu button`);
+    return;
+  }
+  if (rail !== choice) failures.push(`${name}: the rail is ${rail} beside its menu button`);
+  if (button.ariaExpanded !== railButtonStates[choice]) failures.push(`${name}: the menu button does not say that the rail is ${choice}`);
+}
+
+async function checkNavigationExample(page, width, failures) {
+  const example = page.querySelector(".live-navigation");
+  const press = async (control) => {
+    control.click();
+    await layoutSettled(page);
+    finishTransitions(page);
+    await layoutSettled(page);
+  };
+  const checkDestinations = async (navigation, checkMore) => {
+    for (const label of ["Home", "Library", "People"]) {
+      const destination = [...example.querySelectorAll("nav .destination")].find((link) => link.textContent.trim() === label);
+      await press(destination);
+      await atEachTypeSize(page, (typeSize) => {
+        const name = `${width} live navigation, ${navigation}, ${label} at ${typeSize} type`;
+        for (const word of brokenWords(example)) failures.push(`${name}: "${word}" breaks inside itself`);
+        checkMore?.(typeSize, name);
+      });
+    }
+  };
+  const [rail, bar] = example.querySelectorAll("[role='radio']");
+  for (const choice of Object.keys(railButtonStates)) {
+    await checkDestinations(`${choice} rail`, (typeSize, name) => checkRail(example, choice, expandedRailMustFit(width, typeSize), name, failures));
+    await press(example.querySelector("[aria-expanded]"));
+  }
+  await press(bar);
+  await checkDestinations("bar");
+  await press(rail);
+}
+
 const checksAtEveryWidth = {
+  "#list-group": checkListRows,
+  "#workbench-list": checkListRows,
+  "#top-bar": checkNavigationExample,
   "#control-sizes": checkControlSizes,
   "#field-input-select": checkFields,
   "#progress-bar": checkProgressBars,

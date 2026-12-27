@@ -146,6 +146,7 @@ tbody tr {
 }
 
 .sample {
+  --last-layout-wrap: nowrap;
   display: flex;
   justify-content: safe center;
   min-inline-size: 0;
@@ -157,6 +158,10 @@ tbody tr {
 
 .stacked .sample {
   --line-wrap: wrap;
+}
+
+.single .sample {
+  --last-layout-wrap: wrap;
 }
 
 .own-width > :deep(*) {
