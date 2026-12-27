@@ -559,6 +559,10 @@
   outline: none;
 }
 
+input.rp-bare-input {
+  overflow: clip;
+}
+
 .rp-bare-input::placeholder {
   color: var(--field-hint-ink);
   opacity: 1;
