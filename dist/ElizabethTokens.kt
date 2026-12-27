@@ -179,11 +179,14 @@ object ElizabethTokens {
   val iconStroke: Dp = 2.dp
   val targetTouch: Dp = 48.dp
   val targetDense: Dp = 32.dp
-  val listRowTouch: Dp = 72.dp
+  val controlXs: Dp = 32.dp
+  val controlS: Dp = 40.dp
+  val controlM: Dp = 56.dp
+  val listRowTouch: Dp = 56.dp
   val listRowDense: Dp = 56.dp
   val listPane: Dp = 330.dp
-  val avatarTouch: Dp = 48.dp
-  val avatarDense: Dp = 36.dp
+  val avatarTouch: Dp = 40.dp
+  val avatarDense: Dp = 40.dp
   val imageTile: Dp = 56.dp
   val switchWidth: Dp = 40.dp
   val switchHeight: Dp = 24.dp

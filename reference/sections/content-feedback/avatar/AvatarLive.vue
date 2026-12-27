@@ -27,7 +27,7 @@ defineExpose({ replay: startOver });
 <template>
   <div class="avatar-live">
     <span class="slot">
-      <AvatarPicture v-model:selected="selected" :shape="detailed ? 'tile' : 'row-dense'" content="image" :scene="scene" />
+      <AvatarPicture v-model:selected="selected" :shape="detailed ? 'tile' : 'row'" content="image" :scene="scene" />
     </span>
     <div class="actions">
       <Button tone="text" icon="retry" @press="replacePicture">Replace picture</Button>

@@ -5,10 +5,12 @@ import { useMenuTrigger } from "../../../parts/menuTrigger.ts";
 import OptionMenu from "../../../parts/OptionMenu.vue";
 import type { Look } from "../../../parts/states.ts";
 import ProgressArc from "../../../parts/ProgressArc.vue";
+import { controlSizeRules, type ControlSize } from "../../../parts/sizes.ts";
 
 const props = defineProps({
   options: { type: Array as PropType<readonly string[]>, required: true },
   placeholder: { type: String, required: true },
+  size: { type: String as PropType<ControlSize>, default: "s" },
   loading: Boolean,
   id: { type: String as PropType<string | undefined>, default: undefined },
   describedBy: { type: String as PropType<string | undefined>, default: undefined },
@@ -34,8 +36,8 @@ const shown = computed(() => {
     <button
       :id="id"
       type="button"
-      class="rp-control rp-field-box trigger type-body-large"
-      :class="[look, { unset: empty || !pickable }]"
+      class="rp-control rp-sized rp-field-box trigger type-body-large"
+      :class="[size, look, { unset: empty || !pickable }]"
       :data-empty="awaitingPick || undefined"
       v-bind="triggerAttributes"
       :aria-invalid="invalid || undefined"
@@ -48,10 +50,10 @@ const shown = computed(() => {
     >
       <span class="value ai-field-value" :class="{ 'ai-field-placeholder': awaitingPick }">{{ shown }}</span>
       <Transition name="rp-fade">
-        <span v-if="invalid" class="invalid-mark"><Icon name="error" size="small" /></span>
+        <span v-if="invalid" class="invalid-mark"><Icon name="error" :size="controlSizeRules[size].icon" /></span>
       </Transition>
       <ProgressArc v-if="loading" />
-      <Icon v-else name="expand" size="small" />
+      <Icon v-else name="expand" :size="controlSizeRules[size].icon" />
     </button>
     <OptionMenu
       :id="menuId"
@@ -69,6 +71,7 @@ const shown = computed(() => {
 .ai-select {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .trigger {
@@ -88,6 +91,10 @@ const shown = computed(() => {
 
 .value {
   flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .invalid-mark {

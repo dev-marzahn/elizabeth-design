@@ -6,7 +6,7 @@ Build each component in the app’s own kit. Use the same component for the same
 
 Apply these rules to every interactive variant, including actions inside a static component. Each entry below adds to these defaults. Static content has no press, keyboard focus, disabled state or animation of its own unless specified.
 
-- Give each control an accessible name. Centre its visual in a distinct [target](design.md#spacing). Mirror start and end in right-to-left layouts.
+- Give each control an accessible name. Centre it in a [tap area](#control-sizes) of its own. Mirror start and end in right-to-left layouts.
 - Lay a state layer in the content colour over the control’s fill: `state-layer.hover` on hover, `state-layer.focus` on focus and `state-layer.pressed` on press. Press takes precedence. A selected or current control keeps its tint and takes the layer in its own content colour. On release or cancellation return to the current hover or rest state. Use `effects.fast` for the layer, selection colours and mark opacity. Filled controls use the colours below.
 - Show keyboard focus with the [focus outline](design.md#shadow). Use `inverse-accent` on inverse surfaces. Keep focus visible through press and selection.
 - Preserve selection through input. Expose selected semantics and show a filled icon, mark, underline or solid leading stroke in addition to tint. Keep labels legible throughout.
@@ -18,15 +18,12 @@ Apply these rules to every interactive variant, including actions inside a stati
 
 ### Button
 
-Place the label before the trailing action icon. Offer one filled commit per view. Use round ends unless the layout calls for square corners. Keep the target fixed as the corners tighten on press and spring back on release or cancellation with `spatial.fast`.
+Place the label before the trailing action icon. Offer one filled commit per view. Use round ends unless the layout calls for square corners. Keep the tap area fixed as the corners tighten on press and spring back on release or cancellation with `spatial.fast`. See [Control sizes](#control-sizes) for the heights.
 
-Use the button heights defined in [parts.css](../reference/parts/parts.css):
-
-| Size | Height property | Round on press | Square at rest → pressed |
-| --- | --- | --- | --- |
-| XS | `--button-xs` | `radius.medium` | `radius.medium` → `radius.small` |
-| S | `--button-s` | `radius.medium` | `radius.medium` → `radius.small` |
-| M | `--button-m` | `radius.brand-lg` | `radius.brand-lg` → `radius.medium` |
+| Size | Round on press | Square at rest → pressed |
+| --- | --- | --- |
+| XS, S | `radius.medium` | `radius.medium` → `radius.small` |
+| M | `radius.brand-lg` | `radius.brand-lg` → `radius.medium` |
 
 | Variant | Rest |
 | --- | --- |
@@ -40,7 +37,7 @@ Use the button heights defined in [parts.css](../reference/parts/parts.css):
 
 ### IconButton, BackButton
 
-Follow [Button](#button) for tones, heights and press shape, without a chip. Match uniform width to height. For narrow, subtract `space.4` at XS or `space.8` at S and M. For wide, add `space.8`, `space.12` or `space.16` at XS, S or M respectively. Keep the full touch target at every width. Supply a label and tooltip.
+Follow [Button](#button) for tones, heights and press shape, without a chip. Match uniform width to height. For narrow, subtract `space.4` at XS or `space.8` at S and M. For wide, add `space.8`, `space.12` or `space.16` at XS, S or M respectively. Keep the full tap area at every width. Supply a label and tooltip.
 
 A toggle fills its icon when on and never gains an outline:
 
@@ -55,7 +52,7 @@ BackButton has one text-tone target with the arrow before the optional destinati
 
 ### AddButton
 
-Use AddButton to create the first or next item of a collection, such as an empty list or the end of a library. It fills its container's width at the [Button heights](#button), keeping the full touch target at XS. Draw a transparent fill with a dashed `border-strong` edge, `radius.brand` corners (`brand-lg` at M), a leading plus and a `text` verb in the Button label type. Hover, focus and press take the shared state layer.
+Use AddButton to create the first or next item of a collection, such as an empty list or the end of a library. It fills its container's width at the [Button heights](#control-sizes). Draw a transparent fill with a dashed `border-strong` edge, `radius.brand` corners (`brand-lg` at M), a leading plus and a `text` verb in the Button label type. Hover, focus and press take the shared state layer.
 
 ### Switch, Checkbox, Radio
 
@@ -71,33 +68,64 @@ Disabled keeps the label at `disabled-alpha` and greys the mark instead of fadin
 
 ### Field, Input, Select
 
-Follow the Material 3 filled text field for single-line, multiline, masked, read-only or picker content, with the brand radius in place of the underline. Fill with `surface-3`. The label sits inside: it rests in the middle while the field is empty and rises to body-small above the value when the field has a value or focus. A placeholder shows only under focus. An optional hint sits below the field, and an error replaces it in the same slot. Hover lays the text state layer over the fill; focus turns the fill `surface` with an `accent` edge of `focus.width` and an `accent-text` label, with no outer ring. Invalid fills with `danger-container` in `on-danger-container`, edges focus in `danger`, and turns the label, icon and message `danger-text`. Disabled fills with `surface-2` and draws the label, value and hint at `disabled-alpha`. Use `effects.fast` for interaction colours and error fades, `spatial.fast` for the label move and the extra error height. Select follows the field: it shows its value and dropdown arrow, opens and closes with Popover motion, and disables picking while loading or empty. Its options take the Button state layer, and the chosen option keeps `accent-soft`.
+Follow the Material 3 filled text field for single-line, multiline, masked, read-only or picker content, with the brand radius in place of the underline. Inset the content `space.12` at the sides, `space.16` in M. Fill with `surface-3`. The label sits inside, only [in M](#control-sizes): it rests in the middle while the field is empty and rises to body-small above the value when the field has a value or focus. A placeholder shows only under focus. An optional hint sits below the field, and an error replaces it in the same slot. Hover lays the text state layer over the fill; focus turns the fill `surface` with an `accent` edge of `focus.width` and an `accent-text` label, with no outer ring. Invalid fills with `danger-container` in `on-danger-container`, edges focus in `danger`, and turns the label, icon and message `danger-text`. Disabled fills with `surface-2` and draws the label, value and hint at `disabled-alpha`. Use `effects.fast` for interaction colours and error fades, `spatial.fast` for the label move and the extra error height. Select follows the field: it shows its value and dropdown arrow, opens and closes with Popover motion, and disables picking while loading or empty. Its options take the Button state layer, and the chosen option keeps `accent-soft`.
 
 ### Slider
 
-Show the label, minimum, maximum and editable actual value with units. Keep out-of-range values readable until edited. Follow the Material 3 Expressive slider: an `accent` bar handle `slider.handle-width` wide and `slider.handle` tall, held `slider.handle-gap` clear of the track on each side. The `slider.groove` track has rounded ends, an `accent` active part and an `accent-container` inactive part that ends in an `accent` `slider.stop` dot. Hover changes nothing. Pressing narrows the handle to `slider.handle-pressed-width` and shows the value in an `inverse` bubble above it. The focus ring sits on the handle. Disabled draws the active part, handle and stop in `text` at `disabled-alpha` and the inactive part in `text` at `disabled-container-alpha`. For unset values, say so and draw the whole track in the inactive colour without a handle; focus then rings the track. While a value is set, a text icon button with a close icon sits just before the amount and clears it, returning focus to the slider. An unset amount shows a dash placeholder; the note below says "Not set". Delete or Backspace on the focused slider also clears it, as does emptying the amount. Track the input directly during a drag. For discrete changes move the handle and track ends together with `spatial.fast`, bounded by the range.
+Show the label, minimum, maximum and editable actual value with units. Keep out-of-range values readable until edited. Follow the Material 3 Expressive slider: an `accent` bar handle `slider.handle-width` wide and `slider.handle` tall, held `slider.handle-gap` clear of the track on each side. The `slider.groove` track has rounded ends, an `accent` active part and an `accent-container` inactive part that ends in an `accent` `slider.stop` dot. Hover changes nothing. Pressing narrows the handle to `slider.handle-pressed-width` and shows the value in an `inverse` bubble above it. The focus ring sits on the handle. Disabled draws the active part, handle and stop in `text` at `disabled-alpha` and the inactive part in `text` at `disabled-container-alpha`. For unset values, say so and draw the whole track in the inactive colour without a handle; focus then rings the track. The amount is an S field without a label inside. While a value is set, an XS text IconButton with a close icon sits before the amount, `space.12` away on touch and `space.8` on dense layouts, and clears it, returning focus to the slider. An unset amount shows a dash placeholder; the note below says "Not set". Delete or Backspace on the focused slider also clears it, as does emptying the amount. Track the input directly during a drag. For discrete changes move the handle and track ends together with `spatial.fast`, bounded by the range.
 
 ### SearchInput, Kbd
 
-Follow the Material 3 search bar: a `pill`-shaped Input without a label, the same height, fill, hover and focus as the Field, a `text` search icon and a pluralised scope hint as the placeholder. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. A shown shortcut works: pressing it outside a text field focuses the search, and the field names it in `aria-keyshortcuts`. The shortcut hint fades out while the field has focus.
+Follow the Material 3 search bar: a `pill`-shaped Input without a label, with the same fill, hover and focus as the Field, a `text` search icon and a pluralised scope hint as the placeholder. Inset the search icon `space.16` from the start, `space.12` in XS, and the shortcut hint `space.4` from the end in XS, `space.8` in S and `space.16` in M. Fade Clear in for nonempty input and out when empty with `effects.fast`. Use IconButton feedback. Escape clears first, then blurs. A shown shortcut works: pressing it outside a text field focuses the search, and the field names it in `aria-keyshortcuts`. The shortcut hint fades out while the field has focus.
 
 Set Kbd as a static mono shortcut hint on sunken fill, each key at least as wide as it is tall. Modifier symbols use the UI font and carry their spoken name (Command, Control, Option, Shift).
 
 ### Segmented, FilterChip
 
-Segmented has one active tab in `container-bright`, flat on a `container-high` track with `medium` corners; the tab takes `segment.radius`. Use `text` for the active label and `text-muted` elsewhere, and mark the active tab with a short `accent` notch under its label. Hover, focus and press lay the label colour over the track or the tab as state layers. Pressing a tab tightens its corners to `tag` with `spatial.fast`. Inset the segments by `segment.inset`, slide and resize the tab with `spatial.fast`, stretch the notch while it travels, and scroll the active tab into view with `spatial.default`.
+Segmented has one active tab in `container-bright`, flat on a `container-high` track with `medium` corners. In S and M inset the tabs by `segment.inset` and give them `segment.radius` corners. In XS inset them by `space.2` with `radius.brand` corners, so the label clears the notch. Use `text` for the active label and `text-muted` elsewhere, and mark the active tab with a short `accent` notch under its label. Hover, focus and press lay the label colour over the track or the tab as state layers. Pressing a tab tightens its corners to `tag` with `spatial.fast`. Slide and resize the active tab with `spatial.fast`, stretch the notch while it travels, and scroll the active tab into view with `spatial.default`.
 
-Use FilterChip as an independent toggle or picker trigger, `target.dense` high for regular chips or `icon.small` plus `space.8` for dense chips. Outline when off. When on, use `accent-soft` without an outline, a filled icon and `accent-text`. Hover, focus and press lay the content colour over either fill as state layers, so an on chip keeps its fill. A picker chip turns its arrow half a turn with `spatial.fast` while its menu is open. Use `effects.fast` for interaction and selection colours on both controls and for the chip icon fade. Follow the picker’s own motion on open and close.
+Use FilterChip as an independent toggle or picker trigger. It has one size, `control.xs` high on every screen. Stand wrapped lines of chips `space.16` apart on touch and `space.8` on dense layouts. Outline when off. When on, use `accent-soft` without an outline, a filled icon and `accent-text`. Hover, focus and press lay the content colour over either fill as state layers, so an on chip keeps its fill. A picker chip turns its arrow half a turn with `spatial.fast` while its menu is open. Use `effects.fast` for interaction and selection colours on both controls and for the chip icon fade. Follow the picker’s own motion on open and close.
+
+### Control sizes
+
+Use S unless the layout calls for another size. Controls of the same size are equally high, so they line up in a row:
+
+| Size | Height | Button, IconButton, AddButton | Field, Select, SearchInput | Segmented |
+| --- | --- | --- | --- | --- |
+| XS | `control.xs`, 32 | `labelLarge`, `icon.small` | `bodyLarge`, `icon.small` | `labelLarge` |
+| S, the default | `control.s`, 40 | `labelLarge`, `icon.small`, or `icon.default` in an IconButton | `bodyLarge`, `icon.small` | `labelLarge` |
+| M | `control.m`, 56 | `titleMedium`, `icon.default` | `bodyLarge`, `icon.default` | `titleMedium` |
+
+In the chip of a filled Button use `icon.inline`, or `icon.small` in M. The height of Segmented is its track’s. An action inside a Field or SearchInput, such as Clear, is an XS IconButton in every size, as far from the end as from the top.
+
+These heights are minimums: at enlarged type a control grows with its text. Keep a Select whose value fits on one line as high as the Field beside it at every type size.
+
+**A control’s height doesn’t change with the screen. Its tap area does:** at least `target.touch` on touch and `target.dense` on dense layouts, in both directions. Where a control is smaller, its tap area reaches past it by the same amount on opposite sides. A press there acts as a press on the control, but the state layer and focus outline keep to the control.
+
+- Never let the tap areas of neighbours overlap. When controls are stacked on touch, leave at least `space.8` between two S controls, `space.12` between S and XS, `space.16` between two XS controls, and `space.4` between an S control and a list row. Side by side, keep the same distances between controls that are both narrower than `target.touch`, such as two IconButtons. A control at least that wide has no reach at its sides.
+- Tabs reach up and down only, since they touch at the sides. Make each at least `target.touch` wide on touch and `target.dense` wide on dense layouts.
+- Leave room for the reach in a container that scrolls or clips.
+- An action inside a Field, SearchInput or row lies on top of that control’s tap area, and its own wins there.
+
+These parts are exceptions:
+
+| Part | Size | Reason |
+| --- | --- | --- |
+| Field or Select with its label inside | M only. Centre the label and value as one block. At enlarged type the room above and below them shrinks to 0 before the control grows | The label and value are two lines, which fill S with no room around them. In a row of S controls name the field beside or above it instead |
+| Multiline Field | At least three lines with `space.12` above and below: 96 on touch, 78 on dense layouts. With its label inside, 104 and 92 | It grows with its text |
+| Text in a Field, Select or SearchInput | `bodyLarge` in every size: 16 on touch, 13 on dense layouts | iPhones zoom in on a web field whose text is smaller than 16 |
+| Menu and option rows, links in an expanded Rail or a Drawer, and Switch, Checkbox and Radio rows | `target.touch` or `target.dense` high | They stand too close together for a tap area larger than the row |
+| Slider | `target.touch` or `target.dense` high. The [handle and track](#slider) have a touch and a dense size too | On touch the handle must show around a finger |
 
 ## Content and feedback
 
 ### Panel, SectionTitle, Eyebrow
 
-Use `surface`, `border` and `soft` shadow. Never nest panels. Give an interactive panel the shared state layer, keep its shadow `soft`, and put its chevron at the far edge. Give an expandable panel an inset header with concentric `small` corners that takes the layer the same way. Expand and collapse panels with `spatial.default` and fade content with `effects.default`. Set a free SectionTitle in `titleLarge` with an optional icon. Keep Eyebrow a subdued `labelMedium` below heading prominence.
+Use `surface`, `border` and `soft` shadow. Never nest panels. Give an interactive panel the shared state layer, keep its shadow `soft`, and put its chevron at the far edge. Give an expandable panel an inset header, `control.s` high, with concentric `small` corners that takes the layer the same way. On touch keep `space.4` clear above and below the header for its [tap area](#control-sizes). Expand and collapse panels with `spatial.default` and fade content with `effects.default`. Set a free SectionTitle in `titleLarge` with an optional icon. Keep Eyebrow a subdued `labelMedium` below heading prominence.
 
 ### SettingsSection, SettingRow, SettingRowSkeleton
 
-Place the heading above a divided panel or grouped list, its text and chevron aligned with the rows’ text and trailing controls. Pair the row title and wrapping explanation with a trailing control, stacking it below if space runs out. A chevron opens, a dropdown opens the Select menu from anywhere on the row, and a switch toggles. Row state layers take the `medium` corner, concentric with the panel. Use `effects.fast` for row feedback and the trailing control’s own springs for its action. Expand or collapse the section with `spatial.default` and fade rows with `effects.default`. Match the text and control footprint in SettingRowSkeleton and follow Skeleton timing and `effects.fast` fade.
+Place the heading above a divided panel or grouped list, its text and chevron aligned with the rows’ text and trailing controls. Pair the row title and wrapping explanation with a trailing control, stacking it below if space runs out. Make each row at least as high as a [list row](#listgroup-listrow-listaddrow), with `space.12` above and below its text. A chevron opens, a dropdown opens the Select menu from anywhere on the row, and a switch toggles. Row state layers take the `medium` corner, concentric with the panel. Use `effects.fast` for row feedback and the trailing control’s own springs for its action. Expand or collapse the section with `spatial.default` and fade rows with `effects.default`. Match the text and control footprint in SettingRowSkeleton and follow Skeleton timing and `effects.fast` fade.
 
 ### Tag, Note
 
@@ -158,21 +186,21 @@ Give the bar the progress bar role, named by its label, with a range from 0 to 1
 
 ### Avatar, ImageTile, ProviderLogo
 
-Size circular row pictures by density (`avatar.touch` or `avatar.dense`). Use a rounded `image-tile` in detail. For missing or failed images show a stable initial or icon in `on-accent-container` on `accent-container`. Lists and detail headers use the same Avatar. Put picture labels over `picture-shade`. Use `effects.fast` for image replacement fades, interaction colours and selection outline opacity. Give selected images a solid `accent` outline with a contrasting inner line. Move and resize a small shared picture with `spatial.fast`.
+Make circular row pictures and ProviderLogo 40 on every screen: `avatar.touch` and `avatar.dense` have the same value. Use a rounded `image-tile` in detail. Give a picture you can press `space.4` around it and fill that whole area with the state layer, so it shows as a ring. For missing or failed images show a stable initial or icon in `on-accent-container` on `accent-container`. Lists and detail headers use the same Avatar. Put picture labels over `picture-shade`. Use `effects.fast` for image replacement fades, interaction colours and selection outline opacity. Give selected images a solid `accent` outline with a contrasting inner line. Move and resize a small shared picture with `spatial.fast`.
 
 ### Skeleton, ListSkeleton, EmptyState
 
-Wait `motion.skeleton-delay` before showing static placeholders matching the content footprint. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Inside a list, sheet or pane, show the line `Nothing matches “query”.` in place of the rows instead. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry carrying the retry icon; a Note offers the text Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
+Wait `motion.skeleton-delay` before showing static placeholders matching the content footprint. In ListSkeleton give each row the height, padding and picture size of the [list row](#listgroup-listrow-listaddrow) it stands for. Fade placeholders in and out with `effects.fast` without moving content on first load. For empty content show an icon, heading, next step and an AddButton. Lay filtered empty results out the same way: a filter icon, a heading, a muted line naming the filter and a tonal Clear filter. Inside a list, sheet or pane, show the line `Nothing matches “query”.` in place of the rows instead. Keep usable partial or offline content with a Note. On total failure replace placeholders with a tonal Retry carrying the retry icon; a Note offers the text Retry. Fade EmptyState in and out with `effects.default`. Actions use Button feedback.
 
 ### CopyButton, CodeBlock
 
-Place Copy after a mono value as an XS text IconButton, keeping its full touch target. Use Button press shape (`spatial.fast`) and interaction colours (`effects.fast`). On success crossfade to a `success-text` check with `effects.fast`, hold for `motion.copy-feedback`, then crossfade back. Show a dismissible danger Note on failure. Give CodeBlock a horizontally scrollable body with a thin `border-strong` scrollbar and an optional language and copy header, its S copy button inset `space.4` from the edges. Use a panel on its own or a sunken body inside an existing panel.
+Place Copy after a mono value as an XS text IconButton, keeping its full tap area. Use Button press shape (`spatial.fast`) and interaction colours (`effects.fast`). On success crossfade to a `success-text` check with `effects.fast`, hold for `motion.copy-feedback`, then crossfade back. Show a dismissible danger Note on failure. Give CodeBlock a horizontally scrollable body with a thin `border-strong` scrollbar and an optional language and copy header, its S copy button inset `space.4` from the edges. Use a panel on its own or a sunken body inside an existing panel.
 
 ## Lists and navigation
 
 ### ListGroup, ListRow, ListAddRow
 
-Label groups, allow a danger tone and omit empty groups. Set the minimum height to `list-row.touch` or `list-row.dense`. Include a leading image and name, an optional excerpt and StatusLabel, then a time or one independent text IconButton with a label and tooltip. For selection use `accent-soft`, an `accent-text` name, a `hairline` inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. ListAddRow is an M AddButton after the last group. Fade it out during search with `effects.default` and back in when the search clears.
+Label groups, allow a danger tone and omit empty groups. Make each row at least 56 high on every screen, with `space.6` above and below its text: `list-row.touch` and `list-row.dense` have the same value. Include a leading [picture](#avatar-imagetile-providerlogo) of 40 and a name, an optional excerpt and StatusLabel, then a time or one independent text IconButton with a label and tooltip. For selection use `accent-soft`, an `accent-text` name, a `hairline` inner `accent-ring` and solid `accent` start mark. Use `effects.fast` for interaction and selection colours. Highlight a live change once with `effects.fast` and fade back with `effects.default` without hiding selection. Fade groups and rows in and out with `effects.default`. Use `spatial.default` for placement, expansion and collapse. ListAddRow is an M AddButton after the last group. Fade it out during search with `effects.default` and back in when the search clears.
 
 ### WorkbenchList, WorkbenchDetail
 

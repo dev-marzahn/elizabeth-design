@@ -37,7 +37,7 @@ defineExpose({ replay: archive });
 </script>
 
 <template>
-  <div class="live-snackbar" data-density="dense">
+  <div class="live-snackbar">
     <div class="controls">
       <Button tone="outlined" :id="toggleId" @press="archived ? restore() : archive()">{{ archived ? "Restore Margaret" : "Archive Margaret" }}</Button>
       <p class="outcome type-body-medium">{{ archived ? "Margaret is archived" : "Margaret is in Today" }}</p>

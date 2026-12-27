@@ -6,9 +6,11 @@ import { ariaShortcut, isTextEntry, pressesShortcut, typesText } from "./keys.ts
 import type { Look } from "./states.ts";
 import Kbd from "./Kbd.vue";
 import { scopeHint, type Scope } from "./search.ts";
+import { controlSizeRules, type ControlSize } from "./sizes.ts";
 
 const props = defineProps({
   scope: { type: Object as PropType<Scope>, required: true },
+  size: { type: String as PropType<ControlSize>, default: "s" },
   shortcut: { type: Array as PropType<readonly string[] | undefined>, default: undefined },
   disabled: Boolean,
   look: { type: String as PropType<Look | undefined>, default: undefined },
@@ -43,8 +45,8 @@ onBeforeUnmount(() => document.removeEventListener("keydown", focusOnShortcut));
 </script>
 
 <template>
-  <div class="rp-control rp-field-box search-box type-body-large" :class="[look, { 'is-disabled': disabled }]">
-    <Icon name="search" size="small" class="glass" />
+  <label class="rp-control rp-sized rp-field-box search-box type-body-large" :class="[size, look, { 'is-disabled': disabled }]">
+    <Icon name="search" :size="controlSizeRules[size].icon" class="glass" />
     <input
       ref="field"
       v-model="query"
@@ -59,19 +61,37 @@ onBeforeUnmount(() => document.removeEventListener("keydown", focusOnShortcut));
       @keydown.esc.prevent="escape"
     />
     <Transition name="rp-fade" mode="out-in">
-      <span v-if="query" key="clear" class="end">
+      <span v-if="query" key="clear" class="end clear">
         <IconButton icon="close" label="Clear search" size="xs" :disabled="disabled" @click="clear" />
       </span>
-      <span v-else-if="shownShortcut" key="shortcut" class="end"><Kbd :keys="shownShortcut" /></span>
+      <span v-else-if="shownShortcut" key="shortcut" class="end shortcut"><Kbd :keys="shownShortcut" /></span>
     </Transition>
-  </div>
+  </label>
 </template>
 
 <style scoped>
 .search-box {
-  min-block-size: var(--target-touch);
-  padding-inline: var(--space-16) var(--space-8);
+  --start-inset: var(--space-16);
+  --shortcut-inset: var(--space-8);
+  padding-inline: var(--start-inset);
   border-radius: var(--radius-pill);
+}
+
+.search-box.xs {
+  --start-inset: var(--space-12);
+  --shortcut-inset: var(--space-4);
+}
+
+.search-box.m {
+  --shortcut-inset: var(--space-16);
+}
+
+.search-box:has(> .shortcut) {
+  padding-inline-end: var(--shortcut-inset);
+}
+
+.search-box:has(> .clear) {
+  padding-inline-end: calc((var(--control-visual) - var(--control-xs)) / 2);
 }
 
 .glass {

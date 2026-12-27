@@ -28,7 +28,6 @@ const shown = computed(() => named(interactionStates, props.state));
     :label="sample.chip.label"
     :on="sample.chip.on"
     :picker="sample.chip.picker"
-    :size="sample.size"
     :look="shown.look"
     :disabled="shown.disabled"
   />

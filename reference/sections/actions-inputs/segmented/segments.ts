@@ -1,6 +1,5 @@
 import type { IconName } from "../../../parts/icons.ts";
 import { named, type StateTable } from "../../../parts/states.ts";
-import type { ChipSize } from "./FilterChip.vue";
 
 export const periods: readonly string[] = ["Day", "Week", "Month", "Quarter", "Year"];
 
@@ -31,20 +30,19 @@ export const chipVariants: StateTable<ChipSample> = {
 
 export type SegmentGrid =
   | { readonly kind: "segmented"; readonly variants: typeof segmentedVariants }
-  | { readonly kind: "chip"; readonly size: ChipSize; readonly variants: typeof chipVariants };
+  | { readonly kind: "chip"; readonly variants: typeof chipVariants };
 
 export const segmentGrids: StateTable<SegmentGrid> = {
   Segmented: { kind: "segmented", variants: segmentedVariants },
-  "FilterChip, 32": { kind: "chip", size: "regular", variants: chipVariants },
-  "FilterChip, 28": { kind: "chip", size: "dense", variants: chipVariants },
+  FilterChip: { kind: "chip", variants: chipVariants },
 };
 
 export type SegmentShape =
   | { readonly kind: "segmented"; readonly lookOn: string }
-  | { readonly kind: "chip"; readonly size: ChipSize; readonly chip: ChipSample };
+  | { readonly kind: "chip"; readonly chip: ChipSample };
 
 export function segmentShape(size: string, variant: string): SegmentShape {
   const layout = named(segmentGrids, size);
   if (layout.kind === "segmented") return { kind: "segmented", lookOn: named(layout.variants, variant).lookOn };
-  return { kind: "chip", size: layout.size, chip: named(layout.variants, variant) };
+  return { kind: "chip", chip: named(layout.variants, variant) };
 }

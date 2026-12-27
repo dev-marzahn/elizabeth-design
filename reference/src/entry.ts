@@ -44,8 +44,6 @@ export interface CatalogueGroup {
 
 export type Section = readonly CatalogueGroup[];
 
-export const sharedStates = ["Rest", "Hover", "Focus", "Pressed", "Disabled", "Loading"] as const;
-
 export function isReplayable(instance: unknown): instance is Replayable {
   return typeof instance === "object" && instance !== null && "replay" in instance && typeof instance.replay === "function";
 }

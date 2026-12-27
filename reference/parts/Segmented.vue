@@ -2,6 +2,7 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import type { Look } from "./states.ts";
 import { motionReduced } from "./motion.ts";
+import { controlSizeRules, type ControlSize } from "./sizes.ts";
 
 const props = withDefaults(
   defineProps<{
@@ -9,12 +10,13 @@ const props = withDefaults(
     captionHidden?: boolean;
     options: readonly Value[];
     labels?: Readonly<Record<Value, string>>;
+    size?: ControlSize;
     arrangement?: "scroll" | "beside" | "fill";
     lookOn?: Value;
     look?: Look | undefined;
     disabled?: boolean;
   }>(),
-  { arrangement: "scroll" },
+  { size: "s", arrangement: "scroll" },
 );
 const selected = defineModel<Value>({ required: true });
 
@@ -101,7 +103,7 @@ function step(event: KeyboardEvent): void {
 </script>
 
 <template>
-  <div class="segmented" :class="arrangement">
+  <div class="rp-sized segmented" :class="[size, arrangement]">
     <span :id="captionId" class="caption type-label-medium" :class="{ 'rp-visually-hidden': captionHidden }">{{ caption }}</span>
     <div ref="scroller" class="scroller">
       <div
@@ -128,8 +130,8 @@ function step(event: KeyboardEvent): void {
           ref="buttons"
           type="button"
           role="radio"
-          class="rp-control option type-label-large"
-          :class="option === lookOn && look"
+          class="rp-control rp-reach option"
+          :class="[controlSizeRules[size].labelType, option === lookOn && look]"
           :aria-checked="option === selected"
           :tabindex="option === selected ? 0 : -1"
           :disabled="disabled"
@@ -145,9 +147,17 @@ function step(event: KeyboardEvent): void {
 
 <style scoped>
 .segmented {
+  --tab-inset: var(--segment-inset);
+  --tab-radius: var(--segment-radius);
+  --reach-room: max(var(--ring-room), calc((var(--target) - var(--control-visual)) / 2));
   display: grid;
   gap: var(--space-4);
   min-inline-size: 0;
+}
+
+.segmented.xs {
+  --tab-inset: var(--space-2);
+  --tab-radius: var(--radius-brand);
 }
 
 .segmented.beside {
@@ -172,7 +182,6 @@ function step(event: KeyboardEvent): void {
 
 .fill .option {
   flex: 1 1 0;
-  min-inline-size: 0;
   padding-inline: var(--space-8);
   white-space: normal;
   overflow-wrap: anywhere;
@@ -182,8 +191,8 @@ function step(event: KeyboardEvent): void {
   display: flex;
   min-inline-size: 0;
   max-inline-size: calc(100% + 2 * var(--ring-room));
-  margin: calc(-1 * var(--ring-room));
-  padding: var(--ring-room);
+  margin: calc(-1 * var(--reach-room)) calc(-1 * var(--ring-room));
+  padding: var(--reach-room) var(--ring-room);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -192,9 +201,9 @@ function step(event: KeyboardEvent): void {
   position: relative;
   display: inline-flex;
   flex: none;
-  padding: var(--segment-inset);
+  padding: var(--tab-inset);
   border-radius: var(--radius-medium);
-  clip-path: inset(calc(-1 * var(--ring-room)));
+  clip-path: inset(calc(-1 * var(--reach-room)) calc(-1 * var(--ring-room)));
   background-color: var(--container-high);
   transition: translate var(--motion-spatial-default-duration) var(--motion-spatial-default-easing);
 }
@@ -209,9 +218,9 @@ function step(event: KeyboardEvent): void {
 
 .indicator {
   position: absolute;
-  inset-block: var(--segment-inset);
+  inset-block: var(--tab-inset);
   left: 0;
-  border-radius: var(--segment-radius);
+  border-radius: var(--tab-radius);
   background-color: var(--container-bright);
 }
 
@@ -250,10 +259,11 @@ function step(event: KeyboardEvent): void {
 
 .option {
   isolation: isolate;
-  min-block-size: var(--target);
+  min-block-size: calc(var(--control-visual) - 2 * var(--tab-inset));
+  min-inline-size: var(--target);
   padding-inline: var(--space-12);
   border: none;
-  border-radius: var(--segment-radius);
+  border-radius: var(--tab-radius);
   background: none;
   color: var(--text-muted);
   white-space: nowrap;

@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { computed, useId, type PropType } from "vue";
+import type { ControlSize } from "../../../parts/sizes.ts";
+
+interface LabelledControl {
+  readonly id: string;
+  readonly describedBy: string | undefined;
+  readonly invalid: boolean;
+  readonly size: ControlSize;
+}
 
 const props = defineProps({
   label: { type: String, required: true },
   hint: { type: String as PropType<string | undefined>, default: undefined },
   error: { type: String as PropType<string | undefined>, default: undefined },
 });
+defineSlots<{ default(control: LabelledControl): unknown }>();
 
 const controlId = useId();
 const supportId = useId();
@@ -16,7 +25,7 @@ const support = computed(() => props.error || props.hint);
   <div class="ai-field">
     <div class="ai-labelled">
       <label :for="controlId" class="ai-field-label">{{ label }}</label>
-      <slot :id="controlId" :described-by="support && supportId" :invalid="Boolean(error)" />
+      <slot :id="controlId" :described-by="support && supportId" :invalid="Boolean(error)" size="m" />
     </div>
     <Transition name="rp-reveal">
       <div v-if="support" class="rp-reveal fast">

@@ -47,7 +47,7 @@ Use the [bundled faces](../fonts/README.md#layout): Inter for UI (semibold for s
 | --- | --- |
 | `displayLarge`, `displayMedium`, `displaySmall` | Display sizes |
 | `headlineLarge`, `headlineMedium`, `headlineSmall` | Page or detail name down to dialog title |
-| `titleLarge`, `titleMedium`, `titleSmall` | Sections and empty states, rows, compact titles |
+| `titleLarge`, `titleMedium`, `titleSmall` | Sections and empty states, rows and M buttons, compact titles |
 | `bodyLarge`, `bodyMedium`, `bodySmall` | Inputs, hints, small copy |
 | `labelLarge`, `labelMedium`, `labelSmall` | Buttons, groups and fields, times and shortcuts |
 | `message`, `messageDetail`, `reading`, `code` | Reading styles and mono blocks; inline mono inherits size and line height |
@@ -56,7 +56,7 @@ Use touch sizes on compact and medium layouts, dense sizes on wide workbenches. 
 
 ## Spacing
 
-Use CSS px at default zoom or Compose dp. Choose gaps from `space` and thin dividers from `hairline`. Match the gutter to the layout (`gutter.touch`, `gutter.detail`, `gutter.list-header`) and the icon to its context (`icon.default`, `icon.small`, `icon.inline`). Keep each hit area at least `target.touch` or `target.dense` across in both directions.
+Use CSS px at default zoom or Compose dp. Choose gaps from `space` and thin dividers from `hairline`. Match the gutter to the layout (`gutter.touch`, `gutter.detail`, `gutter.list-header`) and the icon to its context (`icon.default`, `icon.small`, `icon.inline`). Give a control the height of its [size](catalogue.md#control-sizes), the same on every screen. Only its tap area changes with the screen: keep it at least `target.touch` or `target.dense` across in both directions, even where the control is smaller.
 
 ## Radius
 

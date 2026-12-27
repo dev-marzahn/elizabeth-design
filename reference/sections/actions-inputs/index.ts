@@ -10,10 +10,12 @@ import { addButtonSizes, buttonForms, buttonStates, buttonTones, iconButtonGrids
 import ChoiceSample from "./choices/ChoiceSample.vue";
 import ChoicesLive from "./choices/ChoicesLive.vue";
 import { choiceVariants } from "./choices/choices.ts";
+import ControlSizesSample from "./control-sizes/ControlSizesSample.vue";
+import { controlSizes, rowsOfControls } from "./control-sizes/sizes.ts";
 import FieldLive from "./field/FieldLive.vue";
 import FieldSample from "./field/FieldSample.vue";
 import { fieldGrids } from "./field/fields.ts";
-import { grid, interactionStates, typingStates } from "../../parts/states.ts";
+import { comparison, grid, interactionStates, typingStates } from "../../parts/states.ts";
 import { kbdStates, kbdVariants, searchVariants } from "./search/scope.ts";
 import SearchLive from "./search/SearchLive.vue";
 import SearchSample from "./search/SearchSample.vue";
@@ -139,6 +141,14 @@ export default [
           component: SegmentedLive,
           replayable: true,
         },
+      },
+      {
+        id: "control-sizes",
+        label: "Control sizes",
+        name: "Control sizes",
+        rule: "Controls of one size are equally high on every screen: XS 32, S 40 or M 56, with S the default. The screen changes only the tap area, at least 48 on touch and 32 dense, and it reaches past a smaller control.",
+        sample: ControlSizesSample,
+        sizes: Object.keys(controlSizes).map((size) => comparison(size, rowsOfControls, ["Rest"], "own")),
       },
     ],
   },

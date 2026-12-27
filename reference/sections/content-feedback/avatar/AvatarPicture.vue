@@ -6,7 +6,7 @@ import { hasFlag, interactionFlags, type PressableState } from "../../../parts/s
 import ScenePicture from "../parts/ScenePicture.vue";
 
 defineProps({
-  shape: { type: String as PropType<Exclude<AvatarShape, "row">>, required: true },
+  shape: { type: String as PropType<AvatarShape>, required: true },
   content: { type: String as PropType<"image" | "initial" | "icon">, required: true },
   scene: { type: String as PropType<"dusk" | "noon">, default: "dusk" },
   label: { type: String, default: "" },
@@ -40,8 +40,6 @@ const selected = defineModel<boolean>("selected", { default: false });
 .target {
   display: grid;
   place-items: center;
-  min-inline-size: var(--target);
-  min-block-size: var(--target);
   padding: var(--space-4);
   border-radius: 50%;
 }

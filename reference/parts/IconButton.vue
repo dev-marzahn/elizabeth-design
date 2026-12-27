@@ -21,7 +21,7 @@ defineProps({
 <template>
   <button
     type="button"
-    class="rp-control rp-reach rp-button icon-only"
+    class="rp-control rp-sized rp-reach rp-button icon-only"
     :class="[tone, size, shape, width, look, { contained: hasContainer(tone) }]"
     :aria-label="label"
     :title="label"

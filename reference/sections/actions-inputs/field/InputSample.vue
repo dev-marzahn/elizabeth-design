@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { named } from "../../../parts/states.ts";
-import Field from "./Field.vue";
+import Field from "../parts/Field.vue";
 import { inputStates, inputVariants } from "./fields.ts";
 import TextInput from "../../../parts/TextInput.vue";
 
@@ -13,9 +13,7 @@ const shown = computed(() => named(inputStates, props.state));
 <template>
   <Field v-slot="control" :label="input.label" :error="shown.invalid ? input.error : undefined">
     <TextInput
-      :id="control.id"
-      :described-by="control.describedBy"
-      :invalid="control.invalid"
+      v-bind="control"
       :kind="input.kind"
       :model-value="input.value"
       :placeholder="input.placeholder"

@@ -12,8 +12,8 @@ defineProps<{ fallback: boolean }>();
 .logo {
   display: grid;
   place-items: center;
-  inline-size: var(--avatar-dense);
-  block-size: var(--avatar-dense);
+  inline-size: var(--avatar);
+  block-size: var(--avatar);
   border: var(--hairline) solid var(--border);
   border-radius: var(--radius-brand);
   background-color: var(--surface);

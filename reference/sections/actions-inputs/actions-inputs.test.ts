@@ -2,7 +2,7 @@ import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { afterEach, expect, test, vi } from "vite-plus/test";
 import { nextTick } from "vue";
 import ButtonLive from "./button/ButtonLive.vue";
-import Select from "./field/Select.vue";
+import Select from "./parts/Select.vue";
 import { ariaShortcut, pressesShortcut, spokenKey } from "../../parts/keys.ts";
 import { placementFacing, type Box } from "../../parts/placement.ts";
 import SearchInput from "../../parts/SearchInput.vue";

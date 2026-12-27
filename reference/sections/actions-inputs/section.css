@@ -1,22 +1,15 @@
 :root {
-  --ai-filter-chip: var(--target-dense);
-  --ai-filter-chip-dense: var(--button-chip);
   --ai-stage-add-inline: calc(var(--space-32) * 11);
   --ai-stage-search-inline: calc(var(--space-32) * 10);
   --ai-stage-slider-inline: calc(var(--space-32) * 10);
 }
 
 .ai-labelled {
-  --field-labelled: var(--target-touch);
   --field-label-room: var(--type-body-small-line-height);
-  --field-edge: calc((var(--field-labelled) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
+  --field-edge: max(0px, (var(--control-m) - var(--field-label-room) - var(--type-body-large-line-height)) / 2);
   position: relative;
   display: grid;
-}
-
-.ai-labelled .rp-field-box {
-  min-block-size: var(--field-labelled);
-  padding-inline: var(--space-16);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .ai-labelled .rp-field-box :is(.rp-bare-input, .ai-field-value) {
@@ -26,7 +19,7 @@
 .ai-field-label {
   position: absolute;
   z-index: 1;
-  inset-block-start: calc((var(--field-labelled) - var(--type-body-large-line-height)) / 2);
+  inset-block-start: calc((100% - var(--type-body-large-line-height)) / 2);
   inset-inline-start: var(--space-16);
   max-inline-size: calc(100% - var(--space-32));
   overflow: hidden;

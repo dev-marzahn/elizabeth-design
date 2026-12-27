@@ -30,7 +30,7 @@ function pickModel(key: string): void {
 </script>
 
 <template>
-  <div class="live-choices" data-density="dense">
+  <div class="live-choices">
     <Button tone="outlined" aria-haspopup="dialog" @press="opened = 'sort'">Sort: {{ labelOf(sortOrders, sort) }}</Button>
     <Button tone="outlined" aria-haspopup="dialog" @press="openModels">Model: {{ labelOf(manyModels, model) }}</Button>
 

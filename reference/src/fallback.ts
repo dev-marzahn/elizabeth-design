@@ -45,43 +45,49 @@ export function useFallbackLayout<Mode extends string>(
   contentChanges: WatchSource,
 ) {
   const index = ref(0);
-  const overflowWidths: number[] = [];
+  let latestRun = 0;
+  let settledFor = "";
 
-  function settle(): void {
-    const element = box.value;
-    if (!element) return;
-    const width = element.clientWidth;
-    if (doesNotFit()) {
-      if (index.value === modes.length - 1) return;
-      overflowWidths[index.value] = width;
+  function conditions(): string {
+    const root = document.documentElement;
+    return [box.value?.clientWidth, getComputedStyle(root).fontSize, root.dataset["density"]].join(" ");
+  }
+
+  async function settleFrom(start: number): Promise<void> {
+    latestRun += 1;
+    const run = latestRun;
+    settledFor = conditions();
+    index.value = start;
+    await nextTick();
+    while (run === latestRun && index.value < modes.length - 1 && doesNotFit()) {
       index.value += 1;
-    } else if (index.value > 0 && width > (overflowWidths[index.value - 1] ?? 0)) {
-      index.value -= 1;
+      await nextTick();
     }
   }
 
-  let frame: number | undefined;
+  const settleAgain = () => settleFrom(0);
+
+  function settleAfterResize(): void {
+    const earlierModeMayFit = conditions() !== settledFor && !doesNotFit();
+    void settleFrom(earlierModeMayFit ? 0 : index.value);
+  }
+
+  let frame = 0;
   const observer = new ResizeObserver(() => {
-    if (frame !== undefined) return;
-    frame = requestAnimationFrame(() => {
-      frame = undefined;
-      settle();
-    });
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(settleAfterResize);
   });
   onMounted(() => {
     if (box.value) observer.observe(box.value);
-    settle();
+    document.fonts.addEventListener("loadingdone", settleAgain);
+    void settleAgain();
   });
   onBeforeUnmount(() => {
     observer.disconnect();
-    if (frame !== undefined) cancelAnimationFrame(frame);
+    document.fonts.removeEventListener("loadingdone", settleAgain);
+    cancelAnimationFrame(frame);
   });
-  watch(index, () => nextTick(settle), { flush: "post" });
-  watch(contentChanges, () => {
-    overflowWidths.length = 0;
-    index.value = 0;
-    void nextTick(settle);
-  }, { flush: "post" });
+  watch(contentChanges, settleAgain, { flush: "post" });
 
   return computed(() => modes[index.value] ?? modes[0]);
 }

@@ -65,6 +65,10 @@ defineExpose({ replay });
   gap: var(--space-8);
 }
 
+[data-density="touch"] .chips {
+  row-gap: var(--space-16);
+}
+
 .anchor {
   position: relative;
 }

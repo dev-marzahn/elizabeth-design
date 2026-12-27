@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import Field from "./Field.vue";
+import Field from "../parts/Field.vue";
 import { regionOptions } from "./fields.ts";
-import Select from "./Select.vue";
+import Select from "../parts/Select.vue";
 import TextInput from "../../../parts/TextInput.vue";
 
 const name = ref("Quarterly report");
@@ -14,19 +14,15 @@ const nameError = computed(() => (name.value.trim() === "" ? "Enter a name" : un
   <div class="ai-live-fields">
     <Field v-slot="control" label="Name" hint="Shown on the shared link" :error="nameError">
       <TextInput
-        :id="control.id"
+        v-bind="control"
         v-model="name"
-        :described-by="control.describedBy"
-        :invalid="control.invalid"
         placeholder="For example, Quarterly report"
       />
     </Field>
     <Field v-slot="control" label="Region">
       <Select
-        :id="control.id"
+        v-bind="control"
         v-model="region"
-        :described-by="control.describedBy"
-        :invalid="control.invalid"
         :options="regionOptions"
         placeholder="Choose a region"
       />
