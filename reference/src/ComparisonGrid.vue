@@ -152,6 +152,10 @@ tbody tr {
   min-inline-size: 0;
 }
 
+.sample :deep(:where(.rp-reach)::after) {
+  inset: 0;
+}
+
 .table .sample {
   --line-wrap: nowrap;
 }

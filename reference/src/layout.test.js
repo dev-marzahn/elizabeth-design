@@ -1,5 +1,6 @@
+import { checkGridLayouts } from "./layoutGrids.js";
 import { checkListRows, checkLists } from "./layoutLists.js";
-import { atEachTypeSize, contentWidth, finishTransitions, heightOf, layoutSettled, nextFrame, same, textLines } from "./layoutMeasures.js";
+import { atEachTypeSize, contentWidth, finishTransitions, heightOf, inputTextWidth, layoutSettled, nextFrame, same, textLines } from "./layoutMeasures.js";
 
 async function show(frame, hash) {
   const page = frame.contentWindow;
@@ -119,23 +120,21 @@ function checkWholeTexts(root, name, failures) {
   }
 }
 
-function inputTextWidth(input) {
-  const context = input.ownerDocument.createElement("canvas").getContext("2d");
-  context.font = getComputedStyle(input).font;
-  return context.measureText(input.value || input.placeholder).width;
-}
-
 const roomForFields = ".overlay-body > .top, .overlay-body .content, .pane, .live-list, .line, .sample, .try";
 
 const fillsItsRoom = (box) => box.getBoundingClientRect().width >= contentWidth(box.closest(roomForFields)) - 0.5;
 
 function checkFieldTexts(root, typeSize, name, failures) {
   for (const input of root.querySelectorAll("input.rp-bare-input")) {
+    if (!isShown(input)) continue;
+    const text = input.value || input.placeholder;
+    const box = boxThatCuts(input.getBoundingClientRect(), input.parentElement);
+    if (box) failures.push(`${name}: the input with "${text}" is cut by .${box.classList[0]}`);
     const needed = inputTextWidth(input);
-    if (needed <= input.clientWidth + 1 || !isShown(input)) continue;
+    if (needed <= input.clientWidth + 1) continue;
     const mustBeWhole = typeSize === "100%" && input.closest(".sample");
     if (mustBeWhole || !fillsItsRoom(input.closest(".rp-field-box"))) {
-      failures.push(`${name}: "${input.value || input.placeholder}" needs ${needed} and is cut at ${input.clientWidth}`);
+      failures.push(`${name}: "${text}" needs ${needed} and is cut at ${input.clientWidth}`);
     }
   }
 }
@@ -204,7 +203,7 @@ function checkShortcuts(page, typeSize, name, failures) {
 }
 
 async function checkFit(page, width, hash, failures) {
-  await atEachTypeSize(page, (typeSize) => {
+  await atEachTypeSize(page, async (typeSize) => {
     const name = `${width} ${hash} at ${typeSize} type`;
     const root = page.documentElement;
     if (root.scrollWidth > root.clientWidth) failures.push(`${name}: horizontal page scroll`);
@@ -214,6 +213,7 @@ async function checkFit(page, width, hash, failures) {
     checkLiveExampleWidth(page, name, failures);
     checkInitials(page, name, failures);
     checkShortcuts(page, typeSize, name, failures);
+    await checkGridLayouts(page, name, failures);
   });
 }
 

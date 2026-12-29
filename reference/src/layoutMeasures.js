@@ -34,13 +34,30 @@ export function contentWidth(element) {
   return element.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
 }
 
+export function linesOfText(text) {
+  const range = text.ownerDocument.createRange();
+  range.selectNodeContents(text);
+  return [...range.getClientRects()];
+}
+
 export function textLines(element) {
   const texts = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const lines = [];
-  while (texts.nextNode()) {
-    const range = element.ownerDocument.createRange();
-    range.selectNodeContents(texts.currentNode);
-    lines.push(...range.getClientRects());
-  }
+  while (texts.nextNode()) lines.push(...linesOfText(texts.currentNode));
   return lines;
+}
+
+const textWidthProperties = ["fontFamily", "fontSize", "fontStyle", "fontWeight", "fontVariantNumeric", "letterSpacing"];
+
+export function inputTextWidth(input) {
+  const page = input.ownerDocument;
+  const copy = page.createElement("span");
+  copy.textContent = input.value || input.placeholder;
+  copy.style.cssText = "position: absolute; inline-size: max-content; white-space: pre; visibility: hidden";
+  const style = getComputedStyle(input);
+  for (const property of textWidthProperties) copy.style[property] = style[property];
+  page.body.append(copy);
+  const { width } = copy.getBoundingClientRect();
+  copy.remove();
+  return width;
 }
