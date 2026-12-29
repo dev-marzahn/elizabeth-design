@@ -45,9 +45,11 @@ defineExpose({ showCopied });
 
 <template>
   <span class="copy-control">
-    <IconButton class="copy" label="Copy" :size="size" :look="shown.look" :disabled="shown.disabled" @click="copy">
-      <Icon :size="iconSize" name="copy" class="icon" :class="{ hidden: showsCheck }" />
-      <Icon :size="iconSize" name="check" class="icon check" :class="{ hidden: !showsCheck }" />
+    <IconButton label="Copy" :size="size" :look="shown.look" :disabled="shown.disabled" @click="copy">
+      <span class="crossfade">
+        <Icon :size="iconSize" name="copy" class="icon" :class="{ hidden: showsCheck }" />
+        <Icon :size="iconSize" name="check" class="icon check" :class="{ hidden: !showsCheck }" />
+      </span>
     </IconButton>
     <span class="rp-visually-hidden" aria-live="polite">{{ showsCheck ? "Copied" : "" }}</span>
   </span>
@@ -59,9 +61,8 @@ defineExpose({ showCopied });
   display: inline-flex;
 }
 
-.copy {
-  display: inline-grid;
-  place-items: center;
+.crossfade {
+  display: grid;
 }
 
 .icon {
