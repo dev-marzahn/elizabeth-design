@@ -32,7 +32,7 @@ test.skipIf(!Bun.which("git-cliff"))("a tag without the v prefix gets its own re
   try {
     await $`git init --initial-branch=main`.cwd(repository).quiet();
     await $`git -c fastimport.unpackLimit=0 fast-import --date-format=rfc2822 < ${Buffer.from(twoTaggedCommits)}`.cwd(repository).quiet();
-    const notes = await $`git-cliff --config ${cliffConfig} --current`.cwd(repository).quiet().text();
+    const notes = await $`git-cliff --offline --config ${cliffConfig} --current`.cwd(repository).quiet().text();
     expect(notes).toContain("## 100.0.1 ");
     expect(notes).toContain("restore missing spacing");
     expect(notes).not.toContain("add the first colours");
@@ -43,7 +43,7 @@ test.skipIf(!Bun.which("git-cliff"))("a tag without the v prefix gets its own re
 
 test.skipIf(!Bun.which("git-cliff"))("release notes keep breaking changes outside the usual commit types", () => {
   const result = Bun.spawnSync([
-    "git-cliff", "--unreleased",
+    "git-cliff", "--offline", "--unreleased",
     "--with-commit", "refactor(tokens)!: remove legacy spacing",
     "--with-commit", "chore(tokens): simplify names\n\nBREAKING CHANGE: replace text.primary with text.body",
     "--with-commit", "refactor(tokens): tidy spacing sources",
