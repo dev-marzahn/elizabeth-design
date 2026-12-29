@@ -782,7 +782,34 @@ async function checkNavigationExample(page, width, failures) {
   await press(rail);
 }
 
+function sampleInState(grid, state) {
+  const index = [...grid.querySelectorAll(".state")].findIndex((name) => name.textContent.trim() === state);
+  const sample = grid.querySelectorAll(".sample")[index];
+  if (!sample) throw new Error(`Missing ${state} sample`);
+  return sample;
+}
+
+const copyButtonIcons = { copy: ".icon:not(.check)", check: ".icon.check" };
+
+function checkOnlyIconShown(button, expected, name, failures) {
+  const shown = Object.keys(copyButtonIcons).filter((icon) => isShown(button.querySelector(copyButtonIcons[icon])));
+  if (shown.join() !== expected) failures.push(`${name} shows ${shown.join(" and ") || "no icon"}, expected ${expected} alone`);
+}
+
+function checkDisabledCopyButtons(page, width, failures) {
+  const grid = gridTitled(page, "CopyButton");
+  const disabled = sampleInState(grid, "Disabled").querySelector("button:disabled");
+  checkOnlyIconShown(disabled, "copy", `${width}: the disabled copy button`, failures);
+  const copied = sampleInState(grid, "Copied").querySelector("button:enabled");
+  copied.disabled = true;
+  finishTransitions(page);
+  checkOnlyIconShown(copied, "check", `${width}: the copy button disabled while it shows the check`, failures);
+  copied.disabled = false;
+  finishTransitions(page);
+}
+
 const checksAtEveryWidth = {
+  "#copy-button": checkDisabledCopyButtons,
   "#list-group": checkLists,
   "#workbench-list": checkListRows,
   "#top-bar": checkNavigationExample,
