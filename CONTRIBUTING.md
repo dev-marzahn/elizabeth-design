@@ -143,13 +143,13 @@ Put a component or helper that more than one section, or the shell, uses in `ref
 | --- | --- |
 | `rp-control` | Anything that reacts to the pointer or keyboard. It draws the focus ring on `:focus-visible` or `is-focus`, and dims and stops reacting while disabled. Add `on-inverse` for a control on an inverse surface, so the ring stays visible |
 | `rp-sized` | A control with a size: it sets `--control-visual` to the height of `s`, or of `xs` or `m` with that class beside it. The control sets its own height from the property |
-| `rp-reach` | A control that can be smaller than its tap area: where its drawn width or height is below `--target`, the tap area reaches past it to that size |
+| `rp-reach` | A control that can be smaller than its tap area: where its drawn width or height is below `--target`, the tap area reaches past it to that size, as in a live example. In a frozen sample it ends at the control, so it takes no room in the grid |
 | `rp-bare` | A button or row that draws no border or background of its own |
 | `rp-button` | The shape of Button and IconButton; use those parts rather than the class |
 | `rp-state-layer` | An empty `span`, first inside an `rp-control`, that lays the content colour over the control on hover, focus and press. Use it for every hover, focus and pressed look. Add `nested` for a layer deeper inside the control, such as a checkbox's halo, that follows the control's state |
 | `rp-edged` | A bordered control whose state layer covers the edge. The default disabled style shows a faint edge without fill. A selected disabled FilterChip hides the edge and uses the state layer as a faint fill. |
 | `rp-self-drawn` | A control that draws its own focus ring and disabled look, such as Choice or a slider's rail: it drops the ring and dimming of `rp-control` |
-| `rp-field-box`, `rp-bare-input` | A field's filled box, with its hover layer, focus edge and invalid colours from `aria-invalid`, and the borderless input inside it. Put `rp-sized` on the box for its height, but not `rp-reach`: the box extends its own tap area |
+| `rp-field-box`, `rp-bare-input` | A field's filled box, with its hover layer, focus edge and invalid colours from `aria-invalid`, and the borderless input inside it. Put `rp-sized` on the box for its height, but not `rp-reach`: the box extends its own tap area, in frozen samples too |
 | `rp-menu`, `rp-menu-row` | A menu's surface, and one row in it, which shows as selected while `aria-selected` or `aria-checked` is true. OptionMenu and OptionRow draw both |
 | `rp-tone-*` | The colours of a status tone: `success`, `warning`, `info`, `paused`, `danger` and `pending` set `--tone-soft` and `--tone-text`, `neutral` only `--tone-text`. StatusDot, StatusLabel, the status section's running line, tags, notes and progress bars read them |
 | `rp-scroll-x` | Content that scrolls sideways by design, such as a CodeBlock's line |
@@ -306,12 +306,11 @@ Run `bun run reference` in the checkout. Then run the script in the folder with 
 bun check-layout.ts http://localhost:5173/
 ```
 
-The four runs take a few minutes. Each must print `passed`, as in `webkit, touch: passed`. Otherwise it prints what failed.
+The four runs take about 3 minutes each. Each must print `passed`, as in `webkit, touch: passed`. Otherwise it prints what failed.
 
 A pass leaves these out:
 
-- **Columns:** Safari can pick fewer columns for a grid than Chrome, and the check still passes. Compare the entry you changed by eye in both, at the same window width. Without Safari, open it in WebKit from the folder: `bunx playwright open --browser webkit "http://localhost:5173/#slider"`. Replace `http://localhost:5173/` with the `Local` address that `bun run reference` prints, and `#slider` with the hash of the entry you changed. The page's address shows the hash after you click the entry in the catalogue.
-- **A slider's amount:** the check measures its text at 10 px, smaller than it is drawn, so it can miss a cut amount.
+- **Overlap in a grid with too many columns:** such a grid shows up as cut text or as a page that scrolls sideways. When its samples or state names only reach into the next column, the check can miss it.
 - **A font that arrives while you switch entries:** the check waits for the fonts before it goes to another entry.
 
 The check opens every entry at 360, 390, 840, 1280 and 1920 px wide. At each width it measures these at 100%, 130% and 200% type:
@@ -320,14 +319,29 @@ The check opens every entry at 360, 390, 840, 1280 and 1920 px wide. At each wid
 | --- | --- |
 | Page | Not scroll sideways |
 | Text in the entry | Not be cut off at any side, except the texts in `textThatMayBeCut`. Text you can scroll to doesn't count as cut off |
-| Value or placeholder of a one-line field or search | Fit, unless the field is as wide as its container in `roomForFields`. In a frozen sample at 100% type it must always fit |
+| Grid of frozen samples | Not stand two to a row or one to a row when its state names and samples fit in more columns |
+| Value or placeholder of a one-line field, a search or a slider's amount | Fit its input, measured in the font, size, digit style and letter spacing it is drawn with, unless the field is as wide as its container in `roomForFields`. In a frozen sample at 100% type it must always fit. No box around the input may cut the input off |
 | Live example | Stay within the room its card gives it |
 | Letter in an avatar or provider logo | Stand in the middle of the picture's height. The picture must keep the size of its token |
 | Shortcut in a search | Keep the corners of its last key inside the search's round end. In XS at 100% type it must stand `space.4` from the end |
 | Catalogue links, in the rail or the drawer | Be at least as high as their text, in a list that doesn't scroll sideways |
 | Live dialogs, sheets and drawers, opened one by one | Not scroll sideways, and follow the two text rules above |
 
-`checkLayout` in [layout.test.js](reference/src/layout.test.js) runs the whole check. The checks of the list rows are in [layoutLists.js](reference/src/layoutLists.js). Both files take the measures they share, and `atEachTypeSize`, which sets the three type sizes, from [layoutMeasures.js](reference/src/layoutMeasures.js).
+`checkLayout` in [layout.test.js](reference/src/layout.test.js) runs the whole check. The checks of the list rows are in [layoutLists.js](reference/src/layoutLists.js), and the check of a grid's columns is in [layoutGrids.js](reference/src/layoutGrids.js). The measures these files share, and `atEachTypeSize`, which sets the three type sizes, are in [layoutMeasures.js](reference/src/layoutMeasures.js).
+
+For each grid that doesn't show the full table, the check has the page draw the layouts with more columns: first the full table, then two to a row. It skips two to a row for a grid that already stands so or has only one state. It fails with the first layout in which everything fits: `the grid "Slider" stands one to a row although its samples fit in a table`. Everything fits when:
+
+- each state name stays within its column;
+- each sample stays within its cell and the grid;
+- the elements and text in a sample stay within it, and within any element around them whose horizontal overflow is not `visible`;
+- the text of each input fits the input.
+
+Text in `rp-visually-hidden` and the content of `rp-scroll-x` don't count. The check measures all this itself. It doesn't use the test in [fallback.ts](reference/src/fallback.ts) by which the grid picks its layout. When you change what counts as fitting in one, change the other too.
+
+To have the grids draw another layout, the check adds a style that hides the state names and samples, and for two to a row also makes the table too wide, sends the event of a font that starts loading, then removes the style and measures. A failure that says a grid `doesn't change to stand in a table after a late font, even with empty cells` has one of two causes:
+
+- The grid didn't pick its layout again on that event.
+- The style no longer matches the grid's classes `.state`, `.sample` and `.table`, for example after a rename in [ComparisonGrid.vue](reference/src/ComparisonGrid.vue). Change them in `layoutGrids.js` too.
 
 Two lists in [layout.test.js](reference/src/layout.test.js) decide which text may be cut off:
 
