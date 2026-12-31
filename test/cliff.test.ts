@@ -51,6 +51,7 @@ test.skipIf(!Bun.which("git-cliff"))("release notes keep breaking changes outsid
   ]);
   expect(result.exitCode).toBe(0);
   const notes = result.stdout.toString();
+  expect(notes).not.toContain("Unreleased");
   const breaking = notes.split("### Breaking changes")[1]?.split("### ")[0];
   expect(breaking).toContain("remove legacy spacing");
   expect(breaking).toContain("replace text.primary with text.body");
